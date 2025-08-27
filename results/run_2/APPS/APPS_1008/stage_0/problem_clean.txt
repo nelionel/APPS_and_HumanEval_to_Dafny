@@ -1,0 +1,16 @@
+**Problem Statement:**
+
+Given a string `s` and an integer `k`, determine if the string can be divided into exactly `k` consecutive substrings where each substring is a palindrome and all substrings have the same length.
+
+**Test Cases:**
+
+• Input: s="saba", k=2 → Output: "NO" (substrings "sa" and "ba" are not palindromes)
+• Input: s="saddastavvat", k=2 → Output: "YES" (substrings "saddas" and "tavvat" are both palindromes of length 6)
+• Input: s="aaaaaaaaaa", k=3 → Output: "NO" (string length 10 is not divisible by 3)
+• Input: s="aaaaaa", k=3 → Output: "YES" (three substrings "aa", "aa", "aa" are all palindromes of length 2)
+• Input: s="abaacca", k=2 → Output: "NO" (substring "acca" is palindrome but "abaa" is not)
+• Input: s="a", k=1 → Output: "YES" (single character is a palindrome)
+• Input: s="princeofpersia", k=1 → Output: "NO" (entire string is not a palindrome)
+• Input: s="a", k=3 → Output: "NO" (string length 1 is not divisible by 3)
+• Input: s="aa", k=2 → Output: "YES" (two substrings "a" and "a" are both palindromes of length 1)
+• Various longer strings with different k values that test edge cases and longer palindromes

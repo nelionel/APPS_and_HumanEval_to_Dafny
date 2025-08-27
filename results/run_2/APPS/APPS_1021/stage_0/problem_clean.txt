@@ -1,0 +1,20 @@
+**Problem Statement:**
+
+Given two arrays of integers `c` and `t`, both of length `n`, determine if array `c` can be transformed into array `t` using a sequence of synchronization operations.
+
+A synchronization operation can be performed on any inner element (index `i` where `2 ≤ i ≤ n-1`) and transforms `c[i]` to `c[i-1] + c[i+1] - c[i]`.
+
+The first and last elements of the array cannot be modified by any operation.
+
+**Test Cases:**
+
+• Array [7,2,4,12] can be transformed to [7,15,10,12] → Yes
+• Array [4,4,4] cannot be transformed to [1,2,3] → Yes  
+• Array [707645074,7978468,456945316,...] can be transformed to [707645074,7978468,25273097,...] → Yes
+• Arrays with different first or last elements cannot be transformed → No
+• Array [1,4,3,2] cannot be transformed to [1,3,4,2] → No
+• Identical arrays [0,2000000000] to [0,2000000000] → Yes
+• Arrays where only first element differs [2,3,4,5,6] to [1,2,3,4,5] → No
+• Arrays where only last element differs [7,10,13,16] to [7,10,13,17] → No
+• Two-element arrays with different values [1,3] to [2,3] → No
+• Arrays where the sorted differences between consecutive elements don't match → No

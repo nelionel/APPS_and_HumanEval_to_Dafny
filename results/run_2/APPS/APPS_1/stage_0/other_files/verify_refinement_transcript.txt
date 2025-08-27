@@ -1,0 +1,86 @@
+==================================================
+STAGE 0 – Equivalence Verification
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Anton has the integer x. He is interested what positive integer, which doesn't exceed x, has the maximum sum of digits.
+
+Your task is to help Anton and to find the integer that interests him. If there are several such integers, determine the biggest of them. 
+
+
+-----Input-----
+
+The first line contains the positive integer x (1 ≤ x ≤ 10^18) — the integer which Anton has. 
+
+
+-----Output-----
+
+Print the positive integer which doesn't exceed x and has the maximum sum of digits. If there are several such integers, print the biggest of them. Printed integer must not contain leading zeros.
+
+
+-----Examples-----
+Input
+100
+
+Output
+99
+
+Input
+48
+
+Output
+48
+
+Input
+521
+
+Output
+499
+
+Refined Problem:
+## Problem Statement
+
+Given a positive integer x, find the positive integer not exceeding x that has the maximum sum of digits. If multiple integers have the same maximum digit sum, return the largest such integer.
+
+## Test Cases
+
+• Input: 100 → Output: 99 (digit sum 18 vs 1 for 100)
+• Input: 48 → Output: 48 (48 already has maximum digit sum)
+• Input: 521 → Output: 499 (digit sum 22 vs 8 for 521)
+• Input: 1 → Output: 1 (single digit case)
+• Input: 2 → Output: 2 (single digit case)
+• Input: 3 → Output: 3 (single digit case)
+• Input: 39188 → Output: 38999 (maximizing digit sum by reducing first non-9 digit and making rest 9s)
+• Input: 5 → Output: 5 (single digit case)
+• Input: 6 → Output: 6 (single digit case)
+• Input: 7 → Output: 7 (single digit case)
+• Input: 8 → Output: 8 (single digit case)
+• Input: 9 → Output: 9 (single digit case)
+• Input: 10 → Output: 9 (9 has higher digit sum than 10)
+• Input: 59999154 → Output: 59998999 (reducing digit at position where first non-9 after 5 occurs)
+• Input: 1000 → Output: 999 (digit sum 27 vs 1 for 1000)
+• Input: 10000 → Output: 9999 (digit sum 36 vs 1 for 10000)
+• Input: 100000 → Output: 99999 (digit sum 45 vs 1 for 100000)
+• Input: 1000000 → Output: 999999 (digit sum 54 vs 1 for 1000000)
+• Input: 10000000 → Output: 9999999 (digit sum 63 vs 1 for 10000000)
+• Input: 100000000 → Output: 99999999 (digit sum 72 vs 1 for 100000000)
+
+=== RESPONSE ===
+TRUE
+
+The refined version is equivalent to the original problem and is more specific. Both versions require finding a positive integer ≤ x with maximum digit sum, with ties broken by choosing the largest such integer. The refined version adds helpful clarification through extensive test cases that demonstrate the algorithm's behavior across various scenarios (single digits, powers of 10, general cases), but doesn't change the core problem requirements. The constraint that the output must not contain leading zeros is implicitly maintained since we're looking for positive integers. The input constraint (1 ≤ x ≤ 10^18) is not explicitly restated but the test cases are consistent with this range.

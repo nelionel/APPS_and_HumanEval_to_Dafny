@@ -1,0 +1,124 @@
+Attempt: last
+
+SYSTEM:
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+USER:
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Vasya decided to learn to play chess. Classic chess doesn't seem interesting to him, so he plays his own sort of chess.
+
+The queen is the piece that captures all squares on its vertical, horizontal and diagonal lines. If the cell is located on the same vertical, horizontal or diagonal line with queen, and the cell contains a piece of the enemy color, the queen is able to move to this square. After that the enemy's piece is removed from the board. The queen cannot move to a cell containing an enemy piece if there is some other piece between it and the queen. 
+
+There is an n × n chessboard. We'll denote a cell on the intersection of the r-th row and c-th column as (r, c). The square (1, 1) contains the white queen and the square (1, n) contains the black queen. All other squares contain green pawns that don't belong to anyone.
+
+The players move in turns. The player that moves first plays for the white queen, his opponent plays for the black queen.
+
+On each move the player has to capture some piece with his queen (that is, move to a square that contains either a green pawn or the enemy queen). The player loses if either he cannot capture any piece during his move or the opponent took his queen during the previous move. 
+
+Help Vasya determine who wins if both players play with an optimal strategy on the board n × n.
+
+
+-----Input-----
+
+The input contains a single number n (2 ≤ n ≤ 10^9) — the size of the board.
+
+
+-----Output-----
+
+On the first line print the answer to problem — string "white" or string "black", depending on who wins if the both players play optimally. 
+
+If the answer is "white", then you should also print two integers r and c representing the cell (r, c), where the first player should make his first move to win. If there are multiple such cells, print the one with the minimum r. If there are still multiple squares, print the one with the minimum c.
+
+
+-----Examples-----
+Input
+2
+
+Output
+white
+1 2
+
+Input
+3
+
+Output
+black
+
+
+
+-----Note-----
+
+In the first sample test the white queen can capture the black queen at the first move, so the white player wins.
+
+In the second test from the statement if the white queen captures the green pawn located on the central vertical line, then it will be captured by the black queen during the next move. So the only move for the white player is to capture the green pawn located at (2, 1). 
+
+Similarly, the black queen doesn't have any other options but to capture the green pawn located at (2, 3), otherwise if it goes to the middle vertical line, it will be captured by the white queen.
+
+During the next move the same thing happens — neither the white, nor the black queen has other options rather than to capture green pawns situated above them. Thus, the white queen ends up on square (3, 1), and the black queen ends up on square (3, 3). 
+
+In this situation the white queen has to capture any of the green pawns located on the middle vertical line, after that it will be captured by the black queen. Thus, the player who plays for the black queen wins.
+
+Refined Problem:
+## Problem Statement
+
+Given an n × n chessboard with a white queen at position (1,1) and a black queen at position (1,n), with all other squares containing green pawns. Players alternate turns, with white moving first.
+
+**Mandatory constraint:** On each turn, a player must capture some piece with their queen. This means the player must move their queen to a square that contains either a green pawn or the enemy queen.
+
+Queens move along horizontal, vertical, or diagonal lines following standard chess rules. However, a queen cannot move to a square containing a piece if there is any other piece between the queen and the target square along the movement path.
+
+A player loses if either:
+- They cannot capture any piece during their turn, or 
+- Their queen was captured by the opponent on the previous turn
+
+Determine the winner under optimal play from both players.
+
+**Input:** A single integer n (2 ≤ n ≤ 10^9) representing the board size.
+
+**Output:** 
+- If white wins: Print "white" on the first line, followed by the row and column of white's optimal first move on the second line (if multiple optimal moves exist, choose minimum row, then minimum column)
+- If black wins: Print "black"
+
+## Test Cases
+
+- n=2: White wins with first move to (1,2)
+- n=3: Black wins
+- n=4: White wins with first move to (1,2)
+- n=11: Black wins
+- n=13: Black wins
+- Various other even values: White wins with first move to (1,2)
+- Various other odd values: Black wins
+
+RESPONSE:
+FALSE
+
+The refined statement is missing several key constraints and details from the original:
+
+1. **Missing input format specification**: The original specifies "The input contains a single number n" but the refined version just says "Input: A single integer n"
+
+2. **Missing output format details**: The original specifically states to print "two integers r and c representing the cell (r, c)" on what appears to be the same line as "white", but the refined version says "on the second line"
+
+3. **Missing piece color specification**: The original clearly states the queens belong to white and black players respectively, and that green pawns "don't belong to anyone" - this context about piece ownership is lost
+
+4. **Missing game flow details**: The original explains "The players move in turns. The player that moves first plays for the white queen, his opponent plays for the black queen" which provides important context about player roles
+
+5. **Added test cases not in original**: The refined version includes extensive test cases that were not part of the original problem statement, making it less faithful to the source
+
+6. **Output format discrepancy**: The examples in the original show "white\n1 2" (same line) but refined says "second line"
+
+The refined version changes both the format requirements and adds information not present in the original.

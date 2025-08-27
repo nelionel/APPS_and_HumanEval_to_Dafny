@@ -1,0 +1,29 @@
+## Problem Statement
+
+Given an n×m rectangular table where cells are numbered from (1,1) to (n,m), determine the minimum number of operations needed to color all cells. Initially, all cells are colorless. Some cells are marked as "good" (value 1), while others are not (value 0). It is guaranteed that at least one cell is good and no good cell is a corner of the table.
+
+In one operation, you can:
+1. Choose any good cell (x_1, y_1)
+2. Choose any corner cell (x_2, y_2) from {(1,1), (1,m), (n,1), (n,m)}
+3. Color all cells (p, q) where min(x_1,x_2) ≤ p ≤ max(x_1,x_2) and min(y_1,y_2) ≤ q ≤ max(y_1,y_2)
+
+The operation colors a rectangular region from the good cell to the chosen corner. Cells can be colored multiple times.
+
+**Input**: First line contains n, m (3 ≤ n, m ≤ 50). Next n lines contain m space-separated integers (0 or 1) representing the table, where 1 indicates a good cell.
+
+**Output**: Minimum number of operations to color all cells.
+
+## Test Cases
+
+• 3×3 table with one good cell at (2,2) → 4 operations
+• 4×3 table with good cells at (2,3) and (3,1) → 2 operations  
+• 50×4 table with one good cell at (11,2) → 4 operations
+• 5×50 table with one good cell at (4,50) → 2 operations
+• 4×32 table with one good cell at (1,12) → 2 operations
+• 7×4 table with one good cell at (7,2) → 2 operations
+• 13×15 table with one good cell at (7,1) → 2 operations
+• 3×3 table with good cell at (1,2) → 2 operations
+• 3×3 table with good cell at (3,2) → 2 operations
+• 3×3 table with good cell at (2,1) → 2 operations
+• 3×3 table with good cell at (2,3) → 2 operations
+• Various tables with good cells in interior positions → 4 operations

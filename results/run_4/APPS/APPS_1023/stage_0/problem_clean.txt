@@ -1,0 +1,35 @@
+## Problem Statement
+
+Given flight schedules between three cities A, B, and C, determine the earliest possible arrival time at city C when an adversary can cancel at most k flights to maximize this arrival time.
+
+**Input Format:**
+- First line: five integers n, m, tₐ, tᵦ, k
+- Second line: n distinct integers a₁, a₂, ..., aₙ in strictly increasing order (departure times A→B)
+- Third line: m distinct integers b₁, b₂, ..., bₘ in strictly increasing order (departure times B→C)
+
+**Constraints:**
+- 1 ≤ n, m ≤ 2×10⁵
+- 1 ≤ k ≤ n + m
+- 1 ≤ tₐ, tᵦ ≤ 10⁹
+- 1 ≤ a₁ < a₂ < ... < aₙ ≤ 10⁹
+- 1 ≤ b₁ < b₂ < ... < bₘ ≤ 10⁹
+
+**Flight System:**
+- There are n flights from city A to city B, departing at times a₁, a₂, ..., aₙ and arriving at B exactly tₐ moments later (i.e., flight i arrives at time aᵢ + tₐ)
+- There are m flights from city B to city C, departing at times b₁, b₂, ..., bₘ and arriving at C exactly tᵦ moments later (i.e., flight j arrives at time bⱼ + tᵦ)
+- Connection time is negligible: one can use the i-th flight from A to B and the j-th flight from B to C if and only if bⱼ ≥ aᵢ + tₐ
+
+**Game Mechanics:**
+An adversary can cancel at most k flights (from either A→B or B→C routes). If a flight is canceled, it cannot be used. The adversary's goal is to maximize the earliest possible arrival time at C, while the traveler wants to minimize it.
+
+**Output:**
+- Print -1 if the adversary can cancel k or fewer flights such that no path from A to C exists
+- Otherwise, print the earliest time the traveler can arrive at C under optimal adversarial cancellation of exactly k flights
+
+## Test Cases
+
+• **n=4, m=5, tₐ=1, tᵦ=1, k=2:** A→B departures [1,3,5,7], B→C departures [1,2,3,9,10] → Result: 11
+• **n=2, m=2, tₐ=4, tᵦ=4, k=2:** A→B departures [1,10], B→C departures [10,20] → Result: -1
+• **n=4, m=3, tₐ=2, tᵦ=3, k=1:** Large departure times near 10⁹ → Result: 1000000003
+• **n=1, m=1, k=1:** Single flight each route, adversary can block completely → Result: -1
+• **Multiple cases with k ≥ n or k

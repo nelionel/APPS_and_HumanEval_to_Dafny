@@ -1,0 +1,208 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Conversational Transcript)
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== REFINEMENT (Attempt 1) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Anton has the integer x. He is interested what positive integer, which doesn't exceed x, has the maximum sum of digits.
+
+Your task is to help Anton and to find the integer that interests him. If there are several such integers, determine the biggest of them. 
+
+
+-----Input-----
+
+The first line contains the positive integer x (1 ≤ x ≤ 10^18) — the integer which Anton has. 
+
+
+-----Output-----
+
+Print the positive integer which doesn't exceed x and has the maximum sum of digits. If there are several such integers, print the biggest of them. Printed integer must not contain leading zeros.
+
+
+-----Examples-----
+Input
+100
+
+Output
+99
+
+Input
+48
+
+Output
+48
+
+Input
+521
+
+Output
+499
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "num = list(map(int, input()))\nbest = num[:]\nfor i in range(-1, -len(num) - 1, -1):\n    if num[i] == 0:\n        continue\n    num[i] -= 1\n    for j in range(i + 1, 0):\n        num[j] = 9\n    if sum(num) > sum(best):\n        best = num[:]\ns = ''.join(map(str, best)).lstrip('0')\nprint(s)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('100\n') == '99\n'
+    assert solve('48\n') == '48\n'
+    assert solve('521\n') == '499\n'
+    assert solve('1\n') == '1\n'
+    assert solve('2\n') == '2\n'
+    assert solve('3\n') == '3\n'
+    assert solve('39188\n') == '38999\n'
+    assert solve('5\n') == '5\n'
+    assert solve('6\n') == '6\n'
+    assert solve('7\n') == '7\n'
+    assert solve('8\n') == '8\n'
+    assert solve('9\n') == '9\n'
+    assert solve('10\n') == '9\n'
+    assert solve('59999154\n') == '59998999\n'
+    assert solve('1000\n') == '999\n'
+    assert solve('10000\n') == '9999\n'
+    assert solve('100000\n') == '99999\n'
+    assert solve('1000000\n') == '999999\n'
+    assert solve('10000000\n') == '9999999\n'
+    assert solve('100000000\n') == '99999999\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – refiner response]
+**Problem Statement:**
+
+Given a positive integer x, find the positive integer not exceeding x that has the maximum sum of digits. If multiple integers have the same maximum digit sum, return the largest such integer.
+
+**Constraints:**
+- 1 ≤ x ≤ 10^18
+- The result must be a positive integer ≤ x
+- The result must not have leading zeros
+
+**Test Cases:**
+- x = 100 → 99 (digit sum 18 vs 1 for 100)
+- x = 48 → 48 (already has maximum digit sum)
+- x = 521 → 499 (digit sum 22 vs 8 for 521)
+- x = 1 → 1 (single digit case)
+- x = 2 through 9 → same number (single digits)
+- x = 10 → 9 (9 > 1+0)
+- x = 39188 → 38999 (reducing first non-9 digit and maximizing rest)
+- x = 59999154 → 59998999 (similar pattern)
+- Powers of 10 (1000, 10000, etc.) → all 9s with one fewer digit
+
+====== VERIFIER INPUT (Attempt 1) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Anton has the integer x. He is interested what positive integer, which doesn't exceed x, has the maximum sum of digits.
+
+Your task is to help Anton and to find the integer that interests him. If there are several such integers, determine the biggest of them. 
+
+
+-----Input-----
+
+The first line contains the positive integer x (1 ≤ x ≤ 10^18) — the integer which Anton has. 
+
+
+-----Output-----
+
+Print the positive integer which doesn't exceed x and has the maximum sum of digits. If there are several such integers, print the biggest of them. Printed integer must not contain leading zeros.
+
+
+-----Examples-----
+Input
+100
+
+Output
+99
+
+Input
+48
+
+Output
+48
+
+Input
+521
+
+Output
+499
+
+Refined Problem:
+**Problem Statement:**
+
+Given a positive integer x, find the positive integer not exceeding x that has the maximum sum of digits. If multiple integers have the same maximum digit sum, return the largest such integer.
+
+**Constraints:**
+- 1 ≤ x ≤ 10^18
+- The result must be a positive integer ≤ x
+- The result must not have leading zeros
+
+**Test Cases:**
+- x = 100 → 99 (digit sum 18 vs 1 for 100)
+- x = 48 → 48 (already has maximum digit sum)
+- x = 521 → 499 (digit sum 22 vs 8 for 521)
+- x = 1 → 1 (single digit case)
+- x = 2 through 9 → same number (single digits)
+- x = 10 → 9 (9 > 1+0)
+- x = 39188 → 38999 (reducing first non-9 digit and maximizing rest)
+- x = 59999154 → 59998999 (similar pattern)
+- Powers of 10 (1000, 10000, etc.) → all 9s with one fewer digit

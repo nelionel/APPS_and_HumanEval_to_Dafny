@@ -1,0 +1,147 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Fox Ciel has a board with n rows and n columns. So, the board consists of n × n cells. Each cell contains either a symbol '.', or a symbol '#'.
+
+A cross on the board is a connected set of exactly five cells of the board that looks like a cross. The picture below shows how it looks.[Image]
+
+Ciel wants to draw several (may be zero) crosses on the board. Each cross must cover exactly five cells with symbols '#', and any cell with symbol '#' must belong to some cross. No two crosses can share a cell.
+
+Please, tell Ciel if she can draw the crosses in the described way.
+
+
+-----Input-----
+
+The first line contains an integer n (3 ≤ n ≤ 100) — the size of the board.
+
+Each of the next n lines describes one row of the board. The i-th line describes the i-th row of the board and consists of n characters. Each character is either a symbol '.', or a symbol '#'.
+
+
+-----Output-----
+
+Output a single line with "YES" if Ciel can draw the crosses in the described way. Otherwise output a single line with "NO".
+
+
+-----Examples-----
+Input
+5
+.#...
+####.
+.####
+...#.
+.....
+
+Output
+YES
+
+Input
+4
+####
+####
+####
+####
+
+Output
+NO
+
+Input
+6
+.#....
+####..
+.####.
+.#.##.
+######
+.#..#.
+
+Output
+YES
+
+Input
+6
+.#..#.
+######
+.####.
+.####.
+######
+.#..#.
+
+Output
+NO
+
+Input
+3
+...
+...
+...
+
+Output
+YES
+
+
+
+-----Note-----
+
+In example 1, you can draw two crosses. The picture below shows what they look like.[Image]
+
+In example 2, the board contains 16 cells with '#', but each cross contains 5. Since 16 is not a multiple of 5, so it's impossible to cover all.
+
+Refined Problem:
+## Problem Statement
+
+Given an n×n board where each cell contains either '.' or '#', determine if all '#' cells can be covered by non-overlapping crosses.
+
+A cross is a connected set of exactly 5 cells that forms a cross shape. Based on the problem context and examples, a cross consists of one center cell and four cells that extend one position in each cardinal direction (up, down, left, right) from the center, forming a plus (+) pattern.
+
+Each cross must cover exactly 5 '#' cells, every '#' cell must belong to exactly one cross, and no two crosses can share any cell. All cells of a cross must be within the board boundaries.
+
+**Input:** 
+- First line: integer n (3 ≤ n ≤ 100)
+- Next n lines: each contains n characters, either '.' or '#'
+
+**Output:** 
+- "YES" if all '#' cells can be covered by valid non-overlapping crosses
+- "NO" otherwise
+
+## Test Cases
+
+• 5×5 board with 10 '#' cells that can form exactly 2 crosses → YES
+• 4×4 board with 16 '#' cells (not divisible by 5) → NO  
+• 6×6 board with '#' cells arranged to allow valid cross coverage → YES
+• 6×6 board with '#' cells positioned such that valid cross coverage is impossible → NO
+• 3×3 board with no '#' cells → YES
+• 5×5 board with '#' cells forming 2 valid crosses → YES
+• 5×5 board with '#' cells that cannot form complete valid crosses → NO
+• 10×10 board with valid cross pattern → YES
+• 10×10 board with invalid cross pattern → NO
+• 4×4 board with single '#' cell (insufficient for cross formation) → NO
+
+=== RESPONSE ===
+FALSE
+
+The refined statement changes the problem's core constraint. The original problem states that crosses must cover "exactly five cells with symbols '#'", meaning all 5 cells of a cross must be '#' cells. However, the refined statement says "Each cross must cover exactly 5 '#' cells" which could be interpreted the same way, but then adds "All cells of a cross must be within the board boundaries" without explicitly stating that all 5 cells must be '#' cells.
+
+More critically, the refined statement loses important nuance from the original problem description. The original clearly states that a cross is "a connected set of exactly five cells of the board that looks like a cross" and provides visual reference, while the refined version attempts to describe the cross shape but may not capture all the geometric constraints perfectly.
+
+The test cases section also introduces interpretations that aren't clearly supported by the original problem statement, particularly around edge cases and specific board configurations that weren't explicitly addressed in the original examples.

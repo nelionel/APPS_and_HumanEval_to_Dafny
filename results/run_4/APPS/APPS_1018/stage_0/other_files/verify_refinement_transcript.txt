@@ -1,0 +1,115 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Stepan has n pens. Every day he uses them, and on the i-th day he uses the pen number i. On the (n + 1)-th day again he uses the pen number 1, on the (n + 2)-th — he uses the pen number 2 and so on.
+
+On every working day (from Monday to Saturday, inclusive) Stepan spends exactly 1 milliliter of ink of the pen he uses that day. On Sunday Stepan has a day of rest, he does not stend the ink of the pen he uses that day. 
+
+Stepan knows the current volume of ink in each of his pens. Now it's the Monday morning and Stepan is going to use the pen number 1 today. Your task is to determine which pen will run out of ink before all the rest (that is, there will be no ink left in it), if Stepan will use the pens according to the conditions described above.
+
+
+-----Input-----
+
+The first line contains the integer n (1 ≤ n ≤ 50 000) — the number of pens Stepan has.
+
+The second line contains the sequence of integers a_1, a_2, ..., a_{n} (1 ≤ a_{i} ≤ 10^9), where a_{i} is equal to the number of milliliters of ink which the pen number i currently has.
+
+
+-----Output-----
+
+Print the index of the pen which will run out of ink before all (it means that there will be no ink left in it), if Stepan will use pens according to the conditions described above. 
+
+Pens are numbered in the order they are given in input data. The numeration begins from one. 
+
+Note that the answer is always unambiguous, since several pens can not end at the same time.
+
+
+-----Examples-----
+Input
+3
+3 3 3
+
+Output
+2
+
+Input
+5
+5 4 5 4 4
+
+Output
+5
+
+
+
+-----Note-----
+
+In the first test Stepan uses ink of pens as follows:   on the day number 1 (Monday) Stepan will use the pen number 1, after that there will be 2 milliliters of ink in it;  on the day number 2 (Tuesday) Stepan will use the pen number 2, after that there will be 2 milliliters of ink in it;  on the day number 3 (Wednesday) Stepan will use the pen number 3, after that there will be 2 milliliters of ink in it;  on the day number 4 (Thursday) Stepan will use the pen number 1, after that there will be 1 milliliters of ink in it;  on the day number 5 (Friday) Stepan will use the pen number 2, after that there will be 1 milliliters of ink in it;  on the day number 6 (Saturday) Stepan will use the pen number 3, after that there will be 1 milliliters of ink in it;  on the day number 7 (Sunday) Stepan will use the pen number 1, but it is a day of rest so he will not waste ink of this pen in it;  on the day number 8 (Monday) Stepan will use the pen number 2, after that this pen will run out of ink. 
+
+So, the first pen which will not have ink is the pen number 2.
+
+Refined Problem:
+## Problem Statement
+
+Given n pens with initial ink volumes, determine which pen will run out of ink first under the following usage pattern:
+
+- Pens are used cyclically: pen 1 on day 1, pen 2 on day 2, ..., pen n on day n, then pen 1 on day n+1, etc.
+- The week cycle is: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
+- On working days (Monday through Saturday), exactly 1 milliliter of ink is consumed from the pen being used that day
+- On Sunday, the pen usage cycle continues (the designated pen for that day is still "used"), but no ink is consumed from it
+- Starting day is Monday using pen 1
+
+**Input:** 
+- First line: integer n (1 ≤ n ≤ 50,000) - number of pens
+- Second line: n integers a₁, a₂, ..., aₙ (1 ≤ aᵢ ≤ 10⁹) - initial ink volume in milliliters for each pen
+
+**Output:** 
+- Index (1-based) of the pen that will run out of ink first
+
+**Constraints:**
+- Several pens cannot run out at the same time - the answer is always unambiguous
+- The pen numbering starts from 1
+
+## Test Cases
+
+• 3 pens with [3,3,3] ink → pen 2 runs out first
+• 5 pens with [5,4,5,4,4] ink → pen 5 runs out first
+• 28 pens with all 2033 ink → pen 1 runs out first
+• 7 pens with all 10 ink → pen 1 runs out first
+• Single pen with any amount → pen 1 runs out first
+• 2 pens with equal amounts → pen 2 runs out first
+• 6 pens with all 1000000000 ink → pen 4 runs out first
+
+=== RESPONSE ===
+FALSE
+
+The refined statement changes the problem by adding test cases that are not part of the original problem statement. The original problem only includes two specific examples, while the refined version adds several additional test cases including:
+
+- 28 pens with all 2033 ink → pen 1 runs out first
+- 7 pens with all 10 ink → pen 1 runs out first
+- Single pen with any amount → pen 1 runs out first
+- 2 pens with equal amounts → pen 2 runs out first
+- 6 pens with all 1000000000 ink → pen 4 runs out first
+
+These additional test cases are not specified in the original problem and appear to be generated assumptions rather than actual problem requirements. While the core problem logic appears preserved, adding these unverified test cases changes the scope and specificity of the problem statement beyond what was originally provided.

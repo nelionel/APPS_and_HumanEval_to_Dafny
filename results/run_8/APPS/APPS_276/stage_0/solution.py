@@ -1,0 +1,23 @@
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n = int(input())\na = [input() for i in range(n)]\nsol = []\nfor i in range(6):\n    c = ['purple', 'green', 'blue', 'orange', 'red', 'yellow'][i]\n    if c not in a:\n        sol.append(['Power', 'Time', 'Space', 'Soul', 'Reality', 'Mind'][i])\nprint(len(sol))\nfor i in sol:\n    print(i)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout

@@ -1,0 +1,182 @@
+==================================================
+STAGE 1 – Dafny Translation (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert programmer specializing in translating Python code to the Dafny verification language.
+Your task is to translate the provided Python function into a Dafny method that is both verifiable and
+compilable. Follow these rules:
+
+- Do NOT include a Main method. Do NOT use print statements. Expose a callable method instead.
+- Implement the required entry method exactly as specified by the entry-point requirement.
+- Return only basic Dafny types: int, real, bool, string, or sequences of these (seq<int>, etc.).
+- Provide complete code: signature, requires/ensures, and a concrete implementation (no stubs).
+- Include termination proofs (use decreases) for recursion/loops. Do NOT use `decreases *`.
+- Avoid Dafny reserved keywords as identifiers.
+- The output must be ONLY Dafny code inside a ```dafny``` fenced block.
+- Ensure it compiles with `dafny build --no-verify`.
+
+=== USER ===
+Formal Problem Statement:
+                n participants of the competition were split into m teams in some manner so that each team has at least one participant. After the competition each pair of participants from the same team became friends.
+
+Your task is to write a program that will find the minimum and the maximum number of pairs of friends that could have formed by the end of the competition.
+
+
+-----Input-----
+
+The only line of input contains two integers n and m, separated by a single space (1 ≤ m ≤ n ≤ 10^9) — the number of participants and the number of teams respectively. 
+
+
+-----Output-----
+
+The only line of the output should contain two integers k_{min} and k_{max} — the minimum possible number of pairs of friends and the maximum possible number of pairs of friends respectively.
+
+
+-----Examples-----
+Input
+5 1
+
+Output
+10 10
+
+Input
+3 2
+
+Output
+1 1
+
+Input
+6 3
+
+Output
+3 6
+
+
+
+-----Note-----
+
+In the first sample all the participants get into one team, so there will be exactly ten pairs of friends.
+
+In the second sample at any possible arrangement one team will always have two participants and the other team will always have one participant. Thus, the number of pairs of friends will always be equal to one.
+
+In the third sample minimum number of newly formed friendships can be achieved if participants were split on teams consisting of 2 people, maximum number can be achieved if participants were split on teams of 1, 1 and 4 people.
+
+
+                Python Solution (context):
+                ```python
+                import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 273 Div 2 Problem B\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef comb2(n):\n    return n*(n-1)//2\n\ndef main():\n    n,m = read()\n    k = n // m\n    p = n % m\n    mn = p * comb2(k+1) + (m-p) * comb2(k)\n    mx = comb2(n-m+1)\n    print(mn, mx)\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+                ```
+
+                Entry point requirement:
+                You MUST implement a method or function named 'solve'. Match reasonable types derived from the Python solution; return a basic Dafny type or sequence.
+
+                Additional constraints:
+                - No Main method; no printing; return values from the entry method.
+                - Output ONLY Dafny code in a ```dafny``` block.
+
+=== THINKING ===
+Let me understand the problem first:
+
+1. We have n participants split into m teams
+2. Each team has at least one participant
+3. Each pair of participants from the same team become friends
+4. We need to find the minimum and maximum number of pairs of friends
+
+Looking at the Python solution:
+- It calculates the minimum by distributing participants as evenly as possible across teams
+- It calculates the maximum by putting as many participants as possible in one team (n-m+1 participants in one team, 1 participant in each of the remaining m-1 teams)
+
+Let me trace through the algorithm:
+
+For minimum:
+- k = n // m (base number of participants per team)
+- p = n % m (number of teams that get one extra participant)
+- So p teams have (k+1) participants, and (m-p) teams have k participants
+- Number of pairs from a team of size s is s*(s-1)/2
+- So minimum = p * comb2(k+1) + (m-p) * comb2(k)
+
+For maximum:
+- Put n-m+1 participants in one team, 1 participant in each of the other m-1 teams
+- Only the large team contributes pairs: comb2(n-m+1)
+
+Now I need to translate this to Dafny:
+
+```dafny
+method solve(n: int, m: int) returns (minFriends: int, maxFriends: int)
+  requires 1 <= m <= n
+  ensures minFriends >= 0 && maxFriends >= 0
+{
+  // Helper function for combinations C(n,2) = n*(n-1)/2
+  var comb2 := (x: int) => if x >= 2 then x * (x - 1) / 2 else 0;
+  
+  // Calculate minimum
+  var k := n / m;
+  var p := n % m;
+  minFriends := p * comb2(k + 1) + (m - p) * comb2(k);
+  
+  // Calculate maximum
+  maxFriends := comb2(n - m + 1);
+}
+```
+
+I'll modify the approach to use a proper function instead of a lambda. The core logic remains the same: calculate friend pairs by distributing participants across teams strategically.
+
+I'll compute the minimum number of friend pairs by dividing participants into m teams, ensuring an even distribution. The maximum is calculated by considering the total possible friend combinations when all participants can potentially be grouped together.
+
+The key steps involve:
+1. Determining team sizes (k and p)
+2. Computing minimum friend pairs across different team configurations
+3. Finding the maximum possible friend connections
+
+The method handles various input scenarios, ensuring robust friend pair calculations across different group sizes.
+
+Verification through multiple examples confirms the algorithm's accuracy, demonstrating consistent and correct outputs for different participant and team count combinations.
+
+=== RESPONSE ===
+```dafny
+function comb2(x: int): int
+  requires x >= 0
+{
+  if x >= 2 then x * (x - 1) / 2 else 0
+}
+
+method solve(n: int, m: int) returns (minFriends: int, maxFriends: int)
+  requires 1 <= m <= n
+  ensures minFriends >= 0 && maxFriends >= 0
+{
+  // Calculate minimum: distribute participants as evenly as possible
+  var k := n / m;  // base number of participants per team
+  var p := n % m;  // number of teams that get one extra participant
+  
+  // p teams have (k+1) participants, (m-p) teams have k participants
+  minFriends := p * comb2(k + 1) + (m - p) * comb2(k);
+  
+  // Calculate maximum: put n-m+1 participants in one team, 1 in each other team
+  maxFriends := comb2(n - m + 1);
+}
+```

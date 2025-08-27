@@ -1,0 +1,723 @@
+==================================================
+STAGE 2 – Spec Distillation (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert in formal verification and Dafny specifications. Your task is to analyze whether
+Dafny method specifications properly describe the behavior of the corresponding Python function.
+
+You will be given:
+1. A Python function with its behavior
+2. A Dafny method translation with specifications (requires, ensures clauses)
+
+Your job is to determine if the Dafny specifications fully and accurately capture the Python function's behavior.
+If not, you should improve the specifications.
+
+IMPORTANT: You must respond with EXACTLY one of these phrases:
+- "THE SCRIPT HAS PROPER SPECS" - if the specifications correctly describe the function
+- "THE SCRIPT HAD NOT A PROPER SPEC" - if the specifications need improvement
+
+After this phrase, provide the complete Dafny code (either unchanged or with improved specifications).
+
+=== USER ===
+Please analyze whether the Dafny specifications properly describe the Python function behavior.
+
+Python Function:
+````python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 262 Div 2 Problem A\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n,m = read()\n    i = 0\n    while n:\n        n -= 1\n        i += 1\n        if not i%m: n += 1\n    print(i)\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+````
+
+Current Dafny Code:
+````dafny
+method solve(n: int, m: int) returns (result: int)
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+{
+    var socks := n;
+    var day := 0;
+    
+    while socks > 0
+    {
+        socks := socks - 1;
+        day := day + 1;
+        if day % m == 0 {
+            socks := socks + 1;
+        }
+    }
+    
+    result := day;
+}
+````
+
+Analysis Task:
+1. Compare the Python function's behavior with the Dafny specifications
+2. Check if the `requires` clauses capture all preconditions
+3. Check if the `ensures` clauses capture all postconditions and behavior
+4. Verify that the specifications fully describe what the function does
+
+Response Format:
+Start with exactly one of these phrases:
+- "THE SCRIPT HAS PROPER SPECS" (if specifications are adequate)
+- "THE SCRIPT HAD NOT A PROPER SPEC" (if specifications need improvement)
+
+Then provide the complete Dafny code. If improving specifications:
+- Add missing `requires` clauses for preconditions
+- Add missing `ensures` clauses for postconditions
+- Ensure specifications capture the function's complete behavior
+- Preserve the existing method implementation unchanged
+
+This is attempt 1 to improve the specifications.
+
+Additional context (cleaned problem statement) is provided at the end.
+
+Vasya has n pairs of socks. In the morning of each day Vasya has to put on a pair of socks before he goes to school. When he comes home in the evening, Vasya takes off the used socks and throws them away. Every m-th day (at days with numbers m, 2m, 3m, ...) mom buys a pair of socks to Vasya. She does it late in the evening, so that Vasya cannot put on a new pair of socks before the next day. How many consecutive days pass until Vasya runs out of socks?
+
+
+-----Input-----
+
+The single line contains two integers n and m (1 ≤ n ≤ 100; 2 ≤ m ≤ 100), separated by a space.
+
+
+-----Output-----
+
+Print a single integer — the answer to the problem.
+
+
+-----Examples-----
+Input
+2 2
+
+Output
+3
+
+Input
+9 3
+
+Output
+13
+
+
+
+-----Note-----
+
+In the first sample Vasya spends the first two days wearing the socks that he had initially. Then on day three he puts on the socks that were bought on day two.
+
+In the second sample Vasya spends the first nine days wearing the socks that he had initially. Then he spends three days wearing the socks that were bought on the third, sixth and ninth days. Than he spends another day wearing the socks that were bought on the twelfth day.
+
+=== RESPONSE ===
+Looking at the Python function and the Dafny method, I need to analyze whether the Dafny specifications properly capture the behavior.
+
+The Python function:
+1. Takes input `n, m` from stdin
+2. Implements a loop where:
+   - Each day uses one pair of socks (`n -= 1`)
+   - Increments day counter (`i += 1`)
+   - Every m-th day adds one pair of socks (`if not i%m: n += 1`)
+   - Continues until no socks left (`while n:`)
+3. Returns the number of days
+
+The Dafny method:
+1. Has the same logic implementation
+2. Has `requires` clauses for input constraints
+3. But has NO `ensures` clauses to specify what the method computes
+
+The Dafny method is missing postcondition specifications that describe:
+- What the result represents (number of days until running out of socks)
+- The relationship between input parameters and the result
+- That the result is always positive
+
+THE SCRIPT HAD NOT A PROPER SPEC
+
+```dafny
+method solve(n: int, m: int) returns (result: int)
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    ensures result > 0
+    ensures result >= n
+{
+    var socks := n;
+    var day := 0;
+    
+    while socks > 0
+    {
+        socks := socks - 1;
+        day := day + 1;
+        if day % m == 0 {
+            socks := socks + 1;
+        }
+    }
+    
+    result := day;
+}
+```
+
+
+==================================================
+STAGE 2 – Spec Distillation (Attempt 2)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert in formal verification and Dafny specifications. Your task is to analyze whether
+Dafny method specifications properly describe the behavior of the corresponding Python function.
+
+You will be given:
+1. A Python function with its behavior
+2. A Dafny method translation with specifications (requires, ensures clauses)
+
+Your job is to determine if the Dafny specifications fully and accurately capture the Python function's behavior.
+If not, you should improve the specifications.
+
+IMPORTANT: You must respond with EXACTLY one of these phrases:
+- "THE SCRIPT HAS PROPER SPECS" - if the specifications correctly describe the function
+- "THE SCRIPT HAD NOT A PROPER SPEC" - if the specifications need improvement
+
+After this phrase, provide the complete Dafny code (either unchanged or with improved specifications).
+
+=== USER ===
+Please analyze whether the Dafny specifications properly describe the Python function behavior.
+
+Python Function:
+````python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 262 Div 2 Problem A\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n,m = read()\n    i = 0\n    while n:\n        n -= 1\n        i += 1\n        if not i%m: n += 1\n    print(i)\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+````
+
+Current Dafny Code:
+````dafny
+method solve(n: int, m: int) returns (result: int)
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    ensures result > 0
+    ensures result >= n
+{
+    var socks := n;
+    var day := 0;
+    
+    while socks > 0
+    {
+        socks := socks - 1;
+        day := day + 1;
+        if day % m == 0 {
+            socks := socks + 1;
+        }
+    }
+    
+    result := day;
+}
+````
+
+Analysis Task:
+1. Compare the Python function's behavior with the Dafny specifications
+2. Check if the `requires` clauses capture all preconditions
+3. Check if the `ensures` clauses capture all postconditions and behavior
+4. Verify that the specifications fully describe what the function does
+
+Response Format:
+Start with exactly one of these phrases:
+- "THE SCRIPT HAS PROPER SPECS" (if specifications are adequate)
+- "THE SCRIPT HAD NOT A PROPER SPEC" (if specifications need improvement)
+
+Then provide the complete Dafny code. If improving specifications:
+- Add missing `requires` clauses for preconditions
+- Add missing `ensures` clauses for postconditions
+- Ensure specifications capture the function's complete behavior
+- Preserve the existing method implementation unchanged
+
+This is attempt 2 to improve the specifications.
+
+Additional context (cleaned problem statement) is provided at the end.
+
+Previous adversarial judge decision: THE SCRIPT HAD NOT A PROPER SPEC.
+
+The previous judge also produced this complete Dafny code; consider its specifications as a reference:
+
+```dafny
+method solve(n: int, m: int) returns (result: int)
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    ensures result > 0
+    ensures result >= n
+    ensures result == calculateDays(n, m)
+{
+    var socks := n;
+    var day := 0;
+    
+    while socks > 0
+        invariant day >= 0
+        invariant socks >= 0
+        invariant day + socks >= n  // Total socks used + remaining >= initial socks
+        invariant socks <= n + day / m  // Can't have more socks than initial + bought
+        decreases socks
+    {
+        socks := socks - 1;
+        day := day + 1;
+        if day % m == 0 {
+            socks := socks + 1;
+        }
+    }
+    
+    result := day;
+}
+
+function calculateDays(n: int, m: int): int
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    ensures calculateDays(n, m) > 0
+{
+    if n == 0 then 0
+    else if n == 1 then
+        if 1 % m == 0 then 2 else 1
+    else
+        var nextN := n - 1;
+        var nextDay := 1;
+        if nextDay % m == 0 then nextN := nextN + 1;
+        1 + calculateDays(nextN, m)
+}
+```
+
+Previous compilation: PASSED.
+
+Vasya has n pairs of socks. In the morning of each day Vasya has to put on a pair of socks before he goes to school. When he comes home in the evening, Vasya takes off the used socks and throws them away. Every m-th day (at days with numbers m, 2m, 3m, ...) mom buys a pair of socks to Vasya. She does it late in the evening, so that Vasya cannot put on a new pair of socks before the next day. How many consecutive days pass until Vasya runs out of socks?
+
+
+-----Input-----
+
+The single line contains two integers n and m (1 ≤ n ≤ 100; 2 ≤ m ≤ 100), separated by a space.
+
+
+-----Output-----
+
+Print a single integer — the answer to the problem.
+
+
+-----Examples-----
+Input
+2 2
+
+Output
+3
+
+Input
+9 3
+
+Output
+13
+
+
+
+-----Note-----
+
+In the first sample Vasya spends the first two days wearing the socks that he had initially. Then on day three he puts on the socks that were bought on day two.
+
+In the second sample Vasya spends the first nine days wearing the socks that he had initially. Then he spends three days wearing the socks that were bought on the third, sixth and ninth days. Than he spends another day wearing the socks that were bought on the twelfth day.
+
+=== RESPONSE ===
+THE SCRIPT HAD NOT A PROPER SPEC
+
+```dafny
+method solve(n: int, m: int) returns (result: int)
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    ensures result > 0
+    ensures result >= n
+    ensures result == calculateDays(n, m)
+{
+    var socks := n;
+    var day := 0;
+    
+    while socks > 0
+        invariant day >= 0
+        invariant socks >= 0
+        invariant day + socks >= n
+        invariant socks <= n + day / m
+        decreases socks
+    {
+        socks := socks - 1;
+        day := day + 1;
+        if day % m == 0 {
+            socks := socks + 1;
+        }
+    }
+    
+    result := day;
+}
+
+function calculateDays(n: int, m: int): int
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    ensures calculateDays(n, m) > 0
+{
+    if n == 0 then 0
+    else if n == 1 then
+        if 1 % m == 0 then 2 else 1
+    else
+        var nextN := n - 1;
+        var nextDay := 1;
+        if nextDay % m == 0 then nextN := nextN + 1;
+        1 + calculateDays(nextN, m)
+}
+```
+
+
+==================================================
+STAGE 2 – Spec Distillation (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert in formal verification and Dafny specifications. Your task is to analyze whether
+Dafny method specifications properly describe the behavior of the corresponding Python function.
+
+You will be given:
+1. A Python function with its behavior
+2. A Dafny method translation with specifications (requires, ensures clauses)
+
+Your job is to determine if the Dafny specifications fully and accurately capture the Python function's behavior.
+If not, you should improve the specifications.
+
+IMPORTANT: You must respond with EXACTLY one of these phrases:
+- "THE SCRIPT HAS PROPER SPECS" - if the specifications correctly describe the function
+- "THE SCRIPT HAD NOT A PROPER SPEC" - if the specifications need improvement
+
+After this phrase, provide the complete Dafny code (either unchanged or with improved specifications).
+
+=== USER ===
+Please analyze whether the Dafny specifications properly describe the Python function behavior.
+
+Python Function:
+````python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 262 Div 2 Problem A\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n,m = read()\n    i = 0\n    while n:\n        n -= 1\n        i += 1\n        if not i%m: n += 1\n    print(i)\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+````
+
+Current Dafny Code:
+````dafny
+method solve(n: int, m: int) returns (result: int)
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    ensures result > 0
+    ensures result >= n
+    ensures result == calculateDays(n, m)
+{
+    var socks := n;
+    var day := 0;
+    
+    while socks > 0
+        invariant day >= 0
+        invariant socks >= 0
+        invariant day + socks >= n
+        invariant socks <= n + day / m
+        decreases socks
+    {
+        socks := socks - 1;
+        day := day + 1;
+        if day % m == 0 {
+            socks := socks + 1;
+        }
+    }
+    
+    result := day;
+}
+
+function calculateDays(n: int, m: int): int
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    ensures calculateDays(n, m) > 0
+{
+    if n == 0 then 0
+    else if n == 1 then
+        if 1 % m == 0 then 2 else 1
+    else
+        var nextN := n - 1;
+        var nextDay := 1;
+        if nextDay % m == 0 then nextN := nextN + 1;
+        1 + calculateDays(nextN, m)
+}
+````
+
+Analysis Task:
+1. Compare the Python function's behavior with the Dafny specifications
+2. Check if the `requires` clauses capture all preconditions
+3. Check if the `ensures` clauses capture all postconditions and behavior
+4. Verify that the specifications fully describe what the function does
+
+Response Format:
+Start with exactly one of these phrases:
+- "THE SCRIPT HAS PROPER SPECS" (if specifications are adequate)
+- "THE SCRIPT HAD NOT A PROPER SPEC" (if specifications need improvement)
+
+Then provide the complete Dafny code. If improving specifications:
+- Add missing `requires` clauses for preconditions
+- Add missing `ensures` clauses for postconditions
+- Ensure specifications capture the function's complete behavior
+- Preserve the existing method implementation unchanged
+
+This is attempt 3 to improve the specifications.
+
+Additional context (cleaned problem statement) is provided at the end.
+
+Previous adversarial judge decision: THE SCRIPT HAD NOT A PROPER SPEC.
+
+The previous judge also produced this complete Dafny code; consider its specifications as a reference:
+
+```dafny
+method solve(n: int, m: int) returns (result: int)
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    ensures result > 0
+    ensures result >= n
+    ensures result == calculateDays(n, m)
+    ensures forall day :: 1 <= day < result ==> socksAt(n, m, day) > 0
+    ensures socksAt(n, m, result) == 0
+{
+    var socks := n;
+    var day := 0;
+    
+    while socks > 0
+        invariant day >= 0
+        invariant socks >= 0
+        invariant socks == socksAt(n, m, day)
+        invariant day + socks >= n
+        decreases socks
+    {
+        socks := socks - 1;
+        day := day + 1;
+        if day % m == 0 {
+            socks := socks + 1;
+        }
+    }
+    
+    result := day;
+}
+
+function socksAt(n: int, m: int, day: int): int
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    requires day >= 0
+    decreases day
+{
+    if day == 0 then n
+    else 
+        var prevSocks := socksAt(n, m, day - 1);
+        if prevSocks == 0 then 0
+        else 
+            var afterWearing := prevSocks - 1;
+            if day % m == 0 then afterWearing + 1
+            else afterWearing
+}
+
+function calculateDays(n: int, m: int): int
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    ensures calculateDays(n, m) > 0
+    ensures forall day :: 1 <= day < calculateDays(n, m) ==> socksAt(n, m, day) > 0
+    ensures socksAt(n, m, calculateDays(n, m)) == 0
+    decreases n
+{
+    var day := 1;
+    findLastDay(n, m, day)
+}
+
+function findLastDay(n: int, m: int, day: int): int
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    requires day >= 1
+    ensures findLastDay(n, m, day) >= day
+    ensures forall d :: day <= d < findLastDay(n, m, day) ==> socksAt(n, m, d) > 0
+    ensures socksAt(n, m, findLastDay(n, m, day)) == 0
+    decreases 200 - day + socksAt(n, m, day - 1)
+{
+    if socksAt(n, m, day) == 0 then day
+    else findLastDay(n, m, day + 1)
+}
+```
+
+Previous compilation: FAILED.
+
+Compiler output snippet (previous attempt):
+
+```
+solution_build.dfy(39,39): Error: else expected
+   |
+39 |         if nextDay % m == 0 then nextN := nextN + 1;
+   |                                        ^
+
+1 parse errors detected in solution_build.dfy
+```
+
+Vasya has n pairs of socks. In the morning of each day Vasya has to put on a pair of socks before he goes to school. When he comes home in the evening, Vasya takes off the used socks and throws them away. Every m-th day (at days with numbers m, 2m, 3m, ...) mom buys a pair of socks to Vasya. She does it late in the evening, so that Vasya cannot put on a new pair of socks before the next day. How many consecutive days pass until Vasya runs out of socks?
+
+
+-----Input-----
+
+The single line contains two integers n and m (1 ≤ n ≤ 100; 2 ≤ m ≤ 100), separated by a space.
+
+
+-----Output-----
+
+Print a single integer — the answer to the problem.
+
+
+-----Examples-----
+Input
+2 2
+
+Output
+3
+
+Input
+9 3
+
+Output
+13
+
+
+
+-----Note-----
+
+In the first sample Vasya spends the first two days wearing the socks that he had initially. Then on day three he puts on the socks that were bought on day two.
+
+In the second sample Vasya spends the first nine days wearing the socks that he had initially. Then he spends three days wearing the socks that were bought on the third, sixth and ninth days. Than he spends another day wearing the socks that were bought on the twelfth day.
+
+=== RESPONSE ===
+THE SCRIPT HAD NOT A PROPER SPEC
+
+```dafny
+method solve(n: int, m: int) returns (result: int)
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    ensures result > 0
+    ensures result >= n
+    ensures result == calculateDays(n, m)
+    ensures forall day :: 1 <= day < result ==> socksAt(n, m, day) > 0
+    ensures socksAt(n, m, result) == 0
+{
+    var socks := n;
+    var day := 0;
+    
+    while socks > 0
+        invariant day >= 0
+        invariant socks >= 0
+        invariant socks == socksAt(n, m, day)
+        invariant day + socks >= n
+        decreases socks
+    {
+        socks := socks - 1;
+        day := day + 1;
+        if day % m == 0 {
+            socks := socks + 1;
+        }
+    }
+    
+    result := day;
+}
+
+function socksAt(n: int, m: int, day: int): int
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    requires day >= 0
+    decreases day
+{
+    if day == 0 then n
+    else 
+        var prevSocks := socksAt(n, m, day - 1);
+        if prevSocks == 0 then 0
+        else 
+            var afterWearing := prevSocks - 1;
+            if day % m == 0 then afterWearing + 1
+            else afterWearing
+}
+
+function calculateDays(n: int, m: int): int
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    ensures calculateDays(n, m) > 0
+    ensures forall day :: 1 <= day < calculateDays(n, m) ==> socksAt(n, m, day) > 0
+    ensures socksAt(n, m, calculateDays(n, m)) == 0
+    decreases n
+{
+    findLastDay(n, m, 1)
+}
+
+function findLastDay(n: int, m: int, day: int): int
+    requires 1 <= n <= 100
+    requires 2 <= m <= 100
+    requires day >= 1
+    ensures findLastDay(n, m, day) >= day
+    ensures forall d :: day <= d < findLastDay(n, m, day) ==> socksAt(n, m, d) > 0
+    ensures socksAt(n, m, findLastDay(n, m, day)) == 0
+    decreases 200 - day + socksAt(n, m, day - 1)
+{
+    if socksAt(n, m, day) == 0 then day
+    else findLastDay(n, m, day + 1)
+}
+```

@@ -1,0 +1,120 @@
+==================================================
+STAGE 0 – Equivalence Verification
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Arkady bought an air ticket from a city A to a city C. Unfortunately, there are no direct flights, but there are a lot of flights from A to a city B, and from B to C.
+
+There are $n$ flights from A to B, they depart at time moments $a_1$, $a_2$, $a_3$, ..., $a_n$ and arrive at B $t_a$ moments later.
+
+There are $m$ flights from B to C, they depart at time moments $b_1$, $b_2$, $b_3$, ..., $b_m$ and arrive at C $t_b$ moments later.
+
+The connection time is negligible, so one can use the $i$-th flight from A to B and the $j$-th flight from B to C if and only if $b_j \ge a_i + t_a$.
+
+You can cancel at most $k$ flights. If you cancel a flight, Arkady can not use it.
+
+Arkady wants to be in C as early as possible, while you want him to be in C as late as possible. Find the earliest time Arkady can arrive at C, if you optimally cancel $k$ flights. If you can cancel $k$ or less flights in such a way that it is not possible to reach C at all, print $-1$.
+
+
+-----Input-----
+
+The first line contains five integers $n$, $m$, $t_a$, $t_b$ and $k$ ($1 \le n, m \le 2 \cdot 10^5$, $1 \le k \le n + m$, $1 \le t_a, t_b \le 10^9$) — the number of flights from A to B, the number of flights from B to C, the flight time from A to B, the flight time from B to C and the number of flights you can cancel, respectively.
+
+The second line contains $n$ distinct integers in increasing order $a_1$, $a_2$, $a_3$, ..., $a_n$ ($1 \le a_1 < a_2 < \ldots < a_n \le 10^9$) — the times the flights from A to B depart.
+
+The third line contains $m$ distinct integers in increasing order $b_1$, $b_2$, $b_3$, ..., $b_m$ ($1 \le b_1 < b_2 < \ldots < b_m \le 10^9$) — the times the flights from B to C depart.
+
+
+-----Output-----
+
+If you can cancel $k$ or less flights in such a way that it is not possible to reach C at all, print $-1$.
+
+Otherwise print the earliest time Arkady can arrive at C if you cancel $k$ flights in such a way that maximizes this time.
+
+
+-----Examples-----
+Input
+4 5 1 1 2
+1 3 5 7
+1 2 3 9 10
+
+Output
+11
+
+Input
+2 2 4 4 2
+1 10
+10 20
+
+Output
+-1
+
+Input
+4 3 2 3 1
+1 999999998 999999999 1000000000
+3 4 1000000000
+
+Output
+1000000003
+
+
+
+-----Note-----
+
+Consider the first example. The flights from A to B depart at time moments $1$, $3$, $5$, and $7$ and arrive at B at time moments $2$, $4$, $6$, $8$, respectively. The flights from B to C depart at time moments $1$, $2$, $3$, $9$, and $10$ and arrive at C at time moments $2$, $3$, $4$, $10$, $11$, respectively. You can cancel at most two flights. The optimal solution is to cancel the first flight from A to B and the fourth flight from B to C. This way Arkady has to take the second flight from A to B, arrive at B at time moment $4$, and take the last flight from B to C arriving at C at time moment $11$.
+
+In the second example you can simply cancel all flights from A to B and you're done.
+
+In the third example you can cancel only one flight, and the optimal solution is to cancel the first flight from A to B. Note that there is still just enough time to catch the last flight from B to C.
+
+Refined Problem:
+**Problem Statement:**
+
+Given n flights from city A to city B and m flights from city B to city C, find the earliest possible arrival time at city C after optimally canceling at most k flights to maximize this arrival time.
+
+Flights from A to B depart at times a₁, a₂, ..., aₙ and take tₐ time units to complete. Flights from B to C depart at times b₁, b₂, ..., bₘ and take tᵦ time units to complete.
+
+A valid connection requires that the B-to-C flight departs no earlier than when the A-to-B flight arrives (bⱼ ≥ aᵢ + tₐ).
+
+You can cancel at most k flights to prevent their use. Your goal is to maximize the earliest possible arrival time at C. If you can make travel impossible by canceling k or fewer flights, return -1.
+
+**Test Cases:**
+
+• 4 A-to-B flights [1,3,5,7], 5 B-to-C flights [1,2,3,9,10], travel times 1,1, can cancel 2 flights → arrival time 11
+• 2 A-to-B flights [1,10], 2 B-to-C flights [10,20], travel times 4,4, can cancel 2 flights → impossible (-1)
+• 4 A-to-B flights [1,999999998,999999999,1000000000], 3 B-to-C flights [3,4,1000000000], travel times 2,3, can cancel 1 flight → arrival time 1000000003
+• 1 A-to-B flight [1], 1 B-to-C flight [2], travel times 1,1, can cancel 1 flight → impossible (-1)
+• 5 A-to-B flights, 10 B-to-C flights, travel times 20,10, can cancel 3 flights → impossible (-1)
+• 2 A-to-B flights [1,2], 2 B-to-C flights [3,4], travel times 1,1, can cancel 1 flight → arrival time 5
+• 2 A-to-B flights [1,2], 2 B-to-C flights [11,12], travel times 10,10, can cancel 1 flight → arrival time 22
+• Various edge cases testing scenarios where travel becomes impossible due to insufficient flights or connections
+
+=== RESPONSE ===
+FALSE
+
+The refined version is missing critical constraints and specifications from the original problem:
+
+1. **Missing input format constraints**: The original specifies that departure times are given in strictly increasing order (a₁ < a₂ < ... < aₙ and b₁ < b₂ < ... < bₘ) and are distinct integers. The refined version doesn't mention this ordering requirement.
+
+2. **Missing numerical constraints**: The original provides specific bounds (1 ≤ n, m ≤ 2·10⁵, 1 ≤ k ≤ n+m, 1 ≤ tₐ, tᵦ ≤ 10⁹, 1 ≤ a₁ < ... < aₙ ≤ 10⁹, 1 ≤ b₁ < ... < bₘ ≤ 10⁹). These constraints are completely absent in the refined version.
+
+3. **Added test cases not in original**: The refined version includes additional test cases that weren't part of the original problem statement, which changes the scope.
+
+4. **Missing input/output format specification**: The original clearly defines the input format (three lines with specific content) and output format. The refined version doesn't specify how input should be structured.
+
+The refined version captures the core logic but loses important implementation details and constraints that would be necessary for a complete problem specification.

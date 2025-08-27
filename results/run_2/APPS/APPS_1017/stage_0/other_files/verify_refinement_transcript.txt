@@ -1,0 +1,106 @@
+==================================================
+STAGE 0 – Equivalence Verification
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Little Artem got n stones on his birthday and now wants to give some of them to Masha. He knows that Masha cares more about the fact of receiving the present, rather than the value of that present, so he wants to give her stones as many times as possible. However, Masha remembers the last present she received, so Artem can't give her the same number of stones twice in a row. For example, he can give her 3 stones, then 1 stone, then again 3 stones, but he can't give her 3 stones and then again 3 stones right after that.
+
+How many times can Artem give presents to Masha?
+
+
+-----Input-----
+
+The only line of the input contains a single integer n (1 ≤ n ≤ 10^9) — number of stones Artem received on his birthday.
+
+
+-----Output-----
+
+Print the maximum possible number of times Artem can give presents to Masha.
+
+
+-----Examples-----
+Input
+1
+
+Output
+1
+
+Input
+2
+
+Output
+1
+
+Input
+3
+
+Output
+2
+
+Input
+4
+
+Output
+3
+
+
+
+-----Note-----
+
+In the first sample, Artem can only give 1 stone to Masha.
+
+In the second sample, Atrem can give Masha 1 or 2 stones, though he can't give her 1 stone two times.
+
+In the third sample, Atrem can first give Masha 2 stones, a then 1 more stone.
+
+In the fourth sample, Atrem can first give Masha 1 stone, then 2 stones, and finally 1 stone again.
+
+Refined Problem:
+**Problem Statement:**
+
+Given n stones, determine the maximum number of times you can distribute stones such that no two consecutive distributions contain the same number of stones. You must distribute at least 1 stone in each distribution and use all n stones.
+
+**Test Cases:**
+
+• n = 1: Expected output is 1
+• n = 2: Expected output is 1  
+• n = 3: Expected output is 2
+• n = 4: Expected output is 3
+• n = 5: Expected output is 3
+• n = 6: Expected output is 4
+• n = 100: Expected output is 67
+• n = 101: Expected output is 67
+• n = 102: Expected output is 68
+• n = 1000: Expected output is 667
+• n = 999999993: Expected output is 666666662
+• n = 999999994: Expected output is 666666663
+• n = 999999995: Expected output is 666666663
+• n = 999999996: Expected output is 666666664
+• n = 999999997: Expected output is 666666665
+• n = 999999998: Expected output is 666666665
+• n = 999999999: Expected output is 666666666
+• n = 1000000000: Expected output is 666666667
+
+=== RESPONSE ===
+FALSE
+
+The refined problem statement adds a critical constraint that fundamentally changes the problem: "use all n stones." This constraint is not present in the original problem statement.
+
+In the original problem, Artem wants to give "some of them" to Masha, which implies he doesn't need to use all stones - he just wants to maximize the number of gift-giving occasions. The original problem is about maximizing the frequency of giving presents, not about distributing all stones.
+
+The refined version requires using all n stones, which makes it a completely different optimization problem. This additional constraint makes the refined version more restrictive and changes the fundamental nature of the problem from "maximize gift-giving frequency with available stones" to "distribute all stones while maximizing the number of distributions."

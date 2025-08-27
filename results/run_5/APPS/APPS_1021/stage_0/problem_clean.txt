@@ -1,0 +1,22 @@
+**Problem Statement:**
+
+Given two arrays of n integers representing charges on magic stones, determine if the first array can be transformed into the second array using synchronization operations.
+
+A synchronization operation can be performed on any inner stone (index i where 2 ≤ i ≤ n-1). The operation changes the charge c_i to c_i' = c_{i+1} + c_{i-1} - c_i.
+
+The first and last stones (indices 1 and n) cannot be synchronized and their charges remain fixed throughout all operations.
+
+**Input:**
+- First line: integer n (2 ≤ n ≤ 10^5) - number of stones
+- Second line: n integers c_1, c_2, ..., c_n (0 ≤ c_i ≤ 2×10^9) - initial charges
+- Third line: n integers t_1, t_2, ..., t_n (0 ≤ t_i ≤ 2×10^9) - target charges
+
+**Output:**
+"Yes" if transformation is possible, "No" otherwise.
+
+**Test Cases:**
+• Transform [7,2,4,12] to [7,15,10,12] - possible
+• Transform [4,4,4] to [1,2,3] - not possible
+• Arrays with n=2 where both elements match - possible
+• Arrays where first or last elements differ - not possible
+• Arrays with same boundary elements but different internal structure - mixed results

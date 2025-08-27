@@ -1,0 +1,105 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Kevin Sun wants to move his precious collection of n cowbells from Naperthrill to Exeter, where there is actually grass instead of corn. Before moving, he must pack his cowbells into k boxes of a fixed size. In order to keep his collection safe during transportation, he won't place more than two cowbells into a single box. Since Kevin wishes to minimize expenses, he is curious about the smallest size box he can use to pack his entire collection. 
+
+Kevin is a meticulous cowbell collector and knows that the size of his i-th (1 ≤ i ≤ n) cowbell is an integer s_{i}. In fact, he keeps his cowbells sorted by size, so s_{i} - 1 ≤ s_{i} for any i > 1. Also an expert packer, Kevin can fit one or two cowbells into a box of size s if and only if the sum of their sizes does not exceed s. Given this information, help Kevin determine the smallest s for which it is possible to put all of his cowbells into k boxes of size s.
+
+
+-----Input-----
+
+The first line of the input contains two space-separated integers n and k (1 ≤ n ≤ 2·k ≤ 100 000), denoting the number of cowbells and the number of boxes, respectively.
+
+The next line contains n space-separated integers s_1, s_2, ..., s_{n} (1 ≤ s_1 ≤ s_2 ≤ ... ≤ s_{n} ≤ 1 000 000), the sizes of Kevin's cowbells. It is guaranteed that the sizes s_{i} are given in non-decreasing order.
+
+
+-----Output-----
+
+Print a single integer, the smallest s for which it is possible for Kevin to put all of his cowbells into k boxes of size s.
+
+
+-----Examples-----
+Input
+2 1
+2 5
+
+Output
+7
+
+Input
+4 3
+2 3 5 9
+
+Output
+9
+
+Input
+3 2
+3 5 7
+
+Output
+8
+
+
+
+-----Note-----
+
+In the first sample, Kevin must pack his two cowbells into the same box. 
+
+In the second sample, Kevin can pack together the following sets of cowbells: {2, 3}, {5} and {9}.
+
+In the third sample, the optimal solution is {3, 5} and {7}.
+
+Refined Problem:
+## Problem Statement
+
+Given n cowbells with sizes s₁, s₂, ..., sₙ (sorted in non-decreasing order) and k boxes, find the minimum box size such that all cowbells can be packed into the k boxes. Each box can contain at most 2 cowbells, and the sum of cowbell sizes in each box cannot exceed the box size.
+
+**Constraints:**
+- 1 ≤ n ≤ 2·k ≤ 100,000
+- 1 ≤ s₁ ≤ s₂ ≤ ... ≤ sₙ ≤ 1,000,000
+
+## Test Cases
+
+• n=2, k=1, cowbells=[2,5] → expected output: 7
+• n=4, k=3, cowbells=[2,3,5,9] → expected output: 9  
+• n=3, k=2, cowbells=[3,5,7] → expected output: 8
+• n=20, k=11, cowbells=[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] → expected output: 2
+• n=10, k=10, cowbells=[3,15,31,61,63,63,68,94,98,100] → expected output: 100
+• n=1, k=2342, cowbells=[12345] → expected output: 12345
+• n=10, k=5, cowbells=[15,15,20,28,38,44,46,52,69,94] → expected output: 109
+• Multiple additional test cases with various combinations of n, k, and cowbell arrays testing edge cases and larger inputs
+
+=== RESPONSE ===
+FALSE
+
+The refined version is missing several important details from the original problem:
+
+1. **Missing input/output format specifications**: The original clearly specifies the input format (first line contains n and k, second line contains the cowbell sizes) and output format (single integer), while the refined version omits these details.
+
+2. **Missing contextual information**: The original provides story context about Kevin moving cowbells from Naperthrill to Exeter, which while not functionally critical, is part of the complete problem statement.
+
+3. **Missing explanatory notes**: The original includes a "Note" section that explains the examples, helping clarify the problem mechanics.
+
+4. **Added test cases not in original**: The refined version adds many test cases that weren't in the original problem, which changes the scope of what's being presented.
+
+5. **Minor constraint notation difference**: The original uses the specific constraint "s_{i-1} ≤ s_i for any i > 1" while the refined version uses the more general "sorted in non-decreasing order" - while equivalent in meaning, it's less specific about the indexing.
+
+While the core algorithmic problem is equivalent, the refined version is less complete in terms of problem presentation format and specifications.

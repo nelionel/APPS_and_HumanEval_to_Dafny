@@ -1,0 +1,106 @@
+==================================================
+STAGE 0 – Equivalence Verification
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Once upon a time Petya and Gena gathered after another programming competition and decided to play some game. As they consider most modern games to be boring, they always try to invent their own games. They have only stickers and markers, but that won't stop them.
+
+The game they came up with has the following rules. Initially, there are n stickers on the wall arranged in a row. Each sticker has some number written on it. Now they alternate turn, Petya moves first.
+
+One move happens as follows. Lets say there are m ≥ 2 stickers on the wall. The player, who makes the current move, picks some integer k from 2 to m and takes k leftmost stickers (removes them from the wall). After that he makes the new sticker, puts it to the left end of the row, and writes on it the new integer, equal to the sum of all stickers he took on this move. 
+
+Game ends when there is only one sticker left on the wall. The score of the player is equal to the sum of integers written on all stickers he took during all his moves. The goal of each player is to maximize the difference between his score and the score of his opponent.
+
+Given the integer n and the initial sequence of stickers on the wall, define the result of the game, i.e. the difference between the Petya's and Gena's score if both players play optimally. 
+
+
+-----Input-----
+
+The first line of input contains a single integer n (2 ≤ n ≤ 200 000) — the number of stickers, initially located on the wall.
+
+The second line contains n integers a_1, a_2, ..., a_{n} ( - 10 000 ≤ a_{i} ≤ 10 000) — the numbers on stickers in order from left to right.
+
+
+-----Output-----
+
+Print one integer — the difference between the Petya's score and Gena's score at the end of the game if both players play optimally.
+
+
+-----Examples-----
+Input
+3
+2 4 8
+
+Output
+14
+
+Input
+4
+1 -7 -2 3
+
+Output
+-3
+
+
+
+-----Note-----
+
+In the first sample, the optimal move for Petya is to take all the stickers. As a result, his score will be equal to 14 and Gena's score will be equal to 0.
+
+In the second sample, the optimal sequence of moves is the following. On the first move Petya will take first three sticker and will put the new sticker with value  - 8. On the second move Gena will take the remaining two stickers. The Petya's score is 1 + ( - 7) + ( - 2) =  - 8, Gena's score is ( - 8) + 3 =  - 5, i.e. the score difference will be  - 3.
+
+Refined Problem:
+## Problem Statement
+
+Given an array of n integers representing stickers on a wall, two players (Petya and Gena) take turns playing a game. Petya goes first.
+
+On each turn, a player must:
+1. Choose k stickers from the leftmost end (where 2 ≤ k ≤ current number of stickers)
+2. Remove these k stickers and calculate their sum
+3. Place a new sticker with this sum value at the leftmost position
+4. Add this sum to their personal score
+
+The game ends when only one sticker remains. Both players play optimally to maximize the difference between their own score and their opponent's score.
+
+Return the final score difference (Petya's score - Gena's score).
+
+## Test Cases
+
+• Array [2, 4, 8]: Petya takes all stickers for score 14, Gena scores 0 → difference is 14
+• Array [1, -7, -2, 3]: Petya takes first 3 stickers (sum -8), Gena takes remaining 2 stickers (sum -5) → difference is -3
+• Array [2, 1, 2]: Expected difference is 5
+• Array with 10 elements [35, 11, 35, 28, 48, 25, 2, 43, 23, 10]: Expected difference is 260
+• Large array with 100 positive integers: Expected difference is 26149
+• Arrays with negative numbers: Various expected differences including 211, 487, 813
+• Arrays with all identical positive values: Expected differences vary based on array length
+• Alternating positive/negative patterns: Small positive differences expected
+• Arrays with all negative values: Expected positive differences (choosing the least negative remaining)
+• Array [-10000, -10000]: Expected difference is -20000
+
+=== RESPONSE ===
+FALSE
+
+The refined version changes the meaning of the problem in a fundamental way. In the original problem, when a player takes k stickers, they add the sum of those stickers to their score. However, in the refined version, it states that players "Add this sum to their personal score" after placing a new sticker with the sum value, which could be interpreted as adding the sum twice or in a different manner.
+
+More critically, the refined version lacks the specific constraints from the original:
+- Missing the constraint that there must be at least 2 stickers remaining to make a move (m ≥ 2)
+- Missing the input format specification (first line contains n, second line contains the array values)
+- Missing the precise constraint ranges (2 ≤ n ≤ 200,000 and -10,000 ≤ aᵢ ≤ 10,000)
+- Missing the output format specification
+
+Additionally, the refined version includes test cases with "expected" results that weren't part of the original problem statement, which adds information not present in the original but doesn't compensate for the missing constraints and potential ambiguity in the scoring mechanism.

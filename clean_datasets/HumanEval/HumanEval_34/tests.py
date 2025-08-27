@@ -1,0 +1,17 @@
+
+
+METADATA = {}
+
+
+def check(candidate):
+    assert candidate([5, 3, 5, 2, 3, 3, 9, 0, 123]) == [0, 2, 3, 5, 9, 123]
+
+
+from solution import unique as __candidate
+
+def main():
+    check(__candidate)
+    print('OK')
+
+if __name__ == '__main__':
+    main()

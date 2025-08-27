@@ -1,0 +1,30 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3\n21\n0\n1\n') == '5 2\n1 1\n-1\n'
+    assert solve('1\n420441920\n') == '-1\n'
+    assert solve('1\n4\n') == '-1\n'
+    assert solve('1\n297540\n') == '546 22\n'
+    assert solve('1\n9\n') == '-1\n'
+    assert solve('1\n144\n') == '-1\n'
+    assert solve('1\n16\n') == '-1\n'
+    assert solve('1\n25\n') == '-1\n'
+    assert solve('1\n999944\n') == '-1\n'
+    assert solve('1\n6\n') == '-1\n'
+    assert solve('1\n14\n') == '-1\n'
+    assert solve('1\n81\n') == '-1\n'
+    assert solve('1\n2\n') == '-1\n'
+    assert solve('1\n36\n') == '-1\n'
+    assert solve('1\n2925\n') == '-1\n'
+    assert solve('1\n5704\n') == '77 5\n'
+    assert solve('1\n4104\n') == '-1\n'
+    assert solve('1\n1980\n') == '-1\n'
+    assert solve('1\n10\n') == '-1\n'
+    assert solve('1\n4860\n') == '72 4\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

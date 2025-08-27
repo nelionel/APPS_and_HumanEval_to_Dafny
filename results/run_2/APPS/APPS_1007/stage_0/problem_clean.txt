@@ -1,0 +1,28 @@
+**Problem Statement:**
+
+A "zcy number" is defined as a palindrome with an even number of digits (no leading zeros). Given integers k and p, calculate the sum of the k smallest zcy numbers and return this sum modulo p.
+
+A palindrome reads the same forwards and backwards in its decimal representation without leading zeros.
+
+**Test Cases:**
+
+• k=2, p=100: Sum of 2 smallest zcy numbers (11, 22) modulo 100 = 33
+• k=5, p=30: Sum of 5 smallest zcy numbers (11, 22, 33, 44, 55) modulo 30 = 15
+• k=42147, p=412393322: Expected result = 251637727
+• k=77809, p=868097296: Expected result = 440411873
+• k=5105, p=443422097: Expected result = 363192634
+• k=75615, p=376679484: Expected result = 373089399
+• k=22951, p=23793302: Expected result = 1898631
+• k=12785, p=993582106: Expected result = 286204743
+• k=60276, p=428978808: Expected result = 376477293
+• k=84776, p=104860385: Expected result = 10209596
+• k=41984, p=653766991: Expected result = 17823101
+• k=100000, p=1000000000: Expected result = 495495496
+• k=41163, p=472310076: Expected result = 207304047
+• k=6983, p=765352180: Expected result = 586866999
+• k=33493, p=967727004: Expected result = 305705165
+• k=90898, p=94010922: Expected result = 65928728
+• k=67298, p=349286579: Expected result = 156435206
+• k=92452, p=296773064: Expected result = 229486976
+• k=58832, p=563860457: Expected result = 16775206
+• k=90234, p=156145441: Expected result = 44023160

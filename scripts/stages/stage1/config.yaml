@@ -1,0 +1,12 @@
+provider: anthropic
+model: claude-sonnet-4-20250514
+timeout_seconds: 120
+workers: 10
+prompts:
+  translate_path: ./prompts/translate.txt
+  tests_translate_path: ./prompts/tests_translate.txt
+  tests_fix_path: ./prompts/tests_fix.txt
+
+
+
+

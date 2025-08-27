@@ -1,0 +1,18 @@
+I will provide you with a formal problem statement and a Python solution. Translate the Python solution
+into Dafny.
+
+Formal Problem Statement:
+{problem_statement}
+
+Python Solution (context):
+```python
+{python_code}
+```
+
+Entry point requirement:
+{entry_point_req}
+
+Additional constraints:
+- No Main method; no printing; return values from the entry method.
+- Output ONLY Dafny code in a ```dafny``` block.
+

@@ -1,0 +1,30 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('8\nLLRL1RL1\n') == '1010000011'
+    assert solve('9\nL0L0LLRR9\n') == '1100000010'
+    assert solve('1\nL\n') == '1000000000'
+    assert solve('100\nR9L0L0R9R9L0R9R9L0R9R9R9L0R9R9R9L0L0R9L0R9L0L0L0R9R9L0R9L0R9R9L0R9R9L0R9L0L0R9R9R9L0L0L0L0R9L0L0L0L0\n') == '0000000000'
+    assert solve('100\nRRLRRLRRLR2L0R6R2L1L3R4L0L6L2L2R5R6R1R3L6R6R8L6L4L3L6R9L6L9L8L7R7L8R1R1R7R7L2L8L2L1R8R2R8L76RR9R4R3R\n') == '1111111111'
+    assert solve('100\nRRLLLLLLRR1R7R3L2R0L52RR2R4L1L7L6R4R0R4L5L4L5R2R8L7R0R6R4R8L6L8L4R5R7R3L9R7L64RR8L0R6R4R9L0R9R7R7R0L\n') == '1111111111'
+    assert solve('100\nL0L0R9R9R9R9R9L0R9R9R9R9L0L0L0L0R9L0R9L0R9L0R9R9R9L0L0L0L0L0L0R9L0R9L0R9L0R9L0R9L0L0R9L0R9L0L0L0LR09\n') == '0000000000'
+    assert solve('50\nLLL210L0L0L0L0LL0L1LLLLLLL34LLL3056LLL5804L7LL5L0L\n') == '1111110000'
+    assert solve('100\nLLLLLLLLLL0L2L48LL6L7L7L0L3L0L63LL3L4L9L2L7L6L3L8L2L5L9L0L3L3L9L3L3L3L5L2L2L2L1L8L5L7L9L2L05L0LL6L2L\n') == '1111111111'
+    assert solve('2\nLR\n') == '1000000001'
+    assert solve('3\nRRR\n') == '0000000111'
+    assert solve('4\nRRRL\n') == '1000000111'
+    assert solve('5\nLRLLL\n') == '1111000001'
+    assert solve('6\nLRRRRR\n') == '1000011111'
+    assert solve('7\nLRLLRLL\n') == '1111100011'
+    assert solve('8\nRRLRLLRL\n') == '1111001111'
+    assert solve('9\nRRRLLLRRR\n') == '1110111111'
+    assert solve('10\nLRRLRRLRRL\n') == '1111111111'
+    assert solve('10\nLLLLLLLLLL\n') == '1111111111'
+    assert solve('7\nLLLLLLL\n') == '1111111000'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

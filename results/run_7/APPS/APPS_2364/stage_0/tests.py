@@ -1,0 +1,14 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('2\n1 2\n') == '5\n'
+    assert solve('4\n1 3 3 7\n') == '60\n'
+    assert solve('100\n3 3 3 4 7 8 8 8 9 9 10 12 12 13 14 14 15 15 16 17 17 20 21 21 22 22 23 25 29 31 36 37 37 38 39 40 41 41 41 42 43 44 45 46 46 47 47 49 49 49 51 52 52 53 54 55 59 59 59 60 62 63 63 64 66 69 70 71 71 72 74 76 76 77 77 78 78 79 80 81 81 82 82 84 85 86 87 87 87 89 91 92 92 92 92 97 98 99 100 100\n') == '758086002\n'
+    assert solve('1\n12\n') == '12\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

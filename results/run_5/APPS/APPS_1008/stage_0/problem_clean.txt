@@ -1,0 +1,33 @@
+## Problem Statement
+
+Given a string `s` consisting of lowercase English letters and an integer `k`, determine whether the string can be split into exactly `k` consecutive substrings where:
+1. All substrings have equal length
+2. Each substring is a palindrome
+
+A palindrome reads the same forwards and backwards.
+
+**Input:**
+- String `s` (1 ≤ |s| ≤ 1000) containing lowercase English letters
+- Integer `k` (1 ≤ k ≤ 1000)
+
+**Output:**
+- "YES" if the string can be split as described, "NO" otherwise
+
+**Constraints:**
+- The string length must be divisible by `k`
+- Each of the `k` substrings must be a palindrome
+- All substrings must have the same length (which equals |s|/k)
+
+## Test Cases
+
+• Input: "saba", k=2 → Output: "NO" (substrings "sa" and "ba" are not palindromes)
+• Input: "saddastavvat", k=2 → Output: "YES" (substrings "saddas" and "tavvat" are both palindromes)
+• Input: "aaaaaaaaaa", k=3 → Output: "NO" (length 10 not divisible by 3)
+• Input: "aaaaaa", k=3 → Output: "YES" (substrings "aa", "aa", "aa" are all palindromes)
+• Input: "abaacca", k=2 → Output: "NO" (length not divisible by 2)
+• Input: "a", k=1 → Output: "YES" (single character is palindrome)
+• Input: "princeofpersia", k=1 → Output: "NO" (entire string is not palindrome)
+• Input: long palindrome string, k=1 → Output: "YES" (entire string is palindrome)
+• Input: various strings with k larger than string length → Output: "NO"
+• Input: "a", k=3 → Output: "NO" (cannot split into 3 parts)
+• Input: "aa", k=2 → Output: "YES" (substrings "a" and "a" are palindromes)

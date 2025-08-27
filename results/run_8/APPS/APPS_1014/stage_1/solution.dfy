@@ -1,0 +1,33 @@
+method solve(input: string) returns (result: string)
+{
+    var trimmed := TrimWhitespace(input);
+    var n := ParseInt(trimmed);
+    if n % 2 == 1 {
+        result := "black";
+    } else {
+        result := "white\n1 2";
+    }
+}
+
+function TrimWhitespace(s: string): string
+{
+    if |s| == 0 then s
+    else if s[0] == ' ' || s[0] == '\n' || s[0] == '\t' || s[0] == '\r' then 
+        TrimWhitespace(s[1..])
+    else if s[|s|-1] == ' ' || s[|s|-1] == '\n' || s[|s|-1] == '\t' || s[|s|-1] == '\r' then 
+        TrimWhitespace(s[..|s|-1])
+    else s
+}
+
+function ParseInt(s: string): int
+{
+    ParseIntHelper(s, 0)
+}
+
+function ParseIntHelper(s: string, acc: int): int
+{
+    if |s| == 0 then acc
+    else if '0' <= s[0] <= '9' then 
+        ParseIntHelper(s[1..], acc * 10 + (s[0] as int - '0' as int))
+    else acc
+}

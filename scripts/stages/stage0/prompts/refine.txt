@@ -1,0 +1,21 @@
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+{{PROBLEM}}
+
+Python Solution (context only):
+```python
+{{SOLUTION}}
+```
+
+Original Python Tests (context only):
+```python
+{{TESTS}}
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+
+

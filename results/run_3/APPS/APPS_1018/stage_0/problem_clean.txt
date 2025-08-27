@@ -1,0 +1,30 @@
+**Problem Statement:**
+
+You have n pens numbered 1 to n, each containing a specific amount of ink (in milliliters). Starting on Monday, you use the pens in cyclic order: pen 1 on day 1, pen 2 on day 2, ..., pen n on day n, then pen 1 on day n+1, and so on.
+
+Each pen consumes exactly 1 milliliter of ink per day when used, except on Sundays (every 7th day) when no ink is consumed regardless of which pen is used.
+
+Determine which pen will be the first to run out of ink (reach 0 milliliters).
+
+**Test Cases:**
+
+• 3 pens with [3, 3, 3] milliliters → pen 2 runs out first
+• 5 pens with [5, 4, 5, 4, 4] milliliters → pen 5 runs out first
+• 28 pens all with 2033 milliliters → pen 1 runs out first
+• 7 pens all with 10 milliliters → pen 1 runs out first
+• 28 pens all with 1000 milliliters → pen 1 runs out first
+• 21 pens with mixed amounts around 995-996 milliliters → pen 2 runs out first
+• 28 pens with mixed amounts around 2033-2034 milliliters → pen 1 runs out first
+• 1 pen with 1 milliliter → pen 1 runs out first
+• 1 pen with 2 milliliters → pen 1 runs out first
+• 1 pen with 1123 milliliters → pen 1 runs out first
+• 1 pen with 1,000,000,000 milliliters → pen 1 runs out first
+• 2 pens with [1,000,000,000, 1,000,000,000] milliliters → pen 2 runs out first
+• 2 pens with [999,999,999, 999,999,999] milliliters → pen 1 runs out first
+• 3 pens with [1,000,000,000, 1,000,000,000, 1,000,000,000] milliliters → pen 2 runs out first
+• 3 pens with [999,999,999, 1,000,000,000, 1,000,000,000] milliliters → pen 1 runs out first
+• 4 pens all with 1,000,000,000 milliliters → pen 1 runs out first
+• 4 pens all with 999,999,999 milliliters → pen 1 runs out first
+• 5 pens all with 1,000,000,000 milliliters → pen 1 runs out first
+• 5 pens with alternating [999,999,999, 1,000,000,000] pattern → pen 1 runs out first
+• 6 pens all with 1,000,000,000 milliliters → pen 4 runs out first

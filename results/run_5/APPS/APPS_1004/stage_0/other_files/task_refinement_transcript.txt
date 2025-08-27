@@ -1,0 +1,1226 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Conversational Transcript)
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== REFINEMENT (Attempt 1) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+The Central Company has an office with a sophisticated security system. There are $10^6$ employees, numbered from $1$ to $10^6$.
+
+The security system logs entrances and departures. The entrance of the $i$-th employee is denoted by the integer $i$, while the departure of the $i$-th employee is denoted by the integer $-i$.
+
+The company has some strict rules about access to its office:
+
+  An employee can enter the office at most once per day.  He obviously can't leave the office if he didn't enter it earlier that day.  In the beginning and at the end of every day, the office is empty (employees can't stay at night). It may also be empty at any moment of the day. 
+
+Any array of events satisfying these conditions is called a valid day.
+
+Some examples of valid or invalid days:
+
+  $[1, 7, -7, 3, -1, -3]$ is a valid day ($1$ enters, $7$ enters, $7$ leaves, $3$ enters, $1$ leaves, $3$ leaves).  $[2, -2, 3, -3]$ is also a valid day.  $[2, 5, -5, 5, -5, -2]$ is not a valid day, because $5$ entered the office twice during the same day.  $[-4, 4]$ is not a valid day, because $4$ left the office without being in it.  $[4]$ is not a valid day, because $4$ entered the office and didn't leave it before the end of the day. 
+
+There are $n$ events $a_1, a_2, \ldots, a_n$, in the order they occurred. This array corresponds to one or more consecutive days. The system administrator erased the dates of events by mistake, but he didn't change the order of the events.
+
+You must partition (to cut) the array $a$ of events into contiguous subarrays, which must represent non-empty valid days (or say that it's impossible). Each array element should belong to exactly one contiguous subarray of a partition. Each contiguous subarray of a partition should be a valid day.
+
+For example, if $n=8$ and $a=[1, -1, 1, 2, -1, -2, 3, -3]$ then he can partition it into two contiguous subarrays which are valid days: $a = [1, -1~ \boldsymbol{|}~ 1, 2, -1, -2, 3, -3]$.
+
+Help the administrator to partition the given array $a$ in the required way or report that it is impossible to do. Find any required partition, you should not minimize or maximize the number of parts.
+
+
+-----Input-----
+
+The first line contains a single integer $n$ ($1 \le n \le 10^5$).
+
+The second line contains $n$ integers $a_1, a_2, \ldots, a_n$ ($-10^6 \le a_i \le 10^6$ and $a_i \neq 0$).
+
+
+-----Output-----
+
+If there is no valid partition, print $-1$. Otherwise, print any valid partition in the following format:
+
+  On the first line print the number $d$ of days ($1 \le d \le n$).  On the second line, print $d$ integers $c_1, c_2, \ldots, c_d$ ($1 \le c_i \le n$ and $c_1 + c_2 + \ldots + c_d = n$), where $c_i$ is the number of events in the $i$-th day. 
+
+If there are many valid solutions, you can print any of them. You don't have to minimize nor maximize the number of days.
+
+
+-----Examples-----
+Input
+6
+1 7 -7 3 -1 -3
+
+Output
+1
+6
+
+Input
+8
+1 -1 1 2 -1 -2 3 -3
+
+Output
+2
+2 6
+
+Input
+6
+2 5 -5 5 -5 -2
+
+Output
+-1
+
+Input
+3
+-8 1 1
+
+Output
+-1
+
+
+
+-----Note-----
+
+In the first example, the whole array is a valid day.
+
+In the second example, one possible valid solution is to split the array into $[1, -1]$ and $[1, 2, -1, -2, 3, -3]$ ($d = 2$ and $c = [2, 6]$). The only other valid solution would be to split the array into $[1, -1]$, $[1, 2, -1, -2]$ and $[3, -3]$ ($d = 3$ and $c = [2, 4, 2]$). Both solutions are accepted.
+
+In the third and fourth examples, we can prove that there exists no valid solution. Please note that the array given in input is not guaranteed to represent a coherent set of events.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "import sys\nfrom collections import Counter\nreadline = sys.stdin.readline\n\nN = int(readline())\nA = list(map(int, readline().split()))\n\nS = set()\n\nans = True\nAns = [] \ncnt = 0\nfor a in A:\n    cnt += 1\n    if a > 0:\n        S.add(a)\n    else:\n        a = -a\n        if a not in S:\n            ans = False\n            break\n        S.remove(a)\n    if not S:\n        Ans.append(cnt)\n        cnt = 0\n\nif cnt:\n    ans = False\n\nif ans:\n    A.reverse()\n    for c in Ans:\n        CA = Counter()\n        for _ in range(c):\n            CA[abs(A.pop())] += 1\n        if any(v > 2 for v in CA.values()):\n            ans = False\n            break\n\nif ans:\n    print(len(Ans))\n    print(*Ans)\nelse:\n    print(-1)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('6\n1 7 -7 3 -1 -3\n') == '1\n6\n'
+    assert solve('8\n1 -1 1 2 -1 -2 3 -3\n') == '3\n2 4 2\n'
+    assert solve('6\n2 5 -5 5 -5 -2\n') == '-1\n'
+    assert solve('3\n-8 1 1\n') == '-1\n'
+    assert solve('4\n1 -1 2 3\n') == '-1\n'
+    assert solve('1\n-7\n') == '-1\n'
+    assert solve('2\n-3 5\n') == '-1\n'
+    assert solve('2\n100000 -100000\n') == '1\n2\n'
+    assert solve('20\n384933 946658 407136 242739 -242739 -407136 -946658 -384933 384933 -384933 319281 407136 804861 -407136 415987 946658 -946658 -415987 -804861 -319281\n') == '3\n8 2 10\n'
+    assert solve('4\n1 -1 -3 5\n') == '-1\n'
+    assert solve('4\n1 -3 5 -1\n') == '-1\n'
+    assert solve('2\n-4 4\n') == '-1\n'
+    assert solve('4\n1 -1 -4 4\n') == '-1\n'
+    assert solve('4\n1 -4 4 -1\n') == '-1\n'
+    assert solve('6\n1 -1 2 1 -1 -2\n') == '2\n2 4\n'
+    assert solve('3\n1 1 -1\n') == '-1\n'
+    assert solve('4\n1 2 -2 -2\n') == '-1\n'
+    assert solve('4\n2 3 -1 -4\n') == '-1\n'
+    assert solve('2\n1 -3\n') == '-1\n'
+    assert solve('4\n1 2 -1 -1\n') == '-1\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given a sequence of office entry and exit events, partition it into contiguous subsequences where each subsequence represents a valid day.
+
+**Input**: A sequence of n integers representing events, where positive integer i denotes employee i entering the office, and negative integer -i denotes employee i leaving the office.
+
+**Valid Day Rules**:
+- Each employee can enter at most once per day
+- An employee cannot leave without having entered earlier that day
+- The office must be empty at the start and end of each day
+- Events within a day must maintain the invariant that no employee leaves before entering
+
+**Output**: 
+- If a valid partition exists: the number of days d, followed by d integers representing the length of each day's event sequence
+- If no valid partition exists: -1
+
+**Constraints**:
+- 1 ≤ n ≤ 10⁵
+- -10⁶ ≤ aᵢ ≤ 10⁶, aᵢ ≠ 0
+- Each subsequence in the partition must be non-empty
+- All events must be assigned to exactly one day
+
+## Test Cases
+
+• `[1, 7, -7, 3, -1, -3]` → Valid single day of length 6
+• `[1, -1, 1, 2, -1, -2, 3, -3]` → Valid partition into days of lengths [2, 4, 2]
+• `[2, 5, -5, 5, -5, -2]` → Invalid (employee 5 enters twice in same day)
+• `[-8, 1, 1]` → Invalid (employee 8 leaves before entering, employee 1 enters twice)
+• `[1, -1, 2, 3]` → Invalid (employees 2, 3 don't leave)
+• `[-7]` → Invalid (employee 7 leaves without entering)
+• `[-3, 5]` → Invalid (employee 3 leaves without entering)
+• `[100000, -100000]` → Valid single day of length 2
+• `[1, -1, -3, 5]` → Invalid (employee 3 leaves without entering)
+• `[1, -3, 5, -1]` → Invalid (employee 3 leaves without entering)
+• `[-4, 4]` → Invalid (employee 4 leaves before entering)
+• `[1, -1, 2, 1, -1, -2]` → Valid partition into days of lengths [2, 4]
+• `[1, 1, -1]` → Invalid (employee 1 enters twice)
+• `[1, 2, -2, -2]` → Invalid (employee 2 leaves twice)
+
+====== VERIFIER INPUT (Attempt 1) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+The Central Company has an office with a sophisticated security system. There are $10^6$ employees, numbered from $1$ to $10^6$.
+
+The security system logs entrances and departures. The entrance of the $i$-th employee is denoted by the integer $i$, while the departure of the $i$-th employee is denoted by the integer $-i$.
+
+The company has some strict rules about access to its office:
+
+  An employee can enter the office at most once per day.  He obviously can't leave the office if he didn't enter it earlier that day.  In the beginning and at the end of every day, the office is empty (employees can't stay at night). It may also be empty at any moment of the day. 
+
+Any array of events satisfying these conditions is called a valid day.
+
+Some examples of valid or invalid days:
+
+  $[1, 7, -7, 3, -1, -3]$ is a valid day ($1$ enters, $7$ enters, $7$ leaves, $3$ enters, $1$ leaves, $3$ leaves).  $[2, -2, 3, -3]$ is also a valid day.  $[2, 5, -5, 5, -5, -2]$ is not a valid day, because $5$ entered the office twice during the same day.  $[-4, 4]$ is not a valid day, because $4$ left the office without being in it.  $[4]$ is not a valid day, because $4$ entered the office and didn't leave it before the end of the day. 
+
+There are $n$ events $a_1, a_2, \ldots, a_n$, in the order they occurred. This array corresponds to one or more consecutive days. The system administrator erased the dates of events by mistake, but he didn't change the order of the events.
+
+You must partition (to cut) the array $a$ of events into contiguous subarrays, which must represent non-empty valid days (or say that it's impossible). Each array element should belong to exactly one contiguous subarray of a partition. Each contiguous subarray of a partition should be a valid day.
+
+For example, if $n=8$ and $a=[1, -1, 1, 2, -1, -2, 3, -3]$ then he can partition it into two contiguous subarrays which are valid days: $a = [1, -1~ \boldsymbol{|}~ 1, 2, -1, -2, 3, -3]$.
+
+Help the administrator to partition the given array $a$ in the required way or report that it is impossible to do. Find any required partition, you should not minimize or maximize the number of parts.
+
+
+-----Input-----
+
+The first line contains a single integer $n$ ($1 \le n \le 10^5$).
+
+The second line contains $n$ integers $a_1, a_2, \ldots, a_n$ ($-10^6 \le a_i \le 10^6$ and $a_i \neq 0$).
+
+
+-----Output-----
+
+If there is no valid partition, print $-1$. Otherwise, print any valid partition in the following format:
+
+  On the first line print the number $d$ of days ($1 \le d \le n$).  On the second line, print $d$ integers $c_1, c_2, \ldots, c_d$ ($1 \le c_i \le n$ and $c_1 + c_2 + \ldots + c_d = n$), where $c_i$ is the number of events in the $i$-th day. 
+
+If there are many valid solutions, you can print any of them. You don't have to minimize nor maximize the number of days.
+
+
+-----Examples-----
+Input
+6
+1 7 -7 3 -1 -3
+
+Output
+1
+6
+
+Input
+8
+1 -1 1 2 -1 -2 3 -3
+
+Output
+2
+2 6
+
+Input
+6
+2 5 -5 5 -5 -2
+
+Output
+-1
+
+Input
+3
+-8 1 1
+
+Output
+-1
+
+
+
+-----Note-----
+
+In the first example, the whole array is a valid day.
+
+In the second example, one possible valid solution is to split the array into $[1, -1]$ and $[1, 2, -1, -2, 3, -3]$ ($d = 2$ and $c = [2, 6]$). The only other valid solution would be to split the array into $[1, -1]$, $[1, 2, -1, -2]$ and $[3, -3]$ ($d = 3$ and $c = [2, 4, 2]$). Both solutions are accepted.
+
+In the third and fourth examples, we can prove that there exists no valid solution. Please note that the array given in input is not guaranteed to represent a coherent set of events.
+
+Refined Problem:
+## Problem Statement
+
+Given a sequence of office entry and exit events, partition it into contiguous subsequences where each subsequence represents a valid day.
+
+**Input**: A sequence of n integers representing events, where positive integer i denotes employee i entering the office, and negative integer -i denotes employee i leaving the office.
+
+**Valid Day Rules**:
+- Each employee can enter at most once per day
+- An employee cannot leave without having entered earlier that day
+- The office must be empty at the start and end of each day
+- Events within a day must maintain the invariant that no employee leaves before entering
+
+**Output**: 
+- If a valid partition exists: the number of days d, followed by d integers representing the length of each day's event sequence
+- If no valid partition exists: -1
+
+**Constraints**:
+- 1 ≤ n ≤ 10⁵
+- -10⁶ ≤ aᵢ ≤ 10⁶, aᵢ ≠ 0
+- Each subsequence in the partition must be non-empty
+- All events must be assigned to exactly one day
+
+## Test Cases
+
+• `[1, 7, -7, 3, -1, -3]` → Valid single day of length 6
+• `[1, -1, 1, 2, -1, -2, 3, -3]` → Valid partition into days of lengths [2, 4, 2]
+• `[2, 5, -5, 5, -5, -2]` → Invalid (employee 5 enters twice in same day)
+• `[-8, 1, 1]` → Invalid (employee 8 leaves before entering, employee 1 enters twice)
+• `[1, -1, 2, 3]` → Invalid (employees 2, 3 don't leave)
+• `[-7]` → Invalid (employee 7 leaves without entering)
+• `[-3, 5]` → Invalid (employee 3 leaves without entering)
+• `[100000, -100000]` → Valid single day of length 2
+• `[1, -1, -3, 5]` → Invalid (employee 3 leaves without entering)
+• `[1, -3, 5, -1]` → Invalid (employee 3 leaves without entering)
+• `[-4, 4]` → Invalid (employee 4 leaves before entering)
+• `[1, -1, 2, 1, -1, -2]` → Valid partition into days of lengths [2, 4]
+• `[1, 1, -1]` → Invalid (employee 1 enters twice)
+• `[1, 2, -2, -2]` → Invalid (employee 2 leaves twice)
+
+=== REFINEMENT (Attempt 2) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+The Central Company has an office with a sophisticated security system. There are $10^6$ employees, numbered from $1$ to $10^6$.
+
+The security system logs entrances and departures. The entrance of the $i$-th employee is denoted by the integer $i$, while the departure of the $i$-th employee is denoted by the integer $-i$.
+
+The company has some strict rules about access to its office:
+
+  An employee can enter the office at most once per day.  He obviously can't leave the office if he didn't enter it earlier that day.  In the beginning and at the end of every day, the office is empty (employees can't stay at night). It may also be empty at any moment of the day. 
+
+Any array of events satisfying these conditions is called a valid day.
+
+Some examples of valid or invalid days:
+
+  $[1, 7, -7, 3, -1, -3]$ is a valid day ($1$ enters, $7$ enters, $7$ leaves, $3$ enters, $1$ leaves, $3$ leaves).  $[2, -2, 3, -3]$ is also a valid day.  $[2, 5, -5, 5, -5, -2]$ is not a valid day, because $5$ entered the office twice during the same day.  $[-4, 4]$ is not a valid day, because $4$ left the office without being in it.  $[4]$ is not a valid day, because $4$ entered the office and didn't leave it before the end of the day. 
+
+There are $n$ events $a_1, a_2, \ldots, a_n$, in the order they occurred. This array corresponds to one or more consecutive days. The system administrator erased the dates of events by mistake, but he didn't change the order of the events.
+
+You must partition (to cut) the array $a$ of events into contiguous subarrays, which must represent non-empty valid days (or say that it's impossible). Each array element should belong to exactly one contiguous subarray of a partition. Each contiguous subarray of a partition should be a valid day.
+
+For example, if $n=8$ and $a=[1, -1, 1, 2, -1, -2, 3, -3]$ then he can partition it into two contiguous subarrays which are valid days: $a = [1, -1~ \boldsymbol{|}~ 1, 2, -1, -2, 3, -3]$.
+
+Help the administrator to partition the given array $a$ in the required way or report that it is impossible to do. Find any required partition, you should not minimize or maximize the number of parts.
+
+
+-----Input-----
+
+The first line contains a single integer $n$ ($1 \le n \le 10^5$).
+
+The second line contains $n$ integers $a_1, a_2, \ldots, a_n$ ($-10^6 \le a_i \le 10^6$ and $a_i \neq 0$).
+
+
+-----Output-----
+
+If there is no valid partition, print $-1$. Otherwise, print any valid partition in the following format:
+
+  On the first line print the number $d$ of days ($1 \le d \le n$).  On the second line, print $d$ integers $c_1, c_2, \ldots, c_d$ ($1 \le c_i \le n$ and $c_1 + c_2 + \ldots + c_d = n$), where $c_i$ is the number of events in the $i$-th day. 
+
+If there are many valid solutions, you can print any of them. You don't have to minimize nor maximize the number of days.
+
+
+-----Examples-----
+Input
+6
+1 7 -7 3 -1 -3
+
+Output
+1
+6
+
+Input
+8
+1 -1 1 2 -1 -2 3 -3
+
+Output
+2
+2 6
+
+Input
+6
+2 5 -5 5 -5 -2
+
+Output
+-1
+
+Input
+3
+-8 1 1
+
+Output
+-1
+
+
+
+-----Note-----
+
+In the first example, the whole array is a valid day.
+
+In the second example, one possible valid solution is to split the array into $[1, -1]$ and $[1, 2, -1, -2, 3, -3]$ ($d = 2$ and $c = [2, 6]$). The only other valid solution would be to split the array into $[1, -1]$, $[1, 2, -1, -2]$ and $[3, -3]$ ($d = 3$ and $c = [2, 4, 2]$). Both solutions are accepted.
+
+In the third and fourth examples, we can prove that there exists no valid solution. Please note that the array given in input is not guaranteed to represent a coherent set of events.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "import sys\nfrom collections import Counter\nreadline = sys.stdin.readline\n\nN = int(readline())\nA = list(map(int, readline().split()))\n\nS = set()\n\nans = True\nAns = [] \ncnt = 0\nfor a in A:\n    cnt += 1\n    if a > 0:\n        S.add(a)\n    else:\n        a = -a\n        if a not in S:\n            ans = False\n            break\n        S.remove(a)\n    if not S:\n        Ans.append(cnt)\n        cnt = 0\n\nif cnt:\n    ans = False\n\nif ans:\n    A.reverse()\n    for c in Ans:\n        CA = Counter()\n        for _ in range(c):\n            CA[abs(A.pop())] += 1\n        if any(v > 2 for v in CA.values()):\n            ans = False\n            break\n\nif ans:\n    print(len(Ans))\n    print(*Ans)\nelse:\n    print(-1)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('6\n1 7 -7 3 -1 -3\n') == '1\n6\n'
+    assert solve('8\n1 -1 1 2 -1 -2 3 -3\n') == '3\n2 4 2\n'
+    assert solve('6\n2 5 -5 5 -5 -2\n') == '-1\n'
+    assert solve('3\n-8 1 1\n') == '-1\n'
+    assert solve('4\n1 -1 2 3\n') == '-1\n'
+    assert solve('1\n-7\n') == '-1\n'
+    assert solve('2\n-3 5\n') == '-1\n'
+    assert solve('2\n100000 -100000\n') == '1\n2\n'
+    assert solve('20\n384933 946658 407136 242739 -242739 -407136 -946658 -384933 384933 -384933 319281 407136 804861 -407136 415987 946658 -946658 -415987 -804861 -319281\n') == '3\n8 2 10\n'
+    assert solve('4\n1 -1 -3 5\n') == '-1\n'
+    assert solve('4\n1 -3 5 -1\n') == '-1\n'
+    assert solve('2\n-4 4\n') == '-1\n'
+    assert solve('4\n1 -1 -4 4\n') == '-1\n'
+    assert solve('4\n1 -4 4 -1\n') == '-1\n'
+    assert solve('6\n1 -1 2 1 -1 -2\n') == '2\n2 4\n'
+    assert solve('3\n1 1 -1\n') == '-1\n'
+    assert solve('4\n1 2 -2 -2\n') == '-1\n'
+    assert solve('4\n2 3 -1 -4\n') == '-1\n'
+    assert solve('2\n1 -3\n') == '-1\n'
+    assert solve('4\n1 2 -1 -1\n') == '-1\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+## Problem Statement
+
+Given a sequence of office entry and exit events, partition it into contiguous subsequences where each subsequence represents a valid day.
+
+**Input**: A sequence of n integers representing events, where positive integer i denotes employee i entering the office, and negative integer -i denotes employee i leaving the office.
+
+**Valid Day Rules**:
+- Each employee can enter at most once per day
+- An employee cannot leave without having entered earlier that day
+- The office must be empty at the start and end of each day
+- Events within a day must maintain the invariant that no employee leaves before entering
+
+**Output**: 
+- If a valid partition exists: the number of days d, followed by d integers representing the length of each day's event sequence
+- If no valid partition exists: -1
+
+**Constraints**:
+- 1 ≤ n ≤ 10⁵
+- -10⁶ ≤ aᵢ ≤ 10⁶, aᵢ ≠ 0
+- Each subsequence in the partition must be non-empty
+- All events must be assigned to exactly one day
+
+## Test Cases
+
+• `[1, 7, -7, 3, -1, -3]` → Valid single day of length 6
+• `[1, -1, 1, 2, -1, -2, 3, -3]` → Valid partition into days of lengths [2, 4, 2]
+• `[2, 5, -5, 5, -5, -2]` → Invalid (employee 5 enters twice in same day)
+• `[-8, 1, 1]` → Invalid (employee 8 leaves before entering, employee 1 enters twice)
+• `[1, -1, 2, 3]` → Invalid (employees 2, 3 don't leave)
+• `[-7]` → Invalid (employee 7 leaves without entering)
+• `[-3, 5]` → Invalid (employee 3 leaves without entering)
+• `[100000, -100000]` → Valid single day of length 2
+• `[1, -1, -3, 5]` → Invalid (employee 3 leaves without entering)
+• `[1, -3, 5, -1]` → Invalid (employee 3 leaves without entering)
+• `[-4, 4]` → Invalid (employee 4 leaves before entering)
+• `[1, -1, 2, 1, -1, -2]` → Valid partition into days of lengths [2, 4]
+• `[1, 1, -1]` → Invalid (employee 1 enters twice)
+• `[1, 2, -2, -2]` → Invalid (employee 2 leaves twice)
+
+[USER – verifier feedback]
+Previous refinement (attempt 1):
+## Problem Statement
+
+Given a sequence of office entry and exit events, partition it into contiguous subsequences where each subsequence represents a valid day.
+
+**Input**: A sequence of n integers representing events, where positive integer i denotes employee i entering the office, and negative integer -i denotes employee i leaving the office.
+
+**Valid Day Rules**:
+- Each employee can enter at most once per day
+- An employee cannot leave without having entered earlier that day
+- The office must be empty at the start and end of each day
+- Events within a day must maintain the invariant that no employee leaves before entering
+
+**Output**: 
+- If a valid partition exists: the number of days d, followed by d integers representing the length of each day's event sequence
+- If no valid partition exists: -1
+
+**Constraints**:
+- 1 ≤ n ≤ 10⁵
+- -10⁶ ≤ aᵢ ≤ 10⁶, aᵢ ≠ 0
+- Each subsequence in the partition must be non-empty
+- All events must be assigned to exactly one day
+
+## Test Cases
+
+• `[1, 7, -7, 3, -1, -3]` → Valid single day of length 6
+• `[1, -1, 1, 2, -1, -2, 3, -3]` → Valid partition into days of lengths [2, 4, 2]
+• `[2, 5, -5, 5, -5, -2]` → Invalid (employee 5 enters twice in same day)
+• `[-8, 1, 1]` → Invalid (employee 8 leaves before entering, employee 1 enters twice)
+• `[1, -1, 2, 3]` → Invalid (employees 2, 3 don't leave)
+• `[-7]` → Invalid (employee 7 leaves without entering)
+• `[-3, 5]` → Invalid (employee 3 leaves without entering)
+• `[100000, -100000]` → Valid single day of length 2
+• `[1, -1, -3, 5]` → Invalid (employee 3 leaves without entering)
+• `[1, -3, 5, -1]` → Invalid (employee 3 leaves without entering)
+• `[-4, 4]` → Invalid (employee 4 leaves before entering)
+• `[1, -1, 2, 1, -1, -2]` → Valid partition into days of lengths [2, 4]
+• `[1, 1, -1]` → Invalid (employee 1 enters twice)
+• `[1, 2, -2, -2]` → Invalid (employee 2 leaves twice)
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement is missing several key constraints and specifications from the original:
+
+1. **Missing employee numbering constraint**: The original specifies employees are numbered 1 to 10^6, but the refined version doesn't mention this constraint on valid employee IDs.
+
+2. **Missing input format specification**: The original clearly specifies the input format (first line contains n, second line contains n integers), but the refined version only vaguely mentions "a sequence of n integers."
+
+3. **Missing output format specification**: The original provides detailed output format requirements, but the refined version gives a much more general description.
+
+4. **Altered valid day definition**: The refined version states "Events within a day must maintain the invariant that no employee leaves before entering" which is imprecise. The original is clearer that an employee "can't leave the office if he didn't enter it earlier that day."
+
+5. **Missing specific examples**: The original provides detailed worked examples with exact input/output format, while the refined version provides test cases in a different format that doesn't match the required I/O specification.
+
+6. **Less specific constraint bounds**: While both mention the same numerical constraints, the refined version doesn't clearly tie them to the input format structure.
+
+The refined version loses important implementation details and format requirements that are essential for solving the problem correctly.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given a sequence of office entry and exit events, partition it into contiguous subsequences where each subsequence represents a valid day.
+
+**Input Format**: 
+- First line: integer n (1 ≤ n ≤ 10⁵)
+- Second line: n integers a₁, a₂, ..., aₙ (-10⁶ ≤ aᵢ ≤ 10⁶, aᵢ ≠ 0)
+
+**Event Representation**: 
+- Positive integer i: employee i enters the office
+- Negative integer -i: employee i leaves the office
+- Employees are numbered from 1 to 10⁶
+
+**Valid Day Rules**:
+- Each employee can enter at most once per day
+- An employee cannot leave the office if they didn't enter it earlier that day
+- The office must be empty at the beginning and end of each day
+- A day ends when the office becomes empty (all entered employees have left)
+
+**Output Format**:
+- If no valid partition exists: print -1
+- If valid partition exists:
+  - First line: number of days d (1 ≤ d ≤ n)
+  - Second line: d integers c₁, c₂, ..., cₐ where cᵢ is the number of events in day i
+  - Must satisfy: c₁ + c₂ + ... + cₐ = n and 1 ≤ cᵢ ≤ n
+
+**Constraints**:
+- Each event must be assigned to exactly one day
+- Days must be formed from contiguous subsequences in the original order
+- Each day must be non-empty
+- Any valid partition is acceptable (no need to minimize or maximize number of days)
+
+## Test Cases
+
+• Input: n=6, events=[1,7,-7,3,-1,-3] → Output: d=1, lengths=[6]
+• Input: n=8, events=[1,-1,1,2,-1,-2,3,-3] → Output: d=3, lengths=[2,4,2]
+• Input: n=6, events=[2,5,-5,5,-5,-2] → Output: -1 (employee 5 enters twice)
+• Input: n=3, events=[-8,1,1] → Output: -1 (employee 8 leaves before entering, employee 1 enters twice)
+• Input: n=4, events=[1,-1,2,3] → Output: -1 (employees 2,3 don't leave)
+• Input: n=1, events=[-7] → Output: -1 (employee 7 leaves without entering)
+• Input: n=2, events=[-3,5] → Output: -1 (employee 3 leaves without entering)
+• Input: n=2, events=[100000,-100000] → Output: d=1, lengths=[2]
+• Input: n=6, events=[1,-1,2,1,-1,-2] → Output: d=2, lengths=[2,4]
+• Input: n=3, events=[1,1,-1] → Output: -1 (employee 1 enters twice)
+• Input: n=4, events=[1,2,-2,-2] → Output: -1 (employee 2 leaves twice)
+
+====== VERIFIER INPUT (Attempt 2) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+The Central Company has an office with a sophisticated security system. There are $10^6$ employees, numbered from $1$ to $10^6$.
+
+The security system logs entrances and departures. The entrance of the $i$-th employee is denoted by the integer $i$, while the departure of the $i$-th employee is denoted by the integer $-i$.
+
+The company has some strict rules about access to its office:
+
+  An employee can enter the office at most once per day.  He obviously can't leave the office if he didn't enter it earlier that day.  In the beginning and at the end of every day, the office is empty (employees can't stay at night). It may also be empty at any moment of the day. 
+
+Any array of events satisfying these conditions is called a valid day.
+
+Some examples of valid or invalid days:
+
+  $[1, 7, -7, 3, -1, -3]$ is a valid day ($1$ enters, $7$ enters, $7$ leaves, $3$ enters, $1$ leaves, $3$ leaves).  $[2, -2, 3, -3]$ is also a valid day.  $[2, 5, -5, 5, -5, -2]$ is not a valid day, because $5$ entered the office twice during the same day.  $[-4, 4]$ is not a valid day, because $4$ left the office without being in it.  $[4]$ is not a valid day, because $4$ entered the office and didn't leave it before the end of the day. 
+
+There are $n$ events $a_1, a_2, \ldots, a_n$, in the order they occurred. This array corresponds to one or more consecutive days. The system administrator erased the dates of events by mistake, but he didn't change the order of the events.
+
+You must partition (to cut) the array $a$ of events into contiguous subarrays, which must represent non-empty valid days (or say that it's impossible). Each array element should belong to exactly one contiguous subarray of a partition. Each contiguous subarray of a partition should be a valid day.
+
+For example, if $n=8$ and $a=[1, -1, 1, 2, -1, -2, 3, -3]$ then he can partition it into two contiguous subarrays which are valid days: $a = [1, -1~ \boldsymbol{|}~ 1, 2, -1, -2, 3, -3]$.
+
+Help the administrator to partition the given array $a$ in the required way or report that it is impossible to do. Find any required partition, you should not minimize or maximize the number of parts.
+
+
+-----Input-----
+
+The first line contains a single integer $n$ ($1 \le n \le 10^5$).
+
+The second line contains $n$ integers $a_1, a_2, \ldots, a_n$ ($-10^6 \le a_i \le 10^6$ and $a_i \neq 0$).
+
+
+-----Output-----
+
+If there is no valid partition, print $-1$. Otherwise, print any valid partition in the following format:
+
+  On the first line print the number $d$ of days ($1 \le d \le n$).  On the second line, print $d$ integers $c_1, c_2, \ldots, c_d$ ($1 \le c_i \le n$ and $c_1 + c_2 + \ldots + c_d = n$), where $c_i$ is the number of events in the $i$-th day. 
+
+If there are many valid solutions, you can print any of them. You don't have to minimize nor maximize the number of days.
+
+
+-----Examples-----
+Input
+6
+1 7 -7 3 -1 -3
+
+Output
+1
+6
+
+Input
+8
+1 -1 1 2 -1 -2 3 -3
+
+Output
+2
+2 6
+
+Input
+6
+2 5 -5 5 -5 -2
+
+Output
+-1
+
+Input
+3
+-8 1 1
+
+Output
+-1
+
+
+
+-----Note-----
+
+In the first example, the whole array is a valid day.
+
+In the second example, one possible valid solution is to split the array into $[1, -1]$ and $[1, 2, -1, -2, 3, -3]$ ($d = 2$ and $c = [2, 6]$). The only other valid solution would be to split the array into $[1, -1]$, $[1, 2, -1, -2]$ and $[3, -3]$ ($d = 3$ and $c = [2, 4, 2]$). Both solutions are accepted.
+
+In the third and fourth examples, we can prove that there exists no valid solution. Please note that the array given in input is not guaranteed to represent a coherent set of events.
+
+Refined Problem:
+## Problem Statement
+
+Given a sequence of office entry and exit events, partition it into contiguous subsequences where each subsequence represents a valid day.
+
+**Input Format**: 
+- First line: integer n (1 ≤ n ≤ 10⁵)
+- Second line: n integers a₁, a₂, ..., aₙ (-10⁶ ≤ aᵢ ≤ 10⁶, aᵢ ≠ 0)
+
+**Event Representation**: 
+- Positive integer i: employee i enters the office
+- Negative integer -i: employee i leaves the office
+- Employees are numbered from 1 to 10⁶
+
+**Valid Day Rules**:
+- Each employee can enter at most once per day
+- An employee cannot leave the office if they didn't enter it earlier that day
+- The office must be empty at the beginning and end of each day
+- A day ends when the office becomes empty (all entered employees have left)
+
+**Output Format**:
+- If no valid partition exists: print -1
+- If valid partition exists:
+  - First line: number of days d (1 ≤ d ≤ n)
+  - Second line: d integers c₁, c₂, ..., cₐ where cᵢ is the number of events in day i
+  - Must satisfy: c₁ + c₂ + ... + cₐ = n and 1 ≤ cᵢ ≤ n
+
+**Constraints**:
+- Each event must be assigned to exactly one day
+- Days must be formed from contiguous subsequences in the original order
+- Each day must be non-empty
+- Any valid partition is acceptable (no need to minimize or maximize number of days)
+
+## Test Cases
+
+• Input: n=6, events=[1,7,-7,3,-1,-3] → Output: d=1, lengths=[6]
+• Input: n=8, events=[1,-1,1,2,-1,-2,3,-3] → Output: d=3, lengths=[2,4,2]
+• Input: n=6, events=[2,5,-5,5,-5,-2] → Output: -1 (employee 5 enters twice)
+• Input: n=3, events=[-8,1,1] → Output: -1 (employee 8 leaves before entering, employee 1 enters twice)
+• Input: n=4, events=[1,-1,2,3] → Output: -1 (employees 2,3 don't leave)
+• Input: n=1, events=[-7] → Output: -1 (employee 7 leaves without entering)
+• Input: n=2, events=[-3,5] → Output: -1 (employee 3 leaves without entering)
+• Input: n=2, events=[100000,-100000] → Output: d=1, lengths=[2]
+• Input: n=6, events=[1,-1,2,1,-1,-2] → Output: d=2, lengths=[2,4]
+• Input: n=3, events=[1,1,-1] → Output: -1 (employee 1 enters twice)
+• Input: n=4, events=[1,2,-2,-2] → Output: -1 (employee 2 leaves twice)
+
+=== REFINEMENT (Attempt 3) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+The Central Company has an office with a sophisticated security system. There are $10^6$ employees, numbered from $1$ to $10^6$.
+
+The security system logs entrances and departures. The entrance of the $i$-th employee is denoted by the integer $i$, while the departure of the $i$-th employee is denoted by the integer $-i$.
+
+The company has some strict rules about access to its office:
+
+  An employee can enter the office at most once per day.  He obviously can't leave the office if he didn't enter it earlier that day.  In the beginning and at the end of every day, the office is empty (employees can't stay at night). It may also be empty at any moment of the day. 
+
+Any array of events satisfying these conditions is called a valid day.
+
+Some examples of valid or invalid days:
+
+  $[1, 7, -7, 3, -1, -3]$ is a valid day ($1$ enters, $7$ enters, $7$ leaves, $3$ enters, $1$ leaves, $3$ leaves).  $[2, -2, 3, -3]$ is also a valid day.  $[2, 5, -5, 5, -5, -2]$ is not a valid day, because $5$ entered the office twice during the same day.  $[-4, 4]$ is not a valid day, because $4$ left the office without being in it.  $[4]$ is not a valid day, because $4$ entered the office and didn't leave it before the end of the day. 
+
+There are $n$ events $a_1, a_2, \ldots, a_n$, in the order they occurred. This array corresponds to one or more consecutive days. The system administrator erased the dates of events by mistake, but he didn't change the order of the events.
+
+You must partition (to cut) the array $a$ of events into contiguous subarrays, which must represent non-empty valid days (or say that it's impossible). Each array element should belong to exactly one contiguous subarray of a partition. Each contiguous subarray of a partition should be a valid day.
+
+For example, if $n=8$ and $a=[1, -1, 1, 2, -1, -2, 3, -3]$ then he can partition it into two contiguous subarrays which are valid days: $a = [1, -1~ \boldsymbol{|}~ 1, 2, -1, -2, 3, -3]$.
+
+Help the administrator to partition the given array $a$ in the required way or report that it is impossible to do. Find any required partition, you should not minimize or maximize the number of parts.
+
+
+-----Input-----
+
+The first line contains a single integer $n$ ($1 \le n \le 10^5$).
+
+The second line contains $n$ integers $a_1, a_2, \ldots, a_n$ ($-10^6 \le a_i \le 10^6$ and $a_i \neq 0$).
+
+
+-----Output-----
+
+If there is no valid partition, print $-1$. Otherwise, print any valid partition in the following format:
+
+  On the first line print the number $d$ of days ($1 \le d \le n$).  On the second line, print $d$ integers $c_1, c_2, \ldots, c_d$ ($1 \le c_i \le n$ and $c_1 + c_2 + \ldots + c_d = n$), where $c_i$ is the number of events in the $i$-th day. 
+
+If there are many valid solutions, you can print any of them. You don't have to minimize nor maximize the number of days.
+
+
+-----Examples-----
+Input
+6
+1 7 -7 3 -1 -3
+
+Output
+1
+6
+
+Input
+8
+1 -1 1 2 -1 -2 3 -3
+
+Output
+2
+2 6
+
+Input
+6
+2 5 -5 5 -5 -2
+
+Output
+-1
+
+Input
+3
+-8 1 1
+
+Output
+-1
+
+
+
+-----Note-----
+
+In the first example, the whole array is a valid day.
+
+In the second example, one possible valid solution is to split the array into $[1, -1]$ and $[1, 2, -1, -2, 3, -3]$ ($d = 2$ and $c = [2, 6]$). The only other valid solution would be to split the array into $[1, -1]$, $[1, 2, -1, -2]$ and $[3, -3]$ ($d = 3$ and $c = [2, 4, 2]$). Both solutions are accepted.
+
+In the third and fourth examples, we can prove that there exists no valid solution. Please note that the array given in input is not guaranteed to represent a coherent set of events.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "import sys\nfrom collections import Counter\nreadline = sys.stdin.readline\n\nN = int(readline())\nA = list(map(int, readline().split()))\n\nS = set()\n\nans = True\nAns = [] \ncnt = 0\nfor a in A:\n    cnt += 1\n    if a > 0:\n        S.add(a)\n    else:\n        a = -a\n        if a not in S:\n            ans = False\n            break\n        S.remove(a)\n    if not S:\n        Ans.append(cnt)\n        cnt = 0\n\nif cnt:\n    ans = False\n\nif ans:\n    A.reverse()\n    for c in Ans:\n        CA = Counter()\n        for _ in range(c):\n            CA[abs(A.pop())] += 1\n        if any(v > 2 for v in CA.values()):\n            ans = False\n            break\n\nif ans:\n    print(len(Ans))\n    print(*Ans)\nelse:\n    print(-1)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('6\n1 7 -7 3 -1 -3\n') == '1\n6\n'
+    assert solve('8\n1 -1 1 2 -1 -2 3 -3\n') == '3\n2 4 2\n'
+    assert solve('6\n2 5 -5 5 -5 -2\n') == '-1\n'
+    assert solve('3\n-8 1 1\n') == '-1\n'
+    assert solve('4\n1 -1 2 3\n') == '-1\n'
+    assert solve('1\n-7\n') == '-1\n'
+    assert solve('2\n-3 5\n') == '-1\n'
+    assert solve('2\n100000 -100000\n') == '1\n2\n'
+    assert solve('20\n384933 946658 407136 242739 -242739 -407136 -946658 -384933 384933 -384933 319281 407136 804861 -407136 415987 946658 -946658 -415987 -804861 -319281\n') == '3\n8 2 10\n'
+    assert solve('4\n1 -1 -3 5\n') == '-1\n'
+    assert solve('4\n1 -3 5 -1\n') == '-1\n'
+    assert solve('2\n-4 4\n') == '-1\n'
+    assert solve('4\n1 -1 -4 4\n') == '-1\n'
+    assert solve('4\n1 -4 4 -1\n') == '-1\n'
+    assert solve('6\n1 -1 2 1 -1 -2\n') == '2\n2 4\n'
+    assert solve('3\n1 1 -1\n') == '-1\n'
+    assert solve('4\n1 2 -2 -2\n') == '-1\n'
+    assert solve('4\n2 3 -1 -4\n') == '-1\n'
+    assert solve('2\n1 -3\n') == '-1\n'
+    assert solve('4\n1 2 -1 -1\n') == '-1\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+## Problem Statement
+
+Given a sequence of office entry and exit events, partition it into contiguous subsequences where each subsequence represents a valid day.
+
+**Input Format**: 
+- First line: integer n (1 ≤ n ≤ 10⁵)
+- Second line: n integers a₁, a₂, ..., aₙ (-10⁶ ≤ aᵢ ≤ 10⁶, aᵢ ≠ 0)
+
+**Event Representation**: 
+- Positive integer i: employee i enters the office
+- Negative integer -i: employee i leaves the office
+- Employees are numbered from 1 to 10⁶
+
+**Valid Day Rules**:
+- Each employee can enter at most once per day
+- An employee cannot leave the office if they didn't enter it earlier that day
+- The office must be empty at the beginning and end of each day
+- A day ends when the office becomes empty (all entered employees have left)
+
+**Output Format**:
+- If no valid partition exists: print -1
+- If valid partition exists:
+  - First line: number of days d (1 ≤ d ≤ n)
+  - Second line: d integers c₁, c₂, ..., cₐ where cᵢ is the number of events in day i
+  - Must satisfy: c₁ + c₂ + ... + cₐ = n and 1 ≤ cᵢ ≤ n
+
+**Constraints**:
+- Each event must be assigned to exactly one day
+- Days must be formed from contiguous subsequences in the original order
+- Each day must be non-empty
+- Any valid partition is acceptable (no need to minimize or maximize number of days)
+
+## Test Cases
+
+• Input: n=6, events=[1,7,-7,3,-1,-3] → Output: d=1, lengths=[6]
+• Input: n=8, events=[1,-1,1,2,-1,-2,3,-3] → Output: d=3, lengths=[2,4,2]
+• Input: n=6, events=[2,5,-5,5,-5,-2] → Output: -1 (employee 5 enters twice)
+• Input: n=3, events=[-8,1,1] → Output: -1 (employee 8 leaves before entering, employee 1 enters twice)
+• Input: n=4, events=[1,-1,2,3] → Output: -1 (employees 2,3 don't leave)
+• Input: n=1, events=[-7] → Output: -1 (employee 7 leaves without entering)
+• Input: n=2, events=[-3,5] → Output: -1 (employee 3 leaves without entering)
+• Input: n=2, events=[100000,-100000] → Output: d=1, lengths=[2]
+• Input: n=6, events=[1,-1,2,1,-1,-2] → Output: d=2, lengths=[2,4]
+• Input: n=3, events=[1,1,-1] → Output: -1 (employee 1 enters twice)
+• Input: n=4, events=[1,2,-2,-2] → Output: -1 (employee 2 leaves twice)
+
+[USER – verifier feedback]
+Previous refinement (attempt 2):
+## Problem Statement
+
+Given a sequence of office entry and exit events, partition it into contiguous subsequences where each subsequence represents a valid day.
+
+**Input Format**: 
+- First line: integer n (1 ≤ n ≤ 10⁵)
+- Second line: n integers a₁, a₂, ..., aₙ (-10⁶ ≤ aᵢ ≤ 10⁶, aᵢ ≠ 0)
+
+**Event Representation**: 
+- Positive integer i: employee i enters the office
+- Negative integer -i: employee i leaves the office
+- Employees are numbered from 1 to 10⁶
+
+**Valid Day Rules**:
+- Each employee can enter at most once per day
+- An employee cannot leave the office if they didn't enter it earlier that day
+- The office must be empty at the beginning and end of each day
+- A day ends when the office becomes empty (all entered employees have left)
+
+**Output Format**:
+- If no valid partition exists: print -1
+- If valid partition exists:
+  - First line: number of days d (1 ≤ d ≤ n)
+  - Second line: d integers c₁, c₂, ..., cₐ where cᵢ is the number of events in day i
+  - Must satisfy: c₁ + c₂ + ... + cₐ = n and 1 ≤ cᵢ ≤ n
+
+**Constraints**:
+- Each event must be assigned to exactly one day
+- Days must be formed from contiguous subsequences in the original order
+- Each day must be non-empty
+- Any valid partition is acceptable (no need to minimize or maximize number of days)
+
+## Test Cases
+
+• Input: n=6, events=[1,7,-7,3,-1,-3] → Output: d=1, lengths=[6]
+• Input: n=8, events=[1,-1,1,2,-1,-2,3,-3] → Output: d=3, lengths=[2,4,2]
+• Input: n=6, events=[2,5,-5,5,-5,-2] → Output: -1 (employee 5 enters twice)
+• Input: n=3, events=[-8,1,1] → Output: -1 (employee 8 leaves before entering, employee 1 enters twice)
+• Input: n=4, events=[1,-1,2,3] → Output: -1 (employees 2,3 don't leave)
+• Input: n=1, events=[-7] → Output: -1 (employee 7 leaves without entering)
+• Input: n=2, events=[-3,5] → Output: -1 (employee 3 leaves without entering)
+• Input: n=2, events=[100000,-100000] → Output: d=1, lengths=[2]
+• Input: n=6, events=[1,-1,2,1,-1,-2] → Output: d=2, lengths=[2,4]
+• Input: n=3, events=[1,1,-1] → Output: -1 (employee 1 enters twice)
+• Input: n=4, events=[1,2,-2,-2] → Output: -1 (employee 2 leaves twice)
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement contains several significant changes that alter the meaning and lose important information:
+
+1. **Lost constraint**: The original specifies there are exactly 10⁶ employees numbered 1 to 10⁶, but the refined version only mentions "employees are numbered from 1 to 10⁶" without the exact count constraint.
+
+2. **Changed day ending definition**: The original states "In the beginning and at the end of every day, the office is empty" as a rule, while the refined version redefines this as "A day ends when the office becomes empty" - this changes the fundamental meaning of what constitutes a valid day.
+
+3. **Missing examples**: The original provides specific worked examples with detailed explanations that help clarify the rules, but the refined version replaces these with different test cases that don't necessarily capture the same edge cases.
+
+4. **Added incorrect test cases**: Some test cases in the refined version appear to have incorrect expected outputs (e.g., the second test case shows different output than what's given in the original).
+
+5. **Lost nuance**: The original explanation about office being "empty at any moment of the day" and the specific examples showing valid/invalid sequences provide important clarification that is condensed or lost in the refined version.
+
+The refined statement changes the fundamental definition of how days are determined and loses critical constraints from the original problem.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given a sequence of office entry and exit events, partition it into contiguous subsequences where each subsequence represents a valid day.
+
+**Input Format**: 
+- First line: integer n (1 ≤ n ≤ 10⁵)
+- Second line: n integers a₁, a₂, ..., aₙ (-10⁶ ≤ aᵢ ≤ 10⁶, aᵢ ≠ 0)
+
+**Event Representation**: 
+- Positive integer i: employee i enters the office
+- Negative integer -i: employee i leaves the office
+- There are 10⁶ employees numbered from 1 to 10⁶
+
+**Valid Day Rules**:
+1. An employee can enter the office at most once per day
+2. An employee cannot leave the office if they didn't enter it earlier that day
+3. In the beginning and at the end of every day, the office is empty (employees cannot stay overnight)
+4. The office may be empty at any moment during the day
+
+**Task**: Partition the event sequence into contiguous non-empty subsequences such that each subsequence represents a valid day. The partition must use all events exactly once and preserve their original order.
+
+**Output Format**:
+- If no valid partition exists: print -1
+- If valid partition exists:
+  - First line: number of days d (1 ≤ d ≤ n)
+  - Second line: d integers c₁, c₂, ..., cₐ where cᵢ is the number of events in day i
+  - Must satisfy: c₁ + c₂ + ... + cₐ = n and 1 ≤ cᵢ ≤ n
+
+**Note**: Any valid partition is acceptable; you do not need to minimize or maximize the number of days.
+
+## Test Cases
+
+• Input: n=6, events=[1,7,-7,3,-1,-3] → Output: d=1, lengths=[6] (valid single day)
+• Input: n=8, events=[1,-1,1,2,-1,-2,3,-3] → Output: d=2, lengths=[2,6] (can split into [1,-1] and [1,2,-1,-2,3,-3])
+• Input: n=6, events=[2,5,-5,5,-5,-2] → Output: -1 (employee 5 enters twice in same day)
+• Input: n=3, events=[-8,1,1] → Output: -1 (employee 8 leaves before entering)
+• Input: n=4, events=[1,-1,2,3] → Output: -1 (employees 2,3 don't leave by end of day)
+• Input: n=1, events=[-7] → Output: -1 (employee 7 leaves without entering)
+• Input: n=2, events=[-3,5] → Output: -1 (employee 3 leaves without entering)
+• Input: n=2, events=[100000,-100000] → Output: d=1, lengths=[2] (valid single day)
+• Input: n=20, events=[384933,946658,407136,242739,-242739,-407136,-946658,-384933,384933,-384933,319281,407136,804861,-407136,415987,946
+
+====== VERIFIER INPUT (Attempt 3) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+The Central Company has an office with a sophisticated security system. There are $10^6$ employees, numbered from $1$ to $10^6$.
+
+The security system logs entrances and departures. The entrance of the $i$-th employee is denoted by the integer $i$, while the departure of the $i$-th employee is denoted by the integer $-i$.
+
+The company has some strict rules about access to its office:
+
+  An employee can enter the office at most once per day.  He obviously can't leave the office if he didn't enter it earlier that day.  In the beginning and at the end of every day, the office is empty (employees can't stay at night). It may also be empty at any moment of the day. 
+
+Any array of events satisfying these conditions is called a valid day.
+
+Some examples of valid or invalid days:
+
+  $[1, 7, -7, 3, -1, -3]$ is a valid day ($1$ enters, $7$ enters, $7$ leaves, $3$ enters, $1$ leaves, $3$ leaves).  $[2, -2, 3, -3]$ is also a valid day.  $[2, 5, -5, 5, -5, -2]$ is not a valid day, because $5$ entered the office twice during the same day.  $[-4, 4]$ is not a valid day, because $4$ left the office without being in it.  $[4]$ is not a valid day, because $4$ entered the office and didn't leave it before the end of the day. 
+
+There are $n$ events $a_1, a_2, \ldots, a_n$, in the order they occurred. This array corresponds to one or more consecutive days. The system administrator erased the dates of events by mistake, but he didn't change the order of the events.
+
+You must partition (to cut) the array $a$ of events into contiguous subarrays, which must represent non-empty valid days (or say that it's impossible). Each array element should belong to exactly one contiguous subarray of a partition. Each contiguous subarray of a partition should be a valid day.
+
+For example, if $n=8$ and $a=[1, -1, 1, 2, -1, -2, 3, -3]$ then he can partition it into two contiguous subarrays which are valid days: $a = [1, -1~ \boldsymbol{|}~ 1, 2, -1, -2, 3, -3]$.
+
+Help the administrator to partition the given array $a$ in the required way or report that it is impossible to do. Find any required partition, you should not minimize or maximize the number of parts.
+
+
+-----Input-----
+
+The first line contains a single integer $n$ ($1 \le n \le 10^5$).
+
+The second line contains $n$ integers $a_1, a_2, \ldots, a_n$ ($-10^6 \le a_i \le 10^6$ and $a_i \neq 0$).
+
+
+-----Output-----
+
+If there is no valid partition, print $-1$. Otherwise, print any valid partition in the following format:
+
+  On the first line print the number $d$ of days ($1 \le d \le n$).  On the second line, print $d$ integers $c_1, c_2, \ldots, c_d$ ($1 \le c_i \le n$ and $c_1 + c_2 + \ldots + c_d = n$), where $c_i$ is the number of events in the $i$-th day. 
+
+If there are many valid solutions, you can print any of them. You don't have to minimize nor maximize the number of days.
+
+
+-----Examples-----
+Input
+6
+1 7 -7 3 -1 -3
+
+Output
+1
+6
+
+Input
+8
+1 -1 1 2 -1 -2 3 -3
+
+Output
+2
+2 6
+
+Input
+6
+2 5 -5 5 -5 -2
+
+Output
+-1
+
+Input
+3
+-8 1 1
+
+Output
+-1
+
+
+
+-----Note-----
+
+In the first example, the whole array is a valid day.
+
+In the second example, one possible valid solution is to split the array into $[1, -1]$ and $[1, 2, -1, -2, 3, -3]$ ($d = 2$ and $c = [2, 6]$). The only other valid solution would be to split the array into $[1, -1]$, $[1, 2, -1, -2]$ and $[3, -3]$ ($d = 3$ and $c = [2, 4, 2]$). Both solutions are accepted.
+
+In the third and fourth examples, we can prove that there exists no valid solution. Please note that the array given in input is not guaranteed to represent a coherent set of events.
+
+Refined Problem:
+## Problem Statement
+
+Given a sequence of office entry and exit events, partition it into contiguous subsequences where each subsequence represents a valid day.
+
+**Input Format**: 
+- First line: integer n (1 ≤ n ≤ 10⁵)
+- Second line: n integers a₁, a₂, ..., aₙ (-10⁶ ≤ aᵢ ≤ 10⁶, aᵢ ≠ 0)
+
+**Event Representation**: 
+- Positive integer i: employee i enters the office
+- Negative integer -i: employee i leaves the office
+- There are 10⁶ employees numbered from 1 to 10⁶
+
+**Valid Day Rules**:
+1. An employee can enter the office at most once per day
+2. An employee cannot leave the office if they didn't enter it earlier that day
+3. In the beginning and at the end of every day, the office is empty (employees cannot stay overnight)
+4. The office may be empty at any moment during the day
+
+**Task**: Partition the event sequence into contiguous non-empty subsequences such that each subsequence represents a valid day. The partition must use all events exactly once and preserve their original order.
+
+**Output Format**:
+- If no valid partition exists: print -1
+- If valid partition exists:
+  - First line: number of days d (1 ≤ d ≤ n)
+  - Second line: d integers c₁, c₂, ..., cₐ where cᵢ is the number of events in day i
+  - Must satisfy: c₁ + c₂ + ... + cₐ = n and 1 ≤ cᵢ ≤ n
+
+**Note**: Any valid partition is acceptable; you do not need to minimize or maximize the number of days.
+
+## Test Cases
+
+• Input: n=6, events=[1,7,-7,3,-1,-3] → Output: d=1, lengths=[6] (valid single day)
+• Input: n=8, events=[1,-1,1,2,-1,-2,3,-3] → Output: d=2, lengths=[2,6] (can split into [1,-1] and [1,2,-1,-2,3,-3])
+• Input: n=6, events=[2,5,-5,5,-5,-2] → Output: -1 (employee 5 enters twice in same day)
+• Input: n=3, events=[-8,1,1] → Output: -1 (employee 8 leaves before entering)
+• Input: n=4, events=[1,-1,2,3] → Output: -1 (employees 2,3 don't leave by end of day)
+• Input: n=1, events=[-7] → Output: -1 (employee 7 leaves without entering)
+• Input: n=2, events=[-3,5] → Output: -1 (employee 3 leaves without entering)
+• Input: n=2, events=[100000,-100000] → Output: d=1, lengths=[2] (valid single day)
+• Input: n=20, events=[384933,946658,407136,242739,-242739,-407136,-946658,-384933,384933,-384933,319281,407136,804861,-407136,415987,946

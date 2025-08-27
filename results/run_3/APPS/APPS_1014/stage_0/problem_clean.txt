@@ -1,0 +1,35 @@
+## Problem Statement
+
+Given an n×n chessboard where:
+- A white queen is placed at position (1,1)
+- A black queen is placed at position (1,n)  
+- All other squares contain green pawns
+
+Two players alternate turns, with the white player moving first. On each turn, a player must capture a piece (green pawn or enemy queen) by moving their queen along valid queen moves (horizontal, vertical, or diagonal lines). A queen cannot capture through other pieces.
+
+A player loses if they cannot capture any piece on their turn, or if their queen was captured.
+
+Determine the winner when both players play optimally. If white wins, also output the optimal first move for white (with ties broken by smallest row, then smallest column).
+
+## Test Cases
+
+• n=2: White wins with first move to (1,2)
+• n=3: Black wins
+• n=4: White wins with first move to (1,2)
+• n=6: White wins with first move to (1,2)
+• n=10: White wins with first move to (1,2)
+• n=16: White wins with first move to (1,2)
+• n=100: White wins with first move to (1,2)
+• n=10006: White wins with first move to (1,2)
+• n=99966246: White wins with first move to (1,2)
+• n=1000000000: White wins with first move to (1,2)
+• n=999999999: Black wins
+• n=999999997: Black wins
+• n=900001: Black wins
+• n=775681: Black wins
+• n=666666: White wins with first move to (1,2)
+• n=12345: Black wins
+• n=111111: Black wins
+• n=346367: Black wins
+• n=13: Black wins
+• n=11: Black wins

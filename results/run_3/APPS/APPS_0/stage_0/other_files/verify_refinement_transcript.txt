@@ -1,0 +1,95 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+An accordion is a string (yes, in the real world accordions are musical instruments, but let's forget about it for a while) which can be represented as a concatenation of: an opening bracket (ASCII code $091$), a colon (ASCII code $058$), some (possibly zero) vertical line characters (ASCII code $124$), another colon, and a closing bracket (ASCII code $093$). The length of the accordion is the number of characters in it.
+
+For example, [::], [:||:] and [:|||:] are accordions having length $4$, $6$ and $7$. (:|:), {:||:}, [:], ]:||:[ are not accordions. 
+
+You are given a string $s$. You want to transform it into an accordion by removing some (possibly zero) characters from it. Note that you may not insert new characters or reorder existing ones. Is it possible to obtain an accordion by removing characters from $s$, and if so, what is the maximum possible length of the result?
+
+
+-----Input-----
+
+The only line contains one string $s$ ($1 \le |s| \le 500000$). It consists of lowercase Latin letters and characters [, ], : and |.
+
+
+-----Output-----
+
+If it is not possible to obtain an accordion by removing some characters from $s$, print $-1$. Otherwise print maximum possible length of the resulting accordion.
+
+
+-----Examples-----
+Input
+|[a:b:|]
+
+Output
+4
+
+Input
+|]:[|:]
+
+Output
+-1
+
+Refined Problem:
+## Problem Statement
+
+Given a string containing lowercase letters and the characters `[`, `]`, `:`, and `|`, determine if it's possible to form an accordion by removing some characters (without reordering). An accordion has the exact structure: `[:|...|:]` where the middle can contain zero or more `|` characters.
+
+Find the maximum possible length of such an accordion, or return -1 if no accordion can be formed.
+
+An accordion must contain:
+1. An opening bracket `[`
+2. A colon `:`
+3. Zero or more vertical bars `|`
+4. Another colon `:`
+5. A closing bracket `]`
+
+The characters must appear in this exact order in the original string.
+
+## Test Cases
+
+• String "|[a:b:|]" → Output: 4 (forms "[:::]" after removing characters)
+• String "|]:[|:]" → Output: -1 (cannot form valid accordion structure)
+• String ":][:[ → Output: -1 (wrong order of brackets and colons)
+• String ":[]: → Output: -1 (missing opening bracket before first colon)
+• String "[[:]]]" → Output: -1 (extra brackets disrupt structure)
+• String "[::]" → Output: 4 (already a valid accordion)
+• String "]::|:[" → Output: -1 (closing bracket appears before opening bracket)
+• String ":::::]" → Output: -1 (no opening bracket found)
+• String "::::]" → Output: -1 (no opening bracket found)
+• String "::[:]" → Output: -1 (no opening bracket before first colon)
+• String "[]" → Output: -1 (missing required colons)
+• String "[a|[::]" → Output: 4 (can extract "[::]")
+• String "dsfdsfds" → Output: -1 (no required characters)
+• String ":[||]:" → Output: -1 (no opening bracket before first colon)
+• String "::] → Output: -1 (incomplete structure)
+• String ":::] → Output: -1 (incomplete structure)
+• String "[||] → Output: -1 (missing required colons)
+• String ":[[[:]]]:" → Output: -1 (no opening bracket before first colon)
+• String "::]::[:]::[::" → Output: -1 (no proper accordion structure possible)
+• String "[:|:]" → Output: 5 (valid accordion with one vertical bar)
+
+=== RESPONSE ===
+FALSE
+
+The refined version contains a critical error in one of the test cases that changes the meaning. For the input "|[a:b:|]", the refined version states it "forms '[:::]' after removing characters" and outputs 4, but an accordion with the structure '[:::]' would actually have length 5, not 4. The correct accordion that can be formed from "|[a:b:|]" with length 4 is '[:::]' which should be '[::]' (length 4).
+
+Additionally, the refined version adds many test cases that were not in the original problem, making it significantly more specific than the original. While the core problem statement and constraints are preserved, the addition of numerous test cases and the incorrect explanation of the first example make this refinement invalid.

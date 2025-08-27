@@ -1,0 +1,28 @@
+## Problem Statement
+
+Given an n×n board where each cell contains either '.' or '#', determine if all '#' cells can be covered by non-overlapping crosses.
+
+A cross is a connected set of exactly 5 cells that forms a cross shape. Based on the problem context and examples, a cross consists of one center cell and four cells that extend one position in each cardinal direction (up, down, left, right) from the center, forming a plus (+) pattern.
+
+Each cross must cover exactly 5 '#' cells, every '#' cell must belong to exactly one cross, and no two crosses can share any cell. All cells of a cross must be within the board boundaries.
+
+**Input:** 
+- First line: integer n (3 ≤ n ≤ 100)
+- Next n lines: each contains n characters, either '.' or '#'
+
+**Output:** 
+- "YES" if all '#' cells can be covered by valid non-overlapping crosses
+- "NO" otherwise
+
+## Test Cases
+
+• 5×5 board with 10 '#' cells that can form exactly 2 crosses → YES
+• 4×4 board with 16 '#' cells (not divisible by 5) → NO  
+• 6×6 board with '#' cells arranged to allow valid cross coverage → YES
+• 6×6 board with '#' cells positioned such that valid cross coverage is impossible → NO
+• 3×3 board with no '#' cells → YES
+• 5×5 board with '#' cells forming 2 valid crosses → YES
+• 5×5 board with '#' cells that cannot form complete valid crosses → NO
+• 10×10 board with valid cross pattern → YES
+• 10×10 board with invalid cross pattern → NO
+• 4×4 board with single '#' cell (insufficient for cross formation) → NO

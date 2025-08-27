@@ -1,0 +1,524 @@
+==================================================
+STAGE 2 – Adversarial Validation (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+Act as an adversarial verifier. Decide whether the refined Dafny specifications are complete and correct.
+Return EXACTLY one of the following on the FIRST line: THE SCRIPT HAS PROPER SPECS or THE SCRIPT HAD NOT A PROPER SPEC.
+After the first line, provide the complete Dafny code (either unchanged or with improved specifications).
+
+=== USER ===
+Act as an adversarial verifier. If the specifications are incomplete or too weak, you MUST return "THE SCRIPT HAD NOT A PROPER SPEC".
+Otherwise return "THE SCRIPT HAS PROPER SPECS". Then provide the complete Dafny code.
+
+Python Function:
+````python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n = int(input())\nif n == 0:\n\tprint('zero')\nelif n == 1:\n\tprint('one')\nelif n == 2:\n\tprint('two')\nelif n == 3:\n\tprint('three')\nelif n == 4:\n\tprint('four')\nelif n == 5:\n\tprint('five')\nelif n == 6:\n\tprint('six')\nelif n == 7:\n\tprint('seven')\nelif n == 8:\n\tprint('eight')\nelif n == 9:\n\tprint('nine')\nelif n == 10:\n\tprint('ten')\nelif n == 11:\n\tprint('eleven')\nelif n == 12:\n\tprint('twelve')\nelif n == 13:\n\tprint('thirteen')\nelif n == 14:\n\tprint('fourteen')\nelif n == 15:\n\tprint('fifteen')\nelif n == 16:\n\tprint('sixteen')\nelif n == 17:\n\tprint('seventeen')\nelif n == 18:\n\tprint('eighteen')\nelif n == 19:\n\tprint('nineteen')\nelse:\n\tif n // 10 == 2:\n\t\tres = 'twenty'\n\telif n // 10 == 3:\n\t\tres = 'thirty'\n\telif n // 10 == 4:\n\t\tres = 'forty'\n\telif n // 10 == 5:\n\t\tres = 'fifty'\n\telif n // 10 == 6:\n\t\tres = 'sixty'\n\telif n // 10 == 7:\n\t\tres = 'seventy'\n\telif n // 10 == 8:\n\t\tres = 'eighty'\n\telif n // 10 == 9:\n\t\tres = 'ninety'\n\n\tif n % 10 == 1:\n\t\tres += '-one'\n\telif n % 10 == 2:\n\t\tres += '-two'\n\telif n % 10 == 3:\n\t\tres += '-three'\n\telif n % 10 == 4:\n\t\tres += '-four'\n\telif n % 10 == 5:\n\t\tres += '-five'\n\telif n % 10 == 6:\n\t\tres += '-six'\n\telif n % 10 == 7:\n\t\tres += '-seven'\n\telif n % 10 == 8:\n\t\tres += '-eight'\n\telif n % 10 == 9:\n\t\tres += '-nine'\n\n\tprint(res)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+````
+
+Current Dafny Code (with specifications):
+````dafny
+method solve(input: string) returns (result: string)
+  requires |input| >= 2
+  requires input[|input|-1] == '\n'
+  requires forall i :: 0 <= i < |input|-1 ==> '0' <= input[i] <= '9'
+  requires |input| <= 3  // at most 2 digits + newline
+  ensures |result| > 0
+  ensures result[|result|-1] == '\n'
+  ensures (input == "0\n" ==> result == "zero\n") ||
+          (input == "1\n" ==> result == "one\n") ||
+          (input == "2\n" ==> result == "two\n") ||
+          (input == "3\n" ==> result == "three\n") ||
+          (input == "4\n" ==> result == "four\n") ||
+          (input == "5\n" ==> result == "five\n") ||
+          (input == "6\n" ==> result == "six\n") ||
+          (input == "7\n" ==> result == "seven\n") ||
+          (input == "8\n" ==> result == "eight\n") ||
+          (input == "9\n" ==> result == "nine\n") ||
+          (input == "10\n" ==> result == "ten\n") ||
+          (input == "11\n" ==> result == "eleven\n") ||
+          (input == "12\n" ==> result == "twelve\n") ||
+          (input == "13\n" ==> result == "thirteen\n") ||
+          (input == "14\n" ==> result == "fourteen\n") ||
+          (input == "15\n" ==> result == "fifteen\n") ||
+          (input == "16\n" ==> result == "sixteen\n") ||
+          (input == "17\n" ==> result == "seventeen\n") ||
+          (input == "18\n" ==> result == "eighteen\n") ||
+          (input == "19\n" ==> result == "nineteen\n") ||
+          (input == "20\n" ==> result == "twenty\n") ||
+          (input == "21\n" ==> result == "twenty-one\n") ||
+          (input == "22\n" ==> result == "twenty-two\n") ||
+          (input == "23\n" ==> result == "twenty-three\n") ||
+          (input == "24\n" ==> result == "twenty-four\n") ||
+          (input == "25\n" ==> result == "twenty-five\n") ||
+          (input == "26\n" ==> result == "twenty-six\n") ||
+          (input == "27\n" ==> result == "twenty-seven\n") ||
+          (input == "28\n" ==> result == "twenty-eight\n") ||
+          (input == "29\n" ==> result == "twenty-nine\n") ||
+          (input == "30\n" ==> result == "thirty\n") ||
+          (input == "31\n" ==> result == "thirty-one\n") ||
+          (input == "32\n"
+````
+
+Additional context (cleaned problem statement):
+Today Tavas got his test result as an integer score and he wants to share it with his girlfriend, Nafas.
+
+His phone operating system is Tavdroid, and its keyboard doesn't have any digits! He wants to share his score with Nafas via text, so he has no choice but to send this number using words. [Image] 
+
+He ate coffee mix without water again, so right now he's really messed up and can't think.
+
+Your task is to help him by telling him what to type.
+
+
+-----Input-----
+
+The first and only line of input contains an integer s (0 ≤ s ≤ 99), Tavas's score. 
+
+
+-----Output-----
+
+In the first and only line of output, print a single string consisting only from English lowercase letters and hyphens ('-'). Do not use spaces.
+
+
+-----Examples-----
+Input
+6
+
+Output
+six
+
+Input
+99
+
+Output
+ninety-nine
+
+Input
+20
+
+Output
+twenty
+
+
+
+-----Note-----
+
+You can find all you need to know about English numerals in http://en.wikipedia.org/wiki/English_numerals .
+
+=== RESPONSE ===
+THE SCRIPT HAD NOT A PROPER SPEC
+
+```dafny
+method solve(input: string) returns (result: string)
+  requires |input| >= 2
+  requires input[|input|-1] == '\n'
+  requires forall i :: 0 <= i < |input|-1 ==> '0' <= input[i] <= '9'
+  requires |input| <= 3  // at most 2 digits + newline
+  ensures |result| > 0
+  ensures result[|result|-1] == '\n'
+  ensures forall c :: c in result ==> (('a' <= c <= 'z') || c == '-' || c == '\n')
+  ensures (input == "0\n" ==> result == "zero\n") &&
+          (input == "1\n" ==> result == "one\n") &&
+          (input == "2\n" ==> result == "two\n") &&
+          (input == "3\n" ==> result == "three\n") &&
+          (input == "4\n" ==> result == "four\n") &&
+          (input == "5\n" ==> result == "five\n") &&
+          (input == "6\n" ==> result == "six\n") &&
+          (input == "7\n" ==> result == "seven\n") &&
+          (input == "8\n" ==> result == "eight\n") &&
+          (input == "9\n" ==> result == "nine\n") &&
+          (input == "10\n" ==> result == "ten\n") &&
+          (input == "11\n" ==> result == "eleven\n") &&
+          (input == "12\n" ==> result == "twelve\n") &&
+          (input == "13\n" ==> result == "thirteen\n") &&
+          (input == "14\n" ==> result == "fourteen\n") &&
+          (input == "15\n" ==> result == "fifteen\n") &&
+          (input == "16\n" ==> result == "sixteen\n") &&
+          (input == "17\n" ==> result == "seventeen\n") &&
+          (input == "18\n" ==> result == "eighteen\n") &&
+          (input == "19\n" ==> result == "nineteen\n") &&
+          (input == "20\n" ==> result == "twenty\n") &&
+          (input == "21\n" ==> result == "twenty-one\n") &&
+          (input == "22\n" ==> result == "twenty-two\n") &&
+          (input == "23\n" ==> result == "twenty-three\n") &&
+          (input == "24\n" ==> result == "twenty-four\n") &&
+          (input == "25\n" ==> result == "twenty-five\n") &&
+          (input == "26\n" ==> result == "twenty-six\n") &&
+          (input == "27\n" ==> result == "twenty-seven\n") &&
+          (input == "28\n" ==> result == "twenty-eight\n") &&
+          (input == "29\n" ==> result == "twenty-nine\n") &&
+          (input == "30\n" ==> result == "thirty\n
+
+
+==================================================
+STAGE 2 – Adversarial Validation (Attempt 2)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+Act as an adversarial verifier. Decide whether the refined Dafny specifications are complete and correct.
+Return EXACTLY one of the following on the FIRST line: THE SCRIPT HAS PROPER SPECS or THE SCRIPT HAD NOT A PROPER SPEC.
+After the first line, provide the complete Dafny code (either unchanged or with improved specifications).
+
+=== USER ===
+Act as an adversarial verifier. If the specifications are incomplete or too weak, you MUST return "THE SCRIPT HAD NOT A PROPER SPEC".
+Otherwise return "THE SCRIPT HAS PROPER SPECS". Then provide the complete Dafny code.
+
+Python Function:
+````python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n = int(input())\nif n == 0:\n\tprint('zero')\nelif n == 1:\n\tprint('one')\nelif n == 2:\n\tprint('two')\nelif n == 3:\n\tprint('three')\nelif n == 4:\n\tprint('four')\nelif n == 5:\n\tprint('five')\nelif n == 6:\n\tprint('six')\nelif n == 7:\n\tprint('seven')\nelif n == 8:\n\tprint('eight')\nelif n == 9:\n\tprint('nine')\nelif n == 10:\n\tprint('ten')\nelif n == 11:\n\tprint('eleven')\nelif n == 12:\n\tprint('twelve')\nelif n == 13:\n\tprint('thirteen')\nelif n == 14:\n\tprint('fourteen')\nelif n == 15:\n\tprint('fifteen')\nelif n == 16:\n\tprint('sixteen')\nelif n == 17:\n\tprint('seventeen')\nelif n == 18:\n\tprint('eighteen')\nelif n == 19:\n\tprint('nineteen')\nelse:\n\tif n // 10 == 2:\n\t\tres = 'twenty'\n\telif n // 10 == 3:\n\t\tres = 'thirty'\n\telif n // 10 == 4:\n\t\tres = 'forty'\n\telif n // 10 == 5:\n\t\tres = 'fifty'\n\telif n // 10 == 6:\n\t\tres = 'sixty'\n\telif n // 10 == 7:\n\t\tres = 'seventy'\n\telif n // 10 == 8:\n\t\tres = 'eighty'\n\telif n // 10 == 9:\n\t\tres = 'ninety'\n\n\tif n % 10 == 1:\n\t\tres += '-one'\n\telif n % 10 == 2:\n\t\tres += '-two'\n\telif n % 10 == 3:\n\t\tres += '-three'\n\telif n % 10 == 4:\n\t\tres += '-four'\n\telif n % 10 == 5:\n\t\tres += '-five'\n\telif n % 10 == 6:\n\t\tres += '-six'\n\telif n % 10 == 7:\n\t\tres += '-seven'\n\telif n % 10 == 8:\n\t\tres += '-eight'\n\telif n % 10 == 9:\n\t\tres += '-nine'\n\n\tprint(res)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+````
+
+Current Dafny Code (with specifications):
+````dafny
+method solve(input: string) returns (result: string)
+  requires |input| >= 2
+  requires input[|input|-1] == '\n'
+  requires forall i :: 0 <= i < |input|-1 ==> '0' <= input[i] <= '9'
+  requires |input| <= 3  // at most 2 digits + newline
+  ensures |result| > 0
+  ensures result[|result|-1] == '\n'
+  ensures forall c :: c in result ==> (('a' <= c <= 'z') || c == '-' || c == '\n')
+  ensures (input == "0\n" ==> result == "zero\n") &&
+          (input == "1\n" ==> result == "one\n") &&
+          (input == "2\n" ==> result == "two\n") &&
+          (input == "3\n" ==> result == "three\n") &&
+          (input == "4\n" ==> result == "four\n") &&
+          (input == "5\n" ==> result == "five\n") &&
+          (input == "6\n" ==> result == "six\n") &&
+          (input == "7\n" ==> result == "seven\n") &&
+          (input == "8\n" ==> result == "eight\n") &&
+          (input == "9\n" ==> result == "nine\n") &&
+          (input == "10\n" ==> result == "ten\n") &&
+          (input == "11\n" ==> result == "eleven\n") &&
+          (input == "12\n" ==> result == "twelve\n") &&
+          (input == "13\n" ==> result == "thirteen\n") &&
+          (input == "14\n" ==> result == "fourteen\n") &&
+          (input == "15\n" ==> result == "fifteen\n") &&
+          (input == "16\n" ==> result == "sixteen\n") &&
+          (input == "17\n" ==> result == "seventeen\n") &&
+          (input == "18\n" ==> result == "eighteen\n") &&
+          (input == "19\n" ==> result == "nineteen\n") &&
+          (input == "20\n" ==> result == "twenty\n") &&
+          (input == "21\n" ==> result == "twenty-one\n") &&
+          (input == "22\n" ==> result == "twenty-two\n") &&
+          (input == "23\n" ==> result == "twenty-three\n") &&
+          (input == "24\n" ==> result == "twenty-four\n") &&
+          (input == "25\n" ==> result == "twenty-five\n") &&
+          (input == "26\n" ==> result == "twenty-six\n") &&
+          (input == "27\n" ==> result == "twenty-seven\n") &&
+          (input == "28\n" ==> result == "twenty-eight\n") &&
+          (input == "29\n" ==> result == "twenty-nine\n") &&
+          (input == "30\n" ==> result == "thirty\n
+````
+
+Additional context (cleaned problem statement):
+Today Tavas got his test result as an integer score and he wants to share it with his girlfriend, Nafas.
+
+His phone operating system is Tavdroid, and its keyboard doesn't have any digits! He wants to share his score with Nafas via text, so he has no choice but to send this number using words. [Image] 
+
+He ate coffee mix without water again, so right now he's really messed up and can't think.
+
+Your task is to help him by telling him what to type.
+
+
+-----Input-----
+
+The first and only line of input contains an integer s (0 ≤ s ≤ 99), Tavas's score. 
+
+
+-----Output-----
+
+In the first and only line of output, print a single string consisting only from English lowercase letters and hyphens ('-'). Do not use spaces.
+
+
+-----Examples-----
+Input
+6
+
+Output
+six
+
+Input
+99
+
+Output
+ninety-nine
+
+Input
+20
+
+Output
+twenty
+
+
+
+-----Note-----
+
+You can find all you need to know about English numerals in http://en.wikipedia.org/wiki/English_numerals .
+
+=== RESPONSE ===
+THE SCRIPT HAD NOT A PROPER SPEC
+
+```dafny
+method solve(input: string) returns (result: string)
+  requires |input| >= 2
+  requires input[|input|-1] == '\n'
+  requires forall i :: 0 <= i < |input|-1 ==> '0' <= input[i] <= '9'
+  requires |input| <= 3  // at most 2 digits + newline
+  ensures |result| > 0
+  ensures result[|result|-1] == '\n'
+  ensures forall c :: c in result ==> (('a' <= c <= 'z') || c == '-' || c == '\n')
+  ensures (input == "0\n" ==> result == "zero\n") &&
+          (input == "1\n" ==> result == "one\n") &&
+          (input == "2\n" ==> result == "two\n") &&
+          (input == "3\n" ==> result == "three\n") &&
+          (input == "4\n" ==> result == "four\n") &&
+          (input == "5\n" ==> result == "five\n") &&
+          (input == "6\n" ==> result == "six\n") &&
+          (input == "7\n" ==> result == "seven\n") &&
+          (input == "8\n" ==> result == "eight\n") &&
+          (input == "9\n" ==> result == "nine\n") &&
+          (input == "10\n" ==> result == "ten\n") &&
+          (input == "11\n" ==> result == "eleven\n") &&
+          (input == "12\n" ==> result == "twelve\n") &&
+          (input == "13\n" ==> result == "thirteen\n") &&
+          (input == "14\n" ==> result == "fourteen\n") &&
+          (input == "15\n" ==> result == "fifteen\n") &&
+          (input == "16\n" ==> result == "sixteen\n") &&
+          (input == "17\n" ==> result == "seventeen\n") &&
+          (input == "18\n" ==> result == "eighteen\n") &&
+          (input == "19\n" ==> result == "nineteen\n") &&
+          (input == "20\n" ==> result == "twenty\n") &&
+          (input == "21\n" ==> result == "twenty-one\n") &&
+          (input == "22\n" ==> result == "twenty-two\n") &&
+          (input == "23\n" ==> result == "twenty-three\n") &&
+          (input == "24\n" ==> result == "twenty-four\n") &&
+          (input == "25\n" ==> result == "twenty-five\n") &&
+          (input == "26\n" ==> result == "twenty-six\n") &&
+          (input == "27\n" ==> result == "twenty-seven\n") &&
+          (input == "28\n" ==> result == "twenty-eight\n") &&
+          (input == "29\n" ==> result == "twenty-nine\n") &&
+          (input == "30\n" ==> result == "thirty\n
+
+
+==================================================
+STAGE 2 – Adversarial Validation (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+Act as an adversarial verifier. Decide whether the refined Dafny specifications are complete and correct.
+Return EXACTLY one of the following on the FIRST line: THE SCRIPT HAS PROPER SPECS or THE SCRIPT HAD NOT A PROPER SPEC.
+After the first line, provide the complete Dafny code (either unchanged or with improved specifications).
+
+=== USER ===
+Act as an adversarial verifier. If the specifications are incomplete or too weak, you MUST return "THE SCRIPT HAD NOT A PROPER SPEC".
+Otherwise return "THE SCRIPT HAS PROPER SPECS". Then provide the complete Dafny code.
+
+Python Function:
+````python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n = int(input())\nif n == 0:\n\tprint('zero')\nelif n == 1:\n\tprint('one')\nelif n == 2:\n\tprint('two')\nelif n == 3:\n\tprint('three')\nelif n == 4:\n\tprint('four')\nelif n == 5:\n\tprint('five')\nelif n == 6:\n\tprint('six')\nelif n == 7:\n\tprint('seven')\nelif n == 8:\n\tprint('eight')\nelif n == 9:\n\tprint('nine')\nelif n == 10:\n\tprint('ten')\nelif n == 11:\n\tprint('eleven')\nelif n == 12:\n\tprint('twelve')\nelif n == 13:\n\tprint('thirteen')\nelif n == 14:\n\tprint('fourteen')\nelif n == 15:\n\tprint('fifteen')\nelif n == 16:\n\tprint('sixteen')\nelif n == 17:\n\tprint('seventeen')\nelif n == 18:\n\tprint('eighteen')\nelif n == 19:\n\tprint('nineteen')\nelse:\n\tif n // 10 == 2:\n\t\tres = 'twenty'\n\telif n // 10 == 3:\n\t\tres = 'thirty'\n\telif n // 10 == 4:\n\t\tres = 'forty'\n\telif n // 10 == 5:\n\t\tres = 'fifty'\n\telif n // 10 == 6:\n\t\tres = 'sixty'\n\telif n // 10 == 7:\n\t\tres = 'seventy'\n\telif n // 10 == 8:\n\t\tres = 'eighty'\n\telif n // 10 == 9:\n\t\tres = 'ninety'\n\n\tif n % 10 == 1:\n\t\tres += '-one'\n\telif n % 10 == 2:\n\t\tres += '-two'\n\telif n % 10 == 3:\n\t\tres += '-three'\n\telif n % 10 == 4:\n\t\tres += '-four'\n\telif n % 10 == 5:\n\t\tres += '-five'\n\telif n % 10 == 6:\n\t\tres += '-six'\n\telif n % 10 == 7:\n\t\tres += '-seven'\n\telif n % 10 == 8:\n\t\tres += '-eight'\n\telif n % 10 == 9:\n\t\tres += '-nine'\n\n\tprint(res)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+````
+
+Current Dafny Code (with specifications):
+````dafny
+method solve(input: string) returns (result: string)
+  requires |input| >= 2
+  requires input[|input|-1] == '\n'
+  requires forall i :: 0 <= i < |input|-1 ==> '0' <= input[i] <= '9'
+  requires |input| <= 3  // at most 2 digits + newline
+  ensures |result| > 0
+  ensures result[|result|-1] == '\n'
+  ensures forall c :: c in result ==> (('a' <= c <= 'z') || c == '-' || c == '\n')
+  ensures (input == "0\n" ==> result == "zero\n") &&
+          (input == "1\n" ==> result == "one\n") &&
+          (input == "2\n" ==> result == "two\n") &&
+          (input == "3\n" ==> result == "three\n") &&
+          (input == "4\n" ==> result == "four\n") &&
+          (input == "5\n" ==> result == "five\n") &&
+          (input == "6\n" ==> result == "six\n") &&
+          (input == "7\n" ==> result == "seven\n") &&
+          (input == "8\n" ==> result == "eight\n") &&
+          (input == "9\n" ==> result == "nine\n") &&
+          (input == "10\n" ==> result == "ten\n") &&
+          (input == "11\n" ==> result == "eleven\n") &&
+          (input == "12\n" ==> result == "twelve\n") &&
+          (input == "13\n" ==> result == "thirteen\n") &&
+          (input == "14\n" ==> result == "fourteen\n") &&
+          (input == "15\n" ==> result == "fifteen\n") &&
+          (input == "16\n" ==> result == "sixteen\n") &&
+          (input == "17\n" ==> result == "seventeen\n") &&
+          (input == "18\n" ==> result == "eighteen\n") &&
+          (input == "19\n" ==> result == "nineteen\n") &&
+          (input == "20\n" ==> result == "twenty\n") &&
+          (input == "21\n" ==> result == "twenty-one\n") &&
+          (input == "22\n" ==> result == "twenty-two\n") &&
+          (input == "23\n" ==> result == "twenty-three\n") &&
+          (input == "24\n" ==> result == "twenty-four\n") &&
+          (input == "25\n" ==> result == "twenty-five\n") &&
+          (input == "26\n" ==> result == "twenty-six\n") &&
+          (input == "27\n" ==> result == "twenty-seven\n") &&
+          (input == "28\n" ==> result == "twenty-eight\n") &&
+          (input == "29\n" ==> result == "twenty-nine\n") &&
+          (input == "30\n" ==> result == "thirty\n
+````
+
+Additional context (cleaned problem statement):
+Today Tavas got his test result as an integer score and he wants to share it with his girlfriend, Nafas.
+
+His phone operating system is Tavdroid, and its keyboard doesn't have any digits! He wants to share his score with Nafas via text, so he has no choice but to send this number using words. [Image] 
+
+He ate coffee mix without water again, so right now he's really messed up and can't think.
+
+Your task is to help him by telling him what to type.
+
+
+-----Input-----
+
+The first and only line of input contains an integer s (0 ≤ s ≤ 99), Tavas's score. 
+
+
+-----Output-----
+
+In the first and only line of output, print a single string consisting only from English lowercase letters and hyphens ('-'). Do not use spaces.
+
+
+-----Examples-----
+Input
+6
+
+Output
+six
+
+Input
+99
+
+Output
+ninety-nine
+
+Input
+20
+
+Output
+twenty
+
+
+
+-----Note-----
+
+You can find all you need to know about English numerals in http://en.wikipedia.org/wiki/English_numerals .
+
+=== RESPONSE ===
+THE SCRIPT HAD NOT A PROPER SPEC
+
+```dafny
+method solve(input: string) returns (result: string)
+  requires |input| >= 2
+  requires input[|input|-1] == '\n'
+  requires forall i :: 0 <= i < |input|-1 ==> '0' <= input[i] <= '9'
+  requires |input| <= 3  // at most 2 digits + newline
+  ensures |result| > 0
+  ensures result[|result|-1] == '\n'
+  ensures forall c :: c in result ==> (('a' <= c <= 'z') || c == '-' || c == '\n')
+  ensures (input == "0\n" ==> result == "zero\n") &&
+          (input == "1\n" ==> result == "one\n") &&
+          (input == "2\n" ==> result == "two\n") &&
+          (input == "3\n" ==> result == "three\n") &&
+          (input == "4\n" ==> result == "four\n") &&
+          (input == "5\n" ==> result == "five\n") &&
+          (input == "6\n" ==> result == "six\n") &&
+          (input == "7\n" ==> result == "seven\n") &&
+          (input == "8\n" ==> result == "eight\n") &&
+          (input == "9\n" ==> result == "nine\n") &&
+          (input == "10\n" ==> result == "ten\n") &&
+          (input == "11\n" ==> result == "eleven\n") &&
+          (input == "12\n" ==> result == "twelve\n") &&
+          (input == "13\n" ==> result == "thirteen\n") &&
+          (input == "14\n" ==> result == "fourteen\n") &&
+          (input == "15\n" ==> result == "fifteen\n") &&
+          (input == "16\n" ==> result == "sixteen\n") &&
+          (input == "17\n" ==> result == "seventeen\n") &&
+          (input == "18\n" ==> result == "eighteen\n") &&
+          (input == "19\n" ==> result == "nineteen\n") &&
+          (input == "20\n" ==> result == "twenty\n") &&
+          (input == "21\n" ==> result == "twenty-one\n") &&
+          (input == "22\n" ==> result == "twenty-two\n") &&
+          (input == "23\n" ==> result == "twenty-three\n") &&
+          (input == "24\n" ==> result == "twenty-four\n") &&
+          (input == "25\n" ==> result == "twenty-five\n") &&
+          (input == "26\n" ==> result == "twenty-six\n") &&
+          (input == "27\n" ==> result == "twenty-seven\n") &&
+          (input == "28\n" ==> result == "twenty-eight\n") &&
+          (input == "29\n" ==> result == "twenty-nine\n") &&
+          (input == "30\n" ==> result == "thirty\n

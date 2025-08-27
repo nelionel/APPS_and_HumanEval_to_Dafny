@@ -1,0 +1,20 @@
+**Problem Statement:**
+
+Given n children numbered 1 to n, each child i reports two values:
+- l_i: the count of children to their left who received more candies than them
+- r_i: the count of children to their right who received more candies than them
+
+Determine if there exists a valid assignment of candies (each child gets between 1 and n candies) that satisfies all reported values. If such an assignment exists, output any valid assignment.
+
+**Test Cases:**
+
+• n=5, l=[0,0,1,1,2], r=[2,0,1,0,0] → Should output YES with a valid candy assignment
+• n=4, l=[0,0,2,0], r=[1,1,1,1] → Should output NO (impossible since child 4 has no right neighbors but claims r_4=1)
+• n=3, l=[0,0,0], r=[0,0,0] → Should output YES (all children get same number of candies)
+• n=1, l=[0], r=[0] → Should output YES (single child)
+• n=1, l=[1], r=[0] → Should output NO (child 1 has no left neighbors)
+• n=1, l=[0], r=[1] → Should output NO (child 1 has no right neighbors)
+• n=2, l=[0,1], r=[0,0] → Should output YES
+• n=2, l=[0,0], r=[1,0] → Should output YES
+• n=2, l=[0,2], r=[0,0] → Should output NO (child 2 has only 1 left neighbor)
+• Various larger test cases with n=20, 30, 50 testing complex valid and invalid configurations

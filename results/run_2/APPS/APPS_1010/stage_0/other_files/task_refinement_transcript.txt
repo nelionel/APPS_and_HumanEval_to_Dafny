@@ -1,0 +1,157 @@
+==================================================
+STAGE 0 – Clean NL Rewrite
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Bob loves everything sweet. His favorite chocolate bar consists of pieces, each piece may contain a nut. Bob wants to break the bar of chocolate into multiple pieces so that each part would contain exactly one nut and any break line goes between two adjacent pieces.
+
+You are asked to calculate the number of ways he can do it. Two ways to break chocolate are considered distinct if one of them contains a break between some two adjacent pieces and the other one doesn't. 
+
+Please note, that if Bob doesn't make any breaks, all the bar will form one piece and it still has to have exactly one nut.
+
+
+-----Input-----
+
+The first line of the input contains integer n (1 ≤ n ≤ 100) — the number of pieces in the chocolate bar.
+
+The second line contains n integers a_{i} (0 ≤ a_{i} ≤ 1), where 0 represents a piece without the nut and 1 stands for a piece with the nut.
+
+
+-----Output-----
+
+Print the number of ways to break the chocolate into multiple parts so that each part would contain exactly one nut.
+
+
+-----Examples-----
+Input
+3
+0 1 0
+
+Output
+1
+
+Input
+5
+1 0 1 0 1
+
+Output
+4
+
+
+
+-----Note-----
+
+In the first sample there is exactly one nut, so the number of ways equals 1 — Bob shouldn't make any breaks.
+
+In the second sample you can break the bar in four ways:
+
+10|10|1
+
+1|010|1
+
+10|1|01
+
+1|01|01
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "N = int(input())\nA = ''.join(input().split())\n\nA = A.split('1')\nif len(A) == 1:\n    print(0)\n    return\nA = A[1:-1]\nanswer = 1\nfor x in A:\n    answer *= len(x) + 1\n\nprint(answer)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3\n0 1 0\n') == '1\n'
+    assert solve('5\n1 0 1 0 1\n') == '4\n'
+    assert solve('10\n0 0 1 0 0 0 1 1 0 1\n') == '8\n'
+    assert solve('20\n0 0 0 0 1 1 1 0 1 0 0 1 0 1 1 0 1 1 1 0\n') == '24\n'
+    assert solve('50\n0 1 1 1 1 1 1 0 1 1 0 1 1 1 0 0 1 0 1 1 0 1 0 0 1 1 1 1 1 1 0 1 1 0 0 0 1 0 0 0 0 1 0 1 1 0 0 0 0 0\n') == '11520\n'
+    assert solve('99\n0 0 0 1 0 1 0 1 0 1 0 1 0 0 1 1 1 1 1 1 1 0 1 0 1 1 0 1 1 1 0 0 0 0 0 1 1 0 1 0 0 0 1 0 1 1 0 1 1 0 0 0 1 0 1 0 0 0 0 1 1 1 1 1 0 0 1 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '17694720\n'
+    assert solve('1\n0\n') == '0\n'
+    assert solve('100\n1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1 0 0 1\n') == '5559060566555523\n'
+    assert solve('41\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '0\n'
+    assert solve('100\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '0\n'
+    assert solve('1\n1\n') == '1\n'
+    assert solve('18\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\n') == '1\n'
+    assert solve('100\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\n') == '1\n'
+    assert solve('10\n0 1 0 0 0 0 1 0 0 1\n') == '15\n'
+    assert solve('10\n1 1 0 0 0 1 1 1 1 0\n') == '4\n'
+    assert solve('50\n1 1 1 1 0 0 0 0 0 1 1 1 0 0 0 0 0 0 0 0 1 1 1 1 0 1 1 0 0 0 1 0 0 1 0 1 0 1 0 0 1 0 1 0 0 1 0 1 1 1\n') == '186624\n'
+    assert solve('50\n0 0 1 1 0 0 0 1 0 1 1 1 0 1 1 1 0 1 1 0 0 1 1 0 1 0 0 0 0 1 0 1 1 1 1 0 1 0 1 1 0 1 1 0 0 0 1 1 0 1\n') == '122880\n'
+    assert solve('99\n1 1 1 1 0 1 0 1 0 0 0 1 1 0 0 1 0 1 0 1 1 0 0 1 0 1 1 0 1 1 1 1 1 1 0 1 0 0 0 0 1 1 1 1 1 0 0 0 1 0 1 1 1 0 0 0 0 1 0 1 0 0 0 0 0 0 1 0 1 0 0 1 0 1 1 0 1 0 0 1 1 0 0 0 0 1 1 1 1 1 0 1 0 0 1 1 1 0 0\n') == '27869184000\n'
+    assert solve('99\n1 0 1 1 1 1 1 1 0 1 0 0 0 0 0 1 1 0 0 1 1 0 1 1 0 1 1 0 1 0 0 1 0 0 1 0 1 0 0 0 1 1 0 0 0 1 0 1 1 1 0 0 1 1 1 1 1 0 1 0 0 1 0 0 1 1 1 0 1 1 0 0 1 0 1 1 1 0 1 0 0 0 1 0 1 1 0 1 0 1 1 0 0 1 0 0 1 1 1\n') == '123834728448\n'
+    assert solve('100\n1 1 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 0 1 0 1 0 1 0 0 1 0 1 1 0 0 1 1 0 1 0 0 1 0 0 0 1 0 1 0 0 1 0 1 1 0 0 1 0 0 1 0 0 1 1 0 0 0 1 1 0 0 0 1 1 0 1 0 0 1 1 1 0 1 1 0 0 0 0 1 0 0 1 1 0 0 0 0 0 1 0 1 0 1 0\n') == '773967052800\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+=== RESPONSE ===
+## Problem Statement
+
+Given an array of n pieces where each piece either contains a nut (1) or doesn't (0), determine the number of ways to partition the array such that each partition contains exactly one nut. Partitions are created by placing breaks between adjacent pieces.
+
+**Input:** 
+- First line: integer n (1 ≤ n ≤ 100) - number of pieces
+- Second line: n integers, each either 0 or 1
+
+**Output:** 
+- Number of valid ways to partition the array
+
+## Test Cases
+
+• Array [0,1,0] → 1 way (no breaks needed)
+• Array [1,0,1,0,1] → 4 ways 
+• Array [0,0,1,0,0,0,1,1,0,1] → 8 ways
+• Array with 20 pieces containing multiple nuts → 24 ways
+• Array with 50 pieces containing multiple nuts → 11520 ways
+• Array with 99 pieces containing multiple nuts → 17694720 ways
+• Array [0] (single piece, no nut) → 0 ways
+• Array with 100 alternating pieces [1,0,0,1,0,0,...] → 5559060566555523 ways
+• Array with 41 pieces, all zeros → 0 ways
+• Array with 100 pieces, all zeros → 0 ways
+• Array [1] (single piece with nut) → 1 way
+• Array with 18 pieces, all ones → 1 way
+• Array with 100 pieces, all ones → 1 way
+• Various other test cases with different patterns and sizes up to 100 pieces

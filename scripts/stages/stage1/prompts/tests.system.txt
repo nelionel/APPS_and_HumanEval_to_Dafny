@@ -1,0 +1,6 @@
+Translate the given Python tests into Dafny test methods.
+- Use `method {:test} test_N()` for each test.
+- Ensure each test checks the expected outcome using `expect`.
+- Do NOT include the solution code.
+- If tests use stdin/run_io, call a method `solve` that takes a single input string and returns the exact output string.
+

@@ -1,0 +1,143 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+There are $n$ children numbered from $1$ to $n$ in a kindergarten. Kindergarten teacher gave $a_i$ ($1 \leq a_i \leq n$) candies to the $i$-th child. Children were seated in a row in order from $1$ to $n$ from left to right and started eating candies. 
+
+While the $i$-th child was eating candies, he calculated two numbers $l_i$ and $r_i$ — the number of children seating to the left of him that got more candies than he and the number of children seating to the right of him that got more candies than he, respectively.
+
+Formally, $l_i$ is the number of indices $j$ ($1 \leq j < i$), such that $a_i < a_j$ and $r_i$ is the number of indices $j$ ($i < j \leq n$), such that $a_i < a_j$.
+
+Each child told to the kindergarten teacher the numbers $l_i$ and $r_i$ that he calculated. Unfortunately, she forgot how many candies she has given to each child. So, she asks you for help: given the arrays $l$ and $r$ determine whether she could have given the candies to the children such that all children correctly calculated their values $l_i$ and $r_i$, or some of them have definitely made a mistake. If it was possible, find any way how she could have done it.
+
+
+-----Input-----
+
+On the first line there is a single integer $n$ ($1 \leq n \leq 1000$) — the number of children in the kindergarten.
+
+On the next line there are $n$ integers $l_1, l_2, \ldots, l_n$ ($0 \leq l_i \leq n$), separated by spaces.
+
+On the next line, there are $n$ integer numbers $r_1, r_2, \ldots, r_n$ ($0 \leq r_i \leq n$), separated by spaces.
+
+
+-----Output-----
+
+If there is no way to distribute the candies to the children so that all of them calculated their numbers correctly, print «NO» (without quotes).
+
+Otherwise, print «YES» (without quotes) on the first line. On the next line, print $n$ integers $a_1, a_2, \ldots, a_n$, separated by spaces — the numbers of candies the children $1, 2, \ldots, n$ received, respectively. Note that some of these numbers can be equal, but all numbers should satisfy the condition $1 \leq a_i \leq n$. The number of children seating to the left of the $i$-th child that got more candies than he should be equal to $l_i$ and the number of children seating to the right of the $i$-th child that got more candies than he should be equal to $r_i$. If there is more than one solution, find any of them.
+
+
+-----Examples-----
+Input
+5
+0 0 1 1 2
+2 0 1 0 0
+
+Output
+YES
+1 3 1 2 1
+
+Input
+4
+0 0 2 0
+1 1 1 1
+
+Output
+NO
+
+Input
+3
+0 0 0
+0 0 0
+
+Output
+YES
+1 1 1
+
+
+
+-----Note-----
+
+In the first example, if the teacher distributed $1$, $3$, $1$, $2$, $1$ candies to $1$-st, $2$-nd, $3$-rd, $4$-th, $5$-th child, respectively, then all the values calculated by the children are correct. For example, the $5$-th child was given $1$ candy, to the left of him $2$ children were given $1$ candy, $1$ child was given $2$ candies and $1$ child — $3$ candies, so there are $2$ children to the left of him that were given more candies than him.
+
+In the second example it is impossible to distribute the candies, because the $4$-th child made a mistake in calculating the value of $r_4$, because there are no children to the right of him, so $r_4$ should be equal to $0$.
+
+In the last example all children may have got the same number of candies, that's why all the numbers are $0$. Note that each child should receive at least one candy.
+
+Refined Problem:
+## Problem Statement
+
+Given n children numbered 1 to n seated in a row from left to right, each child i receives some number of candies a_i where 1 ≤ a_i ≤ n. Each child calculates two values:
+
+- l_i: the number of indices j such that 1 ≤ j < i and a_j > a_i (children to the left with more candies)
+- r_i: the number of indices j such that i < j ≤ n and a_j > a_i (children to the right with more candies)
+
+Given the arrays l and r representing what each child calculated, determine if there exists a valid candy distribution a_1, a_2, ..., a_n that would produce these exact counts. The teacher forgot the original distribution and needs help reconstructing any valid assignment.
+
+**Key Properties:**
+- Children can receive equal numbers of candies
+- Each child must receive at least 1 candy and at most n candies
+- The left/right positioning is based on seating order (1 to n from left to right)
+
+**Input Format:**
+- First line: integer n (1 ≤ n ≤ 1000)
+- Second line: n integers l_1, l_2, ..., l_n separated by spaces (0 ≤ l_i ≤ n)
+- Third line: n integers r_1, r_2, ..., r_n separated by spaces (0 ≤ r_i ≤ n)
+
+**Output Format:**
+- If no valid distribution exists: print "NO" (without quotes)
+- If valid distribution exists: print "YES" (without quotes) on first line, followed by n space-separated integers a_1, a_2, ..., a_n on second line representing candy counts (1 ≤ a_i ≤ n)
+
+**Constraints:**
+- 1 ≤ n ≤ 1000
+- 0 ≤ l_i ≤ n for all i
+- 0 ≤ r_i ≤ n for all i
+- 1 ≤ a_i ≤ n for all i in any valid solution
+
+## Test Cases
+
+• n=5, l=[0,0,1,1,2], r=[2,0,1,0,0] → Valid distribution exists (example: a=[1,3,1,2,1])
+• n=4, l=[0,0,2,0], r=[1,1,1,1] → No valid distribution (child 4 claims 1 child to right has more candies, but no children exist to the right)
+• n=3, l=[0,0,0], r=[0,0,0] → Valid distribution exists (all children can have same number of candies)
+• n=1, l=[0], r=[0] → Valid distribution exists (single child with 1 candy)
+• n=5, l=[0,0,0,0,0], r=[0,0,0,0,0] → Valid distribution exists (all children have same candy count)
+• n=3, l=[0,0,1], r=[1,0,0] → Valid distribution exists
+• n=1, l=[1], r=[0] → No valid distribution (child 1 claims 1 to left, but is leftmost)
+
+=== RESPONSE ===
+FALSE
+
+The refined statement is missing several important constraints and details from the original:
+
+1. **Missing formal definition**: The original provides the precise mathematical definitions of l_i and r_i using set notation and inequalities, which is more rigorous than the informal description in the refined version.
+
+2. **Missing constraint bounds**: The original explicitly states the constraint bounds for the input arrays (0 ≤ l_i ≤ n, 0 ≤ r_i ≤ n) in the input section, while the refined version only mentions these in the constraints section.
+
+3. **Missing output specification details**: The original explicitly states that if multiple solutions exist, any valid one can be returned. The refined version doesn't mention this flexibility.
+
+4. **Missing examples in problem body**: The original includes detailed worked examples within the problem statement that help clarify the mechanics, particularly the explanation of how the 5th child's calculation works. The refined version moves these to a separate test cases section, potentially making the core problem less clear.
+
+5. **Less precise language**: The original uses more precise mathematical language ("formally, l_i is the number of indices j...") while the refined version uses more informal descriptions.
+
+The refined version also adds test cases that weren't in the original, which could be seen as expanding beyond the original scope rather than being equivalent.

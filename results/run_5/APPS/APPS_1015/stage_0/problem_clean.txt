@@ -1,0 +1,33 @@
+## Problem Statement
+
+Given n positions numbered 1 to n from left to right, where each position either has a shield (value 1) or doesn't have a shield (value 0). A "protected pair" is defined as two positions (i, j) where i < j, both positions have value 0 (no shields), and there exists at least one position k where i < k < j and position k has value 1 (has a shield).
+
+You can perform operations by selecting a position that currently has a shield and transferring that shield to an adjacent position (left or right neighbor) that currently doesn't have a shield, provided the neighbor exists. After the transfer, the original position loses its shield and the target position gains the shield.
+
+**Input**: First line contains integer n (1 ≤ n ≤ 80). Second line contains n integers a_i (0 ≤ a_i ≤ 1), where a_i = 1 means position i has a shield, a_i = 0 means no shield.
+
+**Output**: Print n(n-1)/2 + 1 numbers representing the maximum number of protected pairs achievable using at most k operations, for k = 0, 1, 2, ..., n(n-1)/2.
+
+## Test Cases
+
+• n=5, array=[1,0,0,0,1]: Output "0 2 3 3 3 3 3 3 3 3 3" - Initially 0 protected pairs, with 1 operation can achieve 2 pairs, with 2 operations can achieve 3 pairs (maximum), then plateaus.
+
+• n=12, array=[0,0,0,0,1,1,1,1,0,1,1,0]: Output starts "9 12 13 14 14 14 15..." - Initially 9 protected pairs, gradually increases to maximum 15 with sufficient operations.
+
+• n=2, array=[0,1]: Output "0 0" - Always 0 protected pairs regardless of operations.
+
+• n=1, array=[0] or [1]: Output "0" - Single position cannot form pairs.
+
+• n=2, arrays [1,0], [0,0], [1,1]: All output "0 0" - Two positions insufficient for protection pattern.
+
+• n=3, array=[0,0,0]: Output "0 0 0 0" - No shields available to create protection.
+
+• n=3, array=[0,0,1]: Output "0 1 1 1" - Can achieve 1 protected pair by moving shield to middle position.
+
+• n=3, array=[0,1,0]: Output "1 1 1 1" - Already has 1 protected pair (positions 1,3 protected by position 2).
+
+• n=3, arrays [0,1,1], [1,0,1], [1,1,0], [1,1,1]: All output "0 0 0 0" - Cannot form valid protection patterns.
+
+• n=10, array=[0,0,0,0,1,0,0,1,0,0]: Output starts "20 21 21..." - Can achieve up to 21 protected pairs.
+
+• n=10, array=[0,1,1,0,0,1,1,1,0,0]: Output starts "8 9 10 10..." - Initial configuration allows 8 pairs, optimizable to

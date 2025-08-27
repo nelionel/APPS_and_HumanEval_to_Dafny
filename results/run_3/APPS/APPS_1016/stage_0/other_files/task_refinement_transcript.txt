@@ -1,0 +1,164 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+DZY loves chemistry, and he enjoys mixing chemicals.
+
+DZY has n chemicals, and m pairs of them will react. He wants to pour these chemicals into a test tube, and he needs to pour them in one by one, in any order. 
+
+Let's consider the danger of a test tube. Danger of an empty test tube is 1. And every time when DZY pours a chemical, if there are already one or more chemicals in the test tube that can react with it, the danger of the test tube will be multiplied by 2. Otherwise the danger remains as it is.
+
+Find the maximum possible danger after pouring all the chemicals one by one in optimal order.
+
+
+-----Input-----
+
+The first line contains two space-separated integers n and m $(1 \leq n \leq 50 ; 0 \leq m \leq \frac{n(n - 1)}{2})$.
+
+Each of the next m lines contains two space-separated integers x_{i} and y_{i} (1 ≤ x_{i} < y_{i} ≤ n). These integers mean that the chemical x_{i} will react with the chemical y_{i}. Each pair of chemicals will appear at most once in the input.
+
+Consider all the chemicals numbered from 1 to n in some order.
+
+
+-----Output-----
+
+Print a single integer — the maximum possible danger.
+
+
+-----Examples-----
+Input
+1 0
+
+Output
+1
+
+Input
+2 1
+1 2
+
+Output
+2
+
+Input
+3 2
+1 2
+2 3
+
+Output
+4
+
+
+
+-----Note-----
+
+In the first sample, there's only one way to pour, and the danger won't increase.
+
+In the second sample, no matter we pour the 1st chemical first, or pour the 2nd chemical first, the answer is always 2.
+
+In the third sample, there are four ways to achieve the maximum possible danger: 2-1-3, 2-3-1, 1-2-3 and 3-2-1 (that is the numbers of the chemicals in order of pouring).
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "def dfs(v, root):\n    nonlocal cnt\n    if used[v]:\n        return\n    used[v] = True\n    for j in range(len(G[v])):\n        to = G[v][j]\n        dfs(to, root)\n    if v == root:\n        cnt += 1\n\ncnt = 0\nn, e = map(int, input().split())\nG = [[] for i in range(n)]\nfor i in range(e):\n    a, b = map(lambda x:int(x) - 1, input().split())\n    G[a].append(b)\n    G[b].append(a)\n\nused = [False for i in range(n)]\nfor v in range(n):\n    dfs(v, v)\nprint(2 ** (n - cnt))"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('1 0\n') == '1\n'
+    assert solve('2 1\n1 2\n') == '2\n'
+    assert solve('3 2\n1 2\n2 3\n') == '4\n'
+    assert solve('10 10\n1 8\n4 10\n4 6\n5 10\n2 3\n1 7\n3 4\n3 6\n6 9\n3 7\n') == '512\n'
+    assert solve('20 20\n6 8\n13 20\n7 13\n6 17\n5 15\n1 12\n2 15\n5 17\n5 14\n6 14\n12 20\n7 20\n1 6\n1 7\n2 19\n14 17\n1 10\n11 15\n9 18\n2 12\n') == '32768\n'
+    assert solve('30 30\n7 28\n16 26\n14 24\n16 18\n20 29\n4 28\n19 21\n8 26\n1 25\n14 22\n13 23\n4 15\n15 16\n2 19\n29 30\n12 20\n3 4\n3 26\n3 11\n22 27\n5 16\n2 24\n2 18\n7 16\n17 21\n17 25\n8 15\n23 27\n12 21\n5 30\n') == '67108864\n'
+    assert solve('40 40\n28 33\n15 21\n12 29\n14 31\n2 26\n3 12\n25 34\n6 30\n6 25\n5 28\n9 17\n23 29\n30 36\n3 21\n35 37\n7 25\n29 39\n15 19\n12 35\n24 34\n15 25\n19 33\n26 31\n7 29\n1 40\n11 27\n6 9\n6 27\n36 39\n10 14\n6 16\n23 25\n2 38\n3 24\n30 31\n29 30\n4 12\n11 13\n14 40\n22 39\n') == '34359738368\n'
+    assert solve('50 50\n16 21\n23 47\n23 30\n2 12\n23 41\n3 16\n14 20\n4 49\n2 47\n19 29\n13 42\n5 8\n24 38\n13 32\n34 37\n38 46\n3 20\n27 50\n7 42\n33 45\n2 48\n41 47\n9 48\n15 26\n27 37\n32 34\n17 24\n1 39\n27 30\n10 33\n38 47\n32 33\n14 39\n35 50\n2 19\n3 12\n27 34\n18 25\n12 23\n31 44\n5 35\n28 45\n38 39\n13 44\n34 38\n16 46\n5 15\n26 30\n47 49\n2 10\n') == '4398046511104\n'
+    assert solve('50 0\n') == '1\n'
+    assert solve('50 7\n16 32\n31 34\n4 16\n4 39\n1 50\n43 49\n1 33\n') == '128\n'
+    assert solve('7 20\n2 3\n3 6\n1 6\n1 2\n3 5\n1 7\n4 5\n4 7\n1 3\n2 6\n2 7\n4 6\n3 4\n1 4\n3 7\n1 5\n2 5\n5 6\n5 7\n2 4\n') == '64\n'
+    assert solve('5 4\n1 2\n2 3\n3 4\n4 5\n') == '16\n'
+    assert solve('10 7\n1 2\n2 3\n1 5\n2 7\n7 8\n1 9\n9 10\n') == '128\n'
+    assert solve('20 15\n1 3\n3 4\n3 5\n4 6\n1 7\n1 8\n1 9\n7 11\n8 12\n5 13\n3 16\n1 17\n3 18\n1 19\n17 20\n') == '32768\n'
+    assert solve('30 24\n2 3\n3 4\n1 5\n4 6\n6 7\n1 8\n1 9\n4 10\n9 11\n5 12\n6 13\n10 14\n14 15\n12 16\n14 17\n2 18\n8 19\n3 20\n10 21\n11 24\n3 25\n1 26\n7 27\n4 29\n') == '16777216\n'
+    assert solve('40 28\n1 2\n2 4\n3 5\n1 7\n1 8\n7 9\n6 10\n7 11\n2 12\n9 13\n11 15\n12 16\n1 18\n10 19\n7 21\n7 23\n20 25\n24 27\n14 28\n9 29\n23 30\n27 31\n11 34\n21 35\n32 36\n23 38\n7 39\n20 40\n') == '268435456\n'
+    assert solve('50 41\n1 2\n1 3\n2 4\n1 5\n2 7\n4 8\n7 9\n2 11\n10 13\n11 14\n12 15\n14 16\n4 19\n7 20\n14 21\n8 23\n16 24\n16 25\n16 26\n19 27\n2 28\n3 29\n21 30\n12 31\n20 32\n23 33\n30 34\n6 35\n34 36\n34 37\n33 38\n34 40\n30 41\n3 42\n39 43\n5 44\n8 45\n40 46\n20 47\n31 49\n34 50\n') == '2199023255552\n'
+    assert solve('50 39\n1 2\n1 4\n5 6\n4 7\n5 8\n7 9\n9 10\n10 11\n2 12\n8 14\n11 15\n11 17\n3 18\n13 19\n17 20\n7 21\n6 22\n22 23\n14 24\n22 25\n23 26\n26 27\n27 28\n15 29\n8 30\n26 31\n32 33\n21 35\n14 36\n30 37\n17 38\n12 40\n11 42\n14 43\n12 44\n1 45\n29 46\n22 47\n47 50\n') == '549755813888\n'
+    assert solve('50 38\n1 2\n2 3\n3 4\n3 5\n4 7\n5 10\n9 11\n9 12\n11 13\n12 14\n6 15\n8 16\n2 18\n15 19\n3 20\n10 21\n4 22\n9 24\n2 25\n23 26\n3 28\n20 29\n14 30\n4 32\n24 33\n20 36\n1 38\n19 39\n39 40\n22 41\n18 42\n19 43\n40 45\n45 46\n9 47\n6 48\n9 49\n25 50\n') == '274877906944\n'
+    assert solve('50 41\n1 3\n1 4\n2 5\n2 7\n1 8\n2 10\n4 11\n5 12\n12 13\n4 14\n10 17\n1 18\n1 21\n5 22\n14 23\n19 24\n13 25\n3 26\n11 27\n6 28\n26 29\n21 30\n17 31\n15 32\n1 33\n12 34\n23 36\n6 37\n15 38\n37 39\n31 40\n15 41\n25 42\n19 43\n20 44\n32 45\n44 46\n31 47\n2 48\n32 49\n27 50\n') == '2199023255552\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+=== RESPONSE ===
+**Problem Statement:**
+
+Given n chemicals and m pairs that can react with each other, determine the maximum possible danger when pouring all chemicals one by one into a test tube.
+
+The danger calculation follows these rules:
+- Initial danger of empty test tube: 1
+- When pouring a chemical: if it can react with any chemical already in the tube, multiply danger by 2; otherwise danger stays the same
+- Goal: find the maximum possible danger by choosing optimal pouring order
+
+**Input Format:**
+- First line: two integers n (number of chemicals) and m (number of reaction pairs)
+- Next m lines: pairs (x, y) indicating chemicals x and y can react with each other
+
+**Output Format:**
+- Single integer representing the maximum possible danger
+
+**Test Cases:**
+• 1 chemical, 0 reactions → danger = 1
+• 2 chemicals, 1 reaction pair (1,2) → danger = 2
+• 3 chemicals, 2 reaction pairs (1,2), (2,3) → danger = 4
+• 10 chemicals, 10 reaction pairs → danger = 512
+• 20 chemicals, 20 reaction pairs → danger = 32768
+• 30 chemicals, 30 reaction pairs → danger = 67108864
+• 40 chemicals, 40 reaction pairs → danger = 34359738368
+• 50 chemicals, 50 reaction pairs → danger = 4398046511104
+• 50 chemicals, 0 reactions → danger = 1
+• 50 chemicals, 7 reactions → danger = 128
+• 7 chemicals, 20 reactions (complete graph) → danger = 64
+• Various other configurations testing different graph structures and connectivity patterns

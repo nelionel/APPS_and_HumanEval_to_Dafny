@@ -1,0 +1,11 @@
+provider: anthropic
+model: claude-sonnet-4-20250514
+timeout_seconds: 120
+workers: 10
+prompts:
+  spec_refine_path: ./prompts/spec_refine.txt
+  adversarial_path: ./prompts/adversarial.txt
+
+
+
+

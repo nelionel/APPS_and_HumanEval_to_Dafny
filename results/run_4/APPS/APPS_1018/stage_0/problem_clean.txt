@@ -1,0 +1,30 @@
+## Problem Statement
+
+Given n pens with initial ink volumes, determine which pen will run out of ink first under the following usage pattern:
+
+- Pens are used cyclically: pen 1 on day 1, pen 2 on day 2, ..., pen n on day n, then pen 1 on day n+1, etc.
+- The week cycle is: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
+- On working days (Monday through Saturday), exactly 1 milliliter of ink is consumed from the pen being used that day
+- On Sunday, the pen usage cycle continues (the designated pen for that day is still "used"), but no ink is consumed from it
+- Starting day is Monday using pen 1
+
+**Input:** 
+- First line: integer n (1 ≤ n ≤ 50,000) - number of pens
+- Second line: n integers a₁, a₂, ..., aₙ (1 ≤ aᵢ ≤ 10⁹) - initial ink volume in milliliters for each pen
+
+**Output:** 
+- Index (1-based) of the pen that will run out of ink first
+
+**Constraints:**
+- Several pens cannot run out at the same time - the answer is always unambiguous
+- The pen numbering starts from 1
+
+## Test Cases
+
+• 3 pens with [3,3,3] ink → pen 2 runs out first
+• 5 pens with [5,4,5,4,4] ink → pen 5 runs out first
+• 28 pens with all 2033 ink → pen 1 runs out first
+• 7 pens with all 10 ink → pen 1 runs out first
+• Single pen with any amount → pen 1 runs out first
+• 2 pens with equal amounts → pen 2 runs out first
+• 6 pens with all 1000000000 ink → pen 4 runs out first

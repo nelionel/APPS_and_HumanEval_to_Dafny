@@ -1,0 +1,32 @@
+## Problem Statement
+
+You have n chemicals numbered 1 to n, and m pairs of chemicals that can react with each other. You must add all chemicals to a test tube one by one in some order.
+
+The danger level starts at 1 for an empty test tube. Each time you add a chemical:
+- If there are already one or more chemicals in the test tube that can react with the new chemical, multiply the danger level by 2
+- Otherwise, the danger level remains unchanged
+
+Find the maximum possible danger level after adding all chemicals in the optimal order.
+
+## Input Format
+- First line: two integers n and m (1 ≤ n ≤ 50, 0 ≤ m ≤ n(n-1)/2)
+- Next m lines: two integers x and y (1 ≤ x < y ≤ n) indicating chemicals x and y can react
+
+## Output Format
+- Single integer: the maximum possible danger level
+
+## Test Cases
+
+• **Test 1**: 1 chemical, 0 reactions → danger = 1
+• **Test 2**: 2 chemicals with 1 reaction pair (1,2) → danger = 2  
+• **Test 3**: 3 chemicals with 2 reaction pairs (1,2) and (2,3) → danger = 4
+• **Test 4**: 10 chemicals with 10 reaction pairs → danger = 512
+• **Test 5**: 20 chemicals with 20 reaction pairs → danger = 32768
+• **Test 6**: 30 chemicals with 30 reaction pairs → danger = 67108864
+• **Test 7**: 40 chemicals with 40 reaction pairs → danger = 34359738368
+• **Test 8**: 50 chemicals with 50 reaction pairs → danger = 4398046511104
+• **Test 9**: 50 chemicals with 0 reactions → danger = 1
+• **Test 10**: 50 chemicals with 7 sparse reaction pairs → danger = 128
+• **Test 11**: 7 chemicals with 20 reaction pairs (dense connectivity) → danger = 64
+• **Test 12**: 5 chemicals in chain formation (1-2-3-4-5) → danger = 16
+• **Additional tests**: Various configurations with different connectivity patterns and sizes

@@ -1,0 +1,29 @@
+**Problem Statement:**
+
+Given a year with n days, where weeks consist of 5 consecutive work days followed by 2 consecutive days off, determine the minimum and maximum possible number of days off in the year. The minimum and maximum depend on which day of the week the year starts.
+
+**Input:** A positive integer n (1 ≤ n ≤ 1,000,000) representing the number of days in the year.
+
+**Output:** Two integers: the minimum possible number of days off, followed by the maximum possible number of days off.
+
+**Test Cases:**
+• n=1: minimum 0, maximum 1 days off
+• n=2: minimum 0, maximum 2 days off  
+• n=3: minimum 0, maximum 2 days off
+• n=4: minimum 0, maximum 2 days off
+• n=5: minimum 0, maximum 2 days off
+• n=6: minimum 1, maximum 2 days off
+• n=7: minimum 2, maximum 2 days off
+• n=8: minimum 2, maximum 3 days off
+• n=9: minimum 2, maximum 4 days off
+• n=10: minimum 2, maximum 4 days off
+• n=11: minimum 2, maximum 4 days off
+• n=12: minimum 2, maximum 4 days off
+• n=13: minimum 3, maximum 4 days off
+• n=14: minimum 4, maximum 4 days off
+• n=16: minimum 4, maximum 6 days off
+• n=17: minimum 4, maximum 6 days off
+• n=18: minimum 4, maximum 6 days off
+• n=19: minimum 4, maximum 6 days off
+• n=20: minimum 5, maximum 6 days off
+• n=1,000,000: minimum 285,714, maximum 285,715 days off

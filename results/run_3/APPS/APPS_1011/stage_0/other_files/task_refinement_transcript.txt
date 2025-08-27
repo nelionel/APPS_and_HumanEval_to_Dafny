@@ -1,0 +1,136 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Vasya follows a basketball game and marks the distances from which each team makes a throw. He knows that each successful throw has value of either 2 or 3 points. A throw is worth 2 points if the distance it was made from doesn't exceed some value of d meters, and a throw is worth 3 points if the distance is larger than d meters, where d is some non-negative integer.
+
+Vasya would like the advantage of the points scored by the first team (the points of the first team minus the points of the second team) to be maximum. For that he can mentally choose the value of d. Help him to do that.
+
+
+-----Input-----
+
+The first line contains integer n (1 ≤ n ≤ 2·10^5) — the number of throws of the first team. Then follow n integer numbers — the distances of throws a_{i} (1 ≤ a_{i} ≤ 2·10^9). 
+
+Then follows number m (1 ≤ m ≤ 2·10^5) — the number of the throws of the second team. Then follow m integer numbers — the distances of throws of b_{i} (1 ≤ b_{i} ≤ 2·10^9).
+
+
+-----Output-----
+
+Print two numbers in the format a:b — the score that is possible considering the problem conditions where the result of subtraction a - b is maximum. If there are several such scores, find the one in which number a is maximum.
+
+
+-----Examples-----
+Input
+3
+1 2 3
+2
+5 6
+
+Output
+9:6
+
+Input
+5
+6 7 8 9 10
+5
+1 2 3 4 5
+
+Output
+15:10
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 281 Div 2 Problem C\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n, = read()\n    a = read()\n    res = [(i,0) for i in a]\n    m, = read()\n    b = read()\n    res.extend((i,1) for i in b)\n    res.sort()\n    mxa = 3*n\n    mnb = 3*m\n    cra = 3*n\n    crb = 3*m\n    for _,i in res:\n        if i:\n            crb -= 1\n            if cra-crb > mxa-mnb:\n                mxa = cra\n                mnb = crb\n        else:\n            cra -= 1\n    print(str(mxa) + \":\" + str(mnb))\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3\n1 2 3\n2\n5 6\n') == '9:6\n'
+    assert solve('5\n6 7 8 9 10\n5\n1 2 3 4 5\n') == '15:10\n'
+    assert solve('5\n1 2 3 4 5\n5\n6 7 8 9 10\n') == '15:15\n'
+    assert solve('3\n1 2 3\n3\n6 4 5\n') == '9:9\n'
+    assert solve('10\n1 2 3 4 5 6 7 8 9 10\n1\n11\n') == '30:3\n'
+    assert solve('10\n1 2 3 4 5 6 7 8 9 11\n1\n10\n') == '30:3\n'
+    assert solve('3\n1 2 3\n3\n1 2 3\n') == '9:9\n'
+    assert solve('3\n1 2 3\n3\n3 4 5\n') == '9:9\n'
+    assert solve('4\n2 5 3 2\n4\n1 5 6 2\n') == '12:11\n'
+    assert solve('2\n3 3\n3\n1 3 3\n') == '6:8\n'
+    assert solve('3\n1 1 1\n4\n1 3 1 1\n') == '6:8\n'
+    assert solve('4\n4 2 1 1\n4\n3 2 2 2\n') == '9:8\n'
+    assert solve('3\n3 9 4\n2\n10 1\n') == '9:5\n'
+    assert solve('14\n4336 24047 24846 25681 28597 30057 32421 34446 48670 67750 68185 69661 85721 89013\n30\n8751 10576 14401 22336 22689 35505 38649 43073 43176 44359 44777 50210 50408 51361 53181 60095 65554 68201 68285 68801 72501 75881 80251 80509 83306 93167 95365 95545 97201 97731\n') == '28:60\n'
+    assert solve('1\n1\n2\n1 2\n') == '2:4\n'
+    assert solve('18\n450 3726 12063 27630 29689 30626 33937 35015 45951 46217 53004 59541 75551 75836 78996 81297 93876 96211\n47\n3393 5779 6596 7935 9549 10330 11145 13121 14801 15578 24104 24125 25871 31280 35036 38969 40077 41342 42708 46033 47491 48451 49152 51905 55002 55689 56565 57901 59481 60017 66075 67081 68397 71122 74961 78501 84098 87083 87893 89281 89739 90321 92046 95821 96717 96921 96951\n') == '36:94\n'
+    assert solve('3\n3 3 4\n6\n2 2 3 3 3 3\n') == '7:12\n'
+    assert solve('3\n2 2 2\n3\n1 1 1\n') == '9:6\n'
+    assert solve('2\n2 2\n2\n2 2\n') == '6:6\n'
+    assert solve('1\n7\n6\n6 7 8 9 10 11\n') == '2:12\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+=== RESPONSE ===
+## Problem Statement
+
+You are given the throw distances for two basketball teams. Each successful throw is worth either 2 or 3 points based on a threshold distance d that you can choose:
+- Throws with distance ≤ d are worth 2 points
+- Throws with distance > d are worth 3 points
+
+Find the value of d that maximizes the score difference (Team 1 score - Team 2 score). Output the final scores in the format "a:b" where a is Team 1's score and b is Team 2's score. If multiple values of d give the same maximum difference, choose the one that maximizes Team 1's score.
+
+## Test Cases
+
+• Team 1 distances: [1,2,3], Team 2 distances: [5,6] → Expected: "9:6"
+• Team 1 distances: [6,7,8,9,10], Team 2 distances: [1,2,3,4,5] → Expected: "15:10"  
+• Team 1 distances: [1,2,3,4,5], Team 2 distances: [6,7,8,9,10] → Expected: "15:15"
+• Team 1 distances: [1,2,3], Team 2 distances: [6,4,5] → Expected: "9:9"
+• Team 1 distances: [1,2,3,4,5,6,7,8,9,10], Team 2 distances: [11] → Expected: "30:3"
+• Team 1 distances: [1,2,3,4,5,6,7,8,9,11], Team 2 distances: [10] → Expected: "30:3"
+• Team 1 distances: [1,2,3], Team 2 distances: [1,2,3] → Expected: "9:9"
+• Team 1 distances: [1,2,3], Team 2 distances: [3,4,5] → Expected: "9:9"
+• Team 1 distances: [2,5,3,2], Team 2 distances: [1,5,6,2] → Expected: "12:11"
+• Team 1 distances: [3,3], Team 2 distances: [1,3,3] → Expected: "6:8"

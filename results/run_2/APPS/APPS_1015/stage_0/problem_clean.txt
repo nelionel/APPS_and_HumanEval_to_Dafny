@@ -1,0 +1,29 @@
+## Problem Statement
+
+Given an array of n positions where each position either has a shield (1) or doesn't (0), calculate the maximum "protection value" achievable using at most k operations, for each k from 0 to n(n-1)/2.
+
+**Protection value** is defined as the number of pairs of positions (i,j) where:
+- Both position i and position j do not have shields
+- There exists at least one position between i and j that has a shield
+
+**Operations allowed:**
+- Select a position that has a shield
+- Move that shield to an adjacent position (left or right neighbor) that doesn't already have a shield
+
+**Output:** For each k from 0 to n(n-1)/2, output the maximum protection value achievable using at most k operations.
+
+## Test Cases
+
+• n=5, shields=[1,0,0,0,1]: Expected outputs for k=0 to 10 are [0,2,3,3,3,3,3,3,3,3,3]
+• n=12, shields=[0,0,0,0,1,1,1,1,0,1,1,0]: Expected outputs start with [9,12,13,14,14,14,15,...] 
+• n=2, shields=[0,1]: Expected outputs [0,0]
+• n=1, shields=[0]: Expected output [0]
+• n=1, shields=[1]: Expected output [0] 
+• n=2, shields=[1,0]: Expected outputs [0,0]
+• n=2, shields=[0,0]: Expected outputs [0,0]
+• n=2, shields=[1,1]: Expected outputs [0,0]
+• n=3, shields=[0,0,0]: Expected outputs [0,0,0,0]
+• n=3, shields=[0,0,1]: Expected outputs [0,1,1,1]
+• n=3, shields=[0,1,0]: Expected outputs [1,1,1,1]
+• n=3, shields=[1,0,1]: Expected outputs [0,0,0,0]
+• Additional test cases with n=10 and various shield configurations

@@ -1,0 +1,30 @@
+## Problem Statement
+
+Given n stickers arranged in a row, each with an integer value, two players (Petya and Gena) take turns playing a game. Petya moves first.
+
+On each turn, a player must:
+1. Choose an integer k where 2 ≤ k ≤ m (where m is the current number of stickers on the wall, m ≥ 2)
+2. Remove the k leftmost stickers from the wall
+3. Create a new sticker with value equal to the sum of the removed stickers
+4. Place this new sticker at the leftmost position
+
+The game ends when only one sticker remains. Each player's score is the sum of all values they wrote on stickers during their turns. Both players play optimally to maximize the difference between their own score and their opponent's score.
+
+**Input:** 
+- First line: integer n (2 ≤ n ≤ 200,000)
+- Second line: n integers a₁, a₂, ..., aₙ (-10,000 ≤ aᵢ ≤ 10,000) representing the sticker values from left to right
+
+**Output:** 
+Print one integer — the difference between Petya's score and Gena's score when both players play optimally.
+
+## Test Cases
+
+• Input: n=3, stickers="2 4 8" → Output: 14
+• Input: n=4, stickers="1 -7 -2 3" → Output: -3  
+• Input: n=10, stickers="35 11 35 28 48 25 2 43 23 10" → Output: 260
+• Input: n=3, stickers="2 1 2" → Output: 5
+• Input: n=2, stickers="-10000 -10000" → Output: -20000
+• Large arrays with 100+ elements containing various positive/negative values
+• Arrays with all identical positive values (e.g., all 256s, all 102s, all 212s)
+• Arrays with alternating positive/negative values (e.g., 256,-256,256,-256,...)
+• Arrays with all negative values

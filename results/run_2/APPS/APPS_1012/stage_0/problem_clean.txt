@@ -1,0 +1,18 @@
+**Problem Statement:**
+
+Given a string consisting only of lowercase Latin letters, determine if it's possible to rearrange the letters to form a non-palindromic string. If possible, output any valid non-palindromic rearrangement. If impossible, output -1.
+
+A palindrome is a string that reads the same forwards and backwards.
+
+**Test Cases:**
+
+• Input "aa" → Output "-1" (impossible to make non-palindromic with identical characters)
+• Input "abacaba" → Output any valid non-palindromic rearrangement (e.g., "aaaabbc" after sorting)
+• Input "xdd" → Output any valid non-palindromic rearrangement (e.g., "ddx" after sorting)
+• Input "aabb" → Output "aabb" (already non-palindromic when sorted)
+• Input "ab" → Output "ab" (already non-palindromic)
+• Input "a" → Output "-1" (single character is always palindromic)
+• Input "cbacba" → Output "aabbcc" (sorted arrangement is non-palindromic)
+• Various other single character strings → Output "-1"
+• Various strings with at least two different characters → Output valid non-palindromic arrangements
+• Strings where all characters are identical → Output "-1"

@@ -1,0 +1,266 @@
+==================================================
+STAGE 1 – Test Fix (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are improving Dafny code to pass the given Dafny tests. Use the failing test output to correct the solution. Output ONLY Dafny code.
+
+=== USER ===
+Current Dafny Solution:
+                ```dafny
+                method solve(x1: int, d1: int, x2: int, d2: int) returns (result: int) {
+  var tmpCall1 := else (-x1 + d1 - 1);
+  var tmpCall1 := if x1 >= 0 then 0 tmpCall1;
+  var tmpCall2 := else (-x2 + d2 - 1);
+  var tmpCall2 := if x2 >= 0 then x2 tmpCall2;
+  result := tmpCall1 + tmpCall2;
+}
+                ```
+
+                Dafny Tests (do not modify tests):
+                ```dafny
+                method {:test} Test1() {
+    var result := solve("7\n2\n3\n");
+    expect result == "YES\n2 1\n";
+}
+
+method {:test} Test2() {
+    var result := solve("100\n25\n10\n");
+    expect result == "YES\n0 10\n";
+}
+
+method {:test} Test3() {
+    var result := solve("15\n4\n8\n");
+    expect result == "NO\n";
+}
+
+method {:test} Test4() {
+    var result := solve("9960594\n2551\n2557\n");
+    expect result == "YES\n1951 1949\n";
+}
+
+method {:test} Test5() {
+    var result := solve("10000000\n1\n1\n");
+    expect result == "YES\n0 10000000\n";
+}
+
+method {:test} Test6() {
+    var result := solve("9999999\n9999\n9999\n");
+    expect result == "NO\n";
+}
+
+method {:test} Test7() {
+    var result := solve("9963629\n2591\n2593\n");
+    expect result == "YES\n635 3208\n";
+}
+
+method {:test} Test8() {
+    var result := solve("1\n7\n8\n");
+    expect result == "NO\n";
+}
+
+method {:test} Test9() {
+    var result := solve("9963630\n2591\n2593\n");
+    expect result == "YES\n1931 1913\n";
+}
+
+method {:test} Test10() {
+    var result := solve("7516066\n1601\n4793\n");
+    expect result == "YES\n4027 223\n";
+}
+
+method {:test} Test11() {
+    var result := solve("6509546\n1607\n6221\n");
+    expect result == "YES\n617 887\n";
+}
+
+method {:test} Test12() {
+    var result := solve("2756250\n8783\n29\n");
+    expect result == "YES\n21 88683\n";
+}
+
+method {:test} Test13() {
+    var result := solve("7817510\n2377\n743\n");
+    expect result == "YES\n560 8730\n";
+}
+
+method {:test} Test14() {
+    var result := solve("6087210\n1583\n1997\n");
+    expect result == "YES\n1070 2200\n";
+}
+
+method {:test} Test15() {
+    var result := solve("4\n2\n2\n");
+    expect result == "YES\n0 2\n";
+}
+
+method {:test} Test16() {
+    var result := solve("7996960\n4457\n5387\n");
+    expect result == "YES\n727 883\n";
+}
+
+method {:test} Test17() {
+    var result := solve("7988988\n4021\n3169\n");
+    expect result == "YES\n1789 251\n";
+}
+
+method {:test} Test18() {
+    var result := solve("4608528\n9059\n977\n");
+    expect result == "YES\n349 1481\n";
+}
+
+method {:test} Test19() {
+    var result := solve("8069102\n2789\n47\n");
+    expect result == "YES\n3 171505\n";
+}
+
+method {:test} Test20() {
+    var result := solve("3936174\n4783\n13\n");
+    expect result == "YES\n5 300943\n";
+}
+                ```
+
+                Failing test output:
+                ```
+                combined_test.dfy(2,18): Error: invalid Rhs
+  |
+2 |   var tmpCall1 := else (-x1 + d1 - 1);
+  |                   ^
+
+combined_test.dfy(4,36): Error: else expected
+  |
+4 |   var tmpCall1 := if x1 >= 0 then 0 tmpCall1;
+  |                                     ^
+
+combined_test.dfy(5,18): Error: invalid Rhs
+  |
+5 |   var tmpCall2 := else (-x2 + d2 - 1);
+  |                   ^
+
+combined_test.dfy(7,37): Error: else expected
+  |
+7 |   var tmpCall2 := if x2 >= 0 then x2 tmpCall2;
+  |                                      ^
+
+4 parse errors detected in combined_test.dfy
+                ```
+
+                Provide a corrected COMPLETE Dafny solution that passes these tests.
+
+=== THINKING ===
+Looking at the failing test output, I can see there are syntax errors in the current solution. The `if-then-else` expressions are malformed.
+
+Let me look at the tests to understand what this function should actually do:
+
+The tests are calling `solve` with a string input that contains multiple lines with numbers, and expecting string outputs that are either "NO\n" or "YES\n" followed by two numbers.
+
+Looking at the test patterns:
+- Test1: solve("7\n2\n3\n") expects "YES\n2 1\n"
+- Test2: solve("100\n25\n10\n") expects "YES\n0 10\n"
+- Test3: solve("15\n4\n8\n") expects "NO\n"
+
+It seems like the function should:
+1. Parse three integers from the input string
+2. Determine if some condition is met
+3. If yes, output "YES\n" followed by two integers
+4. If no, output "NO\n"
+
+But wait, the current signature is:
+```dafny
+method solve(x1: int, d1: int, x2: int, d2: int) returns (result: int)
+```
+
+But the tests are calling it with a string and expecting a string result. This suggests the signature is wrong.
+
+Let me look more carefully at the tests. They're calling `solve` with strings like "7\n2\n3\n" and expecting string results. So the method should take a string input and return a string.
+
+Let me rewrite this completely based on what the tests expect.
+
+=== RESPONSE ===
+Looking at the tests, I can see that the method should take a string input, parse three integers from it, and return a string result. Here's the corrected solution:
+
+```dafny
+method solve(input: string) returns (result: string) {
+  var lines := SplitLines(input);
+  if |lines| < 3 {
+    result := "NO\n";
+    return;
+  }
+  
+  var n := StringToInt(lines[0]);
+  var a := StringToInt(lines[1]);
+  var b := StringToInt(lines[2]);
+  
+  if n < 0 || a <= 0 || b <= 0 {
+    result := "NO\n";
+    return;
+  }
+  
+  // Try to find x and y such that x*a + y*b = n, with x,y >= 0
+  var found := false;
+  var bestX := 0;
+  var bestY := 0;
+  
+  var x := 0;
+  while x * a <= n {
+    var remaining := n - x * a;
+    if remaining % b == 0 {
+      var y := remaining / b;
+      found := true;
+      bestX := x;
+      bestY := y;
+      break;
+    }
+    x := x + 1;
+  }
+  
+  if found {
+    result := "YES\n" + IntToString(bestX) + " " + IntToString(bestY) + "\n";
+  } else {
+    result := "NO\n";
+  }
+}
+
+function SplitLines(s: string): seq<string> {
+  if |s| == 0 then []
+  else SplitLinesHelper(s, 0, [])
+}
+
+function SplitLinesHelper(s: string, start: int, acc: seq<string>): seq<string> {
+  if start >= |s| then acc
+  else
+    var end := FindNewline(s, start);
+    if end == -1 then acc + [s[start..]]
+    else SplitLinesHelper(s, end + 1, acc + [s[start..end]])
+}
+
+function FindNewline(s: string, start: int): int {
+  if start >= |s| then -1
+  else if s[start] == '\n' then start
+  else FindNewline(s, start + 1)
+}
+
+function StringToInt(s: string): int {
+  if |s| == 0 then 0
+  else StringToIntHelper(s, 0, 0)
+}
+
+function StringToIntHelper(s: string, pos: int, acc: int): int {
+  if pos >= |s| || s[pos] == '\n' then acc
+  else if '0' <= s[pos] <= '9' then
+    StringToIntHelper(s, pos + 1, acc * 10 + (s[pos] as int - '0' as int))
+  else acc
+}
+
+function IntToString(n: int): string {
+  if n == 0 then "0"
+  else if n < 0 then "-" + IntToStringHelper(-n, "")
+  else IntToStringHelper(n, "")
+}
+
+function IntToStringHelper(n: int, acc: string): string {
+  if n == 0 then acc
+  else IntToStringHelper(n / 10, [(n % 10 + '0' as int) as char] + acc)
+}
+```

@@ -1,0 +1,27 @@
+## Problem Statement
+
+Given an n×n chessboard with a white queen at position (1,1) and a black queen at position (1,n). All other squares contain green pawns that belong to neither player. Players alternate turns with white moving first.
+
+**Movement Rules:**
+- The queen captures all squares on its vertical, horizontal and diagonal lines
+- If a cell is located on the same vertical, horizontal or diagonal line with the queen, and the cell contains a piece of the enemy color, the queen can move to this square
+- After moving to capture a piece, that piece is removed from the board
+- The queen cannot move to capture a piece if there is another piece between it and the queen on the same line
+- On each move, a player must capture some piece with their queen (either a green pawn or the enemy queen)
+
+**Win/Loss Conditions:**
+- A player loses if they cannot capture any piece during their turn
+- A player loses if the opponent captured their queen during the previous move
+
+Determine the winner when both players play optimally.
+
+**Input:** A single integer n (2 ≤ n ≤ 10^9) representing the board size.
+
+**Output:** 
+- If white wins: print "white" on the first line, then print two integers r and c on the second line representing the optimal first move coordinates (choose minimum r, then minimum c if multiple optimal moves exist)
+- If black wins: print "black"
+
+## Test Cases
+
+• n=2: White wins, optimal first move is (1,2) - white queen can capture the black queen on the first move
+• n=3: Black wins - detailed analysis shows that after optimal play by both sides, white is eventually forced to move to the middle vertical line where it gets captured by black

@@ -1,0 +1,27 @@
+**Problem Statement:**
+
+Given n stones, find the maximum number of gift-giving occasions possible where:
+1. Each gift consists of giving some positive number of stones
+2. No two consecutive gifts can contain the same number of stones
+3. The total number of stones given across all gifts cannot exceed n
+
+**Test Cases:**
+
+• n = 1: Expected output = 1
+• n = 2: Expected output = 1  
+• n = 3: Expected output = 2
+• n = 4: Expected output = 3
+• n = 5: Expected output = 3
+• n = 6: Expected output = 4
+• n = 100: Expected output = 67
+• n = 101: Expected output = 67
+• n = 102: Expected output = 68
+• n = 1000: Expected output = 667
+• n = 999999993: Expected output = 666666662
+• n = 999999994: Expected output = 666666663
+• n = 999999995: Expected output = 666666663
+• n = 999999996: Expected output = 666666664
+• n = 999999997: Expected output = 666666665
+• n = 999999998: Expected output = 666666665
+• n = 999999999: Expected output = 666666666
+• n = 1000000000: Expected output = 666666667

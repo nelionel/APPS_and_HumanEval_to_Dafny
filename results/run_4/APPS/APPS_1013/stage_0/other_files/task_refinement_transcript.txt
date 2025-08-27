@@ -1,0 +1,573 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Simon has a rectangular table consisting of n rows and m columns. Simon numbered the rows of the table from top to bottom starting from one and the columns — from left to right starting from one. We'll represent the cell on the x-th row and the y-th column as a pair of numbers (x, y). The table corners are cells: (1, 1), (n, 1), (1, m), (n, m).
+
+Simon thinks that some cells in this table are good. Besides, it's known that no good cell is the corner of the table. 
+
+Initially, all cells of the table are colorless. Simon wants to color all cells of his table. In one move, he can choose any good cell of table (x_1, y_1), an arbitrary corner of the table (x_2, y_2) and color all cells of the table (p, q), which meet both inequations: min(x_1, x_2) ≤ p ≤ max(x_1, x_2), min(y_1, y_2) ≤ q ≤ max(y_1, y_2).
+
+Help Simon! Find the minimum number of operations needed to color all cells of the table. Note that you can color one cell multiple times.
+
+
+-----Input-----
+
+The first line contains exactly two integers n, m (3 ≤ n, m ≤ 50).
+
+Next n lines contain the description of the table cells. Specifically, the i-th line contains m space-separated integers a_{i}1, a_{i}2, ..., a_{im}. If a_{ij} equals zero, then cell (i, j) isn't good. Otherwise a_{ij} equals one. It is guaranteed that at least one cell is good. It is guaranteed that no good cell is a corner.
+
+
+-----Output-----
+
+Print a single number — the minimum number of operations Simon needs to carry out his idea.
+
+
+-----Examples-----
+Input
+3 3
+0 0 0
+0 1 0
+0 0 0
+
+Output
+4
+
+Input
+4 3
+0 0 0
+0 0 1
+1 0 0
+0 0 0
+
+Output
+2
+
+
+
+-----Note-----
+
+In the first sample, the sequence of operations can be like this: [Image]   For the first time you need to choose cell (2, 2) and corner (1, 1).  For the second time you need to choose cell (2, 2) and corner (3, 3).  For the third time you need to choose cell (2, 2) and corner (3, 1).  For the fourth time you need to choose cell (2, 2) and corner (1, 3). 
+
+In the second sample the sequence of operations can be like this: [Image]   For the first time you need to choose cell (3, 1) and corner (4, 3).  For the second time you need to choose cell (2, 3) and corner (1, 1).
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n, m = list(map(int, input().split()))\nA = [input().split() for i in range(n)]\nT = False\nfor i in range(n):\n    for j in range(m):\n        if A[i][j] == '1' and (i == 0 or j == 0 or i == n - 1 or j == m - 1):\n            T = True\nif T:\n    print(2)\nelse:\n    print(4)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3 3\n0 0 0\n0 1 0\n0 0 0\n') == '4\n'
+    assert solve('4 3\n0 0 0\n0 0 1\n1 0 0\n0 0 0\n') == '2\n'
+    assert solve('50 4\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 1 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n') == '4\n'
+    assert solve('5 50\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('4 32\n0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('7 4\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 1 0 0\n') == '2\n'
+    assert solve('13 15\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n1 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('3 3\n0 1 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n0 0 0\n0 1 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n1 0 0\n0 0 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n0 0 1\n0 0 0\n') == '2\n'
+    assert solve('3 4\n0 1 0 0\n0 0 0 0\n0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 1 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n1 0 0 0 0\n0 0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 0 0 1\n0 0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 1 0 0\n0 0 0 0 0\n') == '4\n'
+    assert solve('4 3\n0 1 0\n0 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('4 3\n0 0 0\n0 0 0\n0 0 0\n0 1 0\n') == '2\n'
+    assert solve('5 3\n0 0 0\n0 0 0\n1 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('5 3\n0 0 0\n0 0 1\n0 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+=== RESPONSE ===
+## Problem Statement
+
+Given an n×m rectangular table where cells are numbered from (1,1) to (n,m), determine the minimum number of operations needed to color all cells. Some cells are marked as "good" (value 1), while others are not (value 0). No corner cells (1,1), (1,m), (n,1), or (n,m) are good.
+
+In one operation, you can:
+1. Choose any good cell (x₁, y₁)
+2. Choose any corner cell (x₂, y₂)  
+3. Color all cells (p, q) where min(x₁,x₂) ≤ p ≤ max(x₁,x₂) and min(y₁,y₂) ≤ q ≤ max(y₁,y₂)
+
+The operation colors a rectangular region from the good cell to the chosen corner. Cells can be colored multiple times.
+
+**Input**: First line contains n, m (3 ≤ n, m ≤ 50). Next n lines contain m space-separated integers (0 or 1) representing the table, where 1 indicates a good cell.
+
+**Output**: Minimum number of operations to color all cells.
+
+## Test Cases
+
+• 3×3 table with one good cell at (2,2) in the center → 4 operations
+• 4×3 table with good cells at (3,1) and (2,3) → 2 operations  
+• 50×4 table with one good cell at (11,2) in interior → 4 operations
+• 5×50 table with one good cell at (4,50) on right edge → 2 operations
+• 4×32 table with one good cell at (1,12) on top edge → 2 operations
+• 7×4 table with one good cell at (7,2) on bottom edge → 2 operations
+• 13×15 table with one good cell at (7,1) on left edge → 2 operations
+• 3×3 tables with good cells on edges (top, bottom, left, right) → 2 operations each
+• 3×5 and 4×3 tables with good cells on edges → 2 operations each
+• 3×5 table with good cell at (2,3) in interior → 4 operations
+• 5×3 tables with good cells on left/right edges → 2 operations each
+
+
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 2)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Simon has a rectangular table consisting of n rows and m columns. Simon numbered the rows of the table from top to bottom starting from one and the columns — from left to right starting from one. We'll represent the cell on the x-th row and the y-th column as a pair of numbers (x, y). The table corners are cells: (1, 1), (n, 1), (1, m), (n, m).
+
+Simon thinks that some cells in this table are good. Besides, it's known that no good cell is the corner of the table. 
+
+Initially, all cells of the table are colorless. Simon wants to color all cells of his table. In one move, he can choose any good cell of table (x_1, y_1), an arbitrary corner of the table (x_2, y_2) and color all cells of the table (p, q), which meet both inequations: min(x_1, x_2) ≤ p ≤ max(x_1, x_2), min(y_1, y_2) ≤ q ≤ max(y_1, y_2).
+
+Help Simon! Find the minimum number of operations needed to color all cells of the table. Note that you can color one cell multiple times.
+
+
+-----Input-----
+
+The first line contains exactly two integers n, m (3 ≤ n, m ≤ 50).
+
+Next n lines contain the description of the table cells. Specifically, the i-th line contains m space-separated integers a_{i}1, a_{i}2, ..., a_{im}. If a_{ij} equals zero, then cell (i, j) isn't good. Otherwise a_{ij} equals one. It is guaranteed that at least one cell is good. It is guaranteed that no good cell is a corner.
+
+
+-----Output-----
+
+Print a single number — the minimum number of operations Simon needs to carry out his idea.
+
+
+-----Examples-----
+Input
+3 3
+0 0 0
+0 1 0
+0 0 0
+
+Output
+4
+
+Input
+4 3
+0 0 0
+0 0 1
+1 0 0
+0 0 0
+
+Output
+2
+
+
+
+-----Note-----
+
+In the first sample, the sequence of operations can be like this: [Image]   For the first time you need to choose cell (2, 2) and corner (1, 1).  For the second time you need to choose cell (2, 2) and corner (3, 3).  For the third time you need to choose cell (2, 2) and corner (3, 1).  For the fourth time you need to choose cell (2, 2) and corner (1, 3). 
+
+In the second sample the sequence of operations can be like this: [Image]   For the first time you need to choose cell (3, 1) and corner (4, 3).  For the second time you need to choose cell (2, 3) and corner (1, 1).
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n, m = list(map(int, input().split()))\nA = [input().split() for i in range(n)]\nT = False\nfor i in range(n):\n    for j in range(m):\n        if A[i][j] == '1' and (i == 0 or j == 0 or i == n - 1 or j == m - 1):\n            T = True\nif T:\n    print(2)\nelse:\n    print(4)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3 3\n0 0 0\n0 1 0\n0 0 0\n') == '4\n'
+    assert solve('4 3\n0 0 0\n0 0 1\n1 0 0\n0 0 0\n') == '2\n'
+    assert solve('50 4\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 1 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n') == '4\n'
+    assert solve('5 50\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('4 32\n0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('7 4\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 1 0 0\n') == '2\n'
+    assert solve('13 15\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n1 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('3 3\n0 1 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n0 0 0\n0 1 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n1 0 0\n0 0 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n0 0 1\n0 0 0\n') == '2\n'
+    assert solve('3 4\n0 1 0 0\n0 0 0 0\n0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 1 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n1 0 0 0 0\n0 0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 0 0 1\n0 0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 1 0 0\n0 0 0 0 0\n') == '4\n'
+    assert solve('4 3\n0 1 0\n0 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('4 3\n0 0 0\n0 0 0\n0 0 0\n0 1 0\n') == '2\n'
+    assert solve('5 3\n0 0 0\n0 0 0\n1 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('5 3\n0 0 0\n0 0 1\n0 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+Previous refinement (attempt 1):
+## Problem Statement
+
+Given an n×m rectangular table where cells are numbered from (1,1) to (n,m), determine the minimum number of operations needed to color all cells. Some cells are marked as "good" (value 1), while others are not (value 0). No corner cells (1,1), (1,m), (n,1), or (n,m) are good.
+
+In one operation, you can:
+1. Choose any good cell (x₁, y₁)
+2. Choose any corner cell (x₂, y₂)  
+3. Color all cells (p, q) where min(x₁,x₂) ≤ p ≤ max(x₁,x₂) and min(y₁,y₂) ≤ q ≤ max(y₁,y₂)
+
+The operation colors a rectangular region from the good cell to the chosen corner. Cells can be colored multiple times.
+
+**Input**: First line contains n, m (3 ≤ n, m ≤ 50). Next n lines contain m space-separated integers (0 or 1) representing the table, where 1 indicates a good cell.
+
+**Output**: Minimum number of operations to color all cells.
+
+## Test Cases
+
+• 3×3 table with one good cell at (2,2) in the center → 4 operations
+• 4×3 table with good cells at (3,1) and (2,3) → 2 operations  
+• 50×4 table with one good cell at (11,2) in interior → 4 operations
+• 5×50 table with one good cell at (4,50) on right edge → 2 operations
+• 4×32 table with one good cell at (1,12) on top edge → 2 operations
+• 7×4 table with one good cell at (7,2) on bottom edge → 2 operations
+• 13×15 table with one good cell at (7,1) on left edge → 2 operations
+• 3×3 tables with good cells on edges (top, bottom, left, right) → 2 operations each
+• 3×5 and 4×3 tables with good cells on edges → 2 operations each
+• 3×5 table with good cell at (2,3) in interior → 4 operations
+• 5×3 tables with good cells on left/right edges → 2 operations each
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement is missing critical information from the original problem. Specifically:
+
+1. The refined version does not explicitly state that "at least one cell is good" - this is an important constraint from the original.
+
+2. The refined version does not mention that initially all cells are "colorless" - this context helps clarify that we need to color previously uncolored cells.
+
+3. The refined version includes extensive test cases that are not part of the original problem statement, which changes the scope and focus of the problem description.
+
+4. The refined version uses different notation (x₁, y₁, x₂, y₂ with subscripts) compared to the original (x_1, y_1, x_2, y_2 with underscores), though this is minor.
+
+While the core problem logic is preserved, the missing guarantee about at least one good cell existing is a meaningful constraint that affects problem validity and solution approach.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+=== RESPONSE ===
+## Problem Statement
+
+Given an n×m rectangular table where cells are numbered from (1,1) to (n,m), determine the minimum number of operations needed to color all cells. Initially, all cells are colorless. Some cells are marked as "good" (value 1), while others are not (value 0). It is guaranteed that at least one cell is good and no corner cells (1,1), (1,m), (n,1), or (n,m) are good.
+
+In one operation, you can:
+1. Choose any good cell (x_1, y_1)
+2. Choose any corner cell (x_2, y_2)  
+3. Color all cells (p, q) where min(x_1,x_2) ≤ p ≤ max(x_1,x_2) and min(y_1,y_2) ≤ q ≤ max(y_1,y_2)
+
+The operation colors a rectangular region from the good cell to the chosen corner. Cells can be colored multiple times.
+
+**Input**: First line contains n, m (3 ≤ n, m ≤ 50). Next n lines contain m space-separated integers (0 or 1) representing the table, where 1 indicates a good cell.
+
+**Output**: Minimum number of operations to color all cells.
+
+## Test Cases
+
+• 3×3 table with good cell at center → 4 operations
+• 4×3 table with good cells on edge and interior → 2 operations
+• Tables with good cells on any edge (top, bottom, left, right) → 2 operations
+• Tables with good cells only in interior (not touching edges) → 4 operations
+
+
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Simon has a rectangular table consisting of n rows and m columns. Simon numbered the rows of the table from top to bottom starting from one and the columns — from left to right starting from one. We'll represent the cell on the x-th row and the y-th column as a pair of numbers (x, y). The table corners are cells: (1, 1), (n, 1), (1, m), (n, m).
+
+Simon thinks that some cells in this table are good. Besides, it's known that no good cell is the corner of the table. 
+
+Initially, all cells of the table are colorless. Simon wants to color all cells of his table. In one move, he can choose any good cell of table (x_1, y_1), an arbitrary corner of the table (x_2, y_2) and color all cells of the table (p, q), which meet both inequations: min(x_1, x_2) ≤ p ≤ max(x_1, x_2), min(y_1, y_2) ≤ q ≤ max(y_1, y_2).
+
+Help Simon! Find the minimum number of operations needed to color all cells of the table. Note that you can color one cell multiple times.
+
+
+-----Input-----
+
+The first line contains exactly two integers n, m (3 ≤ n, m ≤ 50).
+
+Next n lines contain the description of the table cells. Specifically, the i-th line contains m space-separated integers a_{i}1, a_{i}2, ..., a_{im}. If a_{ij} equals zero, then cell (i, j) isn't good. Otherwise a_{ij} equals one. It is guaranteed that at least one cell is good. It is guaranteed that no good cell is a corner.
+
+
+-----Output-----
+
+Print a single number — the minimum number of operations Simon needs to carry out his idea.
+
+
+-----Examples-----
+Input
+3 3
+0 0 0
+0 1 0
+0 0 0
+
+Output
+4
+
+Input
+4 3
+0 0 0
+0 0 1
+1 0 0
+0 0 0
+
+Output
+2
+
+
+
+-----Note-----
+
+In the first sample, the sequence of operations can be like this: [Image]   For the first time you need to choose cell (2, 2) and corner (1, 1).  For the second time you need to choose cell (2, 2) and corner (3, 3).  For the third time you need to choose cell (2, 2) and corner (3, 1).  For the fourth time you need to choose cell (2, 2) and corner (1, 3). 
+
+In the second sample the sequence of operations can be like this: [Image]   For the first time you need to choose cell (3, 1) and corner (4, 3).  For the second time you need to choose cell (2, 3) and corner (1, 1).
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n, m = list(map(int, input().split()))\nA = [input().split() for i in range(n)]\nT = False\nfor i in range(n):\n    for j in range(m):\n        if A[i][j] == '1' and (i == 0 or j == 0 or i == n - 1 or j == m - 1):\n            T = True\nif T:\n    print(2)\nelse:\n    print(4)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3 3\n0 0 0\n0 1 0\n0 0 0\n') == '4\n'
+    assert solve('4 3\n0 0 0\n0 0 1\n1 0 0\n0 0 0\n') == '2\n'
+    assert solve('50 4\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 1 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n') == '4\n'
+    assert solve('5 50\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('4 32\n0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('7 4\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 1 0 0\n') == '2\n'
+    assert solve('13 15\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n1 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('3 3\n0 1 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n0 0 0\n0 1 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n1 0 0\n0 0 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n0 0 1\n0 0 0\n') == '2\n'
+    assert solve('3 4\n0 1 0 0\n0 0 0 0\n0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 1 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n1 0 0 0 0\n0 0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 0 0 1\n0 0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 1 0 0\n0 0 0 0 0\n') == '4\n'
+    assert solve('4 3\n0 1 0\n0 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('4 3\n0 0 0\n0 0 0\n0 0 0\n0 1 0\n') == '2\n'
+    assert solve('5 3\n0 0 0\n0 0 0\n1 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('5 3\n0 0 0\n0 0 1\n0 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+Previous refinement (attempt 2):
+## Problem Statement
+
+Given an n×m rectangular table where cells are numbered from (1,1) to (n,m), determine the minimum number of operations needed to color all cells. Initially, all cells are colorless. Some cells are marked as "good" (value 1), while others are not (value 0). It is guaranteed that at least one cell is good and no corner cells (1,1), (1,m), (n,1), or (n,m) are good.
+
+In one operation, you can:
+1. Choose any good cell (x_1, y_1)
+2. Choose any corner cell (x_2, y_2)  
+3. Color all cells (p, q) where min(x_1,x_2) ≤ p ≤ max(x_1,x_2) and min(y_1,y_2) ≤ q ≤ max(y_1,y_2)
+
+The operation colors a rectangular region from the good cell to the chosen corner. Cells can be colored multiple times.
+
+**Input**: First line contains n, m (3 ≤ n, m ≤ 50). Next n lines contain m space-separated integers (0 or 1) representing the table, where 1 indicates a good cell.
+
+**Output**: Minimum number of operations to color all cells.
+
+## Test Cases
+
+• 3×3 table with good cell at center → 4 operations
+• 4×3 table with good cells on edge and interior → 2 operations
+• Tables with good cells on any edge (top, bottom, left, right) → 2 operations
+• Tables with good cells only in interior (not touching edges) → 4 operations
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement is missing a critical constraint from the original problem. The original explicitly states "It is guaranteed that no good cell is a corner" which is preserved, but the original also uses the specific phrase "Besides, it's known that no good cell is the corner of the table" which emphasizes this constraint more strongly.
+
+More importantly, the refined version changes the problem structure by organizing it differently and adding interpretive test case descriptions that weren't in the original. The test case descriptions like "Tables with good cells on any edge → 2 operations" and "Tables with good cells only in interior → 4 operations" appear to be generalizations or interpretations that weren't explicitly stated in the original problem, potentially changing the meaning or adding assumptions not present in the original.
+
+The core algorithmic description and constraints appear equivalent, but the additional interpretive content makes the refined version potentially less faithful to the original problem statement.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+=== RESPONSE ===
+## Problem Statement
+
+Given an n×m rectangular table where cells are numbered from (1,1) to (n,m), determine the minimum number of operations needed to color all cells. Initially, all cells are colorless. Some cells are marked as "good" (value 1), while others are not (value 0). It is guaranteed that at least one cell is good and no good cell is a corner of the table.
+
+In one operation, you can:
+1. Choose any good cell (x_1, y_1)
+2. Choose any corner cell (x_2, y_2) from {(1,1), (1,m), (n,1), (n,m)}
+3. Color all cells (p, q) where min(x_1,x_2) ≤ p ≤ max(x_1,x_2) and min(y_1,y_2) ≤ q ≤ max(y_1,y_2)
+
+The operation colors a rectangular region from the good cell to the chosen corner. Cells can be colored multiple times.
+
+**Input**: First line contains n, m (3 ≤ n, m ≤ 50). Next n lines contain m space-separated integers (0 or 1) representing the table, where 1 indicates a good cell.
+
+**Output**: Minimum number of operations to color all cells.
+
+## Test Cases
+
+• 3×3 table with one good cell at (2,2) → 4 operations
+• 4×3 table with good cells at (2,3) and (3,1) → 2 operations  
+• 50×4 table with one good cell at (11,2) → 4 operations
+• 5×50 table with one good cell at (4,50) → 2 operations
+• 4×32 table with one good cell at (1,12) → 2 operations
+• 7×4 table with one good cell at (7,2) → 2 operations
+• 13×15 table with one good cell at (7,1) → 2 operations
+• 3×3 table with good cell at (1,2) → 2 operations
+• 3×3 table with good cell at (3,2) → 2 operations
+• 3×3 table with good cell at (2,1) → 2 operations
+• 3×3 table with good cell at (2,3) → 2 operations
+• Various tables with good cells in interior positions → 4 operations

@@ -1,0 +1,159 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Little Artem got n stones on his birthday and now wants to give some of them to Masha. He knows that Masha cares more about the fact of receiving the present, rather than the value of that present, so he wants to give her stones as many times as possible. However, Masha remembers the last present she received, so Artem can't give her the same number of stones twice in a row. For example, he can give her 3 stones, then 1 stone, then again 3 stones, but he can't give her 3 stones and then again 3 stones right after that.
+
+How many times can Artem give presents to Masha?
+
+
+-----Input-----
+
+The only line of the input contains a single integer n (1 ≤ n ≤ 10^9) — number of stones Artem received on his birthday.
+
+
+-----Output-----
+
+Print the maximum possible number of times Artem can give presents to Masha.
+
+
+-----Examples-----
+Input
+1
+
+Output
+1
+
+Input
+2
+
+Output
+1
+
+Input
+3
+
+Output
+2
+
+Input
+4
+
+Output
+3
+
+
+
+-----Note-----
+
+In the first sample, Artem can only give 1 stone to Masha.
+
+In the second sample, Atrem can give Masha 1 or 2 stones, though he can't give her 1 stone two times.
+
+In the third sample, Atrem can first give Masha 2 stones, a then 1 more stone.
+
+In the fourth sample, Atrem can first give Masha 1 stone, then 2 stones, and finally 1 stone again.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n = int(input())\nif n % 3 == 0:\n    print(2 * (n // 3))\nelse:\n    print(2 * (n // 3) + 1)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('1\n') == '1\n'
+    assert solve('2\n') == '1\n'
+    assert solve('3\n') == '2\n'
+    assert solve('4\n') == '3\n'
+    assert solve('100\n') == '67\n'
+    assert solve('101\n') == '67\n'
+    assert solve('102\n') == '68\n'
+    assert solve('1000000000\n') == '666666667\n'
+    assert solve('5\n') == '3\n'
+    assert solve('6\n') == '4\n'
+    assert solve('999999999\n') == '666666666\n'
+    assert solve('999999998\n') == '666666665\n'
+    assert solve('999999997\n') == '666666665\n'
+    assert solve('999999996\n') == '666666664\n'
+    assert solve('999999995\n') == '666666663\n'
+    assert solve('999999994\n') == '666666663\n'
+    assert solve('999999993\n') == '666666662\n'
+    assert solve('999999992\n') == '666666661\n'
+    assert solve('999999991\n') == '666666661\n'
+    assert solve('1000\n') == '667\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+=== RESPONSE ===
+**Problem Statement:**
+
+Given n stones, find the maximum number of gift-giving occasions possible where:
+1. Each gift consists of giving some positive number of stones
+2. No two consecutive gifts can contain the same number of stones
+3. The total number of stones given across all gifts cannot exceed n
+
+**Test Cases:**
+
+• n = 1: Expected output = 1
+• n = 2: Expected output = 1  
+• n = 3: Expected output = 2
+• n = 4: Expected output = 3
+• n = 5: Expected output = 3
+• n = 6: Expected output = 4
+• n = 100: Expected output = 67
+• n = 101: Expected output = 67
+• n = 102: Expected output = 68
+• n = 1000: Expected output = 667
+• n = 999999993: Expected output = 666666662
+• n = 999999994: Expected output = 666666663
+• n = 999999995: Expected output = 666666663
+• n = 999999996: Expected output = 666666664
+• n = 999999997: Expected output = 666666665
+• n = 999999998: Expected output = 666666665
+• n = 999999999: Expected output = 666666666
+• n = 1000000000: Expected output = 666666667

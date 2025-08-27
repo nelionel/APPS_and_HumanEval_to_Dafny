@@ -1,0 +1,934 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Conversational Transcript)
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== REFINEMENT (Attempt 1) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Simon has a rectangular table consisting of n rows and m columns. Simon numbered the rows of the table from top to bottom starting from one and the columns — from left to right starting from one. We'll represent the cell on the x-th row and the y-th column as a pair of numbers (x, y). The table corners are cells: (1, 1), (n, 1), (1, m), (n, m).
+
+Simon thinks that some cells in this table are good. Besides, it's known that no good cell is the corner of the table. 
+
+Initially, all cells of the table are colorless. Simon wants to color all cells of his table. In one move, he can choose any good cell of table (x_1, y_1), an arbitrary corner of the table (x_2, y_2) and color all cells of the table (p, q), which meet both inequations: min(x_1, x_2) ≤ p ≤ max(x_1, x_2), min(y_1, y_2) ≤ q ≤ max(y_1, y_2).
+
+Help Simon! Find the minimum number of operations needed to color all cells of the table. Note that you can color one cell multiple times.
+
+
+-----Input-----
+
+The first line contains exactly two integers n, m (3 ≤ n, m ≤ 50).
+
+Next n lines contain the description of the table cells. Specifically, the i-th line contains m space-separated integers a_{i}1, a_{i}2, ..., a_{im}. If a_{ij} equals zero, then cell (i, j) isn't good. Otherwise a_{ij} equals one. It is guaranteed that at least one cell is good. It is guaranteed that no good cell is a corner.
+
+
+-----Output-----
+
+Print a single number — the minimum number of operations Simon needs to carry out his idea.
+
+
+-----Examples-----
+Input
+3 3
+0 0 0
+0 1 0
+0 0 0
+
+Output
+4
+
+Input
+4 3
+0 0 0
+0 0 1
+1 0 0
+0 0 0
+
+Output
+2
+
+
+
+-----Note-----
+
+In the first sample, the sequence of operations can be like this: [Image]   For the first time you need to choose cell (2, 2) and corner (1, 1).  For the second time you need to choose cell (2, 2) and corner (3, 3).  For the third time you need to choose cell (2, 2) and corner (3, 1).  For the fourth time you need to choose cell (2, 2) and corner (1, 3). 
+
+In the second sample the sequence of operations can be like this: [Image]   For the first time you need to choose cell (3, 1) and corner (4, 3).  For the second time you need to choose cell (2, 3) and corner (1, 1).
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n, m = list(map(int, input().split()))\nA = [input().split() for i in range(n)]\nT = False\nfor i in range(n):\n    for j in range(m):\n        if A[i][j] == '1' and (i == 0 or j == 0 or i == n - 1 or j == m - 1):\n            T = True\nif T:\n    print(2)\nelse:\n    print(4)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3 3\n0 0 0\n0 1 0\n0 0 0\n') == '4\n'
+    assert solve('4 3\n0 0 0\n0 0 1\n1 0 0\n0 0 0\n') == '2\n'
+    assert solve('50 4\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 1 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n') == '4\n'
+    assert solve('5 50\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('4 32\n0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('7 4\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 1 0 0\n') == '2\n'
+    assert solve('13 15\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n1 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('3 3\n0 1 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n0 0 0\n0 1 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n1 0 0\n0 0 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n0 0 1\n0 0 0\n') == '2\n'
+    assert solve('3 4\n0 1 0 0\n0 0 0 0\n0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 1 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n1 0 0 0 0\n0 0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 0 0 1\n0 0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 1 0 0\n0 0 0 0 0\n') == '4\n'
+    assert solve('4 3\n0 1 0\n0 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('4 3\n0 0 0\n0 0 0\n0 0 0\n0 1 0\n') == '2\n'
+    assert solve('5 3\n0 0 0\n0 0 0\n1 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('5 3\n0 0 0\n0 0 1\n0 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given an n×m rectangular table (3 ≤ n, m ≤ 50), determine the minimum number of coloring operations needed to color all cells.
+
+**Input:**
+- Table dimensions n (rows) and m (columns)
+- Binary matrix where 1 indicates a "good" cell and 0 indicates a non-good cell
+- At least one good cell exists
+- Corner cells (1,1), (1,m), (n,1), (n,m) are never good
+
+**Operation:**
+In one operation, you can choose:
+- Any good cell (x₁, y₁)  
+- Any corner cell (x₂, y₂)
+- Color all cells (p, q) where min(x₁, x₂) ≤ p ≤ max(x₁, x₂) and min(y₁, y₂) ≤ q ≤ max(y₁, y₂)
+
+**Output:** The minimum number of operations required to color all cells in the table.
+
+## Test Cases
+
+• 3×3 table with single good cell at center (2,2) → 4 operations
+• 4×3 table with good cells at (3,1) and (2,3) → 2 operations  
+• 50×4 table with single good cell at interior position → 4 operations
+• 5×50 table with good cell at edge position (4,50) → 2 operations
+• 4×32 table with good cell at top edge position (1,12) → 2 operations
+• 7×4 table with good cell at bottom edge position (7,2) → 2 operations
+• 13×15 table with good cell at left edge position (7,1) → 2 operations
+• 3×3 table with good cell at various edge positions → 2 operations each
+• 3×5 table with good cell at edge positions → 2 operations
+• 3×5 table with good cell at interior position → 4 operations
+• Various tables with good cells on edges → 2 operations each
+
+====== VERIFIER INPUT (Attempt 1) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Simon has a rectangular table consisting of n rows and m columns. Simon numbered the rows of the table from top to bottom starting from one and the columns — from left to right starting from one. We'll represent the cell on the x-th row and the y-th column as a pair of numbers (x, y). The table corners are cells: (1, 1), (n, 1), (1, m), (n, m).
+
+Simon thinks that some cells in this table are good. Besides, it's known that no good cell is the corner of the table. 
+
+Initially, all cells of the table are colorless. Simon wants to color all cells of his table. In one move, he can choose any good cell of table (x_1, y_1), an arbitrary corner of the table (x_2, y_2) and color all cells of the table (p, q), which meet both inequations: min(x_1, x_2) ≤ p ≤ max(x_1, x_2), min(y_1, y_2) ≤ q ≤ max(y_1, y_2).
+
+Help Simon! Find the minimum number of operations needed to color all cells of the table. Note that you can color one cell multiple times.
+
+
+-----Input-----
+
+The first line contains exactly two integers n, m (3 ≤ n, m ≤ 50).
+
+Next n lines contain the description of the table cells. Specifically, the i-th line contains m space-separated integers a_{i}1, a_{i}2, ..., a_{im}. If a_{ij} equals zero, then cell (i, j) isn't good. Otherwise a_{ij} equals one. It is guaranteed that at least one cell is good. It is guaranteed that no good cell is a corner.
+
+
+-----Output-----
+
+Print a single number — the minimum number of operations Simon needs to carry out his idea.
+
+
+-----Examples-----
+Input
+3 3
+0 0 0
+0 1 0
+0 0 0
+
+Output
+4
+
+Input
+4 3
+0 0 0
+0 0 1
+1 0 0
+0 0 0
+
+Output
+2
+
+
+
+-----Note-----
+
+In the first sample, the sequence of operations can be like this: [Image]   For the first time you need to choose cell (2, 2) and corner (1, 1).  For the second time you need to choose cell (2, 2) and corner (3, 3).  For the third time you need to choose cell (2, 2) and corner (3, 1).  For the fourth time you need to choose cell (2, 2) and corner (1, 3). 
+
+In the second sample the sequence of operations can be like this: [Image]   For the first time you need to choose cell (3, 1) and corner (4, 3).  For the second time you need to choose cell (2, 3) and corner (1, 1).
+
+Refined Problem:
+## Problem Statement
+
+Given an n×m rectangular table (3 ≤ n, m ≤ 50), determine the minimum number of coloring operations needed to color all cells.
+
+**Input:**
+- Table dimensions n (rows) and m (columns)
+- Binary matrix where 1 indicates a "good" cell and 0 indicates a non-good cell
+- At least one good cell exists
+- Corner cells (1,1), (1,m), (n,1), (n,m) are never good
+
+**Operation:**
+In one operation, you can choose:
+- Any good cell (x₁, y₁)  
+- Any corner cell (x₂, y₂)
+- Color all cells (p, q) where min(x₁, x₂) ≤ p ≤ max(x₁, x₂) and min(y₁, y₂) ≤ q ≤ max(y₁, y₂)
+
+**Output:** The minimum number of operations required to color all cells in the table.
+
+## Test Cases
+
+• 3×3 table with single good cell at center (2,2) → 4 operations
+• 4×3 table with good cells at (3,1) and (2,3) → 2 operations  
+• 50×4 table with single good cell at interior position → 4 operations
+• 5×50 table with good cell at edge position (4,50) → 2 operations
+• 4×32 table with good cell at top edge position (1,12) → 2 operations
+• 7×4 table with good cell at bottom edge position (7,2) → 2 operations
+• 13×15 table with good cell at left edge position (7,1) → 2 operations
+• 3×3 table with good cell at various edge positions → 2 operations each
+• 3×5 table with good cell at edge positions → 2 operations
+• 3×5 table with good cell at interior position → 4 operations
+• Various tables with good cells on edges → 2 operations each
+
+=== REFINEMENT (Attempt 2) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Simon has a rectangular table consisting of n rows and m columns. Simon numbered the rows of the table from top to bottom starting from one and the columns — from left to right starting from one. We'll represent the cell on the x-th row and the y-th column as a pair of numbers (x, y). The table corners are cells: (1, 1), (n, 1), (1, m), (n, m).
+
+Simon thinks that some cells in this table are good. Besides, it's known that no good cell is the corner of the table. 
+
+Initially, all cells of the table are colorless. Simon wants to color all cells of his table. In one move, he can choose any good cell of table (x_1, y_1), an arbitrary corner of the table (x_2, y_2) and color all cells of the table (p, q), which meet both inequations: min(x_1, x_2) ≤ p ≤ max(x_1, x_2), min(y_1, y_2) ≤ q ≤ max(y_1, y_2).
+
+Help Simon! Find the minimum number of operations needed to color all cells of the table. Note that you can color one cell multiple times.
+
+
+-----Input-----
+
+The first line contains exactly two integers n, m (3 ≤ n, m ≤ 50).
+
+Next n lines contain the description of the table cells. Specifically, the i-th line contains m space-separated integers a_{i}1, a_{i}2, ..., a_{im}. If a_{ij} equals zero, then cell (i, j) isn't good. Otherwise a_{ij} equals one. It is guaranteed that at least one cell is good. It is guaranteed that no good cell is a corner.
+
+
+-----Output-----
+
+Print a single number — the minimum number of operations Simon needs to carry out his idea.
+
+
+-----Examples-----
+Input
+3 3
+0 0 0
+0 1 0
+0 0 0
+
+Output
+4
+
+Input
+4 3
+0 0 0
+0 0 1
+1 0 0
+0 0 0
+
+Output
+2
+
+
+
+-----Note-----
+
+In the first sample, the sequence of operations can be like this: [Image]   For the first time you need to choose cell (2, 2) and corner (1, 1).  For the second time you need to choose cell (2, 2) and corner (3, 3).  For the third time you need to choose cell (2, 2) and corner (3, 1).  For the fourth time you need to choose cell (2, 2) and corner (1, 3). 
+
+In the second sample the sequence of operations can be like this: [Image]   For the first time you need to choose cell (3, 1) and corner (4, 3).  For the second time you need to choose cell (2, 3) and corner (1, 1).
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n, m = list(map(int, input().split()))\nA = [input().split() for i in range(n)]\nT = False\nfor i in range(n):\n    for j in range(m):\n        if A[i][j] == '1' and (i == 0 or j == 0 or i == n - 1 or j == m - 1):\n            T = True\nif T:\n    print(2)\nelse:\n    print(4)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3 3\n0 0 0\n0 1 0\n0 0 0\n') == '4\n'
+    assert solve('4 3\n0 0 0\n0 0 1\n1 0 0\n0 0 0\n') == '2\n'
+    assert solve('50 4\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 1 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n') == '4\n'
+    assert solve('5 50\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('4 32\n0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('7 4\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 1 0 0\n') == '2\n'
+    assert solve('13 15\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n1 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('3 3\n0 1 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n0 0 0\n0 1 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n1 0 0\n0 0 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n0 0 1\n0 0 0\n') == '2\n'
+    assert solve('3 4\n0 1 0 0\n0 0 0 0\n0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 1 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n1 0 0 0 0\n0 0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 0 0 1\n0 0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 1 0 0\n0 0 0 0 0\n') == '4\n'
+    assert solve('4 3\n0 1 0\n0 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('4 3\n0 0 0\n0 0 0\n0 0 0\n0 1 0\n') == '2\n'
+    assert solve('5 3\n0 0 0\n0 0 0\n1 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('5 3\n0 0 0\n0 0 1\n0 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+## Problem Statement
+
+Given an n×m rectangular table (3 ≤ n, m ≤ 50), determine the minimum number of coloring operations needed to color all cells.
+
+**Input:**
+- Table dimensions n (rows) and m (columns)
+- Binary matrix where 1 indicates a "good" cell and 0 indicates a non-good cell
+- At least one good cell exists
+- Corner cells (1,1), (1,m), (n,1), (n,m) are never good
+
+**Operation:**
+In one operation, you can choose:
+- Any good cell (x₁, y₁)  
+- Any corner cell (x₂, y₂)
+- Color all cells (p, q) where min(x₁, x₂) ≤ p ≤ max(x₁, x₂) and min(y₁, y₂) ≤ q ≤ max(y₁, y₂)
+
+**Output:** The minimum number of operations required to color all cells in the table.
+
+## Test Cases
+
+• 3×3 table with single good cell at center (2,2) → 4 operations
+• 4×3 table with good cells at (3,1) and (2,3) → 2 operations  
+• 50×4 table with single good cell at interior position → 4 operations
+• 5×50 table with good cell at edge position (4,50) → 2 operations
+• 4×32 table with good cell at top edge position (1,12) → 2 operations
+• 7×4 table with good cell at bottom edge position (7,2) → 2 operations
+• 13×15 table with good cell at left edge position (7,1) → 2 operations
+• 3×3 table with good cell at various edge positions → 2 operations each
+• 3×5 table with good cell at edge positions → 2 operations
+• 3×5 table with good cell at interior position → 4 operations
+• Various tables with good cells on edges → 2 operations each
+
+[USER – verifier feedback]
+Previous refinement (attempt 1):
+## Problem Statement
+
+Given an n×m rectangular table (3 ≤ n, m ≤ 50), determine the minimum number of coloring operations needed to color all cells.
+
+**Input:**
+- Table dimensions n (rows) and m (columns)
+- Binary matrix where 1 indicates a "good" cell and 0 indicates a non-good cell
+- At least one good cell exists
+- Corner cells (1,1), (1,m), (n,1), (n,m) are never good
+
+**Operation:**
+In one operation, you can choose:
+- Any good cell (x₁, y₁)  
+- Any corner cell (x₂, y₂)
+- Color all cells (p, q) where min(x₁, x₂) ≤ p ≤ max(x₁, x₂) and min(y₁, y₂) ≤ q ≤ max(y₁, y₂)
+
+**Output:** The minimum number of operations required to color all cells in the table.
+
+## Test Cases
+
+• 3×3 table with single good cell at center (2,2) → 4 operations
+• 4×3 table with good cells at (3,1) and (2,3) → 2 operations  
+• 50×4 table with single good cell at interior position → 4 operations
+• 5×50 table with good cell at edge position (4,50) → 2 operations
+• 4×32 table with good cell at top edge position (1,12) → 2 operations
+• 7×4 table with good cell at bottom edge position (7,2) → 2 operations
+• 13×15 table with good cell at left edge position (7,1) → 2 operations
+• 3×3 table with good cell at various edge positions → 2 operations each
+• 3×5 table with good cell at edge positions → 2 operations
+• 3×5 table with good cell at interior position → 4 operations
+• Various tables with good cells on edges → 2 operations each
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined problem statement is missing several critical details from the original:
+
+1. **Missing numbering convention**: The original specifies that rows are numbered "from top to bottom starting from one" and columns "from left to right starting from one." This clarifies the coordinate system.
+
+2. **Missing explicit corner definition**: The original explicitly states "The table corners are cells: (1, 1), (n, 1), (1, m), (n, m)" which is important for understanding exactly which cells are corners.
+
+3. **Missing key detail about re-coloring**: The original states "Note that you can color one cell multiple times" which is an important clarification about the operation rules.
+
+4. **Missing input/output format specifications**: The original provides detailed input format ("The first line contains exactly two integers n, m", "Next n lines contain the description of the table cells", etc.) and output format ("Print a single number").
+
+5. **Missing detailed examples**: The original includes specific worked examples with step-by-step explanations of the operations, which help clarify the problem mechanics.
+
+While the refined version captures the core algorithmic problem, it omits several specification details that could affect implementation and understanding.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given an n×m rectangular table where rows are numbered from top to bottom starting from 1 and columns from left to right starting from 1, determine the minimum number of coloring operations needed to color all cells.
+
+**Input Format:**
+- First line: two integers n, m (3 ≤ n, m ≤ 50)
+- Next n lines: m space-separated integers (0 or 1) describing the table cells
+- 1 indicates a "good" cell, 0 indicates a non-good cell
+- At least one good cell exists
+- Corner cells (1,1), (n,1), (1,m), (n,m) are never good
+
+**Operation:**
+In one operation, you can choose:
+- Any good cell (x₁, y₁)  
+- Any corner cell (x₂, y₂) from {(1,1), (n,1), (1,m), (n,m)}
+- Color all cells (p, q) in the rectangular region where min(x₁, x₂) ≤ p ≤ max(x₁, x₂) and min(y₁, y₂) ≤ q ≤ max(y₁, y₂)
+
+Note: Cells can be colored multiple times.
+
+**Output Format:** A single integer representing the minimum number of operations required to color all cells.
+
+## Test Cases
+
+• 3×3 table with single good cell at (2,2) → 4 operations
+• 4×3 table with good cells at (3,1) and (2,3) → 2 operations  
+• 50×4 table with single good cell at interior position (11,2) → 4 operations
+• 5×50 table with good cell at edge position (4,50) → 2 operations
+• 4×32 table with good cell at top edge position (1,12) → 2 operations
+• 7×4 table with good cell at bottom edge position (7,2) → 2 operations
+• 13×15 table with good cell at left edge position (7,1) → 2 operations
+• 3×3 tables with good cells at edge positions (1,2), (3,2), (2,1), (2,3) → 2 operations each
+• 3×5 table with good cell at edge position → 2 operations
+• 3×5 table with good cell at interior position → 4 operations
+• Various tables with at least one good cell on any edge (not corner) → 2 operations
+• Various tables with all good cells in interior positions → 4 operations
+
+====== VERIFIER INPUT (Attempt 2) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Simon has a rectangular table consisting of n rows and m columns. Simon numbered the rows of the table from top to bottom starting from one and the columns — from left to right starting from one. We'll represent the cell on the x-th row and the y-th column as a pair of numbers (x, y). The table corners are cells: (1, 1), (n, 1), (1, m), (n, m).
+
+Simon thinks that some cells in this table are good. Besides, it's known that no good cell is the corner of the table. 
+
+Initially, all cells of the table are colorless. Simon wants to color all cells of his table. In one move, he can choose any good cell of table (x_1, y_1), an arbitrary corner of the table (x_2, y_2) and color all cells of the table (p, q), which meet both inequations: min(x_1, x_2) ≤ p ≤ max(x_1, x_2), min(y_1, y_2) ≤ q ≤ max(y_1, y_2).
+
+Help Simon! Find the minimum number of operations needed to color all cells of the table. Note that you can color one cell multiple times.
+
+
+-----Input-----
+
+The first line contains exactly two integers n, m (3 ≤ n, m ≤ 50).
+
+Next n lines contain the description of the table cells. Specifically, the i-th line contains m space-separated integers a_{i}1, a_{i}2, ..., a_{im}. If a_{ij} equals zero, then cell (i, j) isn't good. Otherwise a_{ij} equals one. It is guaranteed that at least one cell is good. It is guaranteed that no good cell is a corner.
+
+
+-----Output-----
+
+Print a single number — the minimum number of operations Simon needs to carry out his idea.
+
+
+-----Examples-----
+Input
+3 3
+0 0 0
+0 1 0
+0 0 0
+
+Output
+4
+
+Input
+4 3
+0 0 0
+0 0 1
+1 0 0
+0 0 0
+
+Output
+2
+
+
+
+-----Note-----
+
+In the first sample, the sequence of operations can be like this: [Image]   For the first time you need to choose cell (2, 2) and corner (1, 1).  For the second time you need to choose cell (2, 2) and corner (3, 3).  For the third time you need to choose cell (2, 2) and corner (3, 1).  For the fourth time you need to choose cell (2, 2) and corner (1, 3). 
+
+In the second sample the sequence of operations can be like this: [Image]   For the first time you need to choose cell (3, 1) and corner (4, 3).  For the second time you need to choose cell (2, 3) and corner (1, 1).
+
+Refined Problem:
+## Problem Statement
+
+Given an n×m rectangular table where rows are numbered from top to bottom starting from 1 and columns from left to right starting from 1, determine the minimum number of coloring operations needed to color all cells.
+
+**Input Format:**
+- First line: two integers n, m (3 ≤ n, m ≤ 50)
+- Next n lines: m space-separated integers (0 or 1) describing the table cells
+- 1 indicates a "good" cell, 0 indicates a non-good cell
+- At least one good cell exists
+- Corner cells (1,1), (n,1), (1,m), (n,m) are never good
+
+**Operation:**
+In one operation, you can choose:
+- Any good cell (x₁, y₁)  
+- Any corner cell (x₂, y₂) from {(1,1), (n,1), (1,m), (n,m)}
+- Color all cells (p, q) in the rectangular region where min(x₁, x₂) ≤ p ≤ max(x₁, x₂) and min(y₁, y₂) ≤ q ≤ max(y₁, y₂)
+
+Note: Cells can be colored multiple times.
+
+**Output Format:** A single integer representing the minimum number of operations required to color all cells.
+
+## Test Cases
+
+• 3×3 table with single good cell at (2,2) → 4 operations
+• 4×3 table with good cells at (3,1) and (2,3) → 2 operations  
+• 50×4 table with single good cell at interior position (11,2) → 4 operations
+• 5×50 table with good cell at edge position (4,50) → 2 operations
+• 4×32 table with good cell at top edge position (1,12) → 2 operations
+• 7×4 table with good cell at bottom edge position (7,2) → 2 operations
+• 13×15 table with good cell at left edge position (7,1) → 2 operations
+• 3×3 tables with good cells at edge positions (1,2), (3,2), (2,1), (2,3) → 2 operations each
+• 3×5 table with good cell at edge position → 2 operations
+• 3×5 table with good cell at interior position → 4 operations
+• Various tables with at least one good cell on any edge (not corner) → 2 operations
+• Various tables with all good cells in interior positions → 4 operations
+
+=== REFINEMENT (Attempt 3) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Simon has a rectangular table consisting of n rows and m columns. Simon numbered the rows of the table from top to bottom starting from one and the columns — from left to right starting from one. We'll represent the cell on the x-th row and the y-th column as a pair of numbers (x, y). The table corners are cells: (1, 1), (n, 1), (1, m), (n, m).
+
+Simon thinks that some cells in this table are good. Besides, it's known that no good cell is the corner of the table. 
+
+Initially, all cells of the table are colorless. Simon wants to color all cells of his table. In one move, he can choose any good cell of table (x_1, y_1), an arbitrary corner of the table (x_2, y_2) and color all cells of the table (p, q), which meet both inequations: min(x_1, x_2) ≤ p ≤ max(x_1, x_2), min(y_1, y_2) ≤ q ≤ max(y_1, y_2).
+
+Help Simon! Find the minimum number of operations needed to color all cells of the table. Note that you can color one cell multiple times.
+
+
+-----Input-----
+
+The first line contains exactly two integers n, m (3 ≤ n, m ≤ 50).
+
+Next n lines contain the description of the table cells. Specifically, the i-th line contains m space-separated integers a_{i}1, a_{i}2, ..., a_{im}. If a_{ij} equals zero, then cell (i, j) isn't good. Otherwise a_{ij} equals one. It is guaranteed that at least one cell is good. It is guaranteed that no good cell is a corner.
+
+
+-----Output-----
+
+Print a single number — the minimum number of operations Simon needs to carry out his idea.
+
+
+-----Examples-----
+Input
+3 3
+0 0 0
+0 1 0
+0 0 0
+
+Output
+4
+
+Input
+4 3
+0 0 0
+0 0 1
+1 0 0
+0 0 0
+
+Output
+2
+
+
+
+-----Note-----
+
+In the first sample, the sequence of operations can be like this: [Image]   For the first time you need to choose cell (2, 2) and corner (1, 1).  For the second time you need to choose cell (2, 2) and corner (3, 3).  For the third time you need to choose cell (2, 2) and corner (3, 1).  For the fourth time you need to choose cell (2, 2) and corner (1, 3). 
+
+In the second sample the sequence of operations can be like this: [Image]   For the first time you need to choose cell (3, 1) and corner (4, 3).  For the second time you need to choose cell (2, 3) and corner (1, 1).
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n, m = list(map(int, input().split()))\nA = [input().split() for i in range(n)]\nT = False\nfor i in range(n):\n    for j in range(m):\n        if A[i][j] == '1' and (i == 0 or j == 0 or i == n - 1 or j == m - 1):\n            T = True\nif T:\n    print(2)\nelse:\n    print(4)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3 3\n0 0 0\n0 1 0\n0 0 0\n') == '4\n'
+    assert solve('4 3\n0 0 0\n0 0 1\n1 0 0\n0 0 0\n') == '2\n'
+    assert solve('50 4\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 1 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n') == '4\n'
+    assert solve('5 50\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('4 32\n0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('7 4\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 1 0 0\n') == '2\n'
+    assert solve('13 15\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n1 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('3 3\n0 1 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n0 0 0\n0 1 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n1 0 0\n0 0 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n0 0 1\n0 0 0\n') == '2\n'
+    assert solve('3 4\n0 1 0 0\n0 0 0 0\n0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 1 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n1 0 0 0 0\n0 0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 0 0 1\n0 0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 1 0 0\n0 0 0 0 0\n') == '4\n'
+    assert solve('4 3\n0 1 0\n0 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('4 3\n0 0 0\n0 0 0\n0 0 0\n0 1 0\n') == '2\n'
+    assert solve('5 3\n0 0 0\n0 0 0\n1 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('5 3\n0 0 0\n0 0 1\n0 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+## Problem Statement
+
+Given an n×m rectangular table where rows are numbered from top to bottom starting from 1 and columns from left to right starting from 1, determine the minimum number of coloring operations needed to color all cells.
+
+**Input Format:**
+- First line: two integers n, m (3 ≤ n, m ≤ 50)
+- Next n lines: m space-separated integers (0 or 1) describing the table cells
+- 1 indicates a "good" cell, 0 indicates a non-good cell
+- At least one good cell exists
+- Corner cells (1,1), (n,1), (1,m), (n,m) are never good
+
+**Operation:**
+In one operation, you can choose:
+- Any good cell (x₁, y₁)  
+- Any corner cell (x₂, y₂) from {(1,1), (n,1), (1,m), (n,m)}
+- Color all cells (p, q) in the rectangular region where min(x₁, x₂) ≤ p ≤ max(x₁, x₂) and min(y₁, y₂) ≤ q ≤ max(y₁, y₂)
+
+Note: Cells can be colored multiple times.
+
+**Output Format:** A single integer representing the minimum number of operations required to color all cells.
+
+## Test Cases
+
+• 3×3 table with single good cell at (2,2) → 4 operations
+• 4×3 table with good cells at (3,1) and (2,3) → 2 operations  
+• 50×4 table with single good cell at interior position (11,2) → 4 operations
+• 5×50 table with good cell at edge position (4,50) → 2 operations
+• 4×32 table with good cell at top edge position (1,12) → 2 operations
+• 7×4 table with good cell at bottom edge position (7,2) → 2 operations
+• 13×15 table with good cell at left edge position (7,1) → 2 operations
+• 3×3 tables with good cells at edge positions (1,2), (3,2), (2,1), (2,3) → 2 operations each
+• 3×5 table with good cell at edge position → 2 operations
+• 3×5 table with good cell at interior position → 4 operations
+• Various tables with at least one good cell on any edge (not corner) → 2 operations
+• Various tables with all good cells in interior positions → 4 operations
+
+[USER – verifier feedback]
+Previous refinement (attempt 2):
+## Problem Statement
+
+Given an n×m rectangular table where rows are numbered from top to bottom starting from 1 and columns from left to right starting from 1, determine the minimum number of coloring operations needed to color all cells.
+
+**Input Format:**
+- First line: two integers n, m (3 ≤ n, m ≤ 50)
+- Next n lines: m space-separated integers (0 or 1) describing the table cells
+- 1 indicates a "good" cell, 0 indicates a non-good cell
+- At least one good cell exists
+- Corner cells (1,1), (n,1), (1,m), (n,m) are never good
+
+**Operation:**
+In one operation, you can choose:
+- Any good cell (x₁, y₁)  
+- Any corner cell (x₂, y₂) from {(1,1), (n,1), (1,m), (n,m)}
+- Color all cells (p, q) in the rectangular region where min(x₁, x₂) ≤ p ≤ max(x₁, x₂) and min(y₁, y₂) ≤ q ≤ max(y₁, y₂)
+
+Note: Cells can be colored multiple times.
+
+**Output Format:** A single integer representing the minimum number of operations required to color all cells.
+
+## Test Cases
+
+• 3×3 table with single good cell at (2,2) → 4 operations
+• 4×3 table with good cells at (3,1) and (2,3) → 2 operations  
+• 50×4 table with single good cell at interior position (11,2) → 4 operations
+• 5×50 table with good cell at edge position (4,50) → 2 operations
+• 4×32 table with good cell at top edge position (1,12) → 2 operations
+• 7×4 table with good cell at bottom edge position (7,2) → 2 operations
+• 13×15 table with good cell at left edge position (7,1) → 2 operations
+• 3×3 tables with good cells at edge positions (1,2), (3,2), (2,1), (2,3) → 2 operations each
+• 3×5 table with good cell at edge position → 2 operations
+• 3×5 table with good cell at interior position → 4 operations
+• Various tables with at least one good cell on any edge (not corner) → 2 operations
+• Various tables with all good cells in interior positions → 4 operations
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement changes the fundamental meaning of the problem. The original problem asks to find the minimum number of operations to color ALL cells of the table, while the refined statement asks to color all cells but doesn't clearly establish what constitutes a complete solution.
+
+More critically, the refined version removes the crucial clarification that "you can color one cell multiple times" from the operation description and places it only as a note, which weakens this important constraint. The original problem also provides specific worked examples with step-by-step operations that demonstrate the solution approach, while the refined version replaces these with abstract test case descriptions that don't show the actual operation sequences.
+
+The refined version also adds numerous test cases that aren't present in the original problem, making it more specific in some ways but potentially changing the problem scope. The original problem's examples with their detailed explanations are essential for understanding the solution approach.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given an n×m rectangular table where rows are numbered from top to bottom starting from 1 and columns from left to right starting from 1, determine the minimum number of coloring operations needed to color all cells in the table.
+
+**Input Format:**
+- First line: two integers n, m (3 ≤ n, m ≤ 50)
+- Next n lines: m space-separated integers (0 or 1) describing the table cells
+- 1 indicates a "good" cell, 0 indicates a non-good cell
+- At least one good cell exists
+- Corner cells (1,1), (n,1), (1,m), (n,m) are never good
+
+**Operation:**
+In one operation, you can choose:
+- Any good cell (x₁, y₁)  
+- Any corner cell (x₂, y₂) from {(1,1), (n,1), (1,m), (n,m)}
+- This colors all cells (p, q) in the rectangular region where min(x₁, x₂) ≤ p ≤ max(x₁, x₂) and min(y₁, y₂) ≤ q ≤ max(y₁, y₂)
+
+**Important:** You can color one cell multiple times. The goal is to ensure every cell in the table has been colored at least once.
+
+**Output Format:** A single integer representing the minimum number of operations required to color all cells in the table.
+
+## Test Cases
+
+• 3×3 table with single good cell at (2,2): requires 4 operations (using good cell with each of the 4 corners) → 4
+• 4×3 table with good cells at (3,1) and (2,3): can cover entire table with 2 operations → 2
+• Tables where at least one good cell is on an edge (first/last row or first/last column, but not corner): require 2 operations
+• Tables where all good cells are in interior positions (not on any edge): require 4 operations
+
+====== VERIFIER INPUT (Attempt 3) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Simon has a rectangular table consisting of n rows and m columns. Simon numbered the rows of the table from top to bottom starting from one and the columns — from left to right starting from one. We'll represent the cell on the x-th row and the y-th column as a pair of numbers (x, y). The table corners are cells: (1, 1), (n, 1), (1, m), (n, m).
+
+Simon thinks that some cells in this table are good. Besides, it's known that no good cell is the corner of the table. 
+
+Initially, all cells of the table are colorless. Simon wants to color all cells of his table. In one move, he can choose any good cell of table (x_1, y_1), an arbitrary corner of the table (x_2, y_2) and color all cells of the table (p, q), which meet both inequations: min(x_1, x_2) ≤ p ≤ max(x_1, x_2), min(y_1, y_2) ≤ q ≤ max(y_1, y_2).
+
+Help Simon! Find the minimum number of operations needed to color all cells of the table. Note that you can color one cell multiple times.
+
+
+-----Input-----
+
+The first line contains exactly two integers n, m (3 ≤ n, m ≤ 50).
+
+Next n lines contain the description of the table cells. Specifically, the i-th line contains m space-separated integers a_{i}1, a_{i}2, ..., a_{im}. If a_{ij} equals zero, then cell (i, j) isn't good. Otherwise a_{ij} equals one. It is guaranteed that at least one cell is good. It is guaranteed that no good cell is a corner.
+
+
+-----Output-----
+
+Print a single number — the minimum number of operations Simon needs to carry out his idea.
+
+
+-----Examples-----
+Input
+3 3
+0 0 0
+0 1 0
+0 0 0
+
+Output
+4
+
+Input
+4 3
+0 0 0
+0 0 1
+1 0 0
+0 0 0
+
+Output
+2
+
+
+
+-----Note-----
+
+In the first sample, the sequence of operations can be like this: [Image]   For the first time you need to choose cell (2, 2) and corner (1, 1).  For the second time you need to choose cell (2, 2) and corner (3, 3).  For the third time you need to choose cell (2, 2) and corner (3, 1).  For the fourth time you need to choose cell (2, 2) and corner (1, 3). 
+
+In the second sample the sequence of operations can be like this: [Image]   For the first time you need to choose cell (3, 1) and corner (4, 3).  For the second time you need to choose cell (2, 3) and corner (1, 1).
+
+Refined Problem:
+## Problem Statement
+
+Given an n×m rectangular table where rows are numbered from top to bottom starting from 1 and columns from left to right starting from 1, determine the minimum number of coloring operations needed to color all cells in the table.
+
+**Input Format:**
+- First line: two integers n, m (3 ≤ n, m ≤ 50)
+- Next n lines: m space-separated integers (0 or 1) describing the table cells
+- 1 indicates a "good" cell, 0 indicates a non-good cell
+- At least one good cell exists
+- Corner cells (1,1), (n,1), (1,m), (n,m) are never good
+
+**Operation:**
+In one operation, you can choose:
+- Any good cell (x₁, y₁)  
+- Any corner cell (x₂, y₂) from {(1,1), (n,1), (1,m), (n,m)}
+- This colors all cells (p, q) in the rectangular region where min(x₁, x₂) ≤ p ≤ max(x₁, x₂) and min(y₁, y₂) ≤ q ≤ max(y₁, y₂)
+
+**Important:** You can color one cell multiple times. The goal is to ensure every cell in the table has been colored at least once.
+
+**Output Format:** A single integer representing the minimum number of operations required to color all cells in the table.
+
+## Test Cases
+
+• 3×3 table with single good cell at (2,2): requires 4 operations (using good cell with each of the 4 corners) → 4
+• 4×3 table with good cells at (3,1) and (2,3): can cover entire table with 2 operations → 2
+• Tables where at least one good cell is on an edge (first/last row or first/last column, but not corner): require 2 operations
+• Tables where all good cells are in interior positions (not on any edge): require 4 operations

@@ -1,0 +1,13 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('4\n5\n1 2 2 1 3\n3\n1 1 1\n4\n1 1000 101 1000\n4\n1 2 3 4\n') == 'YES\n1 2\n1 3\n1 5\n5 4\nNO\nYES\n1 2\n1 3\n1 4\nYES\n1 2\n1 3\n1 4\n'
+    assert solve('1\n5\n6756657 32231 86 234 23442\n') == 'YES\n1 2\n1 3\n1 4\n1 5\n'
+    assert solve('1\n2\n7 7\n') == 'NO\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

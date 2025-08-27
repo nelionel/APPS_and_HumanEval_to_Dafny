@@ -1,0 +1,24 @@
+## Problem Statement
+
+Kevin Sun wants to move his collection of n cowbells from Naperthrill to Exeter. He must pack his cowbells into k boxes of a fixed size, with at most two cowbells per box. He wants to determine the smallest box size that allows him to pack his entire collection.
+
+The size of the i-th cowbell is an integer s_i, where the cowbells are kept sorted by size such that s_{i-1} ≤ s_i for any i > 1. Kevin can fit one or two cowbells into a box of size s if and only if the sum of their sizes does not exceed s.
+
+**Constraints:**
+- 1 ≤ n ≤ 2k ≤ 100,000
+- 1 ≤ s_1 ≤ s_2 ≤ ... ≤ s_n ≤ 1,000,000
+- Each box can contain exactly 1 or 2 cowbells
+- The sum of cowbell sizes in any box must not exceed the box size s
+
+**Input:**
+- First line: two space-separated integers n and k (number of cowbells and boxes)
+- Second line: n space-separated integers s_1, s_2, ..., s_n (cowbell sizes in non-decreasing order)
+
+**Output:**
+- Single integer representing the smallest s for which it is possible to put all cowbells into k boxes of size s
+
+## Test Cases
+
+• n=2, k=1, sizes=[2,5] → output=7 (must pack both cowbells together: 2+5=7)
+• n=4, k=3, sizes=[2,3,5,9] → output=9 (optimal packing: {2,3}, {5}, {9})
+• n=3, k=2, sizes=[3,5,7] → output=8 (optimal packing: {3,5}, {7})

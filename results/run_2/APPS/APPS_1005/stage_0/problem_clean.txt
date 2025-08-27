@@ -1,0 +1,27 @@
+## Problem Statement
+
+Given a sequence of n TV show episodes scheduled over n consecutive days, where each episode belongs to one of k different shows, find the minimum number of show subscriptions needed to watch episodes for d consecutive days.
+
+You are given:
+- n: total number of days
+- k: total number of different shows
+- d: required number of consecutive days to watch
+- a: sequence of n integers where a[i] represents the show scheduled on day i
+
+Find the minimum number of distinct shows that appear in any window of d consecutive days.
+
+## Test Cases
+
+- **Test 1**: 5 days, 2 shows, need 2 consecutive days. Schedule: [1,2,1,2,1]. Answer: 2 (any 2 consecutive days contain both shows)
+
+- **Test 2**: 9 days, 3 shows, need 3 consecutive days. Schedule: [3,3,3,2,2,2,1,1,1]. Answer: 1 (can find 3 consecutive days with only one show)
+
+- **Test 3**: 4 days, 10 shows, need 4 consecutive days. Schedule: [10,8,6,4]. Answer: 4 (all 4 days have different shows)
+
+- **Test 4**: 16 days, 9 shows, need 8 consecutive days. Schedule: [3,1,4,1,5,9,2,6,5,3,5,8,9,7,9,3]. Answer: 5 (minimum distinct shows in any 8-day window is 5)
+
+- **Edge case**: 100 days, all same show, need any consecutive days. Answer: 1
+
+- **Edge case**: 100 days, all different shows, need all 100 days. Answer: 100
+
+- **Edge case**: Single day required from any schedule. Answer: 1

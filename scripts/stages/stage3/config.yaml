@@ -1,0 +1,10 @@
+provider: anthropic
+model: claude-sonnet-4-20250514
+timeout_seconds: 120
+workers: 10
+prompts:
+  verify_improve_path: ./prompts/verify_improve.txt
+
+
+
+

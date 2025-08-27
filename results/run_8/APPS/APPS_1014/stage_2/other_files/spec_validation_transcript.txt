@@ -1,0 +1,749 @@
+==================================================
+STAGE 2 – Spec Distillation (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert in formal verification and Dafny specifications. Your task is to analyze whether
+Dafny method specifications properly describe the behavior of the corresponding Python function.
+
+You will be given:
+1. A Python function with its behavior
+2. A Dafny method translation with specifications (requires, ensures clauses)
+
+Your job is to determine if the Dafny specifications fully and accurately capture the Python function's behavior.
+If not, you should improve the specifications.
+
+IMPORTANT: You must respond with EXACTLY one of these phrases:
+- "THE SCRIPT HAS PROPER SPECS" - if the specifications correctly describe the function
+- "THE SCRIPT HAD NOT A PROPER SPEC" - if the specifications need improvement
+
+After this phrase, provide the complete Dafny code (either unchanged or with improved specifications).
+
+=== USER ===
+Please analyze whether the Dafny specifications properly describe the Python function behavior.
+
+Python Function:
+````python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 281 Div 2 Problem D\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n, = read()\n    if n%2:\n        print(\"black\")\n    else:\n        print(\"white\")\n        print(\"1 2\")\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+````
+
+Current Dafny Code:
+````dafny
+method solve(input: string) returns (result: string)
+{
+    var trimmed := TrimWhitespace(input);
+    var n := ParseInt(trimmed);
+    if n % 2 == 1 {
+        result := "black\n";
+    } else {
+        result := "white\n1 2\n";
+    }
+}
+
+function TrimWhitespace(s: string): string
+{
+    if |s| == 0 then s
+    else if s[0] == ' ' || s[0] == '\n' || s[0] == '\t' || s[0] == '\r' then 
+        TrimWhitespace(s[1..])
+    else if s[|s|-1] == ' ' || s[|s|-1] == '\n' || s[|s|-1] == '\t' || s[|s|-1] == '\r' then 
+        TrimWhitespace(s[..|s|-1])
+    else s
+}
+
+function ParseInt(s: string): int
+{
+    ParseIntHelper(s, 0)
+}
+
+function ParseIntHelper(s: string, acc: int): int
+{
+    if |s| == 0 then acc
+    else if '0' <= s[0] <= '9' then 
+        ParseIntHelper(s[1..], acc * 10 + (s[0] as int - '0' as int))
+    else acc
+}
+````
+
+Analysis Task:
+1. Compare the Python function's behavior with the Dafny specifications
+2. Check if the `requires` clauses capture all preconditions
+3. Check if the `ensures` clauses capture all postconditions and behavior
+4. Verify that the specifications fully describe what the function does
+
+Response Format:
+Start with exactly one of these phrases:
+- "THE SCRIPT HAS PROPER SPECS" (if specifications are adequate)
+- "THE SCRIPT HAD NOT A PROPER SPEC" (if specifications need improvement)
+
+Then provide the complete Dafny code. If improving specifications:
+- Add missing `requires` clauses for preconditions
+- Add missing `ensures` clauses for postconditions
+- Ensure specifications capture the function's complete behavior
+- Preserve the existing method implementation unchanged
+
+This is attempt 1 to improve the specifications.
+
+Additional context (cleaned problem statement) is provided at the end.
+
+Vasya decided to learn to play chess. Classic chess doesn't seem interesting to him, so he plays his own sort of chess.
+
+The queen is the piece that captures all squares on its vertical, horizontal and diagonal lines. If the cell is located on the same vertical, horizontal or diagonal line with queen, and the cell contains a piece of the enemy color, the queen is able to move to this square. After that the enemy's piece is removed from the board. The queen cannot move to a cell containing an enemy piece if there is some other piece between it and the queen. 
+
+There is an n × n chessboard. We'll denote a cell on the intersection of the r-th row and c-th column as (r, c). The square (1, 1) contains the white queen and the square (1, n) contains the black queen. All other squares contain green pawns that don't belong to anyone.
+
+The players move in turns. The player that moves first plays for the white queen, his opponent plays for the black queen.
+
+On each move the player has to capture some piece with his queen (that is, move to a square that contains either a green pawn or the enemy queen). The player loses if either he cannot capture any piece during his move or the opponent took his queen during the previous move. 
+
+Help Vasya determine who wins if both players play with an optimal strategy on the board n × n.
+
+
+-----Input-----
+
+The input contains a single number n (2 ≤ n ≤ 10^9) — the size of the board.
+
+
+-----Output-----
+
+On the first line print the answer to problem — string "white" or string "black", depending on who wins if the both players play optimally. 
+
+If the answer is "white", then you should also print two integers r and c representing the cell (r, c), where the first player should make his first move to win. If there are multiple such cells, print the one with the minimum r. If there are still multiple squares, print the one with the minimum c.
+
+
+-----Examples-----
+Input
+2
+
+Output
+white
+1 2
+
+Input
+3
+
+Output
+black
+
+
+
+-----Note-----
+
+In the first sample test the white queen can capture the black queen at the first move, so the white player wins.
+
+In the second test from the statement if the white queen captures the green pawn located on the central vertical line, then it will be captured by the black queen during the next move. So the only move for the white player is to capture the green pawn located at (2, 1). 
+
+Similarly, the black queen doesn't have any other options but to capture the green pawn located at (2, 3), otherwise if it goes to the middle vertical line, it will be captured by the white queen.
+
+During the next move the same thing happens — neither the white, nor the black queen has other options rather than to capture green pawns situated above them. Thus, the white queen ends up on square (3, 1), and the black queen ends up on square (3, 3). 
+
+In this situation the white queen has to capture any of the green pawns located on the middle vertical line, after that it will be captured by the black queen. Thus, the player who plays for the black queen wins.
+
+=== RESPONSE ===
+THE SCRIPT HAD NOT A PROPER SPEC
+
+```dafny
+method solve(input: string) returns (result: string)
+    requires |input| > 0
+    requires exists i :: 0 <= i < |input| && '0' <= input[i] <= '9'
+    ensures if ParseInt(TrimWhitespace(input)) % 2 == 1 then
+                result == "black\n"
+            else
+                result == "white\n1 2\n"
+{
+    var trimmed := TrimWhitespace(input);
+    var n := ParseInt(trimmed);
+    if n % 2 == 1 {
+        result := "black\n";
+    } else {
+        result := "white\n1 2\n";
+    }
+}
+
+function TrimWhitespace(s: string): string
+{
+    if |s| == 0 then s
+    else if s[0] == ' ' || s[0] == '\n' || s[0] == '\t' || s[0] == '\r' then 
+        TrimWhitespace(s[1..])
+    else if s[|s|-1] == ' ' || s[|s|-1] == '\n' || s[|s|-1] == '\t' || s[|s|-1] == '\r' then 
+        TrimWhitespace(s[..|s|-1])
+    else s
+}
+
+function ParseInt(s: string): int
+{
+    ParseIntHelper(s, 0)
+}
+
+function ParseIntHelper(s: string, acc: int): int
+{
+    if |s| == 0 then acc
+    else if '0' <= s[0] <= '9' then 
+        ParseIntHelper(s[1..], acc * 10 + (s[0] as int - '0' as int))
+    else acc
+}
+```
+
+
+==================================================
+STAGE 2 – Spec Distillation (Attempt 2)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert in formal verification and Dafny specifications. Your task is to analyze whether
+Dafny method specifications properly describe the behavior of the corresponding Python function.
+
+You will be given:
+1. A Python function with its behavior
+2. A Dafny method translation with specifications (requires, ensures clauses)
+
+Your job is to determine if the Dafny specifications fully and accurately capture the Python function's behavior.
+If not, you should improve the specifications.
+
+IMPORTANT: You must respond with EXACTLY one of these phrases:
+- "THE SCRIPT HAS PROPER SPECS" - if the specifications correctly describe the function
+- "THE SCRIPT HAD NOT A PROPER SPEC" - if the specifications need improvement
+
+After this phrase, provide the complete Dafny code (either unchanged or with improved specifications).
+
+=== USER ===
+Please analyze whether the Dafny specifications properly describe the Python function behavior.
+
+Python Function:
+````python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 281 Div 2 Problem D\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n, = read()\n    if n%2:\n        print(\"black\")\n    else:\n        print(\"white\")\n        print(\"1 2\")\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+````
+
+Current Dafny Code:
+````dafny
+method solve(input: string) returns (result: string)
+    requires |input| > 0
+    requires exists i :: 0 <= i < |input| && '0' <= input[i] <= '9'
+    ensures if ParseInt(TrimWhitespace(input)) % 2 == 1 then
+                result == "black\n"
+            else
+                result == "white\n1 2\n"
+{
+    var trimmed := TrimWhitespace(input);
+    var n := ParseInt(trimmed);
+    if n % 2 == 1 {
+        result := "black\n";
+    } else {
+        result := "white\n1 2\n";
+    }
+}
+
+function TrimWhitespace(s: string): string
+{
+    if |s| == 0 then s
+    else if s[0] == ' ' || s[0] == '\n' || s[0] == '\t' || s[0] == '\r' then 
+        TrimWhitespace(s[1..])
+    else if s[|s|-1] == ' ' || s[|s|-1] == '\n' || s[|s|-1] == '\t' || s[|s|-1] == '\r' then 
+        TrimWhitespace(s[..|s|-1])
+    else s
+}
+
+function ParseInt(s: string): int
+{
+    ParseIntHelper(s, 0)
+}
+
+function ParseIntHelper(s: string, acc: int): int
+{
+    if |s| == 0 then acc
+    else if '0' <= s[0] <= '9' then 
+        ParseIntHelper(s[1..], acc * 10 + (s[0] as int - '0' as int))
+    else acc
+}
+````
+
+Analysis Task:
+1. Compare the Python function's behavior with the Dafny specifications
+2. Check if the `requires` clauses capture all preconditions
+3. Check if the `ensures` clauses capture all postconditions and behavior
+4. Verify that the specifications fully describe what the function does
+
+Response Format:
+Start with exactly one of these phrases:
+- "THE SCRIPT HAS PROPER SPECS" (if specifications are adequate)
+- "THE SCRIPT HAD NOT A PROPER SPEC" (if specifications need improvement)
+
+Then provide the complete Dafny code. If improving specifications:
+- Add missing `requires` clauses for preconditions
+- Add missing `ensures` clauses for postconditions
+- Ensure specifications capture the function's complete behavior
+- Preserve the existing method implementation unchanged
+
+This is attempt 2 to improve the specifications.
+
+Additional context (cleaned problem statement) is provided at the end.
+
+Previous adversarial judge decision: THE SCRIPT HAD NOT A PROPER SPEC.
+
+The previous judge also produced this complete Dafny code; consider its specifications as a reference:
+
+```dafny
+method solve(input: string) returns (result: string)
+    requires |input| > 0
+    requires exists i :: 0 <= i < |input| && '0' <= input[i] <= '9'
+    ensures if ParseInt(TrimWhitespace(input)) % 2 == 1 then
+                result == "black\n"
+            else
+                result == "white\n1 2\n"
+{
+    var trimmed := TrimWhitespace(input);
+    var n := ParseInt(trimmed);
+    if n % 2 == 1 {
+        result := "black\n";
+    } else {
+        result := "white\n1 2\n";
+    }
+}
+
+function TrimWhitespace(s: string): string
+    ensures |result| <= |s|
+    ensures forall i :: 0 <= i < |result| ==> result[i] != ' ' && result[i] != '\n' && result[i] != '\t' && result[i] != '\r'
+    ensures |s| > 0 && (s[0] != ' ' && s[0] != '\n' && s[0] != '\t' && s[0] != '\r') && 
+            (s[|s|-1] != ' ' && s[|s|-1] != '\n' && s[|s|-1] != '\t' && s[|s|-1] != '\r') ==> result == s
+{
+    if |s| == 0 then s
+    else if s[0] == ' ' || s[0] == '\n' || s[0] == '\t' || s[0] == '\r' then 
+        TrimWhitespace(s[1..])
+```
+
+Previous compilation: PASSED.
+
+Vasya decided to learn to play chess. Classic chess doesn't seem interesting to him, so he plays his own sort of chess.
+
+The queen is the piece that captures all squares on its vertical, horizontal and diagonal lines. If the cell is located on the same vertical, horizontal or diagonal line with queen, and the cell contains a piece of the enemy color, the queen is able to move to this square. After that the enemy's piece is removed from the board. The queen cannot move to a cell containing an enemy piece if there is some other piece between it and the queen. 
+
+There is an n × n chessboard. We'll denote a cell on the intersection of the r-th row and c-th column as (r, c). The square (1, 1) contains the white queen and the square (1, n) contains the black queen. All other squares contain green pawns that don't belong to anyone.
+
+The players move in turns. The player that moves first plays for the white queen, his opponent plays for the black queen.
+
+On each move the player has to capture some piece with his queen (that is, move to a square that contains either a green pawn or the enemy queen). The player loses if either he cannot capture any piece during his move or the opponent took his queen during the previous move. 
+
+Help Vasya determine who wins if both players play with an optimal strategy on the board n × n.
+
+
+-----Input-----
+
+The input contains a single number n (2 ≤ n ≤ 10^9) — the size of the board.
+
+
+-----Output-----
+
+On the first line print the answer to problem — string "white" or string "black", depending on who wins if the both players play optimally. 
+
+If the answer is "white", then you should also print two integers r and c representing the cell (r, c), where the first player should make his first move to win. If there are multiple such cells, print the one with the minimum r. If there are still multiple squares, print the one with the minimum c.
+
+
+-----Examples-----
+Input
+2
+
+Output
+white
+1 2
+
+Input
+3
+
+Output
+black
+
+
+
+-----Note-----
+
+In the first sample test the white queen can capture the black queen at the first move, so the white player wins.
+
+In the second test from the statement if the white queen captures the green pawn located on the central vertical line, then it will be captured by the black queen during the next move. So the only move for the white player is to capture the green pawn located at (2, 1). 
+
+Similarly, the black queen doesn't have any other options but to capture the green pawn located at (2, 3), otherwise if it goes to the middle vertical line, it will be captured by the white queen.
+
+During the next move the same thing happens — neither the white, nor the black queen has other options rather than to capture green pawns situated above them. Thus, the white queen ends up on square (3, 1), and the black queen ends up on square (3, 3). 
+
+In this situation the white queen has to capture any of the green pawns located on the middle vertical line, after that it will be captured by the black queen. Thus, the player who plays for the black queen wins.
+
+=== RESPONSE ===
+THE SCRIPT HAS PROPER SPECS
+
+```dafny
+method solve(input: string) returns (result: string)
+    requires |input| > 0
+    requires exists i :: 0 <= i < |input| && '0' <= input[i] <= '9'
+    ensures if ParseInt(TrimWhitespace(input)) % 2 == 1 then
+                result == "black\n"
+            else
+                result == "white\n1 2\n"
+{
+    var trimmed := TrimWhitespace(input);
+    var n := ParseInt(trimmed);
+    if n % 2 == 1 {
+        result := "black\n";
+    } else {
+        result := "white\n1 2\n";
+    }
+}
+
+function TrimWhitespace(s: string): string
+{
+    if |s| == 0 then s
+    else if s[0] == ' ' || s[0] == '\n' || s[0] == '\t' || s[0] == '\r' then 
+        TrimWhitespace(s[1..])
+    else if s[|s|-1] == ' ' || s[|s|-1] == '\n' || s[|s|-1] == '\t' || s[|s|-1] == '\r' then 
+        TrimWhitespace(s[..|s|-1])
+    else s
+}
+
+function ParseInt(s: string): int
+{
+    ParseIntHelper(s, 0)
+}
+
+function ParseIntHelper(s: string, acc: int): int
+{
+    if |s| == 0 then acc
+    else if '0' <= s[0] <= '9' then 
+        ParseIntHelper(s[1..], acc * 10 + (s[0] as int - '0' as int))
+    else acc
+}
+```
+
+
+==================================================
+STAGE 2 – Spec Distillation (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert in formal verification and Dafny specifications. Your task is to analyze whether
+Dafny method specifications properly describe the behavior of the corresponding Python function.
+
+You will be given:
+1. A Python function with its behavior
+2. A Dafny method translation with specifications (requires, ensures clauses)
+
+Your job is to determine if the Dafny specifications fully and accurately capture the Python function's behavior.
+If not, you should improve the specifications.
+
+IMPORTANT: You must respond with EXACTLY one of these phrases:
+- "THE SCRIPT HAS PROPER SPECS" - if the specifications correctly describe the function
+- "THE SCRIPT HAD NOT A PROPER SPEC" - if the specifications need improvement
+
+After this phrase, provide the complete Dafny code (either unchanged or with improved specifications).
+
+=== USER ===
+Please analyze whether the Dafny specifications properly describe the Python function behavior.
+
+Python Function:
+````python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 281 Div 2 Problem D\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n, = read()\n    if n%2:\n        print(\"black\")\n    else:\n        print(\"white\")\n        print(\"1 2\")\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+````
+
+Current Dafny Code:
+````dafny
+method solve(input: string) returns (result: string)
+    requires |input| > 0
+    requires exists i :: 0 <= i < |input| && '0' <= input[i] <= '9'
+    ensures if ParseInt(TrimWhitespace(input)) % 2 == 1 then
+                result == "black\n"
+            else
+                result == "white\n1 2\n"
+{
+    var trimmed := TrimWhitespace(input);
+    var n := ParseInt(trimmed);
+    if n % 2 == 1 {
+        result := "black\n";
+    } else {
+        result := "white\n1 2\n";
+    }
+}
+
+function TrimWhitespace(s: string): string
+{
+    if |s| == 0 then s
+    else if s[0] == ' ' || s[0] == '\n' || s[0] == '\t' || s[0] == '\r' then 
+        TrimWhitespace(s[1..])
+    else if s[|s|-1] == ' ' || s[|s|-1] == '\n' || s[|s|-1] == '\t' || s[|s|-1] == '\r' then 
+        TrimWhitespace(s[..|s|-1])
+    else s
+}
+
+function ParseInt(s: string): int
+{
+    ParseIntHelper(s, 0)
+}
+
+function ParseIntHelper(s: string, acc: int): int
+{
+    if |s| == 0 then acc
+    else if '0' <= s[0] <= '9' then 
+        ParseIntHelper(s[1..], acc * 10 + (s[0] as int - '0' as int))
+    else acc
+}
+````
+
+Analysis Task:
+1. Compare the Python function's behavior with the Dafny specifications
+2. Check if the `requires` clauses capture all preconditions
+3. Check if the `ensures` clauses capture all postconditions and behavior
+4. Verify that the specifications fully describe what the function does
+
+Response Format:
+Start with exactly one of these phrases:
+- "THE SCRIPT HAS PROPER SPECS" (if specifications are adequate)
+- "THE SCRIPT HAD NOT A PROPER SPEC" (if specifications need improvement)
+
+Then provide the complete Dafny code. If improving specifications:
+- Add missing `requires` clauses for preconditions
+- Add missing `ensures` clauses for postconditions
+- Ensure specifications capture the function's complete behavior
+- Preserve the existing method implementation unchanged
+
+This is attempt 3 to improve the specifications.
+
+Additional context (cleaned problem statement) is provided at the end.
+
+Previous adversarial judge decision: THE SCRIPT HAD NOT A PROPER SPEC.
+
+The previous judge also produced this complete Dafny code; consider its specifications as a reference:
+
+```dafny
+method solve(input: string) returns (result: string)
+    requires |input| > 0
+    requires exists i :: 0 <= i < |input| && '0' <= input[i] <= '9'
+    ensures var n := ParseInt(TrimWhitespace(input));
+            n >= 2 ==> (
+                if n % 2 == 1 then
+                    result == "black\n"
+                else
+                    result == "white\n1 2\n"
+            )
+{
+    var trimmed := TrimWhitespace(input);
+    var n := ParseInt(trimmed);
+    if n % 2 == 1 {
+        result := "black\n";
+    } else {
+        result := "white\n1 2\n";
+    }
+}
+
+function TrimWhitespace(s: string): string
+    decreases |s|
+{
+    if |s| == 0 then s
+    else if s[0] == ' ' || s[0] == '\n' || s[0] == '\t' || s[0] == '\r' then 
+        TrimWhitespace(s[1..])
+    else if s[|s|-1] == ' ' || s[|s|-1] == '\n' || s[|s|-1] == '\t' || s[|s|-1] == '\r' then 
+        TrimWhitespace(s[..|s|-1])
+    else s
+}
+
+function ParseInt(s: string): int
+    requires exists i :: 0 <= i < |s| && '0' <= s[i] <= '9'
+    ensures ParseInt(s) >= 0
+{
+    ParseIntHelper(s, 0)
+}
+
+function ParseIntHelper(s: string, acc: int): int
+    requires acc >= 0
+    ensures ParseIntHelper(s, acc) >= acc
+    decreases |s|
+{
+    if |s| == 0 then acc
+    else if '0' <= s[0] <= '9' then 
+        ParseIntHelper(s[1..], acc * 10 + (s[0] as int - '0' as int))
+    else acc
+}
+```
+
+Previous compilation: PASSED.
+
+Vasya decided to learn to play chess. Classic chess doesn't seem interesting to him, so he plays his own sort of chess.
+
+The queen is the piece that captures all squares on its vertical, horizontal and diagonal lines. If the cell is located on the same vertical, horizontal or diagonal line with queen, and the cell contains a piece of the enemy color, the queen is able to move to this square. After that the enemy's piece is removed from the board. The queen cannot move to a cell containing an enemy piece if there is some other piece between it and the queen. 
+
+There is an n × n chessboard. We'll denote a cell on the intersection of the r-th row and c-th column as (r, c). The square (1, 1) contains the white queen and the square (1, n) contains the black queen. All other squares contain green pawns that don't belong to anyone.
+
+The players move in turns. The player that moves first plays for the white queen, his opponent plays for the black queen.
+
+On each move the player has to capture some piece with his queen (that is, move to a square that contains either a green pawn or the enemy queen). The player loses if either he cannot capture any piece during his move or the opponent took his queen during the previous move. 
+
+Help Vasya determine who wins if both players play with an optimal strategy on the board n × n.
+
+
+-----Input-----
+
+The input contains a single number n (2 ≤ n ≤ 10^9) — the size of the board.
+
+
+-----Output-----
+
+On the first line print the answer to problem — string "white" or string "black", depending on who wins if the both players play optimally. 
+
+If the answer is "white", then you should also print two integers r and c representing the cell (r, c), where the first player should make his first move to win. If there are multiple such cells, print the one with the minimum r. If there are still multiple squares, print the one with the minimum c.
+
+
+-----Examples-----
+Input
+2
+
+Output
+white
+1 2
+
+Input
+3
+
+Output
+black
+
+
+
+-----Note-----
+
+In the first sample test the white queen can capture the black queen at the first move, so the white player wins.
+
+In the second test from the statement if the white queen captures the green pawn located on the central vertical line, then it will be captured by the black queen during the next move. So the only move for the white player is to capture the green pawn located at (2, 1). 
+
+Similarly, the black queen doesn't have any other options but to capture the green pawn located at (2, 3), otherwise if it goes to the middle vertical line, it will be captured by the white queen.
+
+During the next move the same thing happens — neither the white, nor the black queen has other options rather than to capture green pawns situated above them. Thus, the white queen ends up on square (3, 1), and the black queen ends up on square (3, 3). 
+
+In this situation the white queen has to capture any of the green pawns located on the middle vertical line, after that it will be captured by the black queen. Thus, the player who plays for the black queen wins.
+
+=== RESPONSE ===
+THE SCRIPT HAD NOT A PROPER SPEC
+
+Looking at the Python function and the problem statement, I can see that the function determines the winner of a chess-like game based on the board size `n`. The specifications need improvement because:
+
+1. The current ensures clause doesn't handle the case when `n < 2` or when parsing fails
+2. The problem statement guarantees `n >= 2`, but this isn't captured in the preconditions
+3. The parsing functions need better specifications to ensure correctness
+
+Here's the improved Dafny code:
+
+```dafny
+method solve(input: string) returns (result: string)
+    requires |input| > 0
+    requires exists i :: 0 <= i < |input| && '0' <= input[i] <= '9'
+    ensures var n := ParseInt(TrimWhitespace(input));
+            n >= 2 ==> (
+                if n % 2 == 1 then
+                    result == "black\n"
+                else
+                    result == "white\n1 2\n"
+            )
+{
+    var trimmed := TrimWhitespace(input);
+    var n := ParseInt(trimmed);
+    if n % 2 == 1 {
+        result := "black\n";
+    } else {
+        result := "white\n1 2\n";
+    }
+}
+
+function TrimWhitespace(s: string): string
+    decreases |s|
+{
+    if |s| == 0 then s
+    else if s[0] == ' ' || s[0] == '\n' || s[0] == '\t' || s[0] == '\r' then 
+        TrimWhitespace(s[1..])
+    else if s[|s|-1] == ' ' || s[|s|-1] == '\n' || s[|s|-1] == '\t' || s[|s|-1] == '\r' then 
+        TrimWhitespace(s[..|s|-1])
+    else s
+}
+
+function ParseInt(s: string): int
+    requires exists i :: 0 <= i < |s| && '0' <= s[i] <= '9'
+    ensures ParseInt(s) >= 0
+{
+    ParseIntHelper(s, 0)
+}
+
+function ParseIntHelper(s: string, acc: int): int
+    requires acc >= 0
+    ensures ParseIntHelper(s, acc) >= acc
+    decreases |s|
+{
+    if |s| == 0 then acc
+    else if '0' <= s[0] <= '9' then 
+        ParseIntHelper(s[1..], acc * 10 + (s[0] as int - '0' as int))
+    else acc
+}
+```

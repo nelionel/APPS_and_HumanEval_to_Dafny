@@ -1,0 +1,972 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Conversational Transcript)
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== REFINEMENT (Attempt 1) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+You have a plate and you want to add some gilding to it. The plate is a rectangle that we split into $w\times h$ cells. There should be $k$ gilded rings, the first one should go along the edge of the plate, the second one — $2$ cells away from the edge and so on. Each ring has a width of $1$ cell. Formally, the $i$-th of these rings should consist of all bordering cells on the inner rectangle of size $(w - 4(i - 1))\times(h - 4(i - 1))$.
+
+ [Image] The picture corresponds to the third example. 
+
+Your task is to compute the number of cells to be gilded.
+
+
+-----Input-----
+
+The only line contains three integers $w$, $h$ and $k$ ($3 \le w, h \le 100$, $1 \le k \le \left\lfloor \frac{min(n, m) + 1}{4}\right\rfloor$, where $\lfloor x \rfloor$ denotes the number $x$ rounded down) — the number of rows, columns and the number of rings, respectively.
+
+
+-----Output-----
+
+Print a single positive integer — the number of cells to be gilded.
+
+
+-----Examples-----
+Input
+3 3 1
+
+Output
+8
+
+Input
+7 9 1
+
+Output
+28
+
+Input
+7 9 2
+
+Output
+40
+
+
+
+-----Note-----
+
+The first example is shown on the picture below.
+
+ [Image] 
+
+The second example is shown on the picture below.
+
+ [Image] 
+
+The third example is shown in the problem description.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "w, h, k = map(int, input().split())\nans = 0\nfor i in range(k):\n\tans += w * 2 + (h - 2) * 2\n\t#print(ans, h, w)\n\tw -= 4\n\th -= 4\nprint(ans)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3 3 1\n') == '8\n'
+    assert solve('7 9 1\n') == '28\n'
+    assert solve('7 9 2\n') == '40\n'
+    assert solve('18 26 3\n') == '204\n'
+    assert solve('63 34 8\n') == '1072\n'
+    assert solve('100 100 25\n') == '5100\n'
+    assert solve('4 3 1\n') == '10\n'
+    assert solve('3 4 1\n') == '10\n'
+    assert solve('3 10 1\n') == '22\n'
+    assert solve('12 3 1\n') == '26\n'
+    assert solve('4 4 1\n') == '12\n'
+    assert solve('10 4 1\n') == '24\n'
+    assert solve('4 12 1\n') == '28\n'
+    assert solve('10 10 1\n') == '36\n'
+    assert solve('10 10 2\n') == '56\n'
+    assert solve('12 10 1\n') == '40\n'
+    assert solve('10 12 2\n') == '64\n'
+    assert solve('12 11 1\n') == '42\n'
+    assert solve('11 12 2\n') == '68\n'
+    assert solve('12 11 3\n') == '78\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given a rectangular grid of dimensions w×h, calculate the total number of cells that belong to k concentric rings. Each ring consists of the border cells of a rectangle, where:
+- The 1st ring forms the border of the entire w×h rectangle
+- The 2nd ring forms the border of the inner (w-4)×(h-4) rectangle
+- The i-th ring forms the border of the inner (w-4(i-1))×(h-4(i-1)) rectangle
+
+Each ring has a width of 1 cell. Return the total count of all cells across all k rings.
+
+**Constraints:**
+- 3 ≤ w, h ≤ 100
+- 1 ≤ k ≤ ⌊min(w,h)+1)/4⌋
+
+## Test Cases
+
+• w=3, h=3, k=1 → 8 cells
+• w=7, h=9, k=1 → 28 cells  
+• w=7, h=9, k=2 → 40 cells
+• w=18, h=26, k=3 → 204 cells
+• w=63, h=34, k=8 → 1072 cells
+• w=100, h=100, k=25 → 5100 cells
+• w=4, h=3, k=1 → 10 cells
+• w=3, h=4, k=1 → 10 cells
+• w=3, h=10, k=1 → 22 cells
+• w=12, h=3, k=1 → 26 cells
+• w=4, h=4, k=1 → 12 cells
+• w=10, h=4, k=1 → 24 cells
+• w=4, h=12, k=1 → 28 cells
+• w=10, h=10, k=1 → 36 cells
+• w=10, h=10, k=2 → 56 cells
+• w=12, h=10, k=1 → 40 cells
+• w=10, h=12, k=2 → 64 cells
+• w=12, h=11, k=1 → 42 cells
+• w=11, h=12, k=2 → 68 cells
+• w=12, h=11, k=3 → 78 cells
+
+====== VERIFIER INPUT (Attempt 1) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+You have a plate and you want to add some gilding to it. The plate is a rectangle that we split into $w\times h$ cells. There should be $k$ gilded rings, the first one should go along the edge of the plate, the second one — $2$ cells away from the edge and so on. Each ring has a width of $1$ cell. Formally, the $i$-th of these rings should consist of all bordering cells on the inner rectangle of size $(w - 4(i - 1))\times(h - 4(i - 1))$.
+
+ [Image] The picture corresponds to the third example. 
+
+Your task is to compute the number of cells to be gilded.
+
+
+-----Input-----
+
+The only line contains three integers $w$, $h$ and $k$ ($3 \le w, h \le 100$, $1 \le k \le \left\lfloor \frac{min(n, m) + 1}{4}\right\rfloor$, where $\lfloor x \rfloor$ denotes the number $x$ rounded down) — the number of rows, columns and the number of rings, respectively.
+
+
+-----Output-----
+
+Print a single positive integer — the number of cells to be gilded.
+
+
+-----Examples-----
+Input
+3 3 1
+
+Output
+8
+
+Input
+7 9 1
+
+Output
+28
+
+Input
+7 9 2
+
+Output
+40
+
+
+
+-----Note-----
+
+The first example is shown on the picture below.
+
+ [Image] 
+
+The second example is shown on the picture below.
+
+ [Image] 
+
+The third example is shown in the problem description.
+
+Refined Problem:
+## Problem Statement
+
+Given a rectangular grid of dimensions w×h, calculate the total number of cells that belong to k concentric rings. Each ring consists of the border cells of a rectangle, where:
+- The 1st ring forms the border of the entire w×h rectangle
+- The 2nd ring forms the border of the inner (w-4)×(h-4) rectangle
+- The i-th ring forms the border of the inner (w-4(i-1))×(h-4(i-1)) rectangle
+
+Each ring has a width of 1 cell. Return the total count of all cells across all k rings.
+
+**Constraints:**
+- 3 ≤ w, h ≤ 100
+- 1 ≤ k ≤ ⌊min(w,h)+1)/4⌋
+
+## Test Cases
+
+• w=3, h=3, k=1 → 8 cells
+• w=7, h=9, k=1 → 28 cells  
+• w=7, h=9, k=2 → 40 cells
+• w=18, h=26, k=3 → 204 cells
+• w=63, h=34, k=8 → 1072 cells
+• w=100, h=100, k=25 → 5100 cells
+• w=4, h=3, k=1 → 10 cells
+• w=3, h=4, k=1 → 10 cells
+• w=3, h=10, k=1 → 22 cells
+• w=12, h=3, k=1 → 26 cells
+• w=4, h=4, k=1 → 12 cells
+• w=10, h=4, k=1 → 24 cells
+• w=4, h=12, k=1 → 28 cells
+• w=10, h=10, k=1 → 36 cells
+• w=10, h=10, k=2 → 56 cells
+• w=12, h=10, k=1 → 40 cells
+• w=10, h=12, k=2 → 64 cells
+• w=12, h=11, k=1 → 42 cells
+• w=11, h=12, k=2 → 68 cells
+• w=12, h=11, k=3 → 78 cells
+
+=== REFINEMENT (Attempt 2) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+You have a plate and you want to add some gilding to it. The plate is a rectangle that we split into $w\times h$ cells. There should be $k$ gilded rings, the first one should go along the edge of the plate, the second one — $2$ cells away from the edge and so on. Each ring has a width of $1$ cell. Formally, the $i$-th of these rings should consist of all bordering cells on the inner rectangle of size $(w - 4(i - 1))\times(h - 4(i - 1))$.
+
+ [Image] The picture corresponds to the third example. 
+
+Your task is to compute the number of cells to be gilded.
+
+
+-----Input-----
+
+The only line contains three integers $w$, $h$ and $k$ ($3 \le w, h \le 100$, $1 \le k \le \left\lfloor \frac{min(n, m) + 1}{4}\right\rfloor$, where $\lfloor x \rfloor$ denotes the number $x$ rounded down) — the number of rows, columns and the number of rings, respectively.
+
+
+-----Output-----
+
+Print a single positive integer — the number of cells to be gilded.
+
+
+-----Examples-----
+Input
+3 3 1
+
+Output
+8
+
+Input
+7 9 1
+
+Output
+28
+
+Input
+7 9 2
+
+Output
+40
+
+
+
+-----Note-----
+
+The first example is shown on the picture below.
+
+ [Image] 
+
+The second example is shown on the picture below.
+
+ [Image] 
+
+The third example is shown in the problem description.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "w, h, k = map(int, input().split())\nans = 0\nfor i in range(k):\n\tans += w * 2 + (h - 2) * 2\n\t#print(ans, h, w)\n\tw -= 4\n\th -= 4\nprint(ans)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3 3 1\n') == '8\n'
+    assert solve('7 9 1\n') == '28\n'
+    assert solve('7 9 2\n') == '40\n'
+    assert solve('18 26 3\n') == '204\n'
+    assert solve('63 34 8\n') == '1072\n'
+    assert solve('100 100 25\n') == '5100\n'
+    assert solve('4 3 1\n') == '10\n'
+    assert solve('3 4 1\n') == '10\n'
+    assert solve('3 10 1\n') == '22\n'
+    assert solve('12 3 1\n') == '26\n'
+    assert solve('4 4 1\n') == '12\n'
+    assert solve('10 4 1\n') == '24\n'
+    assert solve('4 12 1\n') == '28\n'
+    assert solve('10 10 1\n') == '36\n'
+    assert solve('10 10 2\n') == '56\n'
+    assert solve('12 10 1\n') == '40\n'
+    assert solve('10 12 2\n') == '64\n'
+    assert solve('12 11 1\n') == '42\n'
+    assert solve('11 12 2\n') == '68\n'
+    assert solve('12 11 3\n') == '78\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+## Problem Statement
+
+Given a rectangular grid of dimensions w×h, calculate the total number of cells that belong to k concentric rings. Each ring consists of the border cells of a rectangle, where:
+- The 1st ring forms the border of the entire w×h rectangle
+- The 2nd ring forms the border of the inner (w-4)×(h-4) rectangle
+- The i-th ring forms the border of the inner (w-4(i-1))×(h-4(i-1)) rectangle
+
+Each ring has a width of 1 cell. Return the total count of all cells across all k rings.
+
+**Constraints:**
+- 3 ≤ w, h ≤ 100
+- 1 ≤ k ≤ ⌊min(w,h)+1)/4⌋
+
+## Test Cases
+
+• w=3, h=3, k=1 → 8 cells
+• w=7, h=9, k=1 → 28 cells  
+• w=7, h=9, k=2 → 40 cells
+• w=18, h=26, k=3 → 204 cells
+• w=63, h=34, k=8 → 1072 cells
+• w=100, h=100, k=25 → 5100 cells
+• w=4, h=3, k=1 → 10 cells
+• w=3, h=4, k=1 → 10 cells
+• w=3, h=10, k=1 → 22 cells
+• w=12, h=3, k=1 → 26 cells
+• w=4, h=4, k=1 → 12 cells
+• w=10, h=4, k=1 → 24 cells
+• w=4, h=12, k=1 → 28 cells
+• w=10, h=10, k=1 → 36 cells
+• w=10, h=10, k=2 → 56 cells
+• w=12, h=10, k=1 → 40 cells
+• w=10, h=12, k=2 → 64 cells
+• w=12, h=11, k=1 → 42 cells
+• w=11, h=12, k=2 → 68 cells
+• w=12, h=11, k=3 → 78 cells
+
+[USER – verifier feedback]
+Previous refinement (attempt 1):
+## Problem Statement
+
+Given a rectangular grid of dimensions w×h, calculate the total number of cells that belong to k concentric rings. Each ring consists of the border cells of a rectangle, where:
+- The 1st ring forms the border of the entire w×h rectangle
+- The 2nd ring forms the border of the inner (w-4)×(h-4) rectangle
+- The i-th ring forms the border of the inner (w-4(i-1))×(h-4(i-1)) rectangle
+
+Each ring has a width of 1 cell. Return the total count of all cells across all k rings.
+
+**Constraints:**
+- 3 ≤ w, h ≤ 100
+- 1 ≤ k ≤ ⌊min(w,h)+1)/4⌋
+
+## Test Cases
+
+• w=3, h=3, k=1 → 8 cells
+• w=7, h=9, k=1 → 28 cells  
+• w=7, h=9, k=2 → 40 cells
+• w=18, h=26, k=3 → 204 cells
+• w=63, h=34, k=8 → 1072 cells
+• w=100, h=100, k=25 → 5100 cells
+• w=4, h=3, k=1 → 10 cells
+• w=3, h=4, k=1 → 10 cells
+• w=3, h=10, k=1 → 22 cells
+• w=12, h=3, k=1 → 26 cells
+• w=4, h=4, k=1 → 12 cells
+• w=10, h=4, k=1 → 24 cells
+• w=4, h=12, k=1 → 28 cells
+• w=10, h=10, k=1 → 36 cells
+• w=10, h=10, k=2 → 56 cells
+• w=12, h=10, k=1 → 40 cells
+• w=10, h=12, k=2 → 64 cells
+• w=12, h=11, k=1 → 42 cells
+• w=11, h=12, k=2 → 68 cells
+• w=12, h=11, k=3 → 78 cells
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined version has a critical error in the constraint specification. The original states:
+
+`1 ≤ k ≤ ⌊min(n,m)+1)/4⌋`
+
+where n and m appear to refer to the dimensions (likely w and h based on context).
+
+The refined version states:
+
+`1 ≤ k ≤ ⌊min(w,h)+1)/4⌋`
+
+However, there's a parenthesis mismatch in the refined constraint - it shows `min(w,h)+1)/4⌋` instead of `(min(w,h)+1)/4⌋`. This creates an ambiguous mathematical expression that could be interpreted differently than the original constraint.
+
+Additionally, the original uses variables n,m while the refined uses w,h, but this appears to be a variable naming inconsistency in the original problem itself, so the refined version's choice to use w,h is reasonable. However, the parenthesis error makes the constraint specification incorrect.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given a rectangular grid of dimensions w×h, calculate the total number of cells that belong to k concentric rings. Each ring consists of the border cells of a rectangle, where:
+- The 1st ring forms the border of the entire w×h rectangle
+- The 2nd ring forms the border of the inner (w-4)×(h-4) rectangle
+- The i-th ring forms the border of the inner (w-4(i-1))×(h-4(i-1)) rectangle
+
+Each ring has a width of 1 cell. Return the total count of all cells across all k rings.
+
+**Constraints:**
+- 3 ≤ w, h ≤ 100
+- 1 ≤ k ≤ ⌊(min(w,h)+1)/4⌋
+
+## Test Cases
+
+• w=3, h=3, k=1 → 8 cells
+• w=7, h=9, k=1 → 28 cells  
+• w=7, h=9, k=2 → 40 cells
+• w=18, h=26, k=3 → 204 cells
+• w=63, h=34, k=8 → 1072 cells
+• w=100, h=100, k=25 → 5100 cells
+• w=4, h=3, k=1 → 10 cells
+• w=3, h=4, k=1 → 10 cells
+• w=3, h=10, k=1 → 22 cells
+• w=12, h=3, k=1 → 26 cells
+• w=4, h=4, k=1 → 12 cells
+• w=10, h=4, k=1 → 24 cells
+• w=4, h=12, k=1 → 28 cells
+• w=10, h=10, k=1 → 36 cells
+• w=10, h=10, k=2 → 56 cells
+• w=12, h=10, k=1 → 40 cells
+• w=10, h=12, k=2 → 64 cells
+• w=12, h=11, k=1 → 42 cells
+• w=11, h=12, k=2 → 68 cells
+• w=12, h=11, k=3 → 78 cells
+
+====== VERIFIER INPUT (Attempt 2) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+You have a plate and you want to add some gilding to it. The plate is a rectangle that we split into $w\times h$ cells. There should be $k$ gilded rings, the first one should go along the edge of the plate, the second one — $2$ cells away from the edge and so on. Each ring has a width of $1$ cell. Formally, the $i$-th of these rings should consist of all bordering cells on the inner rectangle of size $(w - 4(i - 1))\times(h - 4(i - 1))$.
+
+ [Image] The picture corresponds to the third example. 
+
+Your task is to compute the number of cells to be gilded.
+
+
+-----Input-----
+
+The only line contains three integers $w$, $h$ and $k$ ($3 \le w, h \le 100$, $1 \le k \le \left\lfloor \frac{min(n, m) + 1}{4}\right\rfloor$, where $\lfloor x \rfloor$ denotes the number $x$ rounded down) — the number of rows, columns and the number of rings, respectively.
+
+
+-----Output-----
+
+Print a single positive integer — the number of cells to be gilded.
+
+
+-----Examples-----
+Input
+3 3 1
+
+Output
+8
+
+Input
+7 9 1
+
+Output
+28
+
+Input
+7 9 2
+
+Output
+40
+
+
+
+-----Note-----
+
+The first example is shown on the picture below.
+
+ [Image] 
+
+The second example is shown on the picture below.
+
+ [Image] 
+
+The third example is shown in the problem description.
+
+Refined Problem:
+## Problem Statement
+
+Given a rectangular grid of dimensions w×h, calculate the total number of cells that belong to k concentric rings. Each ring consists of the border cells of a rectangle, where:
+- The 1st ring forms the border of the entire w×h rectangle
+- The 2nd ring forms the border of the inner (w-4)×(h-4) rectangle
+- The i-th ring forms the border of the inner (w-4(i-1))×(h-4(i-1)) rectangle
+
+Each ring has a width of 1 cell. Return the total count of all cells across all k rings.
+
+**Constraints:**
+- 3 ≤ w, h ≤ 100
+- 1 ≤ k ≤ ⌊(min(w,h)+1)/4⌋
+
+## Test Cases
+
+• w=3, h=3, k=1 → 8 cells
+• w=7, h=9, k=1 → 28 cells  
+• w=7, h=9, k=2 → 40 cells
+• w=18, h=26, k=3 → 204 cells
+• w=63, h=34, k=8 → 1072 cells
+• w=100, h=100, k=25 → 5100 cells
+• w=4, h=3, k=1 → 10 cells
+• w=3, h=4, k=1 → 10 cells
+• w=3, h=10, k=1 → 22 cells
+• w=12, h=3, k=1 → 26 cells
+• w=4, h=4, k=1 → 12 cells
+• w=10, h=4, k=1 → 24 cells
+• w=4, h=12, k=1 → 28 cells
+• w=10, h=10, k=1 → 36 cells
+• w=10, h=10, k=2 → 56 cells
+• w=12, h=10, k=1 → 40 cells
+• w=10, h=12, k=2 → 64 cells
+• w=12, h=11, k=1 → 42 cells
+• w=11, h=12, k=2 → 68 cells
+• w=12, h=11, k=3 → 78 cells
+
+=== REFINEMENT (Attempt 3) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+You have a plate and you want to add some gilding to it. The plate is a rectangle that we split into $w\times h$ cells. There should be $k$ gilded rings, the first one should go along the edge of the plate, the second one — $2$ cells away from the edge and so on. Each ring has a width of $1$ cell. Formally, the $i$-th of these rings should consist of all bordering cells on the inner rectangle of size $(w - 4(i - 1))\times(h - 4(i - 1))$.
+
+ [Image] The picture corresponds to the third example. 
+
+Your task is to compute the number of cells to be gilded.
+
+
+-----Input-----
+
+The only line contains three integers $w$, $h$ and $k$ ($3 \le w, h \le 100$, $1 \le k \le \left\lfloor \frac{min(n, m) + 1}{4}\right\rfloor$, where $\lfloor x \rfloor$ denotes the number $x$ rounded down) — the number of rows, columns and the number of rings, respectively.
+
+
+-----Output-----
+
+Print a single positive integer — the number of cells to be gilded.
+
+
+-----Examples-----
+Input
+3 3 1
+
+Output
+8
+
+Input
+7 9 1
+
+Output
+28
+
+Input
+7 9 2
+
+Output
+40
+
+
+
+-----Note-----
+
+The first example is shown on the picture below.
+
+ [Image] 
+
+The second example is shown on the picture below.
+
+ [Image] 
+
+The third example is shown in the problem description.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "w, h, k = map(int, input().split())\nans = 0\nfor i in range(k):\n\tans += w * 2 + (h - 2) * 2\n\t#print(ans, h, w)\n\tw -= 4\n\th -= 4\nprint(ans)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3 3 1\n') == '8\n'
+    assert solve('7 9 1\n') == '28\n'
+    assert solve('7 9 2\n') == '40\n'
+    assert solve('18 26 3\n') == '204\n'
+    assert solve('63 34 8\n') == '1072\n'
+    assert solve('100 100 25\n') == '5100\n'
+    assert solve('4 3 1\n') == '10\n'
+    assert solve('3 4 1\n') == '10\n'
+    assert solve('3 10 1\n') == '22\n'
+    assert solve('12 3 1\n') == '26\n'
+    assert solve('4 4 1\n') == '12\n'
+    assert solve('10 4 1\n') == '24\n'
+    assert solve('4 12 1\n') == '28\n'
+    assert solve('10 10 1\n') == '36\n'
+    assert solve('10 10 2\n') == '56\n'
+    assert solve('12 10 1\n') == '40\n'
+    assert solve('10 12 2\n') == '64\n'
+    assert solve('12 11 1\n') == '42\n'
+    assert solve('11 12 2\n') == '68\n'
+    assert solve('12 11 3\n') == '78\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+## Problem Statement
+
+Given a rectangular grid of dimensions w×h, calculate the total number of cells that belong to k concentric rings. Each ring consists of the border cells of a rectangle, where:
+- The 1st ring forms the border of the entire w×h rectangle
+- The 2nd ring forms the border of the inner (w-4)×(h-4) rectangle
+- The i-th ring forms the border of the inner (w-4(i-1))×(h-4(i-1)) rectangle
+
+Each ring has a width of 1 cell. Return the total count of all cells across all k rings.
+
+**Constraints:**
+- 3 ≤ w, h ≤ 100
+- 1 ≤ k ≤ ⌊(min(w,h)+1)/4⌋
+
+## Test Cases
+
+• w=3, h=3, k=1 → 8 cells
+• w=7, h=9, k=1 → 28 cells  
+• w=7, h=9, k=2 → 40 cells
+• w=18, h=26, k=3 → 204 cells
+• w=63, h=34, k=8 → 1072 cells
+• w=100, h=100, k=25 → 5100 cells
+• w=4, h=3, k=1 → 10 cells
+• w=3, h=4, k=1 → 10 cells
+• w=3, h=10, k=1 → 22 cells
+• w=12, h=3, k=1 → 26 cells
+• w=4, h=4, k=1 → 12 cells
+• w=10, h=4, k=1 → 24 cells
+• w=4, h=12, k=1 → 28 cells
+• w=10, h=10, k=1 → 36 cells
+• w=10, h=10, k=2 → 56 cells
+• w=12, h=10, k=1 → 40 cells
+• w=10, h=12, k=2 → 64 cells
+• w=12, h=11, k=1 → 42 cells
+• w=11, h=12, k=2 → 68 cells
+• w=12, h=11, k=3 → 78 cells
+
+[USER – verifier feedback]
+Previous refinement (attempt 2):
+## Problem Statement
+
+Given a rectangular grid of dimensions w×h, calculate the total number of cells that belong to k concentric rings. Each ring consists of the border cells of a rectangle, where:
+- The 1st ring forms the border of the entire w×h rectangle
+- The 2nd ring forms the border of the inner (w-4)×(h-4) rectangle
+- The i-th ring forms the border of the inner (w-4(i-1))×(h-4(i-1)) rectangle
+
+Each ring has a width of 1 cell. Return the total count of all cells across all k rings.
+
+**Constraints:**
+- 3 ≤ w, h ≤ 100
+- 1 ≤ k ≤ ⌊(min(w,h)+1)/4⌋
+
+## Test Cases
+
+• w=3, h=3, k=1 → 8 cells
+• w=7, h=9, k=1 → 28 cells  
+• w=7, h=9, k=2 → 40 cells
+• w=18, h=26, k=3 → 204 cells
+• w=63, h=34, k=8 → 1072 cells
+• w=100, h=100, k=25 → 5100 cells
+• w=4, h=3, k=1 → 10 cells
+• w=3, h=4, k=1 → 10 cells
+• w=3, h=10, k=1 → 22 cells
+• w=12, h=3, k=1 → 26 cells
+• w=4, h=4, k=1 → 12 cells
+• w=10, h=4, k=1 → 24 cells
+• w=4, h=12, k=1 → 28 cells
+• w=10, h=10, k=1 → 36 cells
+• w=10, h=10, k=2 → 56 cells
+• w=12, h=10, k=1 → 40 cells
+• w=10, h=12, k=2 → 64 cells
+• w=12, h=11, k=1 → 42 cells
+• w=11, h=12, k=2 → 68 cells
+• w=12, h=11, k=3 → 78 cells
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement changes the constraint notation from the original. The original uses "n, m" in the constraint formula ⌊(min(n, m) + 1)/4⌋, but the refined version changes this to "w, h" as ⌊(min(w,h)+1)/4⌋. While this appears to be an attempt to clarify the constraint, it introduces ambiguity because the original explicitly defines these as separate variables, and changing the variable names without explicit equivalence could alter the interpretation. Additionally, the original describes the plate dimensions as "w×h cells" while referring to "rows" and "columns" in a way that may not directly correspond to the refined version's interpretation of w and h.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given a rectangular grid of dimensions w×h, calculate the total number of cells that belong to k concentric rings. Each ring consists of the border cells of a rectangle, where:
+- The 1st ring forms the border of the entire w×h rectangle
+- The 2nd ring forms the border of the inner (w-4)×(h-4) rectangle  
+- The i-th ring forms the border of the inner (w-4(i-1))×(h-4(i-1)) rectangle
+
+Each ring has a width of 1 cell. Return the total count of all cells across all k rings.
+
+**Input:** Three integers w, h, k representing the number of columns, rows, and number of rings respectively.
+
+**Constraints:**
+- 3 ≤ w, h ≤ 100
+- 1 ≤ k ≤ ⌊(min(w,h)+1)/4⌋ where ⌊x⌋ denotes x rounded down
+
+## Test Cases
+
+• w=3, h=3, k=1 → 8 cells
+• w=7, h=9, k=1 → 28 cells  
+• w=7, h=9, k=2 → 40 cells
+• w=18, h=26, k=3 → 204 cells
+• w=63, h=34, k=8 → 1072 cells
+• w=100, h=100, k=25 → 5100 cells
+• w=4, h=3, k=1 → 10 cells
+• w=3, h=4, k=1 → 10 cells
+• w=3, h=10, k=1 → 22 cells
+• w=12, h=3, k=1 → 26 cells
+• w=4, h=4, k=1 → 12 cells
+• w=10, h=4, k=1 → 24 cells
+• w=4, h=12, k=1 → 28 cells
+• w=10, h=10, k=1 → 36 cells
+• w=10, h=10, k=2 → 56 cells
+• w=12, h=10, k=1 → 40 cells
+• w=10, h=12, k=2 → 64 cells
+• w=12, h=11, k=1 → 42 cells
+• w=11, h=12, k=2 → 68 cells
+• w=12, h=11, k=3 → 78 cells
+
+====== VERIFIER INPUT (Attempt 3) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+You have a plate and you want to add some gilding to it. The plate is a rectangle that we split into $w\times h$ cells. There should be $k$ gilded rings, the first one should go along the edge of the plate, the second one — $2$ cells away from the edge and so on. Each ring has a width of $1$ cell. Formally, the $i$-th of these rings should consist of all bordering cells on the inner rectangle of size $(w - 4(i - 1))\times(h - 4(i - 1))$.
+
+ [Image] The picture corresponds to the third example. 
+
+Your task is to compute the number of cells to be gilded.
+
+
+-----Input-----
+
+The only line contains three integers $w$, $h$ and $k$ ($3 \le w, h \le 100$, $1 \le k \le \left\lfloor \frac{min(n, m) + 1}{4}\right\rfloor$, where $\lfloor x \rfloor$ denotes the number $x$ rounded down) — the number of rows, columns and the number of rings, respectively.
+
+
+-----Output-----
+
+Print a single positive integer — the number of cells to be gilded.
+
+
+-----Examples-----
+Input
+3 3 1
+
+Output
+8
+
+Input
+7 9 1
+
+Output
+28
+
+Input
+7 9 2
+
+Output
+40
+
+
+
+-----Note-----
+
+The first example is shown on the picture below.
+
+ [Image] 
+
+The second example is shown on the picture below.
+
+ [Image] 
+
+The third example is shown in the problem description.
+
+Refined Problem:
+## Problem Statement
+
+Given a rectangular grid of dimensions w×h, calculate the total number of cells that belong to k concentric rings. Each ring consists of the border cells of a rectangle, where:
+- The 1st ring forms the border of the entire w×h rectangle
+- The 2nd ring forms the border of the inner (w-4)×(h-4) rectangle  
+- The i-th ring forms the border of the inner (w-4(i-1))×(h-4(i-1)) rectangle
+
+Each ring has a width of 1 cell. Return the total count of all cells across all k rings.
+
+**Input:** Three integers w, h, k representing the number of columns, rows, and number of rings respectively.
+
+**Constraints:**
+- 3 ≤ w, h ≤ 100
+- 1 ≤ k ≤ ⌊(min(w,h)+1)/4⌋ where ⌊x⌋ denotes x rounded down
+
+## Test Cases
+
+• w=3, h=3, k=1 → 8 cells
+• w=7, h=9, k=1 → 28 cells  
+• w=7, h=9, k=2 → 40 cells
+• w=18, h=26, k=3 → 204 cells
+• w=63, h=34, k=8 → 1072 cells
+• w=100, h=100, k=25 → 5100 cells
+• w=4, h=3, k=1 → 10 cells
+• w=3, h=4, k=1 → 10 cells
+• w=3, h=10, k=1 → 22 cells
+• w=12, h=3, k=1 → 26 cells
+• w=4, h=4, k=1 → 12 cells
+• w=10, h=4, k=1 → 24 cells
+• w=4, h=12, k=1 → 28 cells
+• w=10, h=10, k=1 → 36 cells
+• w=10, h=10, k=2 → 56 cells
+• w=12, h=10, k=1 → 40 cells
+• w=10, h=12, k=2 → 64 cells
+• w=12, h=11, k=1 → 42 cells
+• w=11, h=12, k=2 → 68 cells
+• w=12, h=11, k=3 → 78 cells

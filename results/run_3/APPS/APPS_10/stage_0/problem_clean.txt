@@ -1,0 +1,30 @@
+## Problem Statement
+
+Given a Martian year of exactly n days, where each week consists of 7 consecutive days (5 work days followed by 2 days off, repeating this pattern), determine the minimum and maximum possible number of days off in a year. The minimum and maximum depend on which day of the week the year starts.
+
+**Input:** A positive integer n (1 ≤ n ≤ 1,000,000) representing the number of days in a Martian year.
+
+**Output:** Two integers representing the minimum possible and maximum possible number of days off per year.
+
+## Test Cases
+
+• n = 1: minimum = 0, maximum = 1
+• n = 2: minimum = 0, maximum = 2  
+• n = 3: minimum = 0, maximum = 2
+• n = 4: minimum = 0, maximum = 2
+• n = 5: minimum = 0, maximum = 2
+• n = 6: minimum = 1, maximum = 2
+• n = 7: minimum = 2, maximum = 2
+• n = 8: minimum = 2, maximum = 3
+• n = 9: minimum = 2, maximum = 4
+• n = 10: minimum = 2, maximum = 4
+• n = 11: minimum = 2, maximum = 4
+• n = 12: minimum = 2, maximum = 4
+• n = 13: minimum = 3, maximum = 4
+• n = 14: minimum = 4, maximum = 4
+• n = 16: minimum = 4, maximum = 6
+• n = 17: minimum = 4, maximum = 6
+• n = 18: minimum = 4, maximum = 6
+• n = 19: minimum = 4, maximum = 6
+• n = 20: minimum = 5, maximum = 6
+• n = 1,000,000: minimum = 285,714, maximum = 285,715

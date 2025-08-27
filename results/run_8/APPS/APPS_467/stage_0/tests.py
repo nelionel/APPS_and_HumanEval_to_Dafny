@@ -1,0 +1,30 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('ABCDEFGHIJKLMNOPQRSGTUVWXYZ\n') == 'YXWVUTGHIJKLM\nZABCDEFSRQPON\n'
+    assert solve('BUVTYZFQSNRIWOXXGJLKACPEMDH\n') == 'Impossible\n'
+    assert solve('DYCEUXXKMGZOINVPHWQSRTABLJF\n') == 'Impossible\n'
+    assert solve('UTEDBZRVWLOFUASHCYIPXGJMKNQ\n') == 'PIYCHSAUTEDBZ\nXGJMKNQFOLWVR\n'
+    assert solve('ZWMFLTCQIAJEVUPODMSGXKHRNYB\n') == 'HKXGSMFLTCQIA\nRNYBZWDOPUVEJ\n'
+    assert solve('QGZEMFKWLUHOVSXJTCPIYREDNAB\n') == 'ANDEMFKWLUHOV\nBQGZRYIPCTJXS\n'
+    assert solve('BMVFGRNDOWTILZVHAKCQSXYEJUP\n') == 'XSQCKAHVFGRND\nYEJUPBMZLITWO\n'
+    assert solve('MKNTKOBFLJSXWQPVUERDHIACYGZ\n') == 'VPQWXSJLFBOKN\nUERDHIACYGZMT\n'
+    assert solve('YOFJVQSWBUZENPCXGQTHMDKAILR\n') == 'IAKDMHTQSWBUZ\nLRYOFJVGXCPNE\n'
+    assert solve('GYCUAXSBNAWFIJPDQVETKZOMLHR\n') == 'TEVQDPJIFWAXS\nKZOMLHRGYCUNB\n'
+    assert solve('BITCRJOKMPDDUSWAYXHQZEVGLFN\n') == 'Impossible\n'
+    assert solve('XCDSLTYWJIGUBPHNFZWVMQARKOE\n') == 'OKRAQMVWJIGUB\nEXCDSLTYZFNHP\n'
+    assert solve('XTSHBGLRJAMDUIPCWYOZVERNKQF\n') == 'XFQKNRJAMDUIP\nTSHBGLEVZOYWC\n'
+    assert solve('RFKNZXHAIMVBWEBPTCSYOLJGDQU\n') == 'QDGJLOYSCTPBW\nURFKNZXHAIMVE\n'
+    assert solve('HVDEBKMJTLKQORNWCZSGXYIPUAF\n') == 'XGSZCWNROQKMJ\nYIPUAFHVDEBLT\n'
+    assert solve('XZTMCRBONHFIUVPKWSDLJQGAHYE\n') == 'TZXEYHFIUVPKW\nMCRBONAGQJLDS\n'
+    assert solve('YAMVOHUJLEDCWZLXNRGPIQTBSKF\n') == 'SBTQIPGRNXLED\nKFYAMVOHUJZWC\n'
+    assert solve('XECPFJBHINOWVLAGTUMRZYHQSDK\n') == 'XKDSQHINOWVLA\nECPFJBYZRMUTG\n'
+    assert solve('UULGRBAODZENVCSMJTHXPWYKFIQ\n') == 'Impossible\n'
+    assert solve('BADSLHIYGMZJQKTCOPRVUXFWENN\n') == 'Impossible\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

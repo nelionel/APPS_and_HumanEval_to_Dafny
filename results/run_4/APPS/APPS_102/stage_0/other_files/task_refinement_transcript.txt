@@ -1,0 +1,569 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Today Tavas got his test result as an integer score and he wants to share it with his girlfriend, Nafas.
+
+His phone operating system is Tavdroid, and its keyboard doesn't have any digits! He wants to share his score with Nafas via text, so he has no choice but to send this number using words. [Image] 
+
+He ate coffee mix without water again, so right now he's really messed up and can't think.
+
+Your task is to help him by telling him what to type.
+
+
+-----Input-----
+
+The first and only line of input contains an integer s (0 ≤ s ≤ 99), Tavas's score. 
+
+
+-----Output-----
+
+In the first and only line of output, print a single string consisting only from English lowercase letters and hyphens ('-'). Do not use spaces.
+
+
+-----Examples-----
+Input
+6
+
+Output
+six
+
+Input
+99
+
+Output
+ninety-nine
+
+Input
+20
+
+Output
+twenty
+
+
+
+-----Note-----
+
+You can find all you need to know about English numerals in http://en.wikipedia.org/wiki/English_numerals .
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n = int(input())\nif n == 0:\n\tprint('zero')\nelif n == 1:\n\tprint('one')\nelif n == 2:\n\tprint('two')\nelif n == 3:\n\tprint('three')\nelif n == 4:\n\tprint('four')\nelif n == 5:\n\tprint('five')\nelif n == 6:\n\tprint('six')\nelif n == 7:\n\tprint('seven')\nelif n == 8:\n\tprint('eight')\nelif n == 9:\n\tprint('nine')\nelif n == 10:\n\tprint('ten')\nelif n == 11:\n\tprint('eleven')\nelif n == 12:\n\tprint('twelve')\nelif n == 13:\n\tprint('thirteen')\nelif n == 14:\n\tprint('fourteen')\nelif n == 15:\n\tprint('fifteen')\nelif n == 16:\n\tprint('sixteen')\nelif n == 17:\n\tprint('seventeen')\nelif n == 18:\n\tprint('eighteen')\nelif n == 19:\n\tprint('nineteen')\nelse:\n\tif n // 10 == 2:\n\t\tres = 'twenty'\n\telif n // 10 == 3:\n\t\tres = 'thirty'\n\telif n // 10 == 4:\n\t\tres = 'forty'\n\telif n // 10 == 5:\n\t\tres = 'fifty'\n\telif n // 10 == 6:\n\t\tres = 'sixty'\n\telif n // 10 == 7:\n\t\tres = 'seventy'\n\telif n // 10 == 8:\n\t\tres = 'eighty'\n\telif n // 10 == 9:\n\t\tres = 'ninety'\n\n\tif n % 10 == 1:\n\t\tres += '-one'\n\telif n % 10 == 2:\n\t\tres += '-two'\n\telif n % 10 == 3:\n\t\tres += '-three'\n\telif n % 10 == 4:\n\t\tres += '-four'\n\telif n % 10 == 5:\n\t\tres += '-five'\n\telif n % 10 == 6:\n\t\tres += '-six'\n\telif n % 10 == 7:\n\t\tres += '-seven'\n\telif n % 10 == 8:\n\t\tres += '-eight'\n\telif n % 10 == 9:\n\t\tres += '-nine'\n\n\tprint(res)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('6\n') == 'six\n'
+    assert solve('99\n') == 'ninety-nine\n'
+    assert solve('20\n') == 'twenty\n'
+    assert solve('10\n') == 'ten\n'
+    assert solve('15\n') == 'fifteen\n'
+    assert solve('27\n') == 'twenty-seven\n'
+    assert solve('40\n') == 'forty\n'
+    assert solve('63\n') == 'sixty-three\n'
+    assert solve('0\n') == 'zero\n'
+    assert solve('1\n') == 'one\n'
+    assert solve('2\n') == 'two\n'
+    assert solve('8\n') == 'eight\n'
+    assert solve('9\n') == 'nine\n'
+    assert solve('11\n') == 'eleven\n'
+    assert solve('12\n') == 'twelve\n'
+    assert solve('13\n') == 'thirteen\n'
+    assert solve('14\n') == 'fourteen\n'
+    assert solve('16\n') == 'sixteen\n'
+    assert solve('17\n') == 'seventeen\n'
+    assert solve('18\n') == 'eighteen\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+=== RESPONSE ===
+**Problem Statement:**
+
+Convert an integer from 0 to 99 into its English word representation using only lowercase letters and hyphens, with no spaces.
+
+**Input:** A single integer s where 0 ≤ s ≤ 99
+
+**Output:** A string containing the English word representation of the number, using only lowercase English letters and hyphens ('-'), with no spaces
+
+**Rules:**
+- Numbers 0-19 have unique word forms
+- Numbers 20-99 are formed by combining tens words (twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety) with ones words using a hyphen
+- Round tens (20, 30, 40, etc.) are written without hyphens
+- Follow standard English numeral conventions
+
+**Test Cases:**
+• Input 6 → Output "six"
+• Input 99 → Output "ninety-nine" 
+• Input 20 → Output "twenty"
+• Input 10 → Output "ten"
+• Input 15 → Output "fifteen"
+• Input 27 → Output "twenty-seven"
+• Input 40 → Output "forty"
+• Input 63 → Output "sixty-three"
+• Input 0 → Output "zero"
+• Input 1 → Output "one"
+• Input 2 → Output "two"
+• Input 8 → Output "eight"
+• Input 9 → Output "nine"
+• Input 11 → Output "eleven"
+• Input 12 → Output "twelve"
+• Input 13 → Output "thirteen"
+• Input 14 → Output "fourteen"
+• Input 16 → Output "sixteen"
+• Input 17 → Output "seventeen"
+• Input 18 → Output "eighteen"
+
+
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 2)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Today Tavas got his test result as an integer score and he wants to share it with his girlfriend, Nafas.
+
+His phone operating system is Tavdroid, and its keyboard doesn't have any digits! He wants to share his score with Nafas via text, so he has no choice but to send this number using words. [Image] 
+
+He ate coffee mix without water again, so right now he's really messed up and can't think.
+
+Your task is to help him by telling him what to type.
+
+
+-----Input-----
+
+The first and only line of input contains an integer s (0 ≤ s ≤ 99), Tavas's score. 
+
+
+-----Output-----
+
+In the first and only line of output, print a single string consisting only from English lowercase letters and hyphens ('-'). Do not use spaces.
+
+
+-----Examples-----
+Input
+6
+
+Output
+six
+
+Input
+99
+
+Output
+ninety-nine
+
+Input
+20
+
+Output
+twenty
+
+
+
+-----Note-----
+
+You can find all you need to know about English numerals in http://en.wikipedia.org/wiki/English_numerals .
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n = int(input())\nif n == 0:\n\tprint('zero')\nelif n == 1:\n\tprint('one')\nelif n == 2:\n\tprint('two')\nelif n == 3:\n\tprint('three')\nelif n == 4:\n\tprint('four')\nelif n == 5:\n\tprint('five')\nelif n == 6:\n\tprint('six')\nelif n == 7:\n\tprint('seven')\nelif n == 8:\n\tprint('eight')\nelif n == 9:\n\tprint('nine')\nelif n == 10:\n\tprint('ten')\nelif n == 11:\n\tprint('eleven')\nelif n == 12:\n\tprint('twelve')\nelif n == 13:\n\tprint('thirteen')\nelif n == 14:\n\tprint('fourteen')\nelif n == 15:\n\tprint('fifteen')\nelif n == 16:\n\tprint('sixteen')\nelif n == 17:\n\tprint('seventeen')\nelif n == 18:\n\tprint('eighteen')\nelif n == 19:\n\tprint('nineteen')\nelse:\n\tif n // 10 == 2:\n\t\tres = 'twenty'\n\telif n // 10 == 3:\n\t\tres = 'thirty'\n\telif n // 10 == 4:\n\t\tres = 'forty'\n\telif n // 10 == 5:\n\t\tres = 'fifty'\n\telif n // 10 == 6:\n\t\tres = 'sixty'\n\telif n // 10 == 7:\n\t\tres = 'seventy'\n\telif n // 10 == 8:\n\t\tres = 'eighty'\n\telif n // 10 == 9:\n\t\tres = 'ninety'\n\n\tif n % 10 == 1:\n\t\tres += '-one'\n\telif n % 10 == 2:\n\t\tres += '-two'\n\telif n % 10 == 3:\n\t\tres += '-three'\n\telif n % 10 == 4:\n\t\tres += '-four'\n\telif n % 10 == 5:\n\t\tres += '-five'\n\telif n % 10 == 6:\n\t\tres += '-six'\n\telif n % 10 == 7:\n\t\tres += '-seven'\n\telif n % 10 == 8:\n\t\tres += '-eight'\n\telif n % 10 == 9:\n\t\tres += '-nine'\n\n\tprint(res)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('6\n') == 'six\n'
+    assert solve('99\n') == 'ninety-nine\n'
+    assert solve('20\n') == 'twenty\n'
+    assert solve('10\n') == 'ten\n'
+    assert solve('15\n') == 'fifteen\n'
+    assert solve('27\n') == 'twenty-seven\n'
+    assert solve('40\n') == 'forty\n'
+    assert solve('63\n') == 'sixty-three\n'
+    assert solve('0\n') == 'zero\n'
+    assert solve('1\n') == 'one\n'
+    assert solve('2\n') == 'two\n'
+    assert solve('8\n') == 'eight\n'
+    assert solve('9\n') == 'nine\n'
+    assert solve('11\n') == 'eleven\n'
+    assert solve('12\n') == 'twelve\n'
+    assert solve('13\n') == 'thirteen\n'
+    assert solve('14\n') == 'fourteen\n'
+    assert solve('16\n') == 'sixteen\n'
+    assert solve('17\n') == 'seventeen\n'
+    assert solve('18\n') == 'eighteen\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+Previous refinement (attempt 1):
+**Problem Statement:**
+
+Convert an integer from 0 to 99 into its English word representation using only lowercase letters and hyphens, with no spaces.
+
+**Input:** A single integer s where 0 ≤ s ≤ 99
+
+**Output:** A string containing the English word representation of the number, using only lowercase English letters and hyphens ('-'), with no spaces
+
+**Rules:**
+- Numbers 0-19 have unique word forms
+- Numbers 20-99 are formed by combining tens words (twenty, thirty, forty, fifty, sixty, seventy, eighty, ninety) with ones words using a hyphen
+- Round tens (20, 30, 40, etc.) are written without hyphens
+- Follow standard English numeral conventions
+
+**Test Cases:**
+• Input 6 → Output "six"
+• Input 99 → Output "ninety-nine" 
+• Input 20 → Output "twenty"
+• Input 10 → Output "ten"
+• Input 15 → Output "fifteen"
+• Input 27 → Output "twenty-seven"
+• Input 40 → Output "forty"
+• Input 63 → Output "sixty-three"
+• Input 0 → Output "zero"
+• Input 1 → Output "one"
+• Input 2 → Output "two"
+• Input 8 → Output "eight"
+• Input 9 → Output "nine"
+• Input 11 → Output "eleven"
+• Input 12 → Output "twelve"
+• Input 13 → Output "thirteen"
+• Input 14 → Output "fourteen"
+• Input 16 → Output "sixteen"
+• Input 17 → Output "seventeen"
+• Input 18 → Output "eighteen"
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined version adds several test cases that were not in the original problem, which could be considered making it more specific. However, more critically, the refined version removes the contextual story about Tavas, his girlfriend Nafas, the Tavdroid operating system, and the humorous elements about eating coffee mix. While these story elements don't change the core algorithmic requirements, they are part of the original problem statement's complete specification. The refined version also reorganizes the format significantly and adds many additional test cases beyond what was provided originally. Although the core task remains the same, the removal of the original context and the addition of numerous new test cases changes the problem presentation in a way that makes it not strictly equivalent to the original.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+=== RESPONSE ===
+**Problem Statement:**
+
+Given an integer score from 0 to 99, convert it to its English word representation using only lowercase letters and hyphens, with no spaces.
+
+**Input:** A single integer s where 0 ≤ s ≤ 99
+
+**Output:** A string containing the English word representation of the number, using only lowercase English letters and hyphens ('-'), with no spaces
+
+**Rules:**
+- Numbers 0-19 have unique word forms following standard English numerals
+- Numbers 20-99 are formed by combining tens words with ones words using a hyphen when needed
+- Round tens (20, 30, 40, etc.) are written as single words without hyphens
+
+**Test Cases:**
+• Input 6 → Output "six"
+• Input 99 → Output "ninety-nine" 
+• Input 20 → Output "twenty"
+• Input 10 → Output "ten"
+• Input 15 → Output "fifteen"
+• Input 27 → Output "twenty-seven"
+• Input 40 → Output "forty"
+• Input 63 → Output "sixty-three"
+• Input 0 → Output "zero"
+• Input 1 → Output "one"
+• Input 2 → Output "two"
+• Input 8 → Output "eight"
+• Input 9 → Output "nine"
+• Input 11 → Output "eleven"
+• Input 12 → Output "twelve"
+• Input 13 → Output "thirteen"
+• Input 14 → Output "fourteen"
+• Input 16 → Output "sixteen"
+• Input 17 → Output "seventeen"
+• Input 18 → Output "eighteen"
+
+
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Today Tavas got his test result as an integer score and he wants to share it with his girlfriend, Nafas.
+
+His phone operating system is Tavdroid, and its keyboard doesn't have any digits! He wants to share his score with Nafas via text, so he has no choice but to send this number using words. [Image] 
+
+He ate coffee mix without water again, so right now he's really messed up and can't think.
+
+Your task is to help him by telling him what to type.
+
+
+-----Input-----
+
+The first and only line of input contains an integer s (0 ≤ s ≤ 99), Tavas's score. 
+
+
+-----Output-----
+
+In the first and only line of output, print a single string consisting only from English lowercase letters and hyphens ('-'). Do not use spaces.
+
+
+-----Examples-----
+Input
+6
+
+Output
+six
+
+Input
+99
+
+Output
+ninety-nine
+
+Input
+20
+
+Output
+twenty
+
+
+
+-----Note-----
+
+You can find all you need to know about English numerals in http://en.wikipedia.org/wiki/English_numerals .
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n = int(input())\nif n == 0:\n\tprint('zero')\nelif n == 1:\n\tprint('one')\nelif n == 2:\n\tprint('two')\nelif n == 3:\n\tprint('three')\nelif n == 4:\n\tprint('four')\nelif n == 5:\n\tprint('five')\nelif n == 6:\n\tprint('six')\nelif n == 7:\n\tprint('seven')\nelif n == 8:\n\tprint('eight')\nelif n == 9:\n\tprint('nine')\nelif n == 10:\n\tprint('ten')\nelif n == 11:\n\tprint('eleven')\nelif n == 12:\n\tprint('twelve')\nelif n == 13:\n\tprint('thirteen')\nelif n == 14:\n\tprint('fourteen')\nelif n == 15:\n\tprint('fifteen')\nelif n == 16:\n\tprint('sixteen')\nelif n == 17:\n\tprint('seventeen')\nelif n == 18:\n\tprint('eighteen')\nelif n == 19:\n\tprint('nineteen')\nelse:\n\tif n // 10 == 2:\n\t\tres = 'twenty'\n\telif n // 10 == 3:\n\t\tres = 'thirty'\n\telif n // 10 == 4:\n\t\tres = 'forty'\n\telif n // 10 == 5:\n\t\tres = 'fifty'\n\telif n // 10 == 6:\n\t\tres = 'sixty'\n\telif n // 10 == 7:\n\t\tres = 'seventy'\n\telif n // 10 == 8:\n\t\tres = 'eighty'\n\telif n // 10 == 9:\n\t\tres = 'ninety'\n\n\tif n % 10 == 1:\n\t\tres += '-one'\n\telif n % 10 == 2:\n\t\tres += '-two'\n\telif n % 10 == 3:\n\t\tres += '-three'\n\telif n % 10 == 4:\n\t\tres += '-four'\n\telif n % 10 == 5:\n\t\tres += '-five'\n\telif n % 10 == 6:\n\t\tres += '-six'\n\telif n % 10 == 7:\n\t\tres += '-seven'\n\telif n % 10 == 8:\n\t\tres += '-eight'\n\telif n % 10 == 9:\n\t\tres += '-nine'\n\n\tprint(res)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('6\n') == 'six\n'
+    assert solve('99\n') == 'ninety-nine\n'
+    assert solve('20\n') == 'twenty\n'
+    assert solve('10\n') == 'ten\n'
+    assert solve('15\n') == 'fifteen\n'
+    assert solve('27\n') == 'twenty-seven\n'
+    assert solve('40\n') == 'forty\n'
+    assert solve('63\n') == 'sixty-three\n'
+    assert solve('0\n') == 'zero\n'
+    assert solve('1\n') == 'one\n'
+    assert solve('2\n') == 'two\n'
+    assert solve('8\n') == 'eight\n'
+    assert solve('9\n') == 'nine\n'
+    assert solve('11\n') == 'eleven\n'
+    assert solve('12\n') == 'twelve\n'
+    assert solve('13\n') == 'thirteen\n'
+    assert solve('14\n') == 'fourteen\n'
+    assert solve('16\n') == 'sixteen\n'
+    assert solve('17\n') == 'seventeen\n'
+    assert solve('18\n') == 'eighteen\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+Previous refinement (attempt 2):
+**Problem Statement:**
+
+Given an integer score from 0 to 99, convert it to its English word representation using only lowercase letters and hyphens, with no spaces.
+
+**Input:** A single integer s where 0 ≤ s ≤ 99
+
+**Output:** A string containing the English word representation of the number, using only lowercase English letters and hyphens ('-'), with no spaces
+
+**Rules:**
+- Numbers 0-19 have unique word forms following standard English numerals
+- Numbers 20-99 are formed by combining tens words with ones words using a hyphen when needed
+- Round tens (20, 30, 40, etc.) are written as single words without hyphens
+
+**Test Cases:**
+• Input 6 → Output "six"
+• Input 99 → Output "ninety-nine" 
+• Input 20 → Output "twenty"
+• Input 10 → Output "ten"
+• Input 15 → Output "fifteen"
+• Input 27 → Output "twenty-seven"
+• Input 40 → Output "forty"
+• Input 63 → Output "sixty-three"
+• Input 0 → Output "zero"
+• Input 1 → Output "one"
+• Input 2 → Output "two"
+• Input 8 → Output "eight"
+• Input 9 → Output "nine"
+• Input 11 → Output "eleven"
+• Input 12 → Output "twelve"
+• Input 13 → Output "thirteen"
+• Input 14 → Output "fourteen"
+• Input 16 → Output "sixteen"
+• Input 17 → Output "seventeen"
+• Input 18 → Output "eighteen"
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement adds several test cases and examples that were not in the original problem. While these additions might be helpful, they go beyond what was specified in the original statement and could potentially introduce incorrect assumptions or constraints that weren't explicitly stated. The original problem only provided three specific examples (6→"six", 99→"ninety-nine", 20→"twenty") and referenced Wikipedia for English numerals. The refined version assumes specific outputs for many additional cases without verification against the original specification. This makes the refined version more prescriptive rather than equivalent, and some of the assumed outputs (like the specific formatting rules) may not align with the intended solution from the original problem.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+=== RESPONSE ===
+**Problem Statement:**
+
+Given an integer score from 0 to 99, convert it to its English word representation using only lowercase letters and hyphens, with no spaces.
+
+**Input:** A single integer s where 0 ≤ s ≤ 99
+
+**Output:** A string containing the English word representation of the number, using only lowercase English letters and hyphens ('-'), with no spaces
+
+The conversion follows standard English numeral conventions as referenced in English numerals documentation.
+
+**Test Cases:**
+• Input 6 → Output "six"
+• Input 99 → Output "ninety-nine" 
+• Input 20 → Output "twenty"

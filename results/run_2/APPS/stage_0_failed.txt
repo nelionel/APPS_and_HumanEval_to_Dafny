@@ -1,0 +1,26 @@
+APPS_0	verifier_false
+APPS_10	verifier_false
+APPS_1000	verifier_false
+APPS_1001	verifier_false
+APPS_1002	verifier_false
+APPS_1003	verifier_false
+APPS_1004	verifier_false
+APPS_1005	verifier_false
+APPS_1007	verifier_false
+APPS_1009	verifier_false
+APPS_101	verifier_false
+APPS_1010	python_compilation_or_tests_failed; verifier_false
+APPS_1011	verifier_false
+APPS_1012	verifier_false
+APPS_1013	verifier_false
+APPS_1014	verifier_false
+APPS_1015	python_compilation_or_tests_failed; verifier_false
+APPS_1016	python_compilation_or_tests_failed; verifier_false
+APPS_1017	verifier_false
+APPS_1018	verifier_false
+APPS_1019	verifier_false
+APPS_1020	verifier_false
+APPS_1021	verifier_false
+APPS_1022	verifier_false
+APPS_1023	verifier_false
+APPS_1024	python_compilation_or_tests_failed; verifier_false

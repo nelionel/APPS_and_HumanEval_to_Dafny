@@ -1,0 +1,828 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Conversational Transcript)
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== REFINEMENT (Attempt 1) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Sasha is a very happy guy, that's why he is always on the move. There are $n$ cities in the country where Sasha lives. They are all located on one straight line, and for convenience, they are numbered from $1$ to $n$ in increasing order. The distance between any two adjacent cities is equal to $1$ kilometer. Since all roads in the country are directed, it's possible to reach the city $y$ from the city $x$ only if $x < y$. 
+
+Once Sasha decided to go on a trip around the country and to visit all $n$ cities. He will move with the help of his car, Cheetah-2677. The tank capacity of this model is $v$ liters, and it spends exactly $1$ liter of fuel for $1$ kilometer of the way. At the beginning of the journey, the tank is empty. Sasha is located in the city with the number $1$ and wants to get to the city with the number $n$. There is a gas station in each city. In the $i$-th city, the price of $1$ liter of fuel is $i$ dollars. It is obvious that at any moment of time, the tank can contain at most $v$ liters of fuel.
+
+Sasha doesn't like to waste money, that's why he wants to know what is the minimum amount of money is needed to finish the trip if he can buy fuel in any city he wants. Help him to figure it out!
+
+
+-----Input-----
+
+The first line contains two integers $n$ and $v$ ($2 \le n \le 100$, $1 \le v \le 100$)  — the number of cities in the country and the capacity of the tank.
+
+
+-----Output-----
+
+Print one integer — the minimum amount of money that is needed to finish the trip.
+
+
+-----Examples-----
+Input
+4 2
+
+Output
+4
+
+Input
+7 6
+
+Output
+6
+
+
+
+-----Note-----
+
+In the first example, Sasha can buy $2$ liters for $2$ dollars ($1$ dollar per liter) in the first city, drive to the second city, spend $1$ liter of fuel on it, then buy $1$ liter for $2$ dollars in the second city and then drive to the $4$-th city. Therefore, the answer is $1+1+2=4$.
+
+In the second example, the capacity of the tank allows to fill the tank completely in the first city, and drive to the last city without stops in other cities.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n,v = map(int,input().split())\nreq = n-1\n\nif req<=v:\n    print (req)\nelse:\n    total = v\n    remaining = req-v\n    for x in range(remaining):\n        total += 2+x\n    print (total)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('4 2\n') == '4\n'
+    assert solve('7 6\n') == '6\n'
+    assert solve('10 3\n') == '30\n'
+    assert solve('12 89\n') == '11\n'
+    assert solve('32 15\n') == '167\n'
+    assert solve('77 1\n') == '2926\n'
+    assert solve('2 56\n') == '1\n'
+    assert solve('100 100\n') == '99\n'
+    assert solve('91 14\n') == '3016\n'
+    assert solve('92 84\n') == '119\n'
+    assert solve('42 41\n') == '41\n'
+    assert solve('20 1\n') == '190\n'
+    assert solve('50 1\n') == '1225\n'
+    assert solve('20 79\n') == '19\n'
+    assert solve('56 13\n') == '958\n'
+    assert solve('84 15\n') == '2429\n'
+    assert solve('7 100\n') == '6\n'
+    assert solve('99 97\n') == '99\n'
+    assert solve('97 99\n') == '96\n'
+    assert solve('99 98\n') == '98\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – refiner response]
+**Problem Statement:**
+
+Given n cities numbered 1 to n arranged on a straight line, with distance 1 km between adjacent cities. Movement is only possible from city x to city y if x < y. A car starts at city 1 with an empty tank and must reach city n. The car has a tank capacity of v liters and consumes 1 liter per kilometer. Each city i has a gas station selling fuel at i dollars per liter. Find the minimum cost to complete the journey from city 1 to city n.
+
+**Test Cases:**
+• n=4, v=2: Expected output 4
+• n=7, v=6: Expected output 6  
+• n=10, v=3: Expected output 30
+• n=12, v=89: Expected output 11
+• n=32, v=15: Expected output 167
+• n=77, v=1: Expected output 2926
+• n=2, v=56: Expected output 1
+• n=100, v=100: Expected output 99
+• n=91, v=14: Expected output 3016
+• n=92, v=84: Expected output 119
+• n=42, v=41: Expected output 41
+• n=20, v=1: Expected output 190
+• n=50, v=1: Expected output 1225
+• n=20, v=79: Expected output 19
+• n=56, v=13: Expected output 958
+• n=84, v=15: Expected output 2429
+• n=7, v=100: Expected output 6
+• n=99, v=97: Expected output 99
+• n=97, v=99: Expected output 96
+• n=99, v=98: Expected output 98
+
+====== VERIFIER INPUT (Attempt 1) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Sasha is a very happy guy, that's why he is always on the move. There are $n$ cities in the country where Sasha lives. They are all located on one straight line, and for convenience, they are numbered from $1$ to $n$ in increasing order. The distance between any two adjacent cities is equal to $1$ kilometer. Since all roads in the country are directed, it's possible to reach the city $y$ from the city $x$ only if $x < y$. 
+
+Once Sasha decided to go on a trip around the country and to visit all $n$ cities. He will move with the help of his car, Cheetah-2677. The tank capacity of this model is $v$ liters, and it spends exactly $1$ liter of fuel for $1$ kilometer of the way. At the beginning of the journey, the tank is empty. Sasha is located in the city with the number $1$ and wants to get to the city with the number $n$. There is a gas station in each city. In the $i$-th city, the price of $1$ liter of fuel is $i$ dollars. It is obvious that at any moment of time, the tank can contain at most $v$ liters of fuel.
+
+Sasha doesn't like to waste money, that's why he wants to know what is the minimum amount of money is needed to finish the trip if he can buy fuel in any city he wants. Help him to figure it out!
+
+
+-----Input-----
+
+The first line contains two integers $n$ and $v$ ($2 \le n \le 100$, $1 \le v \le 100$)  — the number of cities in the country and the capacity of the tank.
+
+
+-----Output-----
+
+Print one integer — the minimum amount of money that is needed to finish the trip.
+
+
+-----Examples-----
+Input
+4 2
+
+Output
+4
+
+Input
+7 6
+
+Output
+6
+
+
+
+-----Note-----
+
+In the first example, Sasha can buy $2$ liters for $2$ dollars ($1$ dollar per liter) in the first city, drive to the second city, spend $1$ liter of fuel on it, then buy $1$ liter for $2$ dollars in the second city and then drive to the $4$-th city. Therefore, the answer is $1+1+2=4$.
+
+In the second example, the capacity of the tank allows to fill the tank completely in the first city, and drive to the last city without stops in other cities.
+
+Refined Problem:
+**Problem Statement:**
+
+Given n cities numbered 1 to n arranged on a straight line, with distance 1 km between adjacent cities. Movement is only possible from city x to city y if x < y. A car starts at city 1 with an empty tank and must reach city n. The car has a tank capacity of v liters and consumes 1 liter per kilometer. Each city i has a gas station selling fuel at i dollars per liter. Find the minimum cost to complete the journey from city 1 to city n.
+
+**Test Cases:**
+• n=4, v=2: Expected output 4
+• n=7, v=6: Expected output 6  
+• n=10, v=3: Expected output 30
+• n=12, v=89: Expected output 11
+• n=32, v=15: Expected output 167
+• n=77, v=1: Expected output 2926
+• n=2, v=56: Expected output 1
+• n=100, v=100: Expected output 99
+• n=91, v=14: Expected output 3016
+• n=92, v=84: Expected output 119
+• n=42, v=41: Expected output 41
+• n=20, v=1: Expected output 190
+• n=50, v=1: Expected output 1225
+• n=20, v=79: Expected output 19
+• n=56, v=13: Expected output 958
+• n=84, v=15: Expected output 2429
+• n=7, v=100: Expected output 6
+• n=99, v=97: Expected output 99
+• n=97, v=99: Expected output 96
+• n=99, v=98: Expected output 98
+
+=== REFINEMENT (Attempt 2) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Sasha is a very happy guy, that's why he is always on the move. There are $n$ cities in the country where Sasha lives. They are all located on one straight line, and for convenience, they are numbered from $1$ to $n$ in increasing order. The distance between any two adjacent cities is equal to $1$ kilometer. Since all roads in the country are directed, it's possible to reach the city $y$ from the city $x$ only if $x < y$. 
+
+Once Sasha decided to go on a trip around the country and to visit all $n$ cities. He will move with the help of his car, Cheetah-2677. The tank capacity of this model is $v$ liters, and it spends exactly $1$ liter of fuel for $1$ kilometer of the way. At the beginning of the journey, the tank is empty. Sasha is located in the city with the number $1$ and wants to get to the city with the number $n$. There is a gas station in each city. In the $i$-th city, the price of $1$ liter of fuel is $i$ dollars. It is obvious that at any moment of time, the tank can contain at most $v$ liters of fuel.
+
+Sasha doesn't like to waste money, that's why he wants to know what is the minimum amount of money is needed to finish the trip if he can buy fuel in any city he wants. Help him to figure it out!
+
+
+-----Input-----
+
+The first line contains two integers $n$ and $v$ ($2 \le n \le 100$, $1 \le v \le 100$)  — the number of cities in the country and the capacity of the tank.
+
+
+-----Output-----
+
+Print one integer — the minimum amount of money that is needed to finish the trip.
+
+
+-----Examples-----
+Input
+4 2
+
+Output
+4
+
+Input
+7 6
+
+Output
+6
+
+
+
+-----Note-----
+
+In the first example, Sasha can buy $2$ liters for $2$ dollars ($1$ dollar per liter) in the first city, drive to the second city, spend $1$ liter of fuel on it, then buy $1$ liter for $2$ dollars in the second city and then drive to the $4$-th city. Therefore, the answer is $1+1+2=4$.
+
+In the second example, the capacity of the tank allows to fill the tank completely in the first city, and drive to the last city without stops in other cities.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n,v = map(int,input().split())\nreq = n-1\n\nif req<=v:\n    print (req)\nelse:\n    total = v\n    remaining = req-v\n    for x in range(remaining):\n        total += 2+x\n    print (total)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('4 2\n') == '4\n'
+    assert solve('7 6\n') == '6\n'
+    assert solve('10 3\n') == '30\n'
+    assert solve('12 89\n') == '11\n'
+    assert solve('32 15\n') == '167\n'
+    assert solve('77 1\n') == '2926\n'
+    assert solve('2 56\n') == '1\n'
+    assert solve('100 100\n') == '99\n'
+    assert solve('91 14\n') == '3016\n'
+    assert solve('92 84\n') == '119\n'
+    assert solve('42 41\n') == '41\n'
+    assert solve('20 1\n') == '190\n'
+    assert solve('50 1\n') == '1225\n'
+    assert solve('20 79\n') == '19\n'
+    assert solve('56 13\n') == '958\n'
+    assert solve('84 15\n') == '2429\n'
+    assert solve('7 100\n') == '6\n'
+    assert solve('99 97\n') == '99\n'
+    assert solve('97 99\n') == '96\n'
+    assert solve('99 98\n') == '98\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+**Problem Statement:**
+
+Given n cities numbered 1 to n arranged on a straight line, with distance 1 km between adjacent cities. Movement is only possible from city x to city y if x < y. A car starts at city 1 with an empty tank and must reach city n. The car has a tank capacity of v liters and consumes 1 liter per kilometer. Each city i has a gas station selling fuel at i dollars per liter. Find the minimum cost to complete the journey from city 1 to city n.
+
+**Test Cases:**
+• n=4, v=2: Expected output 4
+• n=7, v=6: Expected output 6  
+• n=10, v=3: Expected output 30
+• n=12, v=89: Expected output 11
+• n=32, v=15: Expected output 167
+• n=77, v=1: Expected output 2926
+• n=2, v=56: Expected output 1
+• n=100, v=100: Expected output 99
+• n=91, v=14: Expected output 3016
+• n=92, v=84: Expected output 119
+• n=42, v=41: Expected output 41
+• n=20, v=1: Expected output 190
+• n=50, v=1: Expected output 1225
+• n=20, v=79: Expected output 19
+• n=56, v=13: Expected output 958
+• n=84, v=15: Expected output 2429
+• n=7, v=100: Expected output 6
+• n=99, v=97: Expected output 99
+• n=97, v=99: Expected output 96
+• n=99, v=98: Expected output 98
+
+[USER – verifier feedback]
+Previous refinement (attempt 1):
+**Problem Statement:**
+
+Given n cities numbered 1 to n arranged on a straight line, with distance 1 km between adjacent cities. Movement is only possible from city x to city y if x < y. A car starts at city 1 with an empty tank and must reach city n. The car has a tank capacity of v liters and consumes 1 liter per kilometer. Each city i has a gas station selling fuel at i dollars per liter. Find the minimum cost to complete the journey from city 1 to city n.
+
+**Test Cases:**
+• n=4, v=2: Expected output 4
+• n=7, v=6: Expected output 6  
+• n=10, v=3: Expected output 30
+• n=12, v=89: Expected output 11
+• n=32, v=15: Expected output 167
+• n=77, v=1: Expected output 2926
+• n=2, v=56: Expected output 1
+• n=100, v=100: Expected output 99
+• n=91, v=14: Expected output 3016
+• n=92, v=84: Expected output 119
+• n=42, v=41: Expected output 41
+• n=20, v=1: Expected output 190
+• n=50, v=1: Expected output 1225
+• n=20, v=79: Expected output 19
+• n=56, v=13: Expected output 958
+• n=84, v=15: Expected output 2429
+• n=7, v=100: Expected output 6
+• n=99, v=97: Expected output 99
+• n=97, v=99: Expected output 96
+• n=99, v=98: Expected output 98
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined problem statement is missing several important constraints and specifications from the original:
+
+1. **Missing input/output format specifications**: The original clearly states the input format (first line contains two integers n and v) and output format (print one integer), while the refined version omits these details.
+
+2. **Missing constraint ranges**: The original specifies that 2 ≤ n ≤ 100 and 1 ≤ v ≤ 100, which are important for understanding the problem scope. The refined version doesn't include these constraints.
+
+3. **Missing explanatory examples**: The original includes detailed worked examples showing how the minimum cost is calculated (e.g., the step-by-step explanation for the first example: "buy 2 liters for 2 dollars in the first city, drive to the second city, spend 1 liter of fuel on it, then buy 1 liter for 2 dollars in the second city and then drive to the 4th city. Therefore, the answer is 1+1+2=4"). These examples help clarify the problem mechanics.
+
+While the refined version captures the core problem logic, it's less specific than the original due to these missing elements.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+**Problem Statement:**
+
+Given n cities numbered 1 to n arranged on a straight line, with distance 1 km between adjacent cities. Movement is only possible from city x to city y if x < y. A car starts at city 1 with an empty tank and must reach city n. The car has a tank capacity of v liters and consumes exactly 1 liter per kilometer. Each city i has a gas station selling fuel at i dollars per liter. At any moment, the tank can contain at most v liters of fuel. Find the minimum cost to complete the journey from city 1 to city n.
+
+**Input:** Two integers n and v where 2 ≤ n ≤ 100 and 1 ≤ v ≤ 100.
+
+**Output:** One integer representing the minimum cost in dollars.
+
+**Test Cases:**
+• n=4, v=2: Expected output 4
+• n=7, v=6: Expected output 6  
+• n=10, v=3: Expected output 30
+• n=12, v=89: Expected output 11
+• n=32, v=15: Expected output 167
+• n=77, v=1: Expected output 2926
+• n=2, v=56: Expected output 1
+• n=100, v=100: Expected output 99
+• n=91, v=14: Expected output 3016
+• n=92, v=84: Expected output 119
+• n=42, v=41: Expected output 41
+• n=20, v=1: Expected output 190
+• n=50, v=1: Expected output 1225
+• n=20, v=79: Expected output 19
+• n=56, v=13: Expected output 958
+• n=84, v=15: Expected output 2429
+• n=7, v=100: Expected output 6
+• n=99, v=97: Expected output 99
+• n=97, v=99: Expected output 96
+• n=99, v=98: Expected output 98
+
+====== VERIFIER INPUT (Attempt 2) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Sasha is a very happy guy, that's why he is always on the move. There are $n$ cities in the country where Sasha lives. They are all located on one straight line, and for convenience, they are numbered from $1$ to $n$ in increasing order. The distance between any two adjacent cities is equal to $1$ kilometer. Since all roads in the country are directed, it's possible to reach the city $y$ from the city $x$ only if $x < y$. 
+
+Once Sasha decided to go on a trip around the country and to visit all $n$ cities. He will move with the help of his car, Cheetah-2677. The tank capacity of this model is $v$ liters, and it spends exactly $1$ liter of fuel for $1$ kilometer of the way. At the beginning of the journey, the tank is empty. Sasha is located in the city with the number $1$ and wants to get to the city with the number $n$. There is a gas station in each city. In the $i$-th city, the price of $1$ liter of fuel is $i$ dollars. It is obvious that at any moment of time, the tank can contain at most $v$ liters of fuel.
+
+Sasha doesn't like to waste money, that's why he wants to know what is the minimum amount of money is needed to finish the trip if he can buy fuel in any city he wants. Help him to figure it out!
+
+
+-----Input-----
+
+The first line contains two integers $n$ and $v$ ($2 \le n \le 100$, $1 \le v \le 100$)  — the number of cities in the country and the capacity of the tank.
+
+
+-----Output-----
+
+Print one integer — the minimum amount of money that is needed to finish the trip.
+
+
+-----Examples-----
+Input
+4 2
+
+Output
+4
+
+Input
+7 6
+
+Output
+6
+
+
+
+-----Note-----
+
+In the first example, Sasha can buy $2$ liters for $2$ dollars ($1$ dollar per liter) in the first city, drive to the second city, spend $1$ liter of fuel on it, then buy $1$ liter for $2$ dollars in the second city and then drive to the $4$-th city. Therefore, the answer is $1+1+2=4$.
+
+In the second example, the capacity of the tank allows to fill the tank completely in the first city, and drive to the last city without stops in other cities.
+
+Refined Problem:
+**Problem Statement:**
+
+Given n cities numbered 1 to n arranged on a straight line, with distance 1 km between adjacent cities. Movement is only possible from city x to city y if x < y. A car starts at city 1 with an empty tank and must reach city n. The car has a tank capacity of v liters and consumes exactly 1 liter per kilometer. Each city i has a gas station selling fuel at i dollars per liter. At any moment, the tank can contain at most v liters of fuel. Find the minimum cost to complete the journey from city 1 to city n.
+
+**Input:** Two integers n and v where 2 ≤ n ≤ 100 and 1 ≤ v ≤ 100.
+
+**Output:** One integer representing the minimum cost in dollars.
+
+**Test Cases:**
+• n=4, v=2: Expected output 4
+• n=7, v=6: Expected output 6  
+• n=10, v=3: Expected output 30
+• n=12, v=89: Expected output 11
+• n=32, v=15: Expected output 167
+• n=77, v=1: Expected output 2926
+• n=2, v=56: Expected output 1
+• n=100, v=100: Expected output 99
+• n=91, v=14: Expected output 3016
+• n=92, v=84: Expected output 119
+• n=42, v=41: Expected output 41
+• n=20, v=1: Expected output 190
+• n=50, v=1: Expected output 1225
+• n=20, v=79: Expected output 19
+• n=56, v=13: Expected output 958
+• n=84, v=15: Expected output 2429
+• n=7, v=100: Expected output 6
+• n=99, v=97: Expected output 99
+• n=97, v=99: Expected output 96
+• n=99, v=98: Expected output 98
+
+=== REFINEMENT (Attempt 3) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Sasha is a very happy guy, that's why he is always on the move. There are $n$ cities in the country where Sasha lives. They are all located on one straight line, and for convenience, they are numbered from $1$ to $n$ in increasing order. The distance between any two adjacent cities is equal to $1$ kilometer. Since all roads in the country are directed, it's possible to reach the city $y$ from the city $x$ only if $x < y$. 
+
+Once Sasha decided to go on a trip around the country and to visit all $n$ cities. He will move with the help of his car, Cheetah-2677. The tank capacity of this model is $v$ liters, and it spends exactly $1$ liter of fuel for $1$ kilometer of the way. At the beginning of the journey, the tank is empty. Sasha is located in the city with the number $1$ and wants to get to the city with the number $n$. There is a gas station in each city. In the $i$-th city, the price of $1$ liter of fuel is $i$ dollars. It is obvious that at any moment of time, the tank can contain at most $v$ liters of fuel.
+
+Sasha doesn't like to waste money, that's why he wants to know what is the minimum amount of money is needed to finish the trip if he can buy fuel in any city he wants. Help him to figure it out!
+
+
+-----Input-----
+
+The first line contains two integers $n$ and $v$ ($2 \le n \le 100$, $1 \le v \le 100$)  — the number of cities in the country and the capacity of the tank.
+
+
+-----Output-----
+
+Print one integer — the minimum amount of money that is needed to finish the trip.
+
+
+-----Examples-----
+Input
+4 2
+
+Output
+4
+
+Input
+7 6
+
+Output
+6
+
+
+
+-----Note-----
+
+In the first example, Sasha can buy $2$ liters for $2$ dollars ($1$ dollar per liter) in the first city, drive to the second city, spend $1$ liter of fuel on it, then buy $1$ liter for $2$ dollars in the second city and then drive to the $4$-th city. Therefore, the answer is $1+1+2=4$.
+
+In the second example, the capacity of the tank allows to fill the tank completely in the first city, and drive to the last city without stops in other cities.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n,v = map(int,input().split())\nreq = n-1\n\nif req<=v:\n    print (req)\nelse:\n    total = v\n    remaining = req-v\n    for x in range(remaining):\n        total += 2+x\n    print (total)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('4 2\n') == '4\n'
+    assert solve('7 6\n') == '6\n'
+    assert solve('10 3\n') == '30\n'
+    assert solve('12 89\n') == '11\n'
+    assert solve('32 15\n') == '167\n'
+    assert solve('77 1\n') == '2926\n'
+    assert solve('2 56\n') == '1\n'
+    assert solve('100 100\n') == '99\n'
+    assert solve('91 14\n') == '3016\n'
+    assert solve('92 84\n') == '119\n'
+    assert solve('42 41\n') == '41\n'
+    assert solve('20 1\n') == '190\n'
+    assert solve('50 1\n') == '1225\n'
+    assert solve('20 79\n') == '19\n'
+    assert solve('56 13\n') == '958\n'
+    assert solve('84 15\n') == '2429\n'
+    assert solve('7 100\n') == '6\n'
+    assert solve('99 97\n') == '99\n'
+    assert solve('97 99\n') == '96\n'
+    assert solve('99 98\n') == '98\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+**Problem Statement:**
+
+Given n cities numbered 1 to n arranged on a straight line, with distance 1 km between adjacent cities. Movement is only possible from city x to city y if x < y. A car starts at city 1 with an empty tank and must reach city n. The car has a tank capacity of v liters and consumes exactly 1 liter per kilometer. Each city i has a gas station selling fuel at i dollars per liter. At any moment, the tank can contain at most v liters of fuel. Find the minimum cost to complete the journey from city 1 to city n.
+
+**Input:** Two integers n and v where 2 ≤ n ≤ 100 and 1 ≤ v ≤ 100.
+
+**Output:** One integer representing the minimum cost in dollars.
+
+**Test Cases:**
+• n=4, v=2: Expected output 4
+• n=7, v=6: Expected output 6  
+• n=10, v=3: Expected output 30
+• n=12, v=89: Expected output 11
+• n=32, v=15: Expected output 167
+• n=77, v=1: Expected output 2926
+• n=2, v=56: Expected output 1
+• n=100, v=100: Expected output 99
+• n=91, v=14: Expected output 3016
+• n=92, v=84: Expected output 119
+• n=42, v=41: Expected output 41
+• n=20, v=1: Expected output 190
+• n=50, v=1: Expected output 1225
+• n=20, v=79: Expected output 19
+• n=56, v=13: Expected output 958
+• n=84, v=15: Expected output 2429
+• n=7, v=100: Expected output 6
+• n=99, v=97: Expected output 99
+• n=97, v=99: Expected output 96
+• n=99, v=98: Expected output 98
+
+[USER – verifier feedback]
+Previous refinement (attempt 2):
+**Problem Statement:**
+
+Given n cities numbered 1 to n arranged on a straight line, with distance 1 km between adjacent cities. Movement is only possible from city x to city y if x < y. A car starts at city 1 with an empty tank and must reach city n. The car has a tank capacity of v liters and consumes exactly 1 liter per kilometer. Each city i has a gas station selling fuel at i dollars per liter. At any moment, the tank can contain at most v liters of fuel. Find the minimum cost to complete the journey from city 1 to city n.
+
+**Input:** Two integers n and v where 2 ≤ n ≤ 100 and 1 ≤ v ≤ 100.
+
+**Output:** One integer representing the minimum cost in dollars.
+
+**Test Cases:**
+• n=4, v=2: Expected output 4
+• n=7, v=6: Expected output 6  
+• n=10, v=3: Expected output 30
+• n=12, v=89: Expected output 11
+• n=32, v=15: Expected output 167
+• n=77, v=1: Expected output 2926
+• n=2, v=56: Expected output 1
+• n=100, v=100: Expected output 99
+• n=91, v=14: Expected output 3016
+• n=92, v=84: Expected output 119
+• n=42, v=41: Expected output 41
+• n=20, v=1: Expected output 190
+• n=50, v=1: Expected output 1225
+• n=20, v=79: Expected output 19
+• n=56, v=13: Expected output 958
+• n=84, v=15: Expected output 2429
+• n=7, v=100: Expected output 6
+• n=99, v=97: Expected output 99
+• n=97, v=99: Expected output 96
+• n=99, v=98: Expected output 98
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement is missing critical information from the original problem:
+
+1. **Missing character context**: The original mentions Sasha as a "very happy guy" who is "always on the move" and wants to "visit all n cities" - this establishes that he must traverse through all cities, not just reach city n directly.
+
+2. **Missing journey details**: The original specifies that Sasha "will move with the help of his car, Cheetah-2677" and explicitly states he wants to "go on a trip around the country and to visit all n cities."
+
+3. **Missing fuel purchasing flexibility**: The original states "he can buy fuel in any city he wants" which is a crucial constraint for the optimization problem.
+
+4. **Missing examples and explanations**: The original includes detailed examples with step-by-step explanations showing the strategy (e.g., buying 2 liters in city 1, driving to city 2, buying 1 more liter, etc.).
+
+5. **Added test cases without justification**: The refined version adds numerous test cases that weren't in the original, which changes the problem specification.
+
+The refined statement oversimplifies the problem and removes important contextual information that affects the solution approach.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+**Problem Statement:**
+
+Given n cities numbered 1 to n arranged on a straight line, with distance 1 km between adjacent cities. Movement is only possible from city x to city y if x < y. A car starts at city 1 with an empty tank and must reach city n by visiting all cities in sequence. The car has a tank capacity of v liters and consumes exactly 1 liter per kilometer. Each city i has a gas station selling fuel at i dollars per liter. The car can purchase fuel at any city during the journey. At any moment, the tank can contain at most v liters of fuel. Find the minimum cost to complete the journey from city 1 to city n.
+
+**Input:** Two integers n and v where 2 ≤ n ≤ 100 and 1 ≤ v ≤ 100.
+
+**Output:** One integer representing the minimum cost in dollars.
+
+**Test Cases:**
+• n=4, v=2: Expected output 4 (buy 2 liters in city 1 for $2, drive to city 2, buy 1 liter in city 2 for $2, drive to city 4)
+• n=7, v=6: Expected output 6 (tank capacity allows filling completely in city 1 and driving to city 7 without stops)
+• n=10, v=3: Expected output 30
+• n=12, v=89: Expected output 11
+• n=32, v=15: Expected output 167
+• n=77, v=1: Expected output 2926
+• n=2, v=56: Expected output 1
+• n=100, v=100: Expected output 99
+• n=91, v=14: Expected output 3016
+• n=92, v=84: Expected output 119
+• n=42, v=41: Expected output 41
+• n=20, v=1: Expected output 190
+• n=50, v=1: Expected output 1225
+• n=20, v=79: Expected output 19
+• n=56, v=13: Expected output 958
+• n=84, v=15: Expected output 2429
+• n=7, v=100: Expected output 6
+• n=99, v=97: Expected output 99
+• n=97, v=99: Expected output 96
+• n=99, v=98: Expected output 98
+
+====== VERIFIER INPUT (Attempt 3) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Sasha is a very happy guy, that's why he is always on the move. There are $n$ cities in the country where Sasha lives. They are all located on one straight line, and for convenience, they are numbered from $1$ to $n$ in increasing order. The distance between any two adjacent cities is equal to $1$ kilometer. Since all roads in the country are directed, it's possible to reach the city $y$ from the city $x$ only if $x < y$. 
+
+Once Sasha decided to go on a trip around the country and to visit all $n$ cities. He will move with the help of his car, Cheetah-2677. The tank capacity of this model is $v$ liters, and it spends exactly $1$ liter of fuel for $1$ kilometer of the way. At the beginning of the journey, the tank is empty. Sasha is located in the city with the number $1$ and wants to get to the city with the number $n$. There is a gas station in each city. In the $i$-th city, the price of $1$ liter of fuel is $i$ dollars. It is obvious that at any moment of time, the tank can contain at most $v$ liters of fuel.
+
+Sasha doesn't like to waste money, that's why he wants to know what is the minimum amount of money is needed to finish the trip if he can buy fuel in any city he wants. Help him to figure it out!
+
+
+-----Input-----
+
+The first line contains two integers $n$ and $v$ ($2 \le n \le 100$, $1 \le v \le 100$)  — the number of cities in the country and the capacity of the tank.
+
+
+-----Output-----
+
+Print one integer — the minimum amount of money that is needed to finish the trip.
+
+
+-----Examples-----
+Input
+4 2
+
+Output
+4
+
+Input
+7 6
+
+Output
+6
+
+
+
+-----Note-----
+
+In the first example, Sasha can buy $2$ liters for $2$ dollars ($1$ dollar per liter) in the first city, drive to the second city, spend $1$ liter of fuel on it, then buy $1$ liter for $2$ dollars in the second city and then drive to the $4$-th city. Therefore, the answer is $1+1+2=4$.
+
+In the second example, the capacity of the tank allows to fill the tank completely in the first city, and drive to the last city without stops in other cities.
+
+Refined Problem:
+**Problem Statement:**
+
+Given n cities numbered 1 to n arranged on a straight line, with distance 1 km between adjacent cities. Movement is only possible from city x to city y if x < y. A car starts at city 1 with an empty tank and must reach city n by visiting all cities in sequence. The car has a tank capacity of v liters and consumes exactly 1 liter per kilometer. Each city i has a gas station selling fuel at i dollars per liter. The car can purchase fuel at any city during the journey. At any moment, the tank can contain at most v liters of fuel. Find the minimum cost to complete the journey from city 1 to city n.
+
+**Input:** Two integers n and v where 2 ≤ n ≤ 100 and 1 ≤ v ≤ 100.
+
+**Output:** One integer representing the minimum cost in dollars.
+
+**Test Cases:**
+• n=4, v=2: Expected output 4 (buy 2 liters in city 1 for $2, drive to city 2, buy 1 liter in city 2 for $2, drive to city 4)
+• n=7, v=6: Expected output 6 (tank capacity allows filling completely in city 1 and driving to city 7 without stops)
+• n=10, v=3: Expected output 30
+• n=12, v=89: Expected output 11
+• n=32, v=15: Expected output 167
+• n=77, v=1: Expected output 2926
+• n=2, v=56: Expected output 1
+• n=100, v=100: Expected output 99
+• n=91, v=14: Expected output 3016
+• n=92, v=84: Expected output 119
+• n=42, v=41: Expected output 41
+• n=20, v=1: Expected output 190
+• n=50, v=1: Expected output 1225
+• n=20, v=79: Expected output 19
+• n=56, v=13: Expected output 958
+• n=84, v=15: Expected output 2429
+• n=7, v=100: Expected output 6
+• n=99, v=97: Expected output 99
+• n=97, v=99: Expected output 96
+• n=99, v=98: Expected output 98

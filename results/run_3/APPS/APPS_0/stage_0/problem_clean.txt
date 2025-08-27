@@ -1,0 +1,37 @@
+## Problem Statement
+
+Given a string containing lowercase letters and the characters `[`, `]`, `:`, and `|`, determine if it's possible to form an accordion by removing some characters (without reordering). An accordion has the exact structure: `[:|...|:]` where the middle can contain zero or more `|` characters.
+
+Find the maximum possible length of such an accordion, or return -1 if no accordion can be formed.
+
+An accordion must contain:
+1. An opening bracket `[`
+2. A colon `:`
+3. Zero or more vertical bars `|`
+4. Another colon `:`
+5. A closing bracket `]`
+
+The characters must appear in this exact order in the original string.
+
+## Test Cases
+
+• String "|[a:b:|]" → Output: 4 (forms "[:::]" after removing characters)
+• String "|]:[|:]" → Output: -1 (cannot form valid accordion structure)
+• String ":][:[ → Output: -1 (wrong order of brackets and colons)
+• String ":[]: → Output: -1 (missing opening bracket before first colon)
+• String "[[:]]]" → Output: -1 (extra brackets disrupt structure)
+• String "[::]" → Output: 4 (already a valid accordion)
+• String "]::|:[" → Output: -1 (closing bracket appears before opening bracket)
+• String ":::::]" → Output: -1 (no opening bracket found)
+• String "::::]" → Output: -1 (no opening bracket found)
+• String "::[:]" → Output: -1 (no opening bracket before first colon)
+• String "[]" → Output: -1 (missing required colons)
+• String "[a|[::]" → Output: 4 (can extract "[::]")
+• String "dsfdsfds" → Output: -1 (no required characters)
+• String ":[||]:" → Output: -1 (no opening bracket before first colon)
+• String "::] → Output: -1 (incomplete structure)
+• String ":::] → Output: -1 (incomplete structure)
+• String "[||] → Output: -1 (missing required colons)
+• String ":[[[:]]]:" → Output: -1 (no opening bracket before first colon)
+• String "::]::[:]::[::" → Output: -1 (no proper accordion structure possible)
+• String "[:|:]" → Output: 5 (valid accordion with one vertical bar)

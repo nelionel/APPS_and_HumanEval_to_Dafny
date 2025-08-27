@@ -1,0 +1,22 @@
+## Problem Statement
+
+Given a sequence of n pieces where each piece either contains a nut (1) or doesn't (0), determine the number of ways to partition the sequence into contiguous segments such that each segment contains exactly one nut.
+
+A partition is defined by choosing break points between adjacent pieces. Two partitions are distinct if they have different sets of break points. If no breaks are made, the entire sequence forms one segment.
+
+**Input:**
+- First line: integer n (1 ≤ n ≤ 100), the number of pieces
+- Second line: n integers, each either 0 (no nut) or 1 (nut)
+
+**Output:**
+- The number of valid ways to partition the sequence
+
+**Constraints:**
+- Each segment in a valid partition must contain exactly one nut
+- Segments must be contiguous subsequences of the original sequence
+- Break points can only be placed between adjacent pieces
+
+## Test Cases
+
+• n=3, sequence=[0,1,0] → 1 way (no breaks possible since only one nut)
+• n=5, sequence=[1,0,1,0,1] → 4 ways (can break at different positions between nuts)

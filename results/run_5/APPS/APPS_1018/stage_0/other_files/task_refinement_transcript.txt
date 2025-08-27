@@ -1,0 +1,586 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Conversational Transcript)
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== REFINEMENT (Attempt 1) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Stepan has n pens. Every day he uses them, and on the i-th day he uses the pen number i. On the (n + 1)-th day again he uses the pen number 1, on the (n + 2)-th — he uses the pen number 2 and so on.
+
+On every working day (from Monday to Saturday, inclusive) Stepan spends exactly 1 milliliter of ink of the pen he uses that day. On Sunday Stepan has a day of rest, he does not stend the ink of the pen he uses that day. 
+
+Stepan knows the current volume of ink in each of his pens. Now it's the Monday morning and Stepan is going to use the pen number 1 today. Your task is to determine which pen will run out of ink before all the rest (that is, there will be no ink left in it), if Stepan will use the pens according to the conditions described above.
+
+
+-----Input-----
+
+The first line contains the integer n (1 ≤ n ≤ 50 000) — the number of pens Stepan has.
+
+The second line contains the sequence of integers a_1, a_2, ..., a_{n} (1 ≤ a_{i} ≤ 10^9), where a_{i} is equal to the number of milliliters of ink which the pen number i currently has.
+
+
+-----Output-----
+
+Print the index of the pen which will run out of ink before all (it means that there will be no ink left in it), if Stepan will use pens according to the conditions described above. 
+
+Pens are numbered in the order they are given in input data. The numeration begins from one. 
+
+Note that the answer is always unambiguous, since several pens can not end at the same time.
+
+
+-----Examples-----
+Input
+3
+3 3 3
+
+Output
+2
+
+Input
+5
+5 4 5 4 4
+
+Output
+5
+
+
+
+-----Note-----
+
+In the first test Stepan uses ink of pens as follows:   on the day number 1 (Monday) Stepan will use the pen number 1, after that there will be 2 milliliters of ink in it;  on the day number 2 (Tuesday) Stepan will use the pen number 2, after that there will be 2 milliliters of ink in it;  on the day number 3 (Wednesday) Stepan will use the pen number 3, after that there will be 2 milliliters of ink in it;  on the day number 4 (Thursday) Stepan will use the pen number 1, after that there will be 1 milliliters of ink in it;  on the day number 5 (Friday) Stepan will use the pen number 2, after that there will be 1 milliliters of ink in it;  on the day number 6 (Saturday) Stepan will use the pen number 3, after that there will be 1 milliliters of ink in it;  on the day number 7 (Sunday) Stepan will use the pen number 1, but it is a day of rest so he will not waste ink of this pen in it;  on the day number 8 (Monday) Stepan will use the pen number 2, after that this pen will run out of ink. 
+
+So, the first pen which will not have ink is the pen number 2.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "import sys\n\ndef Min(x, y):\n    if x > y:\n        return y\n    else:\n        return x\n\ndef Gcd(x, y):\n    if x == 0:\n        return y\n    else:\n        return Gcd(y % x, x)\n\ndef Lcm(x, y):\n    return x * y // Gcd(x, y)\n\nn = int(input())\na = [int(i) for i in input().split()]\nd = [int(0) for i in range(0, n)]\n\nok = 0\n\ncur = 0\n\nlen = Lcm(7, n)\n\nfor i in range(0, 7 * n):\n    if a[i % n] == 0 :\n        print(i % n + 1)\n        ok = 1\n        break\n    if cur != 6:\n        a[i % n] -= 1\n        d[i % n] += 1\n    cur = (cur + 1) % 7\n\nif ok == 0:\n    k = 10**20\n\n    for i in range(0, n):\n        a[i] += d[i]\n        if d[i] == 0: continue\n        if a[i] % d[i] > 0:\n            k = Min(k, a[i] // d[i])\n        else:\n            k = Min(k, a[i] // d[i] - 1)\n\n    if k == 10**20:\n        k = 0\n\n    for i in range(0, n):\n        a[i] -= k * d[i]\n\n    iter = 0\n    cur = 0\n\n    while True:\n        if a[iter] == 0:\n            print(iter % n + 1)\n            break\n        else:\n            if cur != 6:\n                a[iter] -= 1\n            cur = (cur + 1) % 7\n            iter = (iter + 1) % n\n\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3\n3 3 3\n') == '2\n'
+    assert solve('5\n5 4 5 4 4\n') == '5\n'
+    assert solve('28\n2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033\n') == '1\n'
+    assert solve('7\n10 10 10 10 10 10 10\n') == '1\n'
+    assert solve('28\n1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000\n') == '1\n'
+    assert solve('21\n996 995 996 996 996 996 995 996 996 995 996 996 995 996 995 995 995 995 996 996 996\n') == '2\n'
+    assert solve('28\n2033 2033 2034 2033 2034 2034 2033 2034 2033 2034 2033 2034 2034 2033 2033 2034 2034 2033 2034 2034 2034 2033 2034 2033 2034 2034 2034 2034\n') == '1\n'
+    assert solve('1\n1\n') == '1\n'
+    assert solve('1\n2\n') == '1\n'
+    assert solve('1\n1123\n') == '1\n'
+    assert solve('1\n1000000000\n') == '1\n'
+    assert solve('2\n1000000000 1000000000\n') == '2\n'
+    assert solve('2\n999999999 999999999\n') == '1\n'
+    assert solve('3\n1000000000 1000000000 1000000000\n') == '2\n'
+    assert solve('3\n999999999 1000000000 1000000000\n') == '1\n'
+    assert solve('4\n1000000000 1000000000 1000000000 1000000000\n') == '1\n'
+    assert solve('4\n999999999 999999999 999999999 999999999\n') == '1\n'
+    assert solve('5\n1000000000 1000000000 1000000000 1000000000 1000000000\n') == '1\n'
+    assert solve('5\n999999999 1000000000 999999999 1000000000 999999999\n') == '1\n'
+    assert solve('6\n1000000000 1000000000 1000000000 1000000000 1000000000 1000000000\n') == '4\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given n pens, each with a known initial ink volume, determine which pen will run out of ink first under a specific usage pattern.
+
+**Usage Pattern:**
+- Pens are used in cyclic order: pen 1, pen 2, ..., pen n, pen 1, pen 2, ...
+- Starting on Monday (day 1), use pen 1
+- Each pen consumes exactly 1 milliliter of ink per working day (Monday through Saturday)
+- On Sundays, the designated pen is used but no ink is consumed
+- The weekly cycle is: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
+
+**Input:**
+- First line: integer n (1 ≤ n ≤ 50,000) - number of pens
+- Second line: n integers a₁, a₂, ..., aₙ (1 ≤ aᵢ ≤ 10⁹) - initial ink volume in milliliters for each pen
+
+**Output:**
+- The 1-indexed number of the pen that will run out of ink first (reach 0 milliliters)
+
+**Constraints:**
+- Exactly one pen will run out first (no ties)
+
+## Test Cases
+
+• n=3, ink=[3,3,3] → pen 2 runs out first
+• n=5, ink=[5,4,5,4,4] → pen 5 runs out first  
+• n=28, all pens have 2033ml → pen 1 runs out first
+• n=7, all pens have 10ml → pen 1 runs out first
+• n=28, all pens have 1000ml → pen 1 runs out first
+• n=21, mixed ink levels [996,995,996,...] → pen 2 runs out first
+• n=28, mixed ink levels [2033,2033,2034,...] → pen 1 runs out first
+• n=1, single pen with various ink levels → pen 1 runs out first
+• n=2, equal ink levels → pen 2 runs out first (for 1000000000ml each)
+• n=2, slightly different ink levels → pen 1 runs out first (for 999999999ml each)
+• n=6, all pens have 1000000000ml → pen 4 runs out first
+
+====== VERIFIER INPUT (Attempt 1) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Stepan has n pens. Every day he uses them, and on the i-th day he uses the pen number i. On the (n + 1)-th day again he uses the pen number 1, on the (n + 2)-th — he uses the pen number 2 and so on.
+
+On every working day (from Monday to Saturday, inclusive) Stepan spends exactly 1 milliliter of ink of the pen he uses that day. On Sunday Stepan has a day of rest, he does not stend the ink of the pen he uses that day. 
+
+Stepan knows the current volume of ink in each of his pens. Now it's the Monday morning and Stepan is going to use the pen number 1 today. Your task is to determine which pen will run out of ink before all the rest (that is, there will be no ink left in it), if Stepan will use the pens according to the conditions described above.
+
+
+-----Input-----
+
+The first line contains the integer n (1 ≤ n ≤ 50 000) — the number of pens Stepan has.
+
+The second line contains the sequence of integers a_1, a_2, ..., a_{n} (1 ≤ a_{i} ≤ 10^9), where a_{i} is equal to the number of milliliters of ink which the pen number i currently has.
+
+
+-----Output-----
+
+Print the index of the pen which will run out of ink before all (it means that there will be no ink left in it), if Stepan will use pens according to the conditions described above. 
+
+Pens are numbered in the order they are given in input data. The numeration begins from one. 
+
+Note that the answer is always unambiguous, since several pens can not end at the same time.
+
+
+-----Examples-----
+Input
+3
+3 3 3
+
+Output
+2
+
+Input
+5
+5 4 5 4 4
+
+Output
+5
+
+
+
+-----Note-----
+
+In the first test Stepan uses ink of pens as follows:   on the day number 1 (Monday) Stepan will use the pen number 1, after that there will be 2 milliliters of ink in it;  on the day number 2 (Tuesday) Stepan will use the pen number 2, after that there will be 2 milliliters of ink in it;  on the day number 3 (Wednesday) Stepan will use the pen number 3, after that there will be 2 milliliters of ink in it;  on the day number 4 (Thursday) Stepan will use the pen number 1, after that there will be 1 milliliters of ink in it;  on the day number 5 (Friday) Stepan will use the pen number 2, after that there will be 1 milliliters of ink in it;  on the day number 6 (Saturday) Stepan will use the pen number 3, after that there will be 1 milliliters of ink in it;  on the day number 7 (Sunday) Stepan will use the pen number 1, but it is a day of rest so he will not waste ink of this pen in it;  on the day number 8 (Monday) Stepan will use the pen number 2, after that this pen will run out of ink. 
+
+So, the first pen which will not have ink is the pen number 2.
+
+Refined Problem:
+## Problem Statement
+
+Given n pens, each with a known initial ink volume, determine which pen will run out of ink first under a specific usage pattern.
+
+**Usage Pattern:**
+- Pens are used in cyclic order: pen 1, pen 2, ..., pen n, pen 1, pen 2, ...
+- Starting on Monday (day 1), use pen 1
+- Each pen consumes exactly 1 milliliter of ink per working day (Monday through Saturday)
+- On Sundays, the designated pen is used but no ink is consumed
+- The weekly cycle is: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
+
+**Input:**
+- First line: integer n (1 ≤ n ≤ 50,000) - number of pens
+- Second line: n integers a₁, a₂, ..., aₙ (1 ≤ aᵢ ≤ 10⁹) - initial ink volume in milliliters for each pen
+
+**Output:**
+- The 1-indexed number of the pen that will run out of ink first (reach 0 milliliters)
+
+**Constraints:**
+- Exactly one pen will run out first (no ties)
+
+## Test Cases
+
+• n=3, ink=[3,3,3] → pen 2 runs out first
+• n=5, ink=[5,4,5,4,4] → pen 5 runs out first  
+• n=28, all pens have 2033ml → pen 1 runs out first
+• n=7, all pens have 10ml → pen 1 runs out first
+• n=28, all pens have 1000ml → pen 1 runs out first
+• n=21, mixed ink levels [996,995,996,...] → pen 2 runs out first
+• n=28, mixed ink levels [2033,2033,2034,...] → pen 1 runs out first
+• n=1, single pen with various ink levels → pen 1 runs out first
+• n=2, equal ink levels → pen 2 runs out first (for 1000000000ml each)
+• n=2, slightly different ink levels → pen 1 runs out first (for 999999999ml each)
+• n=6, all pens have 1000000000ml → pen 4 runs out first
+
+=== REFINEMENT (Attempt 2) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Stepan has n pens. Every day he uses them, and on the i-th day he uses the pen number i. On the (n + 1)-th day again he uses the pen number 1, on the (n + 2)-th — he uses the pen number 2 and so on.
+
+On every working day (from Monday to Saturday, inclusive) Stepan spends exactly 1 milliliter of ink of the pen he uses that day. On Sunday Stepan has a day of rest, he does not stend the ink of the pen he uses that day. 
+
+Stepan knows the current volume of ink in each of his pens. Now it's the Monday morning and Stepan is going to use the pen number 1 today. Your task is to determine which pen will run out of ink before all the rest (that is, there will be no ink left in it), if Stepan will use the pens according to the conditions described above.
+
+
+-----Input-----
+
+The first line contains the integer n (1 ≤ n ≤ 50 000) — the number of pens Stepan has.
+
+The second line contains the sequence of integers a_1, a_2, ..., a_{n} (1 ≤ a_{i} ≤ 10^9), where a_{i} is equal to the number of milliliters of ink which the pen number i currently has.
+
+
+-----Output-----
+
+Print the index of the pen which will run out of ink before all (it means that there will be no ink left in it), if Stepan will use pens according to the conditions described above. 
+
+Pens are numbered in the order they are given in input data. The numeration begins from one. 
+
+Note that the answer is always unambiguous, since several pens can not end at the same time.
+
+
+-----Examples-----
+Input
+3
+3 3 3
+
+Output
+2
+
+Input
+5
+5 4 5 4 4
+
+Output
+5
+
+
+
+-----Note-----
+
+In the first test Stepan uses ink of pens as follows:   on the day number 1 (Monday) Stepan will use the pen number 1, after that there will be 2 milliliters of ink in it;  on the day number 2 (Tuesday) Stepan will use the pen number 2, after that there will be 2 milliliters of ink in it;  on the day number 3 (Wednesday) Stepan will use the pen number 3, after that there will be 2 milliliters of ink in it;  on the day number 4 (Thursday) Stepan will use the pen number 1, after that there will be 1 milliliters of ink in it;  on the day number 5 (Friday) Stepan will use the pen number 2, after that there will be 1 milliliters of ink in it;  on the day number 6 (Saturday) Stepan will use the pen number 3, after that there will be 1 milliliters of ink in it;  on the day number 7 (Sunday) Stepan will use the pen number 1, but it is a day of rest so he will not waste ink of this pen in it;  on the day number 8 (Monday) Stepan will use the pen number 2, after that this pen will run out of ink. 
+
+So, the first pen which will not have ink is the pen number 2.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "import sys\n\ndef Min(x, y):\n    if x > y:\n        return y\n    else:\n        return x\n\ndef Gcd(x, y):\n    if x == 0:\n        return y\n    else:\n        return Gcd(y % x, x)\n\ndef Lcm(x, y):\n    return x * y // Gcd(x, y)\n\nn = int(input())\na = [int(i) for i in input().split()]\nd = [int(0) for i in range(0, n)]\n\nok = 0\n\ncur = 0\n\nlen = Lcm(7, n)\n\nfor i in range(0, 7 * n):\n    if a[i % n] == 0 :\n        print(i % n + 1)\n        ok = 1\n        break\n    if cur != 6:\n        a[i % n] -= 1\n        d[i % n] += 1\n    cur = (cur + 1) % 7\n\nif ok == 0:\n    k = 10**20\n\n    for i in range(0, n):\n        a[i] += d[i]\n        if d[i] == 0: continue\n        if a[i] % d[i] > 0:\n            k = Min(k, a[i] // d[i])\n        else:\n            k = Min(k, a[i] // d[i] - 1)\n\n    if k == 10**20:\n        k = 0\n\n    for i in range(0, n):\n        a[i] -= k * d[i]\n\n    iter = 0\n    cur = 0\n\n    while True:\n        if a[iter] == 0:\n            print(iter % n + 1)\n            break\n        else:\n            if cur != 6:\n                a[iter] -= 1\n            cur = (cur + 1) % 7\n            iter = (iter + 1) % n\n\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3\n3 3 3\n') == '2\n'
+    assert solve('5\n5 4 5 4 4\n') == '5\n'
+    assert solve('28\n2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033 2033\n') == '1\n'
+    assert solve('7\n10 10 10 10 10 10 10\n') == '1\n'
+    assert solve('28\n1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000 1000\n') == '1\n'
+    assert solve('21\n996 995 996 996 996 996 995 996 996 995 996 996 995 996 995 995 995 995 996 996 996\n') == '2\n'
+    assert solve('28\n2033 2033 2034 2033 2034 2034 2033 2034 2033 2034 2033 2034 2034 2033 2033 2034 2034 2033 2034 2034 2034 2033 2034 2033 2034 2034 2034 2034\n') == '1\n'
+    assert solve('1\n1\n') == '1\n'
+    assert solve('1\n2\n') == '1\n'
+    assert solve('1\n1123\n') == '1\n'
+    assert solve('1\n1000000000\n') == '1\n'
+    assert solve('2\n1000000000 1000000000\n') == '2\n'
+    assert solve('2\n999999999 999999999\n') == '1\n'
+    assert solve('3\n1000000000 1000000000 1000000000\n') == '2\n'
+    assert solve('3\n999999999 1000000000 1000000000\n') == '1\n'
+    assert solve('4\n1000000000 1000000000 1000000000 1000000000\n') == '1\n'
+    assert solve('4\n999999999 999999999 999999999 999999999\n') == '1\n'
+    assert solve('5\n1000000000 1000000000 1000000000 1000000000 1000000000\n') == '1\n'
+    assert solve('5\n999999999 1000000000 999999999 1000000000 999999999\n') == '1\n'
+    assert solve('6\n1000000000 1000000000 1000000000 1000000000 1000000000 1000000000\n') == '4\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+## Problem Statement
+
+Given n pens, each with a known initial ink volume, determine which pen will run out of ink first under a specific usage pattern.
+
+**Usage Pattern:**
+- Pens are used in cyclic order: pen 1, pen 2, ..., pen n, pen 1, pen 2, ...
+- Starting on Monday (day 1), use pen 1
+- Each pen consumes exactly 1 milliliter of ink per working day (Monday through Saturday)
+- On Sundays, the designated pen is used but no ink is consumed
+- The weekly cycle is: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
+
+**Input:**
+- First line: integer n (1 ≤ n ≤ 50,000) - number of pens
+- Second line: n integers a₁, a₂, ..., aₙ (1 ≤ aᵢ ≤ 10⁹) - initial ink volume in milliliters for each pen
+
+**Output:**
+- The 1-indexed number of the pen that will run out of ink first (reach 0 milliliters)
+
+**Constraints:**
+- Exactly one pen will run out first (no ties)
+
+## Test Cases
+
+• n=3, ink=[3,3,3] → pen 2 runs out first
+• n=5, ink=[5,4,5,4,4] → pen 5 runs out first  
+• n=28, all pens have 2033ml → pen 1 runs out first
+• n=7, all pens have 10ml → pen 1 runs out first
+• n=28, all pens have 1000ml → pen 1 runs out first
+• n=21, mixed ink levels [996,995,996,...] → pen 2 runs out first
+• n=28, mixed ink levels [2033,2033,2034,...] → pen 1 runs out first
+• n=1, single pen with various ink levels → pen 1 runs out first
+• n=2, equal ink levels → pen 2 runs out first (for 1000000000ml each)
+• n=2, slightly different ink levels → pen 1 runs out first (for 999999999ml each)
+• n=6, all pens have 1000000000ml → pen 4 runs out first
+
+[USER – verifier feedback]
+Previous refinement (attempt 1):
+## Problem Statement
+
+Given n pens, each with a known initial ink volume, determine which pen will run out of ink first under a specific usage pattern.
+
+**Usage Pattern:**
+- Pens are used in cyclic order: pen 1, pen 2, ..., pen n, pen 1, pen 2, ...
+- Starting on Monday (day 1), use pen 1
+- Each pen consumes exactly 1 milliliter of ink per working day (Monday through Saturday)
+- On Sundays, the designated pen is used but no ink is consumed
+- The weekly cycle is: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
+
+**Input:**
+- First line: integer n (1 ≤ n ≤ 50,000) - number of pens
+- Second line: n integers a₁, a₂, ..., aₙ (1 ≤ aᵢ ≤ 10⁹) - initial ink volume in milliliters for each pen
+
+**Output:**
+- The 1-indexed number of the pen that will run out of ink first (reach 0 milliliters)
+
+**Constraints:**
+- Exactly one pen will run out first (no ties)
+
+## Test Cases
+
+• n=3, ink=[3,3,3] → pen 2 runs out first
+• n=5, ink=[5,4,5,4,4] → pen 5 runs out first  
+• n=28, all pens have 2033ml → pen 1 runs out first
+• n=7, all pens have 10ml → pen 1 runs out first
+• n=28, all pens have 1000ml → pen 1 runs out first
+• n=21, mixed ink levels [996,995,996,...] → pen 2 runs out first
+• n=28, mixed ink levels [2033,2033,2034,...] → pen 1 runs out first
+• n=1, single pen with various ink levels → pen 1 runs out first
+• n=2, equal ink levels → pen 2 runs out first (for 1000000000ml each)
+• n=2, slightly different ink levels → pen 1 runs out first (for 999999999ml each)
+• n=6, all pens have 1000000000ml → pen 4 runs out first
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement changes the meaning in several ways:
+
+1. **Changed starting condition**: The original states "Now it's the Monday morning and Stepan is going to use the pen number 1 today" but the refined version says "Starting on Monday (day 1), use pen 1" without clarifying that today IS Monday morning.
+
+2. **Added unnecessary test cases**: The refined version includes numerous test cases that weren't in the original problem, which could be misleading or incorrect since they weren't verified against the original problem's logic.
+
+3. **Simplified explanation**: The refined version loses some of the detailed explanation about the cycling pattern and rest day behavior that was present in the original.
+
+4. **Changed constraint presentation**: The original guarantees "the answer is always unambiguous, since several pens can not end at the same time" while the refined version states "Exactly one pen will run out first (no ties)" - while semantically similar, the wording change could affect interpretation.
+
+The core logic appears preserved, but the addition of unverified test cases and slight changes in problem presentation make the refined version potentially less reliable than the original.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given n pens, each with a known initial ink volume, determine which pen will run out of ink first under a specific usage pattern.
+
+**Usage Pattern:**
+- Pens are used in cyclic order: pen 1, pen 2, ..., pen n, pen 1, pen 2, ...
+- It is currently Monday morning and pen 1 will be used today
+- Each pen consumes exactly 1 milliliter of ink per working day (Monday through Saturday)
+- On Sundays, the designated pen is used but no ink is consumed (rest day)
+- The weekly cycle repeats: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
+
+**Input:**
+- First line: integer n (1 ≤ n ≤ 50,000) - number of pens
+- Second line: n integers a₁, a₂, ..., aₙ (1 ≤ aᵢ ≤ 10⁹) - current ink volume in milliliters for each pen
+
+**Output:**
+- The 1-indexed number of the pen that will run out of ink first (reach exactly 0 milliliters)
+
+**Constraints:**
+- The answer is always unambiguous since multiple pens cannot run out simultaneously
+- Pens are numbered starting from 1
+
+## Test Cases
+
+• n=3, ink=[3,3,3] → pen 2 runs out first
+• n=5, ink=[5,4,5,4,4] → pen 5 runs out first
+
+====== VERIFIER INPUT (Attempt 2) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Stepan has n pens. Every day he uses them, and on the i-th day he uses the pen number i. On the (n + 1)-th day again he uses the pen number 1, on the (n + 2)-th — he uses the pen number 2 and so on.
+
+On every working day (from Monday to Saturday, inclusive) Stepan spends exactly 1 milliliter of ink of the pen he uses that day. On Sunday Stepan has a day of rest, he does not stend the ink of the pen he uses that day. 
+
+Stepan knows the current volume of ink in each of his pens. Now it's the Monday morning and Stepan is going to use the pen number 1 today. Your task is to determine which pen will run out of ink before all the rest (that is, there will be no ink left in it), if Stepan will use the pens according to the conditions described above.
+
+
+-----Input-----
+
+The first line contains the integer n (1 ≤ n ≤ 50 000) — the number of pens Stepan has.
+
+The second line contains the sequence of integers a_1, a_2, ..., a_{n} (1 ≤ a_{i} ≤ 10^9), where a_{i} is equal to the number of milliliters of ink which the pen number i currently has.
+
+
+-----Output-----
+
+Print the index of the pen which will run out of ink before all (it means that there will be no ink left in it), if Stepan will use pens according to the conditions described above. 
+
+Pens are numbered in the order they are given in input data. The numeration begins from one. 
+
+Note that the answer is always unambiguous, since several pens can not end at the same time.
+
+
+-----Examples-----
+Input
+3
+3 3 3
+
+Output
+2
+
+Input
+5
+5 4 5 4 4
+
+Output
+5
+
+
+
+-----Note-----
+
+In the first test Stepan uses ink of pens as follows:   on the day number 1 (Monday) Stepan will use the pen number 1, after that there will be 2 milliliters of ink in it;  on the day number 2 (Tuesday) Stepan will use the pen number 2, after that there will be 2 milliliters of ink in it;  on the day number 3 (Wednesday) Stepan will use the pen number 3, after that there will be 2 milliliters of ink in it;  on the day number 4 (Thursday) Stepan will use the pen number 1, after that there will be 1 milliliters of ink in it;  on the day number 5 (Friday) Stepan will use the pen number 2, after that there will be 1 milliliters of ink in it;  on the day number 6 (Saturday) Stepan will use the pen number 3, after that there will be 1 milliliters of ink in it;  on the day number 7 (Sunday) Stepan will use the pen number 1, but it is a day of rest so he will not waste ink of this pen in it;  on the day number 8 (Monday) Stepan will use the pen number 2, after that this pen will run out of ink. 
+
+So, the first pen which will not have ink is the pen number 2.
+
+Refined Problem:
+## Problem Statement
+
+Given n pens, each with a known initial ink volume, determine which pen will run out of ink first under a specific usage pattern.
+
+**Usage Pattern:**
+- Pens are used in cyclic order: pen 1, pen 2, ..., pen n, pen 1, pen 2, ...
+- It is currently Monday morning and pen 1 will be used today
+- Each pen consumes exactly 1 milliliter of ink per working day (Monday through Saturday)
+- On Sundays, the designated pen is used but no ink is consumed (rest day)
+- The weekly cycle repeats: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday
+
+**Input:**
+- First line: integer n (1 ≤ n ≤ 50,000) - number of pens
+- Second line: n integers a₁, a₂, ..., aₙ (1 ≤ aᵢ ≤ 10⁹) - current ink volume in milliliters for each pen
+
+**Output:**
+- The 1-indexed number of the pen that will run out of ink first (reach exactly 0 milliliters)
+
+**Constraints:**
+- The answer is always unambiguous since multiple pens cannot run out simultaneously
+- Pens are numbered starting from 1
+
+## Test Cases
+
+• n=3, ink=[3,3,3] → pen 2 runs out first
+• n=5, ink=[5,4,5,4,4] → pen 5 runs out first

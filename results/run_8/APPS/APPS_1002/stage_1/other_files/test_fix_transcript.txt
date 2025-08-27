@@ -1,0 +1,1839 @@
+==================================================
+STAGE 1 – Test Fix (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are improving Dafny code to pass the given Dafny tests. Use the failing test output to correct the solution. Output ONLY Dafny code.
+
+=== USER ===
+Current Dafny Solution:
+                ```dafny
+                method solve(n: int, d: int, t: seq<int>) returns (result: int)
+  requires n >= 1 && d >= 1
+  requires |t| == n
+  requires forall i :: 0 <= i < |t| ==> t[i] >= 1
+{
+  // Calculate sum of song times
+  var sum_t := 0;
+  var i := 0;
+  while i < |t|
+    invariant 0 <= i <= |t|
+    invariant sum_t >= 0
+  {
+    sum_t := sum_t + t[i];
+    i := i + 1;
+  }
+
+  // Calculate minimum time needed: sum of songs + rest periods (10 minutes each, except after last song)
+  var s := sum_t + 10 * n - 10;
+
+  if s > d {
+    result := -1;
+  } else {
+    // Calculate maximum jokes: remaining time divided by 5 minutes per joke
+    result := (d - sum_t) / 5;
+  }
+}
+                ```
+
+                Dafny Tests (do not modify tests):
+                ```dafny
+                method solve(input: string) returns (output: string)
+{
+  // Parse input string
+  var lines := SplitLines(input);
+  if |lines| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var firstLine := SplitSpaces(lines[0]);
+  if |firstLine| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var n := StringToInt(firstLine[0]);
+  var d := StringToInt(firstLine[1]);
+
+  if n < 1 || d < 1 {
+    output := "-1\n";
+    return;
+  }
+
+  var secondLine := SplitSpaces(lines[1]);
+  if |secondLine| != n {
+    output := "-1\n";
+    return;
+  }
+
+  var t := seq(n, i requires 0 <= i < n => StringToInt(secondLine[i]));
+
+  // Check preconditions
+  if !(forall i :: 0 <= i < |t| ==> t[i] >= 1) {
+    output := "-1\n";
+    return;
+  }
+
+  var result := SolveCore(n, d, t);
+  output := IntToString(result) + "\n";
+}
+
+method SolveCore(n: int, d: int, t: seq<int>) returns (result: int)
+  requires n >= 1 && d >= 1
+  requires |t| == n
+  requires forall i :: 0 <= i < |t| ==> t[i] >= 1
+{
+  // Calculate sum of song times
+  var sum_t := 0;
+  var i := 0;
+  while i < |t|
+    invariant 0 <= i <= |t|
+    invariant sum_t >= 0
+  {
+    sum_t := sum_t + t[i];
+    i := i + 1;
+  }
+
+  // Calculate minimum time needed: sum of songs + rest periods (10 minutes each, except after last song)
+  var s := sum_t + 10 * n - 10;
+
+  if s > d {
+    result := -1;
+  } else {
+    // Calculate maximum jokes: remaining time divided by 5 minutes per joke
+    result := (d - sum_t) / 5;
+  }
+}
+
+// Helper methods for string parsing
+method SplitLines(s: string) returns (lines: seq<string>)
+method SplitSpaces(s: string) returns (parts: seq<string>)
+method StringToInt(s: string) returns (n: int)
+method IntToString(n: int) returns (s: string)
+
+method {:test} Test1()
+{
+  var result := solve("3 30\n2 2 1\n");
+  expect result == "5\n";
+}
+
+method {:test} Test2()
+{
+  var result := solve("3 20\n2 1 1\n");
+  expect result == "-1\n";
+}
+
+method {:test} Test3()
+{
+  var result := solve("50 10000\n5 4 10 9 9 6 7 7 7 3 3 7 7 4 7 4 10 10 1 7 10 3 1 4 5 7 2 10 10 10 2 3 4 7 6 1 8 4 7 3 8 8 4 10 1 1 9 2 6 1\n");
+  expect result == "1943\n";
+}
+
+method {:test} Test4()
+{
+  var result := solve("50 10000\n4 7 15 9 11 12 20 9 14 14 10 13 6 13 14 17 6 8 20 12 10 15 13 17 5 12 13 11 7 5 5 2 3 15 13 7 14 14 19 2 13 14 5 15 3 19 15 16 4 1\n");
+  expect result == "1891\n";
+}
+
+method {:test} Test5()
+{
+  var result := solve("100 9000\n5 2 3 1 1 3 4 9 9 6 7 10 10 10 2 10 6 8 8 6 7 9 9 5 6 2 1 10 10 9 4 5 9 2 4 3 8 5 6 1 1 5 3 6 2 6 6 6 5 8 3 6 7 3 1 10 9 1 8 3 10 9 5 6 3 4 1 1 10 10 2 3 4 8 10 10 5 1 5 3 6 8 10 6 10 2 1 8 10 1 7 6 9 10 5 2 3 5 3 2\n");
+  expect result == "1688\n";
+}
+
+method {:test} Test6()
+{
+  var result := solve("100 8007\n5 19 14 18 9 6 15 8 1 14 11 20 3 17 7 12 2 6 3 17 7 20 1 14 20 17 2 10 13 7 18 18 9 10 16 8 1 11 11 9 13 18 9 20 12 12 7 15 12 17 11 5 11 15 9 2 15 1 18 3 18 16 15 4 10 5 18 13 13 12 3 8 17 2 12 2 13 3 1 13 2 4 9 10 18 10 14 4 4 17 12 19 2 9 6 5 5 20 18 12\n");
+  expect result == "1391\n";
+}
+
+method {:test} Test7()
+{
+  var result := solve("39 2412\n1 1 1 1 1 1 26 1 1 1 99 1 1 1 1 1 1 1 1 1 1 88 7 1 1 1 1 76 1 1 1 93 40 1 13 1 68 1 32\n");
+  expect result == "368\n";
+}
+
+method {:test} Test8()
+{
+  var result := solve("39 2617\n47 1 1 1 63 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 70 1 99 63 1 1 1 1 1 1 1 1 64 1 1\n");
+  expect result == "435\n";
+}
+
+method {:test} Test9()
+{
+  var result := solve("39 3681\n83 77 1 94 85 47 1 98 29 16 1 1 1 71 96 85 31 97 96 93 40 50 98 1 60 51 1 96 100 72 1 1 1 89 1 93 1 92 100\n");
+  expect result == "326\n";
+}
+
+method {:test} Test10()
+{
+  var result := solve("45 894\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 28 28 1 1 1 1 1 1 1 1 1 1 1 1 1 1 99 3 1 1\n");
+  expect result == "139\n";
+}
+
+method {:test} Test11()
+{
+  var result := solve("10 100\n1 1 1 1 1 1 1 1 1 1\n");
+  expect result == "18\n";
+}
+                ```
+
+                Failing test output:
+                ```
+                combined_test.dfy(28,7): Error: Duplicate member name: solve
+   |
+28 | method solve(input: string) returns (output: string)
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(57,43): Error: expression is not allowed to invoke a method (StringToInt)
+   |
+57 |   var t := seq(n, i requires 0 <= i < n => StringToInt(secondLine[i]));
+   |                                            ^^^^^^^^^^^
+
+combined_test.dfy(57,54): Error: method call is not allowed to be used in an expression context (StringToInt)
+   |
+57 |   var t := seq(n, i requires 0 <= i < n => StringToInt(secondLine[i]));
+   |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(66,12): Error: expression is not allowed to invoke a method (IntToString)
+   |
+66 |   output := IntToString(result) + "\n";
+   |             ^^^^^^^^^^^
+
+combined_test.dfy(66,23): Error: method call is not allowed to be used in an expression context (IntToString)
+   |
+66 |   output := IntToString(result) + "\n";
+   |             ^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(104,21): Error: wrong number of arguments (got 1, but method 'solve' expects 3: (n: int, d: int, t: seq<int>))
+    |
+104 |   var result := solve("3 30\n2 2 1\n");
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(104,22): Error: incorrect argument type for method in-parameter 'n' (expected int, found string)
+    |
+104 |   var result := solve("3 30\n2 2 1\n");
+    |                       ^^^^^^^^^^^^^^^
+
+combined_test.dfy(105,16): Error: arguments must have comparable types (got int and string)
+    |
+105 |   expect result == "5\n";
+    |          ^^^^^^^^^^^^^^^
+
+combined_test.dfy(110,21): Error: wrong number of arguments (got 1, but method 'solve' expects 3: (n: int, d: int, t: seq<int>))
+    |
+110 |   var result := solve("3 20\n2 1 1\n");
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(110,22): Error: incorrect argument type for method in-parameter 'n' (expected int, found string)...
+                ```
+
+                Provide a corrected COMPLETE Dafny solution that passes these tests.
+
+=== THINKING ===
+The issue is that I'm providing my method with the wrong name and signature. The test is expecting a method called `solve` that takes a single string parameter, but I'm providing a method that takes `n`, `d`, and `t` as parameters.
+
+Looking at the test code, I can see that:
+
+1. There's already a `solve` method defined that takes a string input and returns a string output
+2. This `solve` method calls a `SolveCore` method which is where my actual logic should be
+3. The helper methods like `StringToInt`, `IntToString`, etc. are just declared but not implemented
+
+I need to provide the complete implementation, including the helper methods, and make sure my core logic is in the `SolveCore` method.
+
+Let me analyze the failing tests to understand what the problem is with my algorithm:
+
+Looking at the failing test output, the main issues are:
+1. Duplicate method name `solve` 
+2. Method calls not allowed in expression context for StringToInt
+3. Wrong signature for solve method in tests
+
+I need to provide a complete solution that includes all the helper methods and the correct solve method implementation.
+
+=== RESPONSE ===
+```dafny
+method solve(input: string) returns (output: string)
+{
+  // Parse input string
+  var lines := SplitLines(input);
+  if |lines| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var firstLine := SplitSpaces(lines[0]);
+  if |firstLine| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var n := StringToInt(firstLine[0]);
+  var d := StringToInt(firstLine[1]);
+
+  if n < 1 || d < 1 {
+    output := "-1\n";
+    return;
+  }
+
+  var secondLine := SplitSpaces(lines[1]);
+  if |secondLine| != n {
+    output := "-1\n";
+    return;
+  }
+
+  var t := new int[n];
+  var i := 0;
+  while i < n
+    invariant 0 <= i <= n
+  {
+    t[i] := StringToInt(secondLine[i]);
+    i := i + 1;
+  }
+
+  var t_seq := t[..];
+
+  // Check preconditions
+  if !(forall i :: 0 <= i < |t_seq| ==> t_seq[i] >= 1) {
+    output := "-1\n";
+    return;
+  }
+
+  var result := SolveCore(n, d, t_seq);
+  output := IntToString(result) + "\n";
+}
+
+method SolveCore(n: int, d: int, t: seq<int>) returns (result: int)
+  requires n >= 1 && d >= 1
+  requires |t| == n
+  requires forall i :: 0 <= i < |t| ==> t[i] >= 1
+{
+  // Calculate sum of song times
+  var sum_t := 0;
+  var i := 0;
+  while i < |t|
+    invariant 0 <= i <= |t|
+    invariant sum_t >= 0
+  {
+    sum_t := sum_t + t[i];
+    i := i + 1;
+  }
+
+  // Calculate minimum time needed: sum of songs + rest periods (10 minutes each, except after last song)
+  var s := sum_t + 10 * (n - 1);
+
+  if s > d {
+    result := -1;
+  } else {
+    // Calculate maximum jokes: remaining time divided by 5 minutes per joke
+    result := (d - s) / 5;
+  }
+}
+
+// Helper methods for string parsing
+method SplitLines(s: string) returns (lines: seq<string>)
+{
+  lines := [];
+  var current := "";
+  var i := 0;
+  while i < |s|
+  {
+    if s[i] == '\n' {
+      lines := lines + [current];
+      current := "";
+    } else {
+      current := current + [s[i]];
+    }
+    i := i + 1;
+  }
+  if current != "" {
+    lines := lines + [current];
+  }
+}
+
+method SplitSpaces(s: string) returns (parts: seq<string>)
+{
+  parts := [];
+  var current := "";
+  var i := 0;
+  while i < |s|
+  {
+    if s[i] == ' ' {
+      if current != "" {
+        parts := parts + [current];
+        current := "";
+      }
+    } else {
+      current := current + [s[i]];
+    }
+    i := i + 1;
+  }
+  if current != "" {
+    parts := parts + [current];
+  }
+}
+
+method StringToInt(s: string) returns (n: int)
+{
+  n := 0;
+  var i := 0;
+  while i < |s|
+  {
+    if '0' <= s[i] <= '9' {
+      n := n * 10 + (s[i] as int - '0' as int);
+    }
+    i := i + 1;
+  }
+}
+
+method IntToString(n: int) returns (s: string)
+{
+  if n == 0 {
+    s := "0";
+    return;
+  }
+  
+  var negative := false;
+  var num := n;
+  if n < 0 {
+    negative := true;
+    num := -n;
+  }
+  
+  s := "";
+  while num > 0
+  {
+    var digit := num % 10;
+    s := [('0' as int + digit) as char] + s;
+    num := num / 10;
+  }
+  
+  if negative {
+    s := "-" + s;
+  }
+}
+```
+
+==================================================
+STAGE 1 – Test Fix (Attempt 2)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are improving Dafny code to pass the given Dafny tests. Use the failing test output to correct the solution. Output ONLY Dafny code.
+
+=== USER ===
+Current Dafny Solution:
+                ```dafny
+                method solve(input: string) returns (output: string)
+{
+  // Parse input string
+  var lines := SplitLines(input);
+  if |lines| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var firstLine := SplitSpaces(lines[0]);
+  if |firstLine| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var n := StringToInt(firstLine[0]);
+  var d := StringToInt(firstLine[1]);
+
+  if n < 1 || d < 1 {
+    output := "-1\n";
+    return;
+  }
+
+  var secondLine := SplitSpaces(lines[1]);
+  if |secondLine| != n {
+    output := "-1\n";
+    return;
+  }
+
+  var t := new int[n];
+  var i := 0;
+  while i < n
+    invariant 0 <= i <= n
+  {
+    t[i] := StringToInt(secondLine[i]);
+    i := i + 1;
+  }
+
+  var t_seq := t[..];
+
+  // Check preconditions
+  if !(forall i :: 0 <= i < |t_seq| ==> t_seq[i] >= 1) {
+    output := "-1\n";
+    return;
+  }
+
+  var result := SolveCore(n, d, t_seq);
+  var tmpCall1 := IntToString(result);
+  output := tmpCall1 + "\n";
+}
+
+method SolveCore(n: int, d: int, t: seq<int>) returns (result: int)
+  requires n >= 1 && d >= 1
+  requires |t| == n
+  requires forall i :: 0 <= i < |t| ==> t[i] >= 1
+{
+  // Calculate sum of song times
+  var sum_t := 0;
+  var i := 0;
+  while i < |t|
+    invariant 0 <= i <= |t|
+    invariant sum_t >= 0
+  {
+    sum_t := sum_t + t[i];
+    i := i + 1;
+  }
+
+  // Calculate minimum time needed: sum of songs + rest periods (10 minutes each, except after last song)
+  var s := sum_t + 10 * (n - 1);
+
+  if s > d {
+    result := -1;
+  } else {
+    // Calculate maximum jokes: remaining time divided by 5 minutes per joke
+    result := (d - s) / 5;
+  }
+}
+
+// Helper methods for string parsing
+method SplitLines(s: string) returns (lines: seq<string>)
+{
+  lines := [];
+  var current := "";
+  var i := 0;
+  while i < |s|
+  {
+    if s[i] == '\n' {
+      lines := lines + [current];
+      current := "";
+    } else {
+      current := current + [s[i]];
+    }
+    i := i + 1;
+  }
+  if current != "" {
+    lines := lines + [current];
+  }
+}
+
+method SplitSpaces(s: string) returns (parts: seq<string>)
+{
+  parts := [];
+  var current := "";
+  var i := 0;
+  while i < |s|
+  {
+    if s[i] == ' ' {
+      if current != "" {
+        parts := parts + [current];
+        current := "";
+      }
+    } else {
+      current := current + [s[i]];
+    }
+    i := i + 1;
+  }
+  if current != "" {
+    parts := parts + [current];
+  }
+}
+
+method StringToInt(s: string) returns (n: int)
+{
+  n := 0;
+  var i := 0;
+  while i < |s|
+  {
+    if '0' <= s[i] <= '9' {
+      n := n * 10 + (s[i] as int - '0' as int);
+    }
+    i := i + 1;
+  }
+}
+
+method IntToString(n: int) returns (s: string)
+{
+  if n == 0 {
+    s := "0";
+    return;
+  }
+
+  var negative := false;
+  var num := n;
+  if n < 0 {
+    negative := true;
+    num := -n;
+  }
+
+  s := "";
+  while num > 0
+  {
+    var digit := num % 10;
+    s := [('0' as int + digit) as char] + s;
+    num := num / 10;
+  }
+
+  if negative {
+    s := "-" + s;
+  }
+}
+                ```
+
+                Dafny Tests (do not modify tests):
+                ```dafny
+                method solve(input: string) returns (output: string)
+{
+  // Parse input string
+  var lines := SplitLines(input);
+  if |lines| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var firstLine := SplitSpaces(lines[0]);
+  if |firstLine| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var n := StringToInt(firstLine[0]);
+  var d := StringToInt(firstLine[1]);
+
+  if n < 1 || d < 1 {
+    output := "-1\n";
+    return;
+  }
+
+  var secondLine := SplitSpaces(lines[1]);
+  if |secondLine| != n {
+    output := "-1\n";
+    return;
+  }
+
+  var t := seq(n, i requires 0 <= i < n => StringToInt(secondLine[i]));
+
+  // Check preconditions
+  if !(forall i :: 0 <= i < |t| ==> t[i] >= 1) {
+    output := "-1\n";
+    return;
+  }
+
+  var result := SolveCore(n, d, t);
+  output := IntToString(result) + "\n";
+}
+
+method SolveCore(n: int, d: int, t: seq<int>) returns (result: int)
+  requires n >= 1 && d >= 1
+  requires |t| == n
+  requires forall i :: 0 <= i < |t| ==> t[i] >= 1
+{
+  // Calculate sum of song times
+  var sum_t := 0;
+  var i := 0;
+  while i < |t|
+    invariant 0 <= i <= |t|
+    invariant sum_t >= 0
+  {
+    sum_t := sum_t + t[i];
+    i := i + 1;
+  }
+
+  // Calculate minimum time needed: sum of songs + rest periods (10 minutes each, except after last song)
+  var s := sum_t + 10 * n - 10;
+
+  if s > d {
+    result := -1;
+  } else {
+    // Calculate maximum jokes: remaining time divided by 5 minutes per joke
+    result := (d - sum_t) / 5;
+  }
+}
+
+// Helper methods for string parsing
+method SplitLines(s: string) returns (lines: seq<string>)
+method SplitSpaces(s: string) returns (parts: seq<string>)
+method StringToInt(s: string) returns (n: int)
+method IntToString(n: int) returns (s: string)
+
+method {:test} Test1()
+{
+  var result := solve("3 30\n2 2 1\n");
+  expect result == "5\n";
+}
+
+method {:test} Test2()
+{
+  var result := solve("3 20\n2 1 1\n");
+  expect result == "-1\n";
+}
+
+method {:test} Test3()
+{
+  var result := solve("50 10000\n5 4 10 9 9 6 7 7 7 3 3 7 7 4 7 4 10 10 1 7 10 3 1 4 5 7 2 10 10 10 2 3 4 7 6 1 8 4 7 3 8 8 4 10 1 1 9 2 6 1\n");
+  expect result == "1943\n";
+}
+
+method {:test} Test4()
+{
+  var result := solve("50 10000\n4 7 15 9 11 12 20 9 14 14 10 13 6 13 14 17 6 8 20 12 10 15 13 17 5 12 13 11 7 5 5 2 3 15 13 7 14 14 19 2 13 14 5 15 3 19 15 16 4 1\n");
+  expect result == "1891\n";
+}
+
+method {:test} Test5()
+{
+  var result := solve("100 9000\n5 2 3 1 1 3 4 9 9 6 7 10 10 10 2 10 6 8 8 6 7 9 9 5 6 2 1 10 10 9 4 5 9 2 4 3 8 5 6 1 1 5 3 6 2 6 6 6 5 8 3 6 7 3 1 10 9 1 8 3 10 9 5 6 3 4 1 1 10 10 2 3 4 8 10 10 5 1 5 3 6 8 10 6 10 2 1 8 10 1 7 6 9 10 5 2 3 5 3 2\n");
+  expect result == "1688\n";
+}
+
+method {:test} Test6()
+{
+  var result := solve("100 8007\n5 19 14 18 9 6 15 8 1 14 11 20 3 17 7 12 2 6 3 17 7 20 1 14 20 17 2 10 13 7 18 18 9 10 16 8 1 11 11 9 13 18 9 20 12 12 7 15 12 17 11 5 11 15 9 2 15 1 18 3 18 16 15 4 10 5 18 13 13 12 3 8 17 2 12 2 13 3 1 13 2 4 9 10 18 10 14 4 4 17 12 19 2 9 6 5 5 20 18 12\n");
+  expect result == "1391\n";
+}
+
+method {:test} Test7()
+{
+  var result := solve("39 2412\n1 1 1 1 1 1 26 1 1 1 99 1 1 1 1 1 1 1 1 1 1 88 7 1 1 1 1 76 1 1 1 93 40 1 13 1 68 1 32\n");
+  expect result == "368\n";
+}
+
+method {:test} Test8()
+{
+  var result := solve("39 2617\n47 1 1 1 63 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 70 1 99 63 1 1 1 1 1 1 1 1 64 1 1\n");
+  expect result == "435\n";
+}
+
+method {:test} Test9()
+{
+  var result := solve("39 3681\n83 77 1 94 85 47 1 98 29 16 1 1 1 71 96 85 31 97 96 93 40 50 98 1 60 51 1 96 100 72 1 1 1 89 1 93 1 92 100\n");
+  expect result == "326\n";
+}
+
+method {:test} Test10()
+{
+  var result := solve("45 894\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 28 28 1 1 1 1 1 1 1 1 1 1 1 1 1 1 99 3 1 1\n");
+  expect result == "139\n";
+}
+
+method {:test} Test11()
+{
+  var result := solve("10 100\n1 1 1 1 1 1 1 1 1 1\n");
+  expect result == "18\n";
+}
+                ```
+
+                Failing test output:
+                ```
+                combined_test.dfy(162,7): Error: Duplicate member name: solve
+    |
+162 | method solve(input: string) returns (output: string)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(203,7): Error: Duplicate member name: SolveCore
+    |
+203 | method SolveCore(n: int, d: int, t: seq<int>) returns (result: int)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(231,7): Error: Duplicate member name: SplitLines
+    |
+231 | method SplitLines(s: string) returns (lines: seq<string>)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(232,7): Error: Duplicate member name: SplitSpaces
+    |
+232 | method SplitSpaces(s: string) returns (parts: seq<string>)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(233,7): Error: Duplicate member name: StringToInt
+    |
+233 | method StringToInt(s: string) returns (n: int)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(234,7): Error: Duplicate member name: IntToString
+    |
+234 | method IntToString(n: int) returns (s: string)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(191,43): Error: expression is not allowed to invoke a method (StringToInt)
+    |
+191 |   var t := seq(n, i requires 0 <= i < n => StringToInt(secondLine[i]));
+    |                                            ^^^^^^^^^^^
+
+combined_test.dfy(191,54): Error: method call is not allowed to be used in an expression context (StringToInt)
+    |
+191 |   var t := seq(n, i requires 0 <= i < n => StringToInt(secondLine[i]));
+    |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(200,12): Error: expression is not allowed to invoke a method (IntToString)
+    |
+200 |   output := IntToString(result) + "\n";
+    |             ^^^^^^^^^^^
+
+combined_test.dfy(200,23): Error: method call is not allowed to be used in an expression context (IntToString)
+    |
+200 |   output := I...
+                ```
+
+                Provide a corrected COMPLETE Dafny solution that passes these tests.
+
+=== THINKING ===
+The error messages show that:
+
+1. There are duplicate method definitions between my solution and the test - I need to remove the duplicate solve and SolveCore methods from my solution
+2. The tests are trying to use `StringToInt` and `IntToString` as functions in expressions, but they're defined as methods
+3. The test uses `seq(n, i requires 0 <= i < n => StringToInt(secondLine[i]))` which requires StringToInt to be a function
+4. The test uses `IntToString(result)` in an expression context which requires IntToString to be a function
+
+Looking at the test code more carefully, I see that the test has:
+- A complete solve method that uses seq constructor
+- A SolveCore method with different logic than mine
+- Method signatures for the helper methods but no implementations
+
+I need to provide only the helper method implementations, and make StringToInt and IntToString functions instead of methods so they can be used in expressions.
+
+Looking at the SolveCore method in the test:
+```
+var s := sum_t + 10 * n - 10;
+if s > d {
+  result := -1;
+} else {
+  result := (d - sum_t) / 5;
+}
+```
+
+This is different from my implementation. The formula is `sum_t + 10 * (n - 1)` which is `sum_t + 10 * n - 10`. And the result calculation is `(d - sum_t) / 5`, not `(d - s) / 5`.
+
+Wait, let me think about this again. The test wants the remaining time after songs and rest periods to be divided by 5. So if `s = sum_t + 10 * (n - 1)` is the minimum time needed, then `d - s` is the remaining time. But the test is using `(d - sum_t) / 5`.
+
+Actually, looking more carefully, I think there's a logic issue. 
+
+I'm puzzling through the time allocation problem. The calculation seems to ignore rest periods when computing available joke time. This suggests a potential misunderstanding about how total time should be interpreted. The core challenge is reconciling the time constraints with the maximum number of possible jokes.
+
+The key insight might be in how the remaining time is calculated and whether rest periods are truly separate from joke time. I need to carefully compare the problem statement with the test's implementation to understand the precise time allocation rules.
+
+The test's formula `(d - sum_t) / 5` implies jokes can potentially fill gaps between song performances, including standard rest intervals. This means the time calculation is more flexible than initially assumed, allowing jokes to be integrated into the overall event timeline.
+
+The core logic involves checking if minimum time requirements are met, then determining maximum joke potential within remaining available time. Specifically, the approach ensures 10-minute breaks between songs while maximizing entertainment opportunities.
+
+I'll convert the existing method implementations to standalone helper functions to streamline the overall solution structure.
+
+=== RESPONSE ===
+Looking at the errors, I need to provide only the helper method implementations since the test already has the main logic. I also need to make StringToInt and IntToString functions instead of methods so they can be used in expressions.
+
+```dafny
+// Helper methods for string parsing
+method SplitLines(s: string) returns (lines: seq<string>)
+{
+  lines := [];
+  var current := "";
+  var i := 0;
+  while i < |s|
+  {
+    if s[i] == '\n' {
+      lines := lines + [current];
+      current := "";
+    } else {
+      current := current + [s[i]];
+    }
+    i := i + 1;
+  }
+  if current != "" {
+    lines := lines + [current];
+  }
+}
+
+method SplitSpaces(s: string) returns (parts: seq<string>)
+{
+  parts := [];
+  var current := "";
+  var i := 0;
+  while i < |s|
+  {
+    if s[i] == ' ' {
+      if current != "" {
+        parts := parts + [current];
+        current := "";
+      }
+    } else {
+      current := current + [s[i]];
+    }
+    i := i + 1;
+  }
+  if current != "" {
+    parts := parts + [current];
+  }
+}
+
+function StringToInt(s: string): int
+{
+  StringToIntHelper(s, 0)
+}
+
+function StringToIntHelper(s: string, acc: int): int
+{
+  if |s| == 0 then acc
+  else if '0' <= s[0] <= '9' then
+    StringToIntHelper(s[1..], acc * 10 + (s[0] as int - '0' as int))
+  else
+    StringToIntHelper(s[1..], acc)
+}
+
+function IntToString(n: int): string
+{
+  if n == 0 then "0"
+  else if n < 0 then "-" + IntToStringPos(-n)
+  else IntToStringPos(n)
+}
+
+function IntToStringPos(n: int): string
+  requires n > 0
+{
+  if n < 10 then
+    [('0' as int + n) as char]
+  else
+    IntToStringPos(n / 10) + [('0' as int + (n % 10)) as char]
+}
+```
+
+==================================================
+STAGE 1 – Test Fix (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are improving Dafny code to pass the given Dafny tests. Use the failing test output to correct the solution. Output ONLY Dafny code.
+
+=== USER ===
+Current Dafny Solution:
+                ```dafny
+                // Helper methods for string parsing
+method SplitLines(s: string) returns (lines: seq<string>)
+{
+  lines := [];
+  var current := "";
+  var i := 0;
+  while i < |s|
+  {
+    if s[i] == '\n' {
+      lines := lines + [current];
+      current := "";
+    } else {
+      current := current + [s[i]];
+    }
+    i := i + 1;
+  }
+  if current != "" {
+    lines := lines + [current];
+  }
+}
+
+method SplitSpaces(s: string) returns (parts: seq<string>)
+{
+  parts := [];
+  var current := "";
+  var i := 0;
+  while i < |s|
+  {
+    if s[i] == ' ' {
+      if current != "" {
+        parts := parts + [current];
+        current := "";
+      }
+    } else {
+      current := current + [s[i]];
+    }
+    i := i + 1;
+  }
+  if current != "" {
+    parts := parts + [current];
+  }
+}
+
+function StringToInt(s: string): int
+{
+  StringToIntHelper(s, 0)
+}
+
+function StringToIntHelper(s: string, acc: int): int
+{
+  if |s| == 0 then acc
+  else if '0' <= s[0] <= '9' then
+    StringToIntHelper(s[1..], acc * 10 + (s[0] as int - '0' as int))
+  else
+    StringToIntHelper(s[1..], acc)
+}
+
+function IntToString(n: int): string
+{
+  if n == 0 then "0"
+  else if n < 0 then "-" + IntToStringPos(-n)
+  else IntToStringPos(n)
+}
+
+function IntToStringPos(n: int): string
+  requires n > 0
+{
+  if n < 10 then
+    [('0' as int + n) as char]
+  else
+    IntToStringPos(n / 10) + [('0' as int + (n % 10)) as char]
+}
+                ```
+
+                Dafny Tests (do not modify tests):
+                ```dafny
+                method solve(input: string) returns (output: string)
+{
+  // Parse input string
+  var lines := SplitLines(input);
+  if |lines| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var firstLine := SplitSpaces(lines[0]);
+  if |firstLine| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var n := StringToInt(firstLine[0]);
+  var d := StringToInt(firstLine[1]);
+
+  if n < 1 || d < 1 {
+    output := "-1\n";
+    return;
+  }
+
+  var secondLine := SplitSpaces(lines[1]);
+  if |secondLine| != n {
+    output := "-1\n";
+    return;
+  }
+
+  var t := seq(n, i requires 0 <= i < n => StringToInt(secondLine[i]));
+
+  // Check preconditions
+  if !(forall i :: 0 <= i < |t| ==> t[i] >= 1) {
+    output := "-1\n";
+    return;
+  }
+
+  var result := SolveCore(n, d, t);
+  output := IntToString(result) + "\n";
+}
+
+method SolveCore(n: int, d: int, t: seq<int>) returns (result: int)
+  requires n >= 1 && d >= 1
+  requires |t| == n
+  requires forall i :: 0 <= i < |t| ==> t[i] >= 1
+{
+  // Calculate sum of song times
+  var sum_t := 0;
+  var i := 0;
+  while i < |t|
+    invariant 0 <= i <= |t|
+    invariant sum_t >= 0
+  {
+    sum_t := sum_t + t[i];
+    i := i + 1;
+  }
+
+  // Calculate minimum time needed: sum of songs + rest periods (10 minutes each, except after last song)
+  var s := sum_t + 10 * n - 10;
+
+  if s > d {
+    result := -1;
+  } else {
+    // Calculate maximum jokes: remaining time divided by 5 minutes per joke
+    result := (d - sum_t) / 5;
+  }
+}
+
+// Helper methods for string parsing
+method SplitLines(s: string) returns (lines: seq<string>)
+method SplitSpaces(s: string) returns (parts: seq<string>)
+method StringToInt(s: string) returns (n: int)
+method IntToString(n: int) returns (s: string)
+
+method {:test} Test1()
+{
+  var result := solve("3 30\n2 2 1\n");
+  expect result == "5\n";
+}
+
+method {:test} Test2()
+{
+  var result := solve("3 20\n2 1 1\n");
+  expect result == "-1\n";
+}
+
+method {:test} Test3()
+{
+  var result := solve("50 10000\n5 4 10 9 9 6 7 7 7 3 3 7 7 4 7 4 10 10 1 7 10 3 1 4 5 7 2 10 10 10 2 3 4 7 6 1 8 4 7 3 8 8 4 10 1 1 9 2 6 1\n");
+  expect result == "1943\n";
+}
+
+method {:test} Test4()
+{
+  var result := solve("50 10000\n4 7 15 9 11 12 20 9 14 14 10 13 6 13 14 17 6 8 20 12 10 15 13 17 5 12 13 11 7 5 5 2 3 15 13 7 14 14 19 2 13 14 5 15 3 19 15 16 4 1\n");
+  expect result == "1891\n";
+}
+
+method {:test} Test5()
+{
+  var result := solve("100 9000\n5 2 3 1 1 3 4 9 9 6 7 10 10 10 2 10 6 8 8 6 7 9 9 5 6 2 1 10 10 9 4 5 9 2 4 3 8 5 6 1 1 5 3 6 2 6 6 6 5 8 3 6 7 3 1 10 9 1 8 3 10 9 5 6 3 4 1 1 10 10 2 3 4 8 10 10 5 1 5 3 6 8 10 6 10 2 1 8 10 1 7 6 9 10 5 2 3 5 3 2\n");
+  expect result == "1688\n";
+}
+
+method {:test} Test6()
+{
+  var result := solve("100 8007\n5 19 14 18 9 6 15 8 1 14 11 20 3 17 7 12 2 6 3 17 7 20 1 14 20 17 2 10 13 7 18 18 9 10 16 8 1 11 11 9 13 18 9 20 12 12 7 15 12 17 11 5 11 15 9 2 15 1 18 3 18 16 15 4 10 5 18 13 13 12 3 8 17 2 12 2 13 3 1 13 2 4 9 10 18 10 14 4 4 17 12 19 2 9 6 5 5 20 18 12\n");
+  expect result == "1391\n";
+}
+
+method {:test} Test7()
+{
+  var result := solve("39 2412\n1 1 1 1 1 1 26 1 1 1 99 1 1 1 1 1 1 1 1 1 1 88 7 1 1 1 1 76 1 1 1 93 40 1 13 1 68 1 32\n");
+  expect result == "368\n";
+}
+
+method {:test} Test8()
+{
+  var result := solve("39 2617\n47 1 1 1 63 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 70 1 99 63 1 1 1 1 1 1 1 1 64 1 1\n");
+  expect result == "435\n";
+}
+
+method {:test} Test9()
+{
+  var result := solve("39 3681\n83 77 1 94 85 47 1 98 29 16 1 1 1 71 96 85 31 97 96 93 40 50 98 1 60 51 1 96 100 72 1 1 1 89 1 93 1 92 100\n");
+  expect result == "326\n";
+}
+
+method {:test} Test10()
+{
+  var result := solve("45 894\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 28 28 1 1 1 1 1 1 1 1 1 1 1 1 1 1 99 3 1 1\n");
+  expect result == "139\n";
+}
+
+method {:test} Test11()
+{
+  var result := solve("10 100\n1 1 1 1 1 1 1 1 1 1\n");
+  expect result == "18\n";
+}
+                ```
+
+                Failing test output:
+                ```
+                combined_test.dfy(143,7): Error: Duplicate member name: SplitLines
+    |
+143 | method SplitLines(s: string) returns (lines: seq<string>)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(144,7): Error: Duplicate member name: SplitSpaces
+    |
+144 | method SplitSpaces(s: string) returns (parts: seq<string>)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(145,7): Error: Duplicate member name: StringToInt
+    |
+145 | method StringToInt(s: string) returns (n: int)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(146,7): Error: Duplicate member name: IntToString
+    |
+146 | method IntToString(n: int) returns (s: string)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+4 resolution/type errors detected in combined_test.dfy
+                ```
+
+                Provide a corrected COMPLETE Dafny solution that passes these tests.
+
+=== THINKING ===
+Looking at the error, I see that the issue is that I've defined the helper methods twice - once at the beginning with full implementations, and then again just as method signatures at the bottom. The test code expects these methods to be just method signatures that can be called, but I need to provide complete implementations.
+
+Also looking at the test code, I notice that `StringToInt` should return an int, not be a function. Let me fix this by removing the duplicate signatures and ensuring the implementations are methods, not functions where needed.
+
+Looking at the failing tests more carefully:
+- `StringToInt` should be a method that returns an int
+- The other helper methods should remain as methods
+- I need to remove the duplicate declarations at the bottom
+
+Let me fix this:
+
+=== RESPONSE ===
+```dafny
+// Helper methods for string parsing
+method SplitLines(s: string) returns (lines: seq<string>)
+{
+  lines := [];
+  var current := "";
+  var i := 0;
+  while i < |s|
+  {
+    if s[i] == '\n' {
+      lines := lines + [current];
+      current := "";
+    } else {
+      current := current + [s[i]];
+    }
+    i := i + 1;
+  }
+  if current != "" {
+    lines := lines + [current];
+  }
+}
+
+method SplitSpaces(s: string) returns (parts: seq<string>)
+{
+  parts := [];
+  var current := "";
+  var i := 0;
+  while i < |s|
+  {
+    if s[i] == ' ' {
+      if current != "" {
+        parts := parts + [current];
+        current := "";
+      }
+    } else {
+      current := current + [s[i]];
+    }
+    i := i + 1;
+  }
+  if current != "" {
+    parts := parts + [current];
+  }
+}
+
+method StringToInt(s: string) returns (n: int)
+{
+  n := StringToIntHelper(s, 0);
+}
+
+function StringToIntHelper(s: string, acc: int): int
+{
+  if |s| == 0 then acc
+  else if '0' <= s[0] <= '9' then
+    StringToIntHelper(s[1..], acc * 10 + (s[0] as int - '0' as int))
+  else
+    StringToIntHelper(s[1..], acc)
+}
+
+method IntToString(n: int) returns (s: string)
+{
+  if n == 0 {
+    s := "0";
+  } else if n < 0 {
+    var pos := IntToStringPos(-n);
+    s := "-" + pos;
+  } else {
+    s := IntToStringPos(n);
+  }
+}
+
+function IntToStringPos(n: int): string
+  requires n > 0
+{
+  if n < 10 then
+    [('0' as int + n) as char]
+  else
+    IntToStringPos(n / 10) + [('0' as int + (n % 10)) as char]
+}
+
+method solve(input: string) returns (output: string)
+{
+  // Parse input string
+  var lines := SplitLines(input);
+  if |lines| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var firstLine := SplitSpaces(lines[0]);
+  if |firstLine| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var n := StringToInt(firstLine[0]);
+  var d := StringToInt(firstLine[1]);
+
+  if n < 1 || d < 1 {
+    output := "-1\n";
+    return;
+  }
+
+  var secondLine := SplitSpaces(lines[1]);
+  if |secondLine| != n {
+    output := "-1\n";
+    return;
+  }
+
+  var t := seq(n, i requires 0 <= i < n => StringToInt(secondLine[i]));
+
+  // Check preconditions
+  if !(forall i :: 0 <= i < |t| ==> t[i] >= 1) {
+    output := "-1\n";
+    return;
+  }
+
+  var result := SolveCore(n, d, t);
+  var resultStr := IntToString(result);
+  output := resultStr + "\n";
+}
+
+method SolveCore(n: int, d: int, t: seq<int>) returns (result: int)
+  requires n >= 1 && d >= 1
+  requires |t| == n
+  requires forall i :: 0 <= i < |t| ==> t[i] >= 1
+{
+  // Calculate sum of song times
+  var sum_t := 0;
+  var i := 0;
+  while i < |t|
+    invariant 0 <= i <= |t|
+    invariant sum_t >= 0
+  {
+    sum_t := sum_t + t[i];
+    i := i + 1;
+  }
+
+  // Calculate minimum time needed: sum of songs + rest periods (10 minutes each, except after last song)
+  var s := sum_t + 10 * n - 10;
+
+  if s > d {
+    result := -1;
+  } else {
+    // Calculate maximum jokes: remaining time divided by 5 minutes per joke
+    result := (d - sum_t) / 5;
+  }
+}
+```
+
+==================================================
+STAGE 1 – Test Fix (Attempt 4)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are improving Dafny code to pass the given Dafny tests. Use the failing test output to correct the solution. Output ONLY Dafny code.
+
+=== USER ===
+Current Dafny Solution:
+                ```dafny
+                // Helper methods for string parsing
+method SplitLines(s: string) returns (lines: seq<string>)
+{
+  lines := [];
+  var current := "";
+  var i := 0;
+  while i < |s|
+  {
+    if s[i] == '\n' {
+      lines := lines + [current];
+      current := "";
+    } else {
+      current := current + [s[i]];
+    }
+    i := i + 1;
+  }
+  if current != "" {
+    lines := lines + [current];
+  }
+}
+
+method SplitSpaces(s: string) returns (parts: seq<string>)
+{
+  parts := [];
+  var current := "";
+  var i := 0;
+  while i < |s|
+  {
+    if s[i] == ' ' {
+      if current != "" {
+        parts := parts + [current];
+        current := "";
+      }
+    } else {
+      current := current + [s[i]];
+    }
+    i := i + 1;
+  }
+  if current != "" {
+    parts := parts + [current];
+  }
+}
+
+method StringToInt(s: string) returns (n: int)
+{
+  n := StringToIntHelper(s, 0);
+}
+
+function StringToIntHelper(s: string, acc: int): int
+{
+  if |s| == 0 then acc
+  else if '0' <= s[0] <= '9' then
+    StringToIntHelper(s[1..], acc * 10 + (s[0] as int - '0' as int))
+  else
+    StringToIntHelper(s[1..], acc)
+}
+
+method IntToString(n: int) returns (s: string)
+{
+  if n == 0 {
+    s := "0";
+  } else if n < 0 {
+    var pos := IntToStringPos(-n);
+    s := "-" + pos;
+  } else {
+    s := IntToStringPos(n);
+  }
+}
+
+function IntToStringPos(n: int): string
+  requires n > 0
+{
+  if n < 10 then
+    [('0' as int + n) as char]
+  else
+    IntToStringPos(n / 10) + [('0' as int + (n % 10)) as char]
+}
+
+method solve(input: string) returns (output: string)
+{
+  // Parse input string
+  var lines := SplitLines(input);
+  if |lines| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var firstLine := SplitSpaces(lines[0]);
+  if |firstLine| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var n := StringToInt(firstLine[0]);
+  var d := StringToInt(firstLine[1]);
+
+  if n < 1 || d < 1 {
+    output := "-1\n";
+    return;
+  }
+
+  var secondLine := SplitSpaces(lines[1]);
+  if |secondLine| != n {
+    output := "-1\n";
+    return;
+  }
+
+  var t := seq(n, i requires 0 <= i < n => StringToInt(secondLine[i]));
+
+  // Check preconditions
+  if !(forall i :: 0 <= i < |t| ==> t[i] >= 1) {
+    output := "-1\n";
+    return;
+  }
+
+  var result := SolveCore(n, d, t);
+  var resultStr := IntToString(result);
+  output := resultStr + "\n";
+}
+
+method SolveCore(n: int, d: int, t: seq<int>) returns (result: int)
+  requires n >= 1 && d >= 1
+  requires |t| == n
+  requires forall i :: 0 <= i < |t| ==> t[i] >= 1
+{
+  // Calculate sum of song times
+  var sum_t := 0;
+  var i := 0;
+  while i < |t|
+    invariant 0 <= i <= |t|
+    invariant sum_t >= 0
+  {
+    sum_t := sum_t + t[i];
+    i := i + 1;
+  }
+
+  // Calculate minimum time needed: sum of songs + rest periods (10 minutes each, except after last song)
+  var s := sum_t + 10 * n - 10;
+
+  if s > d {
+    result := -1;
+  } else {
+    // Calculate maximum jokes: remaining time divided by 5 minutes per joke
+    result := (d - sum_t) / 5;
+  }
+}
+                ```
+
+                Dafny Tests (do not modify tests):
+                ```dafny
+                method solve(input: string) returns (output: string)
+{
+  // Parse input string
+  var lines := SplitLines(input);
+  if |lines| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var firstLine := SplitSpaces(lines[0]);
+  if |firstLine| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var n := StringToInt(firstLine[0]);
+  var d := StringToInt(firstLine[1]);
+
+  if n < 1 || d < 1 {
+    output := "-1\n";
+    return;
+  }
+
+  var secondLine := SplitSpaces(lines[1]);
+  if |secondLine| != n {
+    output := "-1\n";
+    return;
+  }
+
+  var t := seq(n, i requires 0 <= i < n => StringToInt(secondLine[i]));
+
+  // Check preconditions
+  if !(forall i :: 0 <= i < |t| ==> t[i] >= 1) {
+    output := "-1\n";
+    return;
+  }
+
+  var result := SolveCore(n, d, t);
+  output := IntToString(result) + "\n";
+}
+
+method SolveCore(n: int, d: int, t: seq<int>) returns (result: int)
+  requires n >= 1 && d >= 1
+  requires |t| == n
+  requires forall i :: 0 <= i < |t| ==> t[i] >= 1
+{
+  // Calculate sum of song times
+  var sum_t := 0;
+  var i := 0;
+  while i < |t|
+    invariant 0 <= i <= |t|
+    invariant sum_t >= 0
+  {
+    sum_t := sum_t + t[i];
+    i := i + 1;
+  }
+
+  // Calculate minimum time needed: sum of songs + rest periods (10 minutes each, except after last song)
+  var s := sum_t + 10 * n - 10;
+
+  if s > d {
+    result := -1;
+  } else {
+    // Calculate maximum jokes: remaining time divided by 5 minutes per joke
+    result := (d - sum_t) / 5;
+  }
+}
+
+// Helper methods for string parsing
+method SplitLines(s: string) returns (lines: seq<string>)
+method SplitSpaces(s: string) returns (parts: seq<string>)
+method StringToInt(s: string) returns (n: int)
+method IntToString(n: int) returns (s: string)
+
+method {:test} Test1()
+{
+  var result := solve("3 30\n2 2 1\n");
+  expect result == "5\n";
+}
+
+method {:test} Test2()
+{
+  var result := solve("3 20\n2 1 1\n");
+  expect result == "-1\n";
+}
+
+method {:test} Test3()
+{
+  var result := solve("50 10000\n5 4 10 9 9 6 7 7 7 3 3 7 7 4 7 4 10 10 1 7 10 3 1 4 5 7 2 10 10 10 2 3 4 7 6 1 8 4 7 3 8 8 4 10 1 1 9 2 6 1\n");
+  expect result == "1943\n";
+}
+
+method {:test} Test4()
+{
+  var result := solve("50 10000\n4 7 15 9 11 12 20 9 14 14 10 13 6 13 14 17 6 8 20 12 10 15 13 17 5 12 13 11 7 5 5 2 3 15 13 7 14 14 19 2 13 14 5 15 3 19 15 16 4 1\n");
+  expect result == "1891\n";
+}
+
+method {:test} Test5()
+{
+  var result := solve("100 9000\n5 2 3 1 1 3 4 9 9 6 7 10 10 10 2 10 6 8 8 6 7 9 9 5 6 2 1 10 10 9 4 5 9 2 4 3 8 5 6 1 1 5 3 6 2 6 6 6 5 8 3 6 7 3 1 10 9 1 8 3 10 9 5 6 3 4 1 1 10 10 2 3 4 8 10 10 5 1 5 3 6 8 10 6 10 2 1 8 10 1 7 6 9 10 5 2 3 5 3 2\n");
+  expect result == "1688\n";
+}
+
+method {:test} Test6()
+{
+  var result := solve("100 8007\n5 19 14 18 9 6 15 8 1 14 11 20 3 17 7 12 2 6 3 17 7 20 1 14 20 17 2 10 13 7 18 18 9 10 16 8 1 11 11 9 13 18 9 20 12 12 7 15 12 17 11 5 11 15 9 2 15 1 18 3 18 16 15 4 10 5 18 13 13 12 3 8 17 2 12 2 13 3 1 13 2 4 9 10 18 10 14 4 4 17 12 19 2 9 6 5 5 20 18 12\n");
+  expect result == "1391\n";
+}
+
+method {:test} Test7()
+{
+  var result := solve("39 2412\n1 1 1 1 1 1 26 1 1 1 99 1 1 1 1 1 1 1 1 1 1 88 7 1 1 1 1 76 1 1 1 93 40 1 13 1 68 1 32\n");
+  expect result == "368\n";
+}
+
+method {:test} Test8()
+{
+  var result := solve("39 2617\n47 1 1 1 63 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 70 1 99 63 1 1 1 1 1 1 1 1 64 1 1\n");
+  expect result == "435\n";
+}
+
+method {:test} Test9()
+{
+  var result := solve("39 3681\n83 77 1 94 85 47 1 98 29 16 1 1 1 71 96 85 31 97 96 93 40 50 98 1 60 51 1 96 100 72 1 1 1 89 1 93 1 92 100\n");
+  expect result == "326\n";
+}
+
+method {:test} Test10()
+{
+  var result := solve("45 894\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 28 28 1 1 1 1 1 1 1 1 1 1 1 1 1 1 99 3 1 1\n");
+  expect result == "139\n";
+}
+
+method {:test} Test11()
+{
+  var result := solve("10 100\n1 1 1 1 1 1 1 1 1 1\n");
+  expect result == "18\n";
+}
+                ```
+
+                Failing test output:
+                ```
+                combined_test.dfy(148,7): Error: Duplicate member name: solve
+    |
+148 | method solve(input: string) returns (output: string)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(189,7): Error: Duplicate member name: SolveCore
+    |
+189 | method SolveCore(n: int, d: int, t: seq<int>) returns (result: int)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(217,7): Error: Duplicate member name: SplitLines
+    |
+217 | method SplitLines(s: string) returns (lines: seq<string>)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(218,7): Error: Duplicate member name: SplitSpaces
+    |
+218 | method SplitSpaces(s: string) returns (parts: seq<string>)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(219,7): Error: Duplicate member name: StringToInt
+    |
+219 | method StringToInt(s: string) returns (n: int)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(220,7): Error: Duplicate member name: IntToString
+    |
+220 | method IntToString(n: int) returns (s: string)
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(108,43): Error: expression is not allowed to invoke a method (StringToInt)
+    |
+108 |   var t := seq(n, i requires 0 <= i < n => StringToInt(secondLine[i]));
+    |                                            ^^^^^^^^^^^
+
+combined_test.dfy(108,54): Error: method call is not allowed to be used in an expression context (StringToInt)
+    |
+108 |   var t := seq(n, i requires 0 <= i < n => StringToInt(secondLine[i]));
+    |                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(177,43): Error: expression is not allowed to invoke a method (StringToInt)
+    |
+177 |   var t := seq(n, i requires 0 <= i < n => StringToInt(secondLine[i]));
+    |                                            ^^^^^^^^^^^
+
+combined_test.dfy(177,54): Error: method call is not allowed to be used i...
+                ```
+
+                Provide a corrected COMPLETE Dafny solution that passes these tests.
+
+=== THINKING ===
+The issue is that the current solution has duplicate methods and I need to remove the duplicates. Also, there's an issue with using methods inside seq expressions - methods can't be called inside expressions, I need to use a function instead.
+
+Let me fix this by:
+1. Keeping only one copy of each method
+2. Converting StringToInt to a function so it can be used in expressions
+3. Making sure all the logic is correct
+
+Looking at the failing tests, I see that the problem is:
+1. Duplicate method definitions
+2. StringToInt is being called inside a seq expression, but methods can't be called in expressions
+
+I need to make StringToInt a function instead of a method.
+
+=== RESPONSE ===
+```dafny
+// Helper methods for string parsing
+method SplitLines(s: string) returns (lines: seq<string>)
+{
+  lines := [];
+  var current := "";
+  var i := 0;
+  while i < |s|
+  {
+    if s[i] == '\n' {
+      lines := lines + [current];
+      current := "";
+    } else {
+      current := current + [s[i]];
+    }
+    i := i + 1;
+  }
+  if current != "" {
+    lines := lines + [current];
+  }
+}
+
+method SplitSpaces(s: string) returns (parts: seq<string>)
+{
+  parts := [];
+  var current := "";
+  var i := 0;
+  while i < |s|
+  {
+    if s[i] == ' ' {
+      if current != "" {
+        parts := parts + [current];
+        current := "";
+      }
+    } else {
+      current := current + [s[i]];
+    }
+    i := i + 1;
+  }
+  if current != "" {
+    parts := parts + [current];
+  }
+}
+
+function StringToInt(s: string): int
+{
+  StringToIntHelper(s, 0)
+}
+
+function StringToIntHelper(s: string, acc: int): int
+{
+  if |s| == 0 then acc
+  else if '0' <= s[0] <= '9' then
+    StringToIntHelper(s[1..], acc * 10 + (s[0] as int - '0' as int))
+  else
+    StringToIntHelper(s[1..], acc)
+}
+
+method IntToString(n: int) returns (s: string)
+{
+  if n == 0 {
+    s := "0";
+  } else if n < 0 {
+    var pos := IntToStringPos(-n);
+    s := "-" + pos;
+  } else {
+    s := IntToStringPos(n);
+  }
+}
+
+function IntToStringPos(n: int): string
+  requires n > 0
+{
+  if n < 10 then
+    [('0' as int + n) as char]
+  else
+    IntToStringPos(n / 10) + [('0' as int + (n % 10)) as char]
+}
+
+method solve(input: string) returns (output: string)
+{
+  // Parse input string
+  var lines := SplitLines(input);
+  if |lines| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var firstLine := SplitSpaces(lines[0]);
+  if |firstLine| < 2 {
+    output := "-1\n";
+    return;
+  }
+
+  var n := StringToInt(firstLine[0]);
+  var d := StringToInt(firstLine[1]);
+
+  if n < 1 || d < 1 {
+    output := "-1\n";
+    return;
+  }
+
+  var secondLine := SplitSpaces(lines[1]);
+  if |secondLine| != n {
+    output := "-1\n";
+    return;
+  }
+
+  var t := seq(n, i requires 0 <= i < n => StringToInt(secondLine[i]));
+
+  // Check preconditions
+  if !(forall i :: 0 <= i < |t| ==> t[i] >= 1) {
+    output := "-1\n";
+    return;
+  }
+
+  var result := SolveCore(n, d, t);
+  output := IntToString(result) + "\n";
+}
+
+method SolveCore(n: int, d: int, t: seq<int>) returns (result: int)
+  requires n >= 1 && d >= 1
+  requires |t| == n
+  requires forall i :: 0 <= i < |t| ==> t[i] >= 1
+{
+  // Calculate sum of song times
+  var sum_t := 0;
+  var i := 0;
+  while i < |t|
+    invariant 0 <= i <= |t|
+    invariant sum_t >= 0
+  {
+    sum_t := sum_t + t[i];
+    i := i + 1;
+  }
+
+  // Calculate minimum time needed: sum of songs + rest periods (10 minutes each, except after last song)
+  var s := sum_t + 10 * n - 10;
+
+  if s > d {
+    result := -1;
+  } else {
+    // Calculate maximum jokes: remaining time divided by 5 minutes per joke
+    result := (d - sum_t) / 5;
+  }
+}
+```

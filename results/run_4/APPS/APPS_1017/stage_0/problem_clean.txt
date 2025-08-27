@@ -1,0 +1,24 @@
+**Problem Statement:**
+
+Given n stones, determine the maximum number of times presents can be given, where each present consists of some positive number of stones. The constraint is that no two consecutive presents can contain the same number of stones (though the same number can be used in non-consecutive presents). The goal is to maximize the number of presents while using at most n stones total.
+
+The optimal strategy involves alternating between small amounts of stones (typically 1 and 2 stones) to maximize the number of giving occasions. For example, with 4 stones, one can give 1 stone, then 2 stones, then 1 stone again (3 presents total).
+
+**Constraints:**
+- 1 ≤ n ≤ 10^9
+- Each present must contain at least 1 stone
+- No two consecutive presents can contain the same number of stones
+- Total stones used cannot exceed n
+
+**Test Cases:**
+- n = 1: Expected output = 1 (give 1 stone once)
+- n = 2: Expected output = 1 (give 1 or 2 stones once)
+- n = 3: Expected output = 2 (give 2 stones, then 1 stone)
+- n = 4: Expected output = 3 (give 1 stone, then 2 stones, then 1 stone)
+- n = 5: Expected output = 3
+- n = 6: Expected output = 4
+- n = 100: Expected output = 67
+- n = 101: Expected output = 67
+- n = 102: Expected output = 68
+- n = 1000: Expected output = 667
+- n = 1000000000: Expected output = 666666667

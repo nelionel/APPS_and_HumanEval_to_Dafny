@@ -1,0 +1,7 @@
+Act as an adversarial verifier. Decide whether the refined Dafny specifications are complete and correct.
+Return EXACTLY one of the following on the FIRST line: THE SCRIPT HAS PROPER SPECS or THE SCRIPT HAD NOT A PROPER SPEC.
+After the first line, provide the complete Dafny code (either unchanged or with improved specifications).
+
+
+
+

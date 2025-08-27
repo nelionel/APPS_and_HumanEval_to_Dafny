@@ -1,0 +1,120 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+There are $n$ children numbered from $1$ to $n$ in a kindergarten. Kindergarten teacher gave $a_i$ ($1 \leq a_i \leq n$) candies to the $i$-th child. Children were seated in a row in order from $1$ to $n$ from left to right and started eating candies. 
+
+While the $i$-th child was eating candies, he calculated two numbers $l_i$ and $r_i$ — the number of children seating to the left of him that got more candies than he and the number of children seating to the right of him that got more candies than he, respectively.
+
+Formally, $l_i$ is the number of indices $j$ ($1 \leq j < i$), such that $a_i < a_j$ and $r_i$ is the number of indices $j$ ($i < j \leq n$), such that $a_i < a_j$.
+
+Each child told to the kindergarten teacher the numbers $l_i$ and $r_i$ that he calculated. Unfortunately, she forgot how many candies she has given to each child. So, she asks you for help: given the arrays $l$ and $r$ determine whether she could have given the candies to the children such that all children correctly calculated their values $l_i$ and $r_i$, or some of them have definitely made a mistake. If it was possible, find any way how she could have done it.
+
+
+-----Input-----
+
+On the first line there is a single integer $n$ ($1 \leq n \leq 1000$) — the number of children in the kindergarten.
+
+On the next line there are $n$ integers $l_1, l_2, \ldots, l_n$ ($0 \leq l_i \leq n$), separated by spaces.
+
+On the next line, there are $n$ integer numbers $r_1, r_2, \ldots, r_n$ ($0 \leq r_i \leq n$), separated by spaces.
+
+
+-----Output-----
+
+If there is no way to distribute the candies to the children so that all of them calculated their numbers correctly, print «NO» (without quotes).
+
+Otherwise, print «YES» (without quotes) on the first line. On the next line, print $n$ integers $a_1, a_2, \ldots, a_n$, separated by spaces — the numbers of candies the children $1, 2, \ldots, n$ received, respectively. Note that some of these numbers can be equal, but all numbers should satisfy the condition $1 \leq a_i \leq n$. The number of children seating to the left of the $i$-th child that got more candies than he should be equal to $l_i$ and the number of children seating to the right of the $i$-th child that got more candies than he should be equal to $r_i$. If there is more than one solution, find any of them.
+
+
+-----Examples-----
+Input
+5
+0 0 1 1 2
+2 0 1 0 0
+
+Output
+YES
+1 3 1 2 1
+
+Input
+4
+0 0 2 0
+1 1 1 1
+
+Output
+NO
+
+Input
+3
+0 0 0
+0 0 0
+
+Output
+YES
+1 1 1
+
+
+
+-----Note-----
+
+In the first example, if the teacher distributed $1$, $3$, $1$, $2$, $1$ candies to $1$-st, $2$-nd, $3$-rd, $4$-th, $5$-th child, respectively, then all the values calculated by the children are correct. For example, the $5$-th child was given $1$ candy, to the left of him $2$ children were given $1$ candy, $1$ child was given $2$ candies and $1$ child — $3$ candies, so there are $2$ children to the left of him that were given more candies than him.
+
+In the second example it is impossible to distribute the candies, because the $4$-th child made a mistake in calculating the value of $r_4$, because there are no children to the right of him, so $r_4$ should be equal to $0$.
+
+In the last example all children may have got the same number of candies, that's why all the numbers are $0$. Note that each child should receive at least one candy.
+
+Refined Problem:
+**Problem Statement:**
+
+Given n children numbered 1 to n, each child i reports two values:
+- l_i: the count of children to their left who received more candies than them
+- r_i: the count of children to their right who received more candies than them
+
+Determine if there exists a valid assignment of candies (each child gets between 1 and n candies) that satisfies all reported values. If such an assignment exists, output any valid assignment.
+
+**Test Cases:**
+
+• n=5, l=[0,0,1,1,2], r=[2,0,1,0,0] → Should output YES with a valid candy assignment
+• n=4, l=[0,0,2,0], r=[1,1,1,1] → Should output NO (impossible since child 4 has no right neighbors but claims r_4=1)
+• n=3, l=[0,0,0], r=[0,0,0] → Should output YES (all children get same number of candies)
+• n=1, l=[0], r=[0] → Should output YES (single child)
+• n=1, l=[1], r=[0] → Should output NO (child 1 has no left neighbors)
+• n=1, l=[0], r=[1] → Should output NO (child 1 has no right neighbors)
+• n=2, l=[0,1], r=[0,0] → Should output YES
+• n=2, l=[0,0], r=[1,0] → Should output YES
+• n=2, l=[0,2], r=[0,0] → Should output NO (child 2 has only 1 left neighbor)
+• Various larger test cases with n=20, 30, 50 testing complex valid and invalid configurations
+
+=== RESPONSE ===
+FALSE
+
+The refined version is missing several critical specifications from the original problem:
+
+1. **Missing input format specification**: The original clearly specifies the input format with line-by-line structure, but the refined version only gives abstract arrays without format details.
+
+2. **Missing output format specification**: The original specifies exact output format including "YES"/"NO" strings and the specific arrangement of the candy assignment on separate lines, while the refined version only mentions "output" without format details.
+
+3. **Missing constraint details**: The original explicitly states constraints like $0 \leq l_i \leq n$ and $0 \leq r_i \leq n$, which are not mentioned in the refined version.
+
+4. **Less precise problem statement**: The original provides formal mathematical definitions of $l_i$ and $r_i$ with proper indexing and inequalities, while the refined version gives only informal descriptions.
+
+5. **Missing implementation details**: The original specifies that if multiple solutions exist, any valid one should be found, and that children should be numbered 1 to n in specific order.
+
+While the refined version includes additional test cases which could be helpful, it lacks the precision and completeness of the original problem specification, making it less specific overall.

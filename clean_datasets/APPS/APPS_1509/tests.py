@@ -1,0 +1,26 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3\n2 1 3\n') == '7'
+    assert solve('4\n2 1 1 3\n') == '11'
+    assert solve('10\n1 5 2 5 5 3 10 6 5 1\n') == '104'
+    assert solve('6\n5 4 1 6 4 3\n') == '33'
+    assert solve('1\n1\n') == '1'
+    assert solve('40\n35 33 20 13 21 4 16 21 22 35 20 39 32 29 27 5 24 3 12 10 15 13 2 31 1 11 20 39 17 37 21 10 36 4 29 22 9 22 22 1\n') == '5854'
+    assert solve('44\n42 44 4 24 29 17 32 30 30 9 28 9 22 16 20 41 17 19 41 23 28 19 38 44 1 34 41 34 19 36 32 37 22 31 4 3 27 23 21 21 26 39 20 8\n') == '6926'
+    assert solve('36\n15 15 15 15 15 4 4 4 4 4 4 4 16 16 16 16 16 13 13 13 13 3 3 3 3 3 3 3 3 3 3 3 3 3 3 3\n') == '695'
+    assert solve('4\n3 2 1 4\n') == '12'
+    assert solve('17\n6 12 15 4 7 10 8 5 3 15 12 7 13 1 5 13 3\n') == '526'
+    assert solve('19\n11 1 2 1 15 2 14 2 14 10 1 9 16 19 18 1 13 9 18\n') == '733'
+    assert solve('32\n14 23 23 23 10 10 10 10 25 20 23 23 23 3 3 16 2 2 27 27 27 16 16 16 30 30 30 30 30 30 30 30\n') == '1413'
+    assert solve('23\n12 12 12 12 12 12 12 3 3 3 3 7 22 22 22 8 8 8 8 22 22 22 22\n') == '409'
+    assert solve('11\n6 9 5 7 2 8 1 11 3 4 10\n') == '170'
+    assert solve('21\n11 10 12 21 16 17 20 7 18 6 14 5 3 15 2 13 1 9 8 19 4\n') == '999'
+    assert solve('9\n1 9 1 1 4 5 9 9 1\n') == '60'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

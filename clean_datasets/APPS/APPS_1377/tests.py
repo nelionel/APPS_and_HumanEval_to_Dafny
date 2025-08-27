@@ -1,0 +1,28 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('4\n1 3 4 2\n') == 'YES\n'
+    assert solve('3\n3 1 2\n') == 'NO\n'
+    assert solve('5\n3 4 5 1 2\n') == 'NO\n'
+    assert solve('6\n3 1 2 6 5 4\n') == 'NO\n'
+    assert solve('13\n1 2 3 4 5 6 7 8 9 10 11 12 13\n') == 'YES\n'
+    assert solve('9\n1 2 3 4 5 6 7 8 9\n') == 'YES\n'
+    assert solve('8\n1 2 3 4 5 6 7 8\n') == 'YES\n'
+    assert solve('5\n3 1 5 4 2\n') == 'NO\n'
+    assert solve('5\n1 4 5 2 3\n') == 'NO\n'
+    assert solve('5\n2 1 5 4 3\n') == 'NO\n'
+    assert solve('6\n6 5 4 3 1 2\n') == 'NO\n'
+    assert solve('4\n2 1 4 3\n') == 'NO\n'
+    assert solve('10\n1 2 4 3 5 10 9 8 7 6\n') == 'NO\n'
+    assert solve('100\n1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100\n') == 'YES\n'
+    assert solve('10\n1 2 3 4 5 6 7 8 9 10\n') == 'YES\n'
+    assert solve('5\n1 3 5 4 2\n') == 'YES\n'
+    assert solve('3\n1 2 3\n') == 'YES\n'
+    assert solve('3\n3 2 1\n') == 'YES\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

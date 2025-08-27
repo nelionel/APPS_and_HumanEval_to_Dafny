@@ -1,0 +1,23 @@
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "import sys\ninput = sys.stdin.readline\n\n\nG0=[[[[0]*5500 for i in range(6)] for j in range(6)] for k in range(6)]\nG1=[[[[0]*5500 for i in range(6)] for j in range(6)] for k in range(6)]\nG2=[[[[0]*5500 for i in range(6)] for j in range(6)] for k in range(6)]\n\n\nfor x in range(1,6):\n    for y in range(1,6):\n        for z in range(1,6):\n            \n            for i in range(1,5500):\n                s=G0[x][y][z][max(0,i-x)]\n                t=G1[x][y][z][max(0,i-y)]\n                u=G2[x][y][z][max(0,i-z)]\n\n                for j in range(5):\n                    if j==s or j==t or j==u:\n                        continue\n                    else:\n                        G0[x][y][z][i]=j\n                        break\n\n                for j in range(5):\n                    if j==s or j==u:\n                        continue\n                    else:\n                        G1[x][y][z][i]=j\n                        break\n\n                for j in range(5):\n                    if j==s or j==t:\n                        continue\n                    else:\n                        G2[x][y][z][i]=j\n                        break\n\ndef lcm(x, y):\n    return (x * y) // math.gcd(x, y)\n\nt=int(input())\nfor tests in range(t):\n    n,x,y,z=list(map(int,input().split()))\n    B=list(map(int,input().split()))\n    A=[]\n    for a in B:\n        if a<=5400:\n            A.append(a)\n        else:\n            A.append(a%2520+2520)\n\n    XOR=0\n\n    for a in A:\n        XOR^=G0[x][y][z][a]\n\n    ANS=0\n    for a in A:\n        k=XOR^G0[x][y][z][a]\n\n        if G0[x][y][z][max(0,a-x)]==k:\n            ANS+=1\n\n        if G1[x][y][z][max(0,a-y)]==k:\n            ANS+=1\n\n        if G2[x][y][z][max(0,a-z)]==k:\n            ANS+=1\n\n    print(ANS)\n\n    \n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout

@@ -1,0 +1,140 @@
+Attempt: last
+
+SYSTEM:
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+USER:
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Fox Ciel has a board with n rows and n columns. So, the board consists of n × n cells. Each cell contains either a symbol '.', or a symbol '#'.
+
+A cross on the board is a connected set of exactly five cells of the board that looks like a cross. The picture below shows how it looks.[Image]
+
+Ciel wants to draw several (may be zero) crosses on the board. Each cross must cover exactly five cells with symbols '#', and any cell with symbol '#' must belong to some cross. No two crosses can share a cell.
+
+Please, tell Ciel if she can draw the crosses in the described way.
+
+
+-----Input-----
+
+The first line contains an integer n (3 ≤ n ≤ 100) — the size of the board.
+
+Each of the next n lines describes one row of the board. The i-th line describes the i-th row of the board and consists of n characters. Each character is either a symbol '.', or a symbol '#'.
+
+
+-----Output-----
+
+Output a single line with "YES" if Ciel can draw the crosses in the described way. Otherwise output a single line with "NO".
+
+
+-----Examples-----
+Input
+5
+.#...
+####.
+.####
+...#.
+.....
+
+Output
+YES
+
+Input
+4
+####
+####
+####
+####
+
+Output
+NO
+
+Input
+6
+.#....
+####..
+.####.
+.#.##.
+######
+.#..#.
+
+Output
+YES
+
+Input
+6
+.#..#.
+######
+.####.
+.####.
+######
+.#..#.
+
+Output
+NO
+
+Input
+3
+...
+...
+...
+
+Output
+YES
+
+
+
+-----Note-----
+
+In example 1, you can draw two crosses. The picture below shows what they look like.[Image]
+
+In example 2, the board contains 16 cells with '#', but each cross contains 5. Since 16 is not a multiple of 5, so it's impossible to cover all.
+
+Refined Problem:
+**Problem Statement:**
+
+Given an n×n board where each cell contains either '.' or '#', determine if it's possible to cover all '#' cells using non-overlapping crosses.
+
+A cross is a connected set of exactly 5 cells arranged in a plus (+) shape: one center cell at position (i,j) and four orthogonally adjacent cells at positions (i-1,j), (i+1,j), (i,j-1), and (i,j+1). All 5 positions must be within the board boundaries. Each cross must cover exactly 5 cells that all contain '#'. Every '#' cell on the board must be covered by exactly one cross, and no two crosses can share any cells.
+
+**Input:** 
+- First line: integer n (3 ≤ n ≤ 100)
+- Next n lines: n characters each, where each character is '.' or '#'
+
+**Output:** 
+"YES" if all '#' cells can be covered by non-overlapping crosses, "NO" otherwise.
+
+**Test Cases:**
+• 5×5 board with pattern allowing two crosses to be drawn → YES
+• 4×4 board filled with '#' cells (16 total '#' cells, not divisible by 5) → NO
+• 6×6 board with '#' pattern that can be covered by crosses → YES
+• 6×6 board with '#' pattern where valid cross coverage is impossible → NO
+• 3×3 empty board (no '#' cells) → YES
+
+RESPONSE:
+TRUE
+
+The refined statement is equivalent to the original and maintains all key constraints and requirements:
+
+- Preserves the exact definition of a cross (5 cells in plus shape with specific positioning)
+- Maintains the core requirement that all '#' cells must be covered by exactly one cross
+- Keeps the constraint that no two crosses can share cells
+- Preserves input/output format specifications including the constraint 3 ≤ n ≤ 100
+- Maintains all edge cases (empty boards return YES, boards where '#' count isn't divisible by 5 return NO)
+- The test case summaries accurately reflect the original examples
+
+The refined version is actually more precise in some aspects (explicitly stating "exactly one cross" and "within board boundaries") without changing the fundamental meaning or losing any constraints.

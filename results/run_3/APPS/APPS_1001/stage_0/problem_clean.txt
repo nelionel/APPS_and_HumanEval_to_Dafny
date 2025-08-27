@@ -1,0 +1,23 @@
+## Problem Statement
+
+Given an array of n integers, two players take turns playing a game starting with the first player. On each turn, a player must:
+1. Choose k stickers from the leftmost positions (where 2 ≤ k ≤ current array length)
+2. Remove those k stickers and replace them with a single sticker containing their sum
+3. Add the sum of the removed stickers to their score
+
+The game ends when only one sticker remains. Both players play optimally to maximize the difference between their score and their opponent's score.
+
+Determine the final score difference (first player's score minus second player's score) when both players play optimally.
+
+## Test Cases
+
+• Array [2, 4, 8]: First player takes all stickers for score 14, second player gets 0. Difference = 14
+• Array [1, -7, -2, 3]: First player takes first 3 stickers (score = -8), second player takes remaining 2 stickers (score = -5). Difference = -3
+• Array [2, 1, 2]: Result difference = 5
+• Array of 10 elements [35, 11, 35, 28, 48, 25, 2, 43, 23, 10]: Result difference = 260
+• Array of 100 positive integers: Result difference = 26149
+• Arrays with mix of positive and negative integers of various lengths (101-115 elements): Results range from 5 to 13598
+• Arrays of identical positive values: Results scale with array size and value
+• Arrays alternating between positive and negative values: Results depend on the positive value magnitude
+• Arrays of all negative values: Result is the least negative (closest to zero) value
+• Minimum case with 2 elements [-10000, -10000]: Result difference = -20000

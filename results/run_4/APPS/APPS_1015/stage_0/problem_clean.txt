@@ -1,0 +1,34 @@
+## Problem Statement
+
+Given n lemmings arranged in a line (numbered 1 to n from left to right), where each lemming either holds a shield (1) or doesn't hold a shield (0), calculate the maximum protection value achievable using at most k orders, for each k from 0 to n(n-1)/2.
+
+**Protection value** is defined as the number of protected pairs of lemmings - pairs (i,j) where i < j, both lemming i and lemming j don't hold shields, and there exists at least one lemming between positions i and j that holds a shield.
+
+**Orders**: In one order, you select a lemming that currently holds a shield and command it to give its shield to an adjacent neighbor (left or right) that doesn't currently hold a shield. After the order:
+- The selected lemming loses its shield (becomes 0) 
+- The adjacent neighbor gains the shield (becomes 1)
+- Each lemming cannot hold more than one shield
+- Only lemmings that currently hold shields can be given orders
+- The target neighbor must be adjacent and must not currently hold a shield
+
+**Input**: 
+- First line: integer n (1 ≤ n ≤ 80)
+- Second line: n integers aᵢ (0 ≤ aᵢ ≤ 1), where aᵢ = 1 means the i-th lemming has a shield
+
+**Output**: n(n-1)/2 + 1 numbers representing the maximum protection value achievable using at most 0, 1, 2, ..., n(n-1)/2 orders respectively.
+
+## Test Cases
+
+• n=5, initial shields=[1,0,0,0,1]: Output "0 2 3 3 3 3 3 3 3 3 3"
+• n=12, initial shields=[0,0,0,0,1,1,1,1,0,1,1,0]: Output "9 12 13 14 14 14 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15"
+• n=2, shields=[0,1]: Output "0 0"
+• n=1, shields=[0]: Output "0"
+• n=1, shields=[1]: Output "0"
+• n=2, shields=[1,0]: Output "0 0"
+• n=2, shields=[0,0]: Output "0 0"
+• n=2, shields=[1,1]: Output "0 0"
+• n=3, shields=[0,0,0]: Output "0 0 0 0"
+• n=3, shields=[0,0,1]: Output "0 1 1 1"
+• n=3, shields=[0,1,0]: Output "1 1 1 1"
+• n=3, shields=[0,1,1]: Output "0 0 0 0"
+• n=3, shields=[1,0,0

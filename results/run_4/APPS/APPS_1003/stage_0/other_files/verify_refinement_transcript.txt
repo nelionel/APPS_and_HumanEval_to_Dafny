@@ -1,0 +1,98 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Vasya has n pairs of socks. In the morning of each day Vasya has to put on a pair of socks before he goes to school. When he comes home in the evening, Vasya takes off the used socks and throws them away. Every m-th day (at days with numbers m, 2m, 3m, ...) mom buys a pair of socks to Vasya. She does it late in the evening, so that Vasya cannot put on a new pair of socks before the next day. How many consecutive days pass until Vasya runs out of socks?
+
+
+-----Input-----
+
+The single line contains two integers n and m (1 ≤ n ≤ 100; 2 ≤ m ≤ 100), separated by a space.
+
+
+-----Output-----
+
+Print a single integer — the answer to the problem.
+
+
+-----Examples-----
+Input
+2 2
+
+Output
+3
+
+Input
+9 3
+
+Output
+13
+
+
+
+-----Note-----
+
+In the first sample Vasya spends the first two days wearing the socks that he had initially. Then on day three he puts on the socks that were bought on day two.
+
+In the second sample Vasya spends the first nine days wearing the socks that he had initially. Then he spends three days wearing the socks that were bought on the third, sixth and ninth days. Than he spends another day wearing the socks that were bought on the twelfth day.
+
+Refined Problem:
+## Problem Statement
+
+Given n initial pairs of socks and a replenishment interval m, determine how many consecutive days pass until Vasya runs out of socks.
+
+Each day, Vasya uses exactly one pair of socks and discards it at the end of the day. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is added to the supply at the end of that day, making it available for use starting the next day. The question asks for the total number of days that pass until Vasya has no socks available to wear (i.e., the first day he cannot wear socks).
+
+**Input:** Two integers n and m where 1 ≤ n ≤ 100 and 2 ≤ m ≤ 100.
+
+**Output:** The number of days that pass until Vasya runs out of socks.
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days
+
+=== RESPONSE ===
+FALSE
+
+The refined statement changes the meaning of the problem. The original asks "How many consecutive days pass until Vasya runs out of socks?" which means the number of days Vasya can actually wear socks. The refined statement asks for "the total number of days that pass until Vasya has no socks available to wear (i.e., the first day he cannot wear socks)" which would be one day more than the answer to the original problem.
+
+The original problem is asking for the number of days Vasya successfully wears socks, while the refined version is asking for the day number when he first cannot wear socks. These are different values (off by one).

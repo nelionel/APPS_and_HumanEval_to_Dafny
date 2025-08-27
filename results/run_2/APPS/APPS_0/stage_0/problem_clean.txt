@@ -1,0 +1,26 @@
+**Problem Statement:**
+
+Given a string, find the maximum length accordion that can be formed by removing some characters (without reordering). An accordion has the exact format: `[:|*:]` where `|*` represents zero or more vertical bar characters `|`. Return the maximum possible accordion length, or -1 if no accordion can be formed.
+
+**Test Cases:**
+
+• Input `|[a:b:|]` → Output `4` (forms `[::]`)
+• Input `|]:[|:]` → Output `-1` (cannot form valid accordion)
+• Input `:][:` → Output `-1` (missing required brackets)
+• Input `:[]:` → Output `-1` (missing colons in correct positions)
+• Input `[[:]]` → Output `-1` (missing colons)
+• Input `[::]` → Output `4` (already valid accordion)
+• Input `]:|:[` → Output `-1` (wrong bracket order)
+• Input `:::::]` → Output `-1` (missing opening bracket)
+• Input `::::]` → Output `-1` (missing opening bracket)
+• Input `::[` → Output `-1` (missing closing bracket and colon)
+• Input `[]` → Output `-1` (missing colons)
+• Input `[a|[::]` → Output `4` (forms `[::]`)
+• Input `dsfdsfds` → Output `-1` (no accordion characters)
+• Input `:[||]:` → Output `-1` (wrong bracket order)
+• Input `::]` → Output `-1` (missing opening bracket)
+• Input `:::]` → Output `-1` (missing opening bracket)
+• Input `[||]` → Output `-1` (missing colons)
+• Input `:[[[:]]]:\` → Output `-1` (invalid structure)
+• Input `::]::[:]::[::\` → Output `-1` (cannot form valid accordion)
+• Input `[:|:]` → Output `5` (forms `[:|:]` with one vertical bar)

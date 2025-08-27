@@ -1,0 +1,554 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Vasya has n pairs of socks. In the morning of each day Vasya has to put on a pair of socks before he goes to school. When he comes home in the evening, Vasya takes off the used socks and throws them away. Every m-th day (at days with numbers m, 2m, 3m, ...) mom buys a pair of socks to Vasya. She does it late in the evening, so that Vasya cannot put on a new pair of socks before the next day. How many consecutive days pass until Vasya runs out of socks?
+
+
+-----Input-----
+
+The single line contains two integers n and m (1 ≤ n ≤ 100; 2 ≤ m ≤ 100), separated by a space.
+
+
+-----Output-----
+
+Print a single integer — the answer to the problem.
+
+
+-----Examples-----
+Input
+2 2
+
+Output
+3
+
+Input
+9 3
+
+Output
+13
+
+
+
+-----Note-----
+
+In the first sample Vasya spends the first two days wearing the socks that he had initially. Then on day three he puts on the socks that were bought on day two.
+
+In the second sample Vasya spends the first nine days wearing the socks that he had initially. Then he spends three days wearing the socks that were bought on the third, sixth and ninth days. Than he spends another day wearing the socks that were bought on the twelfth day.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 262 Div 2 Problem A\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n,m = read()\n    i = 0\n    while n:\n        n -= 1\n        i += 1\n        if not i%m: n += 1\n    print(i)\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('2 2\n') == '3\n'
+    assert solve('9 3\n') == '13\n'
+    assert solve('1 2\n') == '1\n'
+    assert solve('2 3\n') == '2\n'
+    assert solve('1 99\n') == '1\n'
+    assert solve('4 4\n') == '5\n'
+    assert solve('10 2\n') == '19\n'
+    assert solve('10 9\n') == '11\n'
+    assert solve('100 100\n') == '101\n'
+    assert solve('2 27\n') == '2\n'
+    assert solve('99 100\n') == '99\n'
+    assert solve('99 2\n') == '197\n'
+    assert solve('100 3\n') == '149\n'
+    assert solve('98 3\n') == '146\n'
+    assert solve('4 4\n') == '5\n'
+    assert solve('100 2\n') == '199\n'
+    assert solve('62 4\n') == '82\n'
+    assert solve('99 10\n') == '109\n'
+    assert solve('100 5\n') == '124\n'
+    assert solve('80 80\n') == '81\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+=== RESPONSE ===
+## Problem Statement
+
+Given n initial pairs of socks and a replenishment interval m, determine how many consecutive days pass until all socks are consumed.
+
+Each day, exactly one pair of socks is used and discarded. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is added to the supply at the end of that day, making it available for use starting the next day.
+
+**Input:** Two integers n and m where 1 ≤ n ≤ 100 and 2 ≤ m ≤ 100.
+
+**Output:** The number of days until no socks remain.
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days
+
+
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 2)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Vasya has n pairs of socks. In the morning of each day Vasya has to put on a pair of socks before he goes to school. When he comes home in the evening, Vasya takes off the used socks and throws them away. Every m-th day (at days with numbers m, 2m, 3m, ...) mom buys a pair of socks to Vasya. She does it late in the evening, so that Vasya cannot put on a new pair of socks before the next day. How many consecutive days pass until Vasya runs out of socks?
+
+
+-----Input-----
+
+The single line contains two integers n and m (1 ≤ n ≤ 100; 2 ≤ m ≤ 100), separated by a space.
+
+
+-----Output-----
+
+Print a single integer — the answer to the problem.
+
+
+-----Examples-----
+Input
+2 2
+
+Output
+3
+
+Input
+9 3
+
+Output
+13
+
+
+
+-----Note-----
+
+In the first sample Vasya spends the first two days wearing the socks that he had initially. Then on day three he puts on the socks that were bought on day two.
+
+In the second sample Vasya spends the first nine days wearing the socks that he had initially. Then he spends three days wearing the socks that were bought on the third, sixth and ninth days. Than he spends another day wearing the socks that were bought on the twelfth day.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 262 Div 2 Problem A\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n,m = read()\n    i = 0\n    while n:\n        n -= 1\n        i += 1\n        if not i%m: n += 1\n    print(i)\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('2 2\n') == '3\n'
+    assert solve('9 3\n') == '13\n'
+    assert solve('1 2\n') == '1\n'
+    assert solve('2 3\n') == '2\n'
+    assert solve('1 99\n') == '1\n'
+    assert solve('4 4\n') == '5\n'
+    assert solve('10 2\n') == '19\n'
+    assert solve('10 9\n') == '11\n'
+    assert solve('100 100\n') == '101\n'
+    assert solve('2 27\n') == '2\n'
+    assert solve('99 100\n') == '99\n'
+    assert solve('99 2\n') == '197\n'
+    assert solve('100 3\n') == '149\n'
+    assert solve('98 3\n') == '146\n'
+    assert solve('4 4\n') == '5\n'
+    assert solve('100 2\n') == '199\n'
+    assert solve('62 4\n') == '82\n'
+    assert solve('99 10\n') == '109\n'
+    assert solve('100 5\n') == '124\n'
+    assert solve('80 80\n') == '81\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+Previous refinement (attempt 1):
+## Problem Statement
+
+Given n initial pairs of socks and a replenishment interval m, determine how many consecutive days pass until all socks are consumed.
+
+Each day, exactly one pair of socks is used and discarded. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is added to the supply at the end of that day, making it available for use starting the next day.
+
+**Input:** Two integers n and m where 1 ≤ n ≤ 100 and 2 ≤ m ≤ 100.
+
+**Output:** The number of days until no socks remain.
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement changes the problem's meaning in a critical way. The original states "How many consecutive days pass until Vasya runs out of socks?" while the refined version states "The number of days until no socks remain."
+
+These have different interpretations:
+- Original: How many days does Vasya wear socks (until he can no longer wear any)
+- Refined: When do the socks run out completely
+
+The original asks for the last day Vasya can wear socks, while the refined version could be interpreted as asking when the sock count reaches zero. This subtle difference in wording changes the expected answer by potentially one day, making the refined version ambiguous about whether it wants the last day of sock-wearing or the first day of having no socks.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+=== RESPONSE ===
+## Problem Statement
+
+Given n initial pairs of socks and a replenishment interval m, determine how many consecutive days Vasya can wear socks before running out.
+
+Each day, Vasya uses exactly one pair of socks and discards it. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is added to the supply at the end of that day, making it available for use starting the next day. The question asks for the total number of days Vasya can wear socks until he has no socks left to wear on the following day.
+
+**Input:** Two integers n and m where 1 ≤ n ≤ 100 and 2 ≤ m ≤ 100.
+
+**Output:** The number of days Vasya can wear socks before running out.
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days
+
+
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Vasya has n pairs of socks. In the morning of each day Vasya has to put on a pair of socks before he goes to school. When he comes home in the evening, Vasya takes off the used socks and throws them away. Every m-th day (at days with numbers m, 2m, 3m, ...) mom buys a pair of socks to Vasya. She does it late in the evening, so that Vasya cannot put on a new pair of socks before the next day. How many consecutive days pass until Vasya runs out of socks?
+
+
+-----Input-----
+
+The single line contains two integers n and m (1 ≤ n ≤ 100; 2 ≤ m ≤ 100), separated by a space.
+
+
+-----Output-----
+
+Print a single integer — the answer to the problem.
+
+
+-----Examples-----
+Input
+2 2
+
+Output
+3
+
+Input
+9 3
+
+Output
+13
+
+
+
+-----Note-----
+
+In the first sample Vasya spends the first two days wearing the socks that he had initially. Then on day three he puts on the socks that were bought on day two.
+
+In the second sample Vasya spends the first nine days wearing the socks that he had initially. Then he spends three days wearing the socks that were bought on the third, sixth and ninth days. Than he spends another day wearing the socks that were bought on the twelfth day.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 262 Div 2 Problem A\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n,m = read()\n    i = 0\n    while n:\n        n -= 1\n        i += 1\n        if not i%m: n += 1\n    print(i)\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('2 2\n') == '3\n'
+    assert solve('9 3\n') == '13\n'
+    assert solve('1 2\n') == '1\n'
+    assert solve('2 3\n') == '2\n'
+    assert solve('1 99\n') == '1\n'
+    assert solve('4 4\n') == '5\n'
+    assert solve('10 2\n') == '19\n'
+    assert solve('10 9\n') == '11\n'
+    assert solve('100 100\n') == '101\n'
+    assert solve('2 27\n') == '2\n'
+    assert solve('99 100\n') == '99\n'
+    assert solve('99 2\n') == '197\n'
+    assert solve('100 3\n') == '149\n'
+    assert solve('98 3\n') == '146\n'
+    assert solve('4 4\n') == '5\n'
+    assert solve('100 2\n') == '199\n'
+    assert solve('62 4\n') == '82\n'
+    assert solve('99 10\n') == '109\n'
+    assert solve('100 5\n') == '124\n'
+    assert solve('80 80\n') == '81\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+Previous refinement (attempt 2):
+## Problem Statement
+
+Given n initial pairs of socks and a replenishment interval m, determine how many consecutive days Vasya can wear socks before running out.
+
+Each day, Vasya uses exactly one pair of socks and discards it. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is added to the supply at the end of that day, making it available for use starting the next day. The question asks for the total number of days Vasya can wear socks until he has no socks left to wear on the following day.
+
+**Input:** Two integers n and m where 1 ≤ n ≤ 100 and 2 ≤ m ≤ 100.
+
+**Output:** The number of days Vasya can wear socks before running out.
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement changes the problem's meaning by altering the stopping condition. The original asks "How many consecutive days pass until Vasya runs out of socks?" while the refined version asks for "how many consecutive days Vasya can wear socks before running out."
+
+These are different questions:
+- Original: Count days until he has no socks (includes the day he can't wear any)
+- Refined: Count days he can actually wear socks (stops before the day he can't wear any)
+
+This difference would result in answers that differ by 1 for most cases, fundamentally changing the problem's solution.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+=== RESPONSE ===
+## Problem Statement
+
+Given n initial pairs of socks and a replenishment interval m, determine how many consecutive days pass until Vasya runs out of socks.
+
+Each day, Vasya uses exactly one pair of socks and discards it at the end of the day. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is added to the supply at the end of that day, making it available for use starting the next day. The question asks for the total number of days that pass until Vasya has no socks available to wear (i.e., the first day he cannot wear socks).
+
+**Input:** Two integers n and m where 1 ≤ n ≤ 100 and 2 ≤ m ≤ 100.
+
+**Output:** The number of days that pass until Vasya runs out of socks.
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days

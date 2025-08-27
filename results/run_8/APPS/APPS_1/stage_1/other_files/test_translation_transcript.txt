@@ -1,0 +1,251 @@
+==================================================
+STAGE 1 – Dafny Test Translation (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+Translate the given Python tests into Dafny test methods. Use 'method {:test} Name()' and ensure each test checks the expected outcome. Do NOT include the solution code. If tests use stdin/run_io, call a method 'solve' that takes a single input string and returns the exact output string.
+
+=== USER ===
+Dafny Solution (for reference of signatures and names):
+                ```dafny
+                method solve(input: string) returns (result: string)
+{
+    // Parse the input number into digits
+    var digits: seq<int> := [];
+    var i := 0;
+    while i < |input| && input[i] != '\n'
+    {
+        if '0' <= input[i] <= '9' {
+            digits := digits + [input[i] as int - '0' as int];
+        }
+        i := i + 1;
+    }
+
+    var best := digits;
+    var bestSum := sumDigits(best);
+
+    // Try reducing each digit and setting following digits to 9
+    i := |digits| - 1;
+    while i >= 0
+    {
+        if digits[i] > 0 {
+            var tmpCall1 := seq(|digits| - i - 1, _ => 9);
+            var candidate := digits[..i] + [digits[i] - 1] + tmpCall1;
+            var candidateSum := sumDigits(candidate);
+            if candidateSum > bestSum {
+                best := candidate;
+                bestSum := candidateSum;
+            }
+        }
+        i := i - 1;
+    }
+
+    // Convert back to string, removing leading zeros
+    result := "";
+    var started := false;
+    var j := 0;
+    while j < |best|
+    {
+        if best[j] != 0 || started || j == |best| - 1 {
+            result := result + [best[j] as char + '0' as char];
+            started := true;
+        }
+        j := j + 1;
+    }
+}
+
+function sumDigits(digits: seq<int>): int
+{
+    if |digits| == 0 then 0 else digits[0] + sumDigits(digits[1..])
+}
+                ```
+
+                Python Tests:
+                ```python
+                import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('100\n') == '99\n'
+    assert solve('48\n') == '48\n'
+    assert solve('521\n') == '499\n'
+    assert solve('1\n') == '1\n'
+    assert solve('2\n') == '2\n'
+    assert solve('3\n') == '3\n'
+    assert solve('39188\n') == '38999\n'
+    assert solve('5\n') == '5\n'
+    assert solve('6\n') == '6\n'
+    assert solve('7\n') == '7\n'
+    assert solve('8\n') == '8\n'
+    assert solve('9\n') == '9\n'
+    assert solve('10\n') == '9\n'
+    assert solve('59999154\n') == '59998999\n'
+    assert solve('1000\n') == '999\n'
+    assert solve('10000\n') == '9999\n'
+    assert solve('100000\n') == '99999\n'
+    assert solve('1000000\n') == '999999\n'
+    assert solve('10000000\n') == '9999999\n'
+    assert solve('100000000\n') == '99999999\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+                ```
+
+                Entry point function name in Python (use if present; otherwise assume 'solve'): solve
+
+                Ensure the generated tests compile with 'dafny test --no-verify'.
+
+=== THINKING ===
+Looking at the Python tests, they are calling a `solve` function with input strings that contain numbers followed by newlines, and expecting output strings (also with newlines).
+
+The tests are:
+- solve('100\n') == '99\n'
+- solve('48\n') == '48\n'
+- solve('521\n') == '499\n'
+- solve('1\n') == '1\n'
+- solve('2\n') == '2\n'
+- solve('3\n') == '3\n'
+- solve('39188\n') == '38999\n'
+- solve('5\n') == '5\n'
+- solve('6\n') == '6\n'
+- solve('7\n') == '7\n'
+- solve('8\n') == '8\n'
+- solve('9\n') == '9\n'
+- solve('10\n') == '9\n'
+- solve('59999154\n') == '59998999\n'
+- solve('1000\n') == '999\n'
+- solve('10000\n') == '9999\n'
+- solve('100000\n') == '99999\n'
+- solve('1000000\n') == '999999\n'
+- solve('10000000\n') == '9999999\n'
+- solve('100000000\n') == '99999999\n'
+
+I need to translate these into Dafny test methods. Each method should use the `{:test}` attribute and call the `solve` method to check the expected outcome.
+
+=== RESPONSE ===
+```dafny
+method {:test} Test1()
+{
+    var result := solve("100\n");
+    assert result == "99\n";
+}
+
+method {:test} Test2()
+{
+    var result := solve("48\n");
+    assert result == "48\n";
+}
+
+method {:test} Test3()
+{
+    var result := solve("521\n");
+    assert result == "499\n";
+}
+
+method {:test} Test4()
+{
+    var result := solve("1\n");
+    assert result == "1\n";
+}
+
+method {:test} Test5()
+{
+    var result := solve("2\n");
+    assert result == "2\n";
+}
+
+method {:test} Test6()
+{
+    var result := solve("3\n");
+    assert result == "3\n";
+}
+
+method {:test} Test7()
+{
+    var result := solve("39188\n");
+    assert result == "38999\n";
+}
+
+method {:test} Test8()
+{
+    var result := solve("5\n");
+    assert result == "5\n";
+}
+
+method {:test} Test9()
+{
+    var result := solve("6\n");
+    assert result == "6\n";
+}
+
+method {:test} Test10()
+{
+    var result := solve("7\n");
+    assert result == "7\n";
+}
+
+method {:test} Test11()
+{
+    var result := solve("8\n");
+    assert result == "8\n";
+}
+
+method {:test} Test12()
+{
+    var result := solve("9\n");
+    assert result == "9\n";
+}
+
+method {:test} Test13()
+{
+    var result := solve("10\n");
+    assert result == "9\n";
+}
+
+method {:test} Test14()
+{
+    var result := solve("59999154\n");
+    assert result == "59998999\n";
+}
+
+method {:test} Test15()
+{
+    var result := solve("1000\n");
+    assert result == "999\n";
+}
+
+method {:test} Test16()
+{
+    var result := solve("10000\n");
+    assert result == "9999\n";
+}
+
+method {:test} Test17()
+{
+    var result := solve("100000\n");
+    assert result == "99999\n";
+}
+
+method {:test} Test18()
+{
+    var result := solve("1000000\n");
+    assert result == "999999\n";
+}
+
+method {:test} Test19()
+{
+    var result := solve("10000000\n");
+    assert result == "9999999\n";
+}
+
+method {:test} Test20()
+{
+    var result := solve("100000000\n");
+    assert result == "99999999\n";
+}
+```

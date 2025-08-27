@@ -1,0 +1,14 @@
+Dafny Solution (for reference of signatures and names):
+```dafny
+{dafny_solution_code}
+```
+
+Python Tests:
+```python
+{test_code}
+```
+
+Entry point function name in Python (use if present; otherwise assume 'solve'): {entry_point}
+
+Ensure the generated tests compile with `dafny test --no-verify`.
+

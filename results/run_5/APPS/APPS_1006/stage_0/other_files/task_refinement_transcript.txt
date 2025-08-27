@@ -1,0 +1,694 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Conversational Transcript)
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== REFINEMENT (Attempt 1) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Fox Ciel has a board with n rows and n columns. So, the board consists of n × n cells. Each cell contains either a symbol '.', or a symbol '#'.
+
+A cross on the board is a connected set of exactly five cells of the board that looks like a cross. The picture below shows how it looks.[Image]
+
+Ciel wants to draw several (may be zero) crosses on the board. Each cross must cover exactly five cells with symbols '#', and any cell with symbol '#' must belong to some cross. No two crosses can share a cell.
+
+Please, tell Ciel if she can draw the crosses in the described way.
+
+
+-----Input-----
+
+The first line contains an integer n (3 ≤ n ≤ 100) — the size of the board.
+
+Each of the next n lines describes one row of the board. The i-th line describes the i-th row of the board and consists of n characters. Each character is either a symbol '.', or a symbol '#'.
+
+
+-----Output-----
+
+Output a single line with "YES" if Ciel can draw the crosses in the described way. Otherwise output a single line with "NO".
+
+
+-----Examples-----
+Input
+5
+.#...
+####.
+.####
+...#.
+.....
+
+Output
+YES
+
+Input
+4
+####
+####
+####
+####
+
+Output
+NO
+
+Input
+6
+.#....
+####..
+.####.
+.#.##.
+######
+.#..#.
+
+Output
+YES
+
+Input
+6
+.#..#.
+######
+.####.
+.####.
+######
+.#..#.
+
+Output
+NO
+
+Input
+3
+...
+...
+...
+
+Output
+YES
+
+
+
+-----Note-----
+
+In example 1, you can draw two crosses. The picture below shows what they look like.[Image]
+
+In example 2, the board contains 16 cells with '#', but each cross contains 5. Since 16 is not a multiple of 5, so it's impossible to cover all.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n = int(input())\narr = []\nfor i in range(n):\n    arr.append(list(input()))\nk = 1\nfor i in range(n):\n    for j in range(n):\n        if arr[i][j] == '#':\n            if i+2<=n-1 and j-1>=0 and j+1<=n-1:\n                if arr[i+1][j-1] == '#' and arr[i+1][j] == '#' and arr[i+1][j+1] == '#' and arr[i+2][j] == '#':\n                    arr[i+1][j-1] = '.'\n                    arr[i+1][j] = '.'\n                    arr[i+1][j+1] = '.'\n                    arr[i+2][j] = '.'\n                    arr[i][j] = '.'\n                else:\n                    k = 0\n                    break\n            else:\n                k = 0\n                break\nif k == 1:\n    print('YES')\nelse:\n    print('NO')"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('5\n.#...\n####.\n.####\n...#.\n.....\n') == 'YES\n'
+    assert solve('4\n####\n####\n####\n####\n') == 'NO\n'
+    assert solve('6\n.#....\n####..\n.####.\n.#.##.\n######\n.#..#.\n') == 'YES\n'
+    assert solve('6\n.#..#.\n######\n.####.\n.####.\n######\n.#..#.\n') == 'NO\n'
+    assert solve('3\n...\n...\n...\n') == 'YES\n'
+    assert solve('5\n.....\n.#...\n####.\n.####\n...#.\n') == 'YES\n'
+    assert solve('5\n#....\n###..\n.###.\n..##.\n..##.\n') == 'NO\n'
+    assert solve('10\n....#...#.\n.#.###.###\n#####.#.#.\n.#######..\n.#.##.#.#.\n######.###\n.#..#.#.#.\n.#..#####.\n##########\n.#..#...#.\n') == 'YES\n'
+    assert solve('10\n.#...#..#.\n..#.#.####\n.#####.##.\n.#########\n#####..##.\n.####..###\n...##...#.\n.#.####...\n###.####..\n.#....#...\n') == 'NO\n'
+    assert solve('4\n....\n.#..\n....\n....\n') == 'NO\n'
+    assert solve('8\n.#...##.\n##.##.#.\n#....##.\n#.###.##\n...##..#\n#..#.##.\n#..#.#..\n#....###\n') == 'NO\n'
+    assert solve('15\n.#...##.##.....\n.###.#.#.##..#.\n##.#####......#\n#....###.#..#..\n#.##.#.###.###.\n.###....#.###.#\n##.....##..#...\n.#.########...#\n##..#..##..#.##\n#...#....##....\n.......#.......\n.#..#.#.####...\n.#..#...#..###.\n#..#.#..#......\n###.....##....#\n') == 'NO\n'
+    assert solve('7\n.......\n.......\n.......\n.......\n.....#.\n....###\n.....#.\n') == 'YES\n'
+    assert solve('3\n...\n...\n...\n') == 'YES\n'
+    assert solve('9\n.#.#....#\n#.#.....#\n.#..#..#.\n#.#....##\n...#...#.\n#..###.#.\n....#..##\n.#.###...\n....##..#\n') == 'NO\n'
+    assert solve('5\n#####\n.....\n.....\n.....\n.....\n') == 'NO\n'
+    assert solve('5\n#...#\n.....\n..#..\n.....\n#...#\n') == 'NO\n'
+    assert solve('3\n###\n##.\n...\n') == 'NO\n'
+    assert solve('4\n....\n..#.\n.###\n....\n') == 'NO\n'
+    assert solve('3\n.#.\n#.#\n.#.\n') == 'NO\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – refiner response]
+**Problem Statement:**
+
+Given an n×n board where each cell contains either '.' or '#', determine if it's possible to cover all '#' cells using non-overlapping crosses.
+
+A cross is a connected set of exactly 5 cells arranged in a plus (+) shape: one center cell and four adjacent cells (up, down, left, right from the center). Each cross must cover exactly 5 cells that all contain '#'. Every '#' cell on the board must be covered by exactly one cross, and no two crosses can share any cells.
+
+**Input:** 
+- First line: integer n (3 ≤ n ≤ 100)
+- Next n lines: n characters each, where each character is '.' or '#'
+
+**Output:** 
+"YES" if all '#' cells can be covered by non-overlapping crosses, "NO" otherwise.
+
+**Test Cases:**
+• 5×5 board with scattered '#' cells that can form exactly 2 crosses → YES
+• 4×4 board filled entirely with '#' cells (16 total, not divisible by 5) → NO  
+• 6×6 board with '#' pattern that allows valid cross placement → YES
+• 6×6 board with '#' pattern where crosses would overlap → NO
+• 3×3 board with no '#' cells (empty board) → YES
+• 5×5 board with single cross pattern → YES
+• 5×5 board with '#' cells that cannot form valid crosses → NO
+• 10×10 board with complex valid cross arrangement → YES
+• 10×10 board with '#' cells that cannot be perfectly covered → NO
+• 4×4 board with single '#' cell (insufficient for cross) → NO
+• Various other boards testing edge cases and invalid configurations → NO
+• 7×7 board with single valid cross in corner → YES
+
+====== VERIFIER INPUT (Attempt 1) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Fox Ciel has a board with n rows and n columns. So, the board consists of n × n cells. Each cell contains either a symbol '.', or a symbol '#'.
+
+A cross on the board is a connected set of exactly five cells of the board that looks like a cross. The picture below shows how it looks.[Image]
+
+Ciel wants to draw several (may be zero) crosses on the board. Each cross must cover exactly five cells with symbols '#', and any cell with symbol '#' must belong to some cross. No two crosses can share a cell.
+
+Please, tell Ciel if she can draw the crosses in the described way.
+
+
+-----Input-----
+
+The first line contains an integer n (3 ≤ n ≤ 100) — the size of the board.
+
+Each of the next n lines describes one row of the board. The i-th line describes the i-th row of the board and consists of n characters. Each character is either a symbol '.', or a symbol '#'.
+
+
+-----Output-----
+
+Output a single line with "YES" if Ciel can draw the crosses in the described way. Otherwise output a single line with "NO".
+
+
+-----Examples-----
+Input
+5
+.#...
+####.
+.####
+...#.
+.....
+
+Output
+YES
+
+Input
+4
+####
+####
+####
+####
+
+Output
+NO
+
+Input
+6
+.#....
+####..
+.####.
+.#.##.
+######
+.#..#.
+
+Output
+YES
+
+Input
+6
+.#..#.
+######
+.####.
+.####.
+######
+.#..#.
+
+Output
+NO
+
+Input
+3
+...
+...
+...
+
+Output
+YES
+
+
+
+-----Note-----
+
+In example 1, you can draw two crosses. The picture below shows what they look like.[Image]
+
+In example 2, the board contains 16 cells with '#', but each cross contains 5. Since 16 is not a multiple of 5, so it's impossible to cover all.
+
+Refined Problem:
+**Problem Statement:**
+
+Given an n×n board where each cell contains either '.' or '#', determine if it's possible to cover all '#' cells using non-overlapping crosses.
+
+A cross is a connected set of exactly 5 cells arranged in a plus (+) shape: one center cell and four adjacent cells (up, down, left, right from the center). Each cross must cover exactly 5 cells that all contain '#'. Every '#' cell on the board must be covered by exactly one cross, and no two crosses can share any cells.
+
+**Input:** 
+- First line: integer n (3 ≤ n ≤ 100)
+- Next n lines: n characters each, where each character is '.' or '#'
+
+**Output:** 
+"YES" if all '#' cells can be covered by non-overlapping crosses, "NO" otherwise.
+
+**Test Cases:**
+• 5×5 board with scattered '#' cells that can form exactly 2 crosses → YES
+• 4×4 board filled entirely with '#' cells (16 total, not divisible by 5) → NO  
+• 6×6 board with '#' pattern that allows valid cross placement → YES
+• 6×6 board with '#' pattern where crosses would overlap → NO
+• 3×3 board with no '#' cells (empty board) → YES
+• 5×5 board with single cross pattern → YES
+• 5×5 board with '#' cells that cannot form valid crosses → NO
+• 10×10 board with complex valid cross arrangement → YES
+• 10×10 board with '#' cells that cannot be perfectly covered → NO
+• 4×4 board with single '#' cell (insufficient for cross) → NO
+• Various other boards testing edge cases and invalid configurations → NO
+• 7×7 board with single valid cross in corner → YES
+
+=== REFINEMENT (Attempt 2) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Fox Ciel has a board with n rows and n columns. So, the board consists of n × n cells. Each cell contains either a symbol '.', or a symbol '#'.
+
+A cross on the board is a connected set of exactly five cells of the board that looks like a cross. The picture below shows how it looks.[Image]
+
+Ciel wants to draw several (may be zero) crosses on the board. Each cross must cover exactly five cells with symbols '#', and any cell with symbol '#' must belong to some cross. No two crosses can share a cell.
+
+Please, tell Ciel if she can draw the crosses in the described way.
+
+
+-----Input-----
+
+The first line contains an integer n (3 ≤ n ≤ 100) — the size of the board.
+
+Each of the next n lines describes one row of the board. The i-th line describes the i-th row of the board and consists of n characters. Each character is either a symbol '.', or a symbol '#'.
+
+
+-----Output-----
+
+Output a single line with "YES" if Ciel can draw the crosses in the described way. Otherwise output a single line with "NO".
+
+
+-----Examples-----
+Input
+5
+.#...
+####.
+.####
+...#.
+.....
+
+Output
+YES
+
+Input
+4
+####
+####
+####
+####
+
+Output
+NO
+
+Input
+6
+.#....
+####..
+.####.
+.#.##.
+######
+.#..#.
+
+Output
+YES
+
+Input
+6
+.#..#.
+######
+.####.
+.####.
+######
+.#..#.
+
+Output
+NO
+
+Input
+3
+...
+...
+...
+
+Output
+YES
+
+
+
+-----Note-----
+
+In example 1, you can draw two crosses. The picture below shows what they look like.[Image]
+
+In example 2, the board contains 16 cells with '#', but each cross contains 5. Since 16 is not a multiple of 5, so it's impossible to cover all.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n = int(input())\narr = []\nfor i in range(n):\n    arr.append(list(input()))\nk = 1\nfor i in range(n):\n    for j in range(n):\n        if arr[i][j] == '#':\n            if i+2<=n-1 and j-1>=0 and j+1<=n-1:\n                if arr[i+1][j-1] == '#' and arr[i+1][j] == '#' and arr[i+1][j+1] == '#' and arr[i+2][j] == '#':\n                    arr[i+1][j-1] = '.'\n                    arr[i+1][j] = '.'\n                    arr[i+1][j+1] = '.'\n                    arr[i+2][j] = '.'\n                    arr[i][j] = '.'\n                else:\n                    k = 0\n                    break\n            else:\n                k = 0\n                break\nif k == 1:\n    print('YES')\nelse:\n    print('NO')"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('5\n.#...\n####.\n.####\n...#.\n.....\n') == 'YES\n'
+    assert solve('4\n####\n####\n####\n####\n') == 'NO\n'
+    assert solve('6\n.#....\n####..\n.####.\n.#.##.\n######\n.#..#.\n') == 'YES\n'
+    assert solve('6\n.#..#.\n######\n.####.\n.####.\n######\n.#..#.\n') == 'NO\n'
+    assert solve('3\n...\n...\n...\n') == 'YES\n'
+    assert solve('5\n.....\n.#...\n####.\n.####\n...#.\n') == 'YES\n'
+    assert solve('5\n#....\n###..\n.###.\n..##.\n..##.\n') == 'NO\n'
+    assert solve('10\n....#...#.\n.#.###.###\n#####.#.#.\n.#######..\n.#.##.#.#.\n######.###\n.#..#.#.#.\n.#..#####.\n##########\n.#..#...#.\n') == 'YES\n'
+    assert solve('10\n.#...#..#.\n..#.#.####\n.#####.##.\n.#########\n#####..##.\n.####..###\n...##...#.\n.#.####...\n###.####..\n.#....#...\n') == 'NO\n'
+    assert solve('4\n....\n.#..\n....\n....\n') == 'NO\n'
+    assert solve('8\n.#...##.\n##.##.#.\n#....##.\n#.###.##\n...##..#\n#..#.##.\n#..#.#..\n#....###\n') == 'NO\n'
+    assert solve('15\n.#...##.##.....\n.###.#.#.##..#.\n##.#####......#\n#....###.#..#..\n#.##.#.###.###.\n.###....#.###.#\n##.....##..#...\n.#.########...#\n##..#..##..#.##\n#...#....##....\n.......#.......\n.#..#.#.####...\n.#..#...#..###.\n#..#.#..#......\n###.....##....#\n') == 'NO\n'
+    assert solve('7\n.......\n.......\n.......\n.......\n.....#.\n....###\n.....#.\n') == 'YES\n'
+    assert solve('3\n...\n...\n...\n') == 'YES\n'
+    assert solve('9\n.#.#....#\n#.#.....#\n.#..#..#.\n#.#....##\n...#...#.\n#..###.#.\n....#..##\n.#.###...\n....##..#\n') == 'NO\n'
+    assert solve('5\n#####\n.....\n.....\n.....\n.....\n') == 'NO\n'
+    assert solve('5\n#...#\n.....\n..#..\n.....\n#...#\n') == 'NO\n'
+    assert solve('3\n###\n##.\n...\n') == 'NO\n'
+    assert solve('4\n....\n..#.\n.###\n....\n') == 'NO\n'
+    assert solve('3\n.#.\n#.#\n.#.\n') == 'NO\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+**Problem Statement:**
+
+Given an n×n board where each cell contains either '.' or '#', determine if it's possible to cover all '#' cells using non-overlapping crosses.
+
+A cross is a connected set of exactly 5 cells arranged in a plus (+) shape: one center cell and four adjacent cells (up, down, left, right from the center). Each cross must cover exactly 5 cells that all contain '#'. Every '#' cell on the board must be covered by exactly one cross, and no two crosses can share any cells.
+
+**Input:** 
+- First line: integer n (3 ≤ n ≤ 100)
+- Next n lines: n characters each, where each character is '.' or '#'
+
+**Output:** 
+"YES" if all '#' cells can be covered by non-overlapping crosses, "NO" otherwise.
+
+**Test Cases:**
+• 5×5 board with scattered '#' cells that can form exactly 2 crosses → YES
+• 4×4 board filled entirely with '#' cells (16 total, not divisible by 5) → NO  
+• 6×6 board with '#' pattern that allows valid cross placement → YES
+• 6×6 board with '#' pattern where crosses would overlap → NO
+• 3×3 board with no '#' cells (empty board) → YES
+• 5×5 board with single cross pattern → YES
+• 5×5 board with '#' cells that cannot form valid crosses → NO
+• 10×10 board with complex valid cross arrangement → YES
+• 10×10 board with '#' cells that cannot be perfectly covered → NO
+• 4×4 board with single '#' cell (insufficient for cross) → NO
+• Various other boards testing edge cases and invalid configurations → NO
+• 7×7 board with single valid cross in corner → YES
+
+[USER – verifier feedback]
+Previous refinement (attempt 1):
+**Problem Statement:**
+
+Given an n×n board where each cell contains either '.' or '#', determine if it's possible to cover all '#' cells using non-overlapping crosses.
+
+A cross is a connected set of exactly 5 cells arranged in a plus (+) shape: one center cell and four adjacent cells (up, down, left, right from the center). Each cross must cover exactly 5 cells that all contain '#'. Every '#' cell on the board must be covered by exactly one cross, and no two crosses can share any cells.
+
+**Input:** 
+- First line: integer n (3 ≤ n ≤ 100)
+- Next n lines: n characters each, where each character is '.' or '#'
+
+**Output:** 
+"YES" if all '#' cells can be covered by non-overlapping crosses, "NO" otherwise.
+
+**Test Cases:**
+• 5×5 board with scattered '#' cells that can form exactly 2 crosses → YES
+• 4×4 board filled entirely with '#' cells (16 total, not divisible by 5) → NO  
+• 6×6 board with '#' pattern that allows valid cross placement → YES
+• 6×6 board with '#' pattern where crosses would overlap → NO
+• 3×3 board with no '#' cells (empty board) → YES
+• 5×5 board with single cross pattern → YES
+• 5×5 board with '#' cells that cannot form valid crosses → NO
+• 10×10 board with complex valid cross arrangement → YES
+• 10×10 board with '#' cells that cannot be perfectly covered → NO
+• 4×4 board with single '#' cell (insufficient for cross) → NO
+• Various other boards testing edge cases and invalid configurations → NO
+• 7×7 board with single valid cross in corner → YES
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement is missing several important constraints and specifications from the original:
+
+1. **Cross shape definition**: The original includes a visual reference "[Image]" showing exactly how a cross looks, which is completely omitted in the refined version.
+
+2. **Board boundary constraints**: The original implicitly constrains where crosses can be placed (a cross needs space for all 5 cells), but the refined version doesn't mention that crosses must fit entirely within the n×n board boundaries.
+
+3. **Connectivity requirement**: While both mention "connected set," the original's image reference would show the specific connectivity pattern, which is lost.
+
+4. **Test case details**: The refined version adds many test cases that weren't in the original, making it less faithful to the source material.
+
+5. **Examples reference**: The original includes specific note explanations for the examples with image references that are completely removed.
+
+The refined version changes the problem by removing the visual specification that defines exactly what constitutes a valid cross shape, which is crucial for implementation.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+**Problem Statement:**
+
+Given an n×n board where each cell contains either '.' or '#', determine if it's possible to cover all '#' cells using non-overlapping crosses.
+
+A cross is a connected set of exactly 5 cells arranged in a plus (+) shape: one center cell at position (i,j) and four orthogonally adjacent cells at positions (i-1,j), (i+1,j), (i,j-1), and (i,j+1). All 5 positions must be within the board boundaries. Each cross must cover exactly 5 cells that all contain '#'. Every '#' cell on the board must be covered by exactly one cross, and no two crosses can share any cells.
+
+**Input:** 
+- First line: integer n (3 ≤ n ≤ 100)
+- Next n lines: n characters each, where each character is '.' or '#'
+
+**Output:** 
+"YES" if all '#' cells can be covered by non-overlapping crosses, "NO" otherwise.
+
+**Test Cases:**
+• 5×5 board with pattern allowing two crosses to be drawn → YES
+• 4×4 board filled with '#' cells (16 total '#' cells, not divisible by 5) → NO
+• 6×6 board with '#' pattern that can be covered by crosses → YES
+• 6×6 board with '#' pattern where valid cross coverage is impossible → NO
+• 3×3 empty board (no '#' cells) → YES
+
+====== VERIFIER INPUT (Attempt 2) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Fox Ciel has a board with n rows and n columns. So, the board consists of n × n cells. Each cell contains either a symbol '.', or a symbol '#'.
+
+A cross on the board is a connected set of exactly five cells of the board that looks like a cross. The picture below shows how it looks.[Image]
+
+Ciel wants to draw several (may be zero) crosses on the board. Each cross must cover exactly five cells with symbols '#', and any cell with symbol '#' must belong to some cross. No two crosses can share a cell.
+
+Please, tell Ciel if she can draw the crosses in the described way.
+
+
+-----Input-----
+
+The first line contains an integer n (3 ≤ n ≤ 100) — the size of the board.
+
+Each of the next n lines describes one row of the board. The i-th line describes the i-th row of the board and consists of n characters. Each character is either a symbol '.', or a symbol '#'.
+
+
+-----Output-----
+
+Output a single line with "YES" if Ciel can draw the crosses in the described way. Otherwise output a single line with "NO".
+
+
+-----Examples-----
+Input
+5
+.#...
+####.
+.####
+...#.
+.....
+
+Output
+YES
+
+Input
+4
+####
+####
+####
+####
+
+Output
+NO
+
+Input
+6
+.#....
+####..
+.####.
+.#.##.
+######
+.#..#.
+
+Output
+YES
+
+Input
+6
+.#..#.
+######
+.####.
+.####.
+######
+.#..#.
+
+Output
+NO
+
+Input
+3
+...
+...
+...
+
+Output
+YES
+
+
+
+-----Note-----
+
+In example 1, you can draw two crosses. The picture below shows what they look like.[Image]
+
+In example 2, the board contains 16 cells with '#', but each cross contains 5. Since 16 is not a multiple of 5, so it's impossible to cover all.
+
+Refined Problem:
+**Problem Statement:**
+
+Given an n×n board where each cell contains either '.' or '#', determine if it's possible to cover all '#' cells using non-overlapping crosses.
+
+A cross is a connected set of exactly 5 cells arranged in a plus (+) shape: one center cell at position (i,j) and four orthogonally adjacent cells at positions (i-1,j), (i+1,j), (i,j-1), and (i,j+1). All 5 positions must be within the board boundaries. Each cross must cover exactly 5 cells that all contain '#'. Every '#' cell on the board must be covered by exactly one cross, and no two crosses can share any cells.
+
+**Input:** 
+- First line: integer n (3 ≤ n ≤ 100)
+- Next n lines: n characters each, where each character is '.' or '#'
+
+**Output:** 
+"YES" if all '#' cells can be covered by non-overlapping crosses, "NO" otherwise.
+
+**Test Cases:**
+• 5×5 board with pattern allowing two crosses to be drawn → YES
+• 4×4 board filled with '#' cells (16 total '#' cells, not divisible by 5) → NO
+• 6×6 board with '#' pattern that can be covered by crosses → YES
+• 6×6 board with '#' pattern where valid cross coverage is impossible → NO
+• 3×3 empty board (no '#' cells) → YES

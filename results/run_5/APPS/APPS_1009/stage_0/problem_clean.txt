@@ -1,0 +1,22 @@
+## Problem Statement
+
+Given n cowbells with sizes s₁, s₂, ..., sₙ that need to be packed into k boxes, determine the minimum box size required such that:
+- Each box can contain at most 2 cowbells
+- The sum of cowbell sizes in each box must not exceed the box size
+- It is possible to put all cowbells into k boxes of this size
+- The cowbell sizes are given in non-decreasing order (sᵢ₋₁ ≤ sᵢ for any i > 1)
+
+A box of size s can fit one or two cowbells if and only if the sum of their sizes does not exceed s. The goal is to find the smallest box size s that makes it possible to pack all n cowbells using at most k boxes.
+
+**Input:**
+- First line: two integers n and k where 1 ≤ n ≤ 2·k ≤ 100,000
+- Second line: n integers s₁, s₂, ..., sₙ where 1 ≤ s₁ ≤ s₂ ≤ ... ≤ sₙ ≤ 1,000,000 (guaranteed to be in non-decreasing order)
+
+**Output:**
+- Single integer representing the smallest box size s for which it is possible to put all cowbells into k boxes
+
+## Test Cases
+
+• n=2, k=1, sizes=[2,5] → output: 7 (must pack both cowbells into the same box)
+• n=4, k=3, sizes=[2,3,5,9] → output: 9 (can pack {2,3}, {5}, and {9})
+• n=3, k=2, sizes=[3,5,7] → output: 8 (optimal solution is {3,5} and {7})

@@ -1,0 +1,143 @@
+==================================================
+STAGE 0 – Equivalence Verification
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Fox Ciel has a board with n rows and n columns. So, the board consists of n × n cells. Each cell contains either a symbol '.', or a symbol '#'.
+
+A cross on the board is a connected set of exactly five cells of the board that looks like a cross. The picture below shows how it looks.[Image]
+
+Ciel wants to draw several (may be zero) crosses on the board. Each cross must cover exactly five cells with symbols '#', and any cell with symbol '#' must belong to some cross. No two crosses can share a cell.
+
+Please, tell Ciel if she can draw the crosses in the described way.
+
+
+-----Input-----
+
+The first line contains an integer n (3 ≤ n ≤ 100) — the size of the board.
+
+Each of the next n lines describes one row of the board. The i-th line describes the i-th row of the board and consists of n characters. Each character is either a symbol '.', or a symbol '#'.
+
+
+-----Output-----
+
+Output a single line with "YES" if Ciel can draw the crosses in the described way. Otherwise output a single line with "NO".
+
+
+-----Examples-----
+Input
+5
+.#...
+####.
+.####
+...#.
+.....
+
+Output
+YES
+
+Input
+4
+####
+####
+####
+####
+
+Output
+NO
+
+Input
+6
+.#....
+####..
+.####.
+.#.##.
+######
+.#..#.
+
+Output
+YES
+
+Input
+6
+.#..#.
+######
+.####.
+.####.
+######
+.#..#.
+
+Output
+NO
+
+Input
+3
+...
+...
+...
+
+Output
+YES
+
+
+
+-----Note-----
+
+In example 1, you can draw two crosses. The picture below shows what they look like.[Image]
+
+In example 2, the board contains 16 cells with '#', but each cross contains 5. Since 16 is not a multiple of 5, so it's impossible to cover all.
+
+Refined Problem:
+**Problem Statement:**
+
+Given an n×n grid where each cell contains either '.' or '#', determine if all '#' cells can be covered by non-overlapping crosses. A cross consists of exactly 5 cells arranged in a plus (+) shape: one center cell and four adjacent cells (up, down, left, right). Each cross must cover exactly 5 '#' cells, every '#' cell must be covered by exactly one cross, and no two crosses can share any cells.
+
+**Test Cases:**
+
+• 5×5 grid with 10 '#' cells that can form exactly 2 non-overlapping crosses → YES
+• 4×4 grid with 16 '#' cells (not divisible by 5, so impossible to cover with crosses) → NO  
+• 6×6 grid with '#' cells that can be covered by multiple non-overlapping crosses → YES
+• 6×6 grid with '#' cells that cannot be covered without overlapping crosses → NO
+• 3×3 grid with all '.' cells (no crosses needed) → YES
+• 5×5 grid with 10 '#' cells arranged to form 2 valid crosses → YES
+• 5×5 grid with '#' cells that cannot form valid cross patterns → NO
+• 10×10 grid with complex arrangement that can be covered by crosses → YES
+• 10×10 grid with complex arrangement that cannot be covered by crosses → NO
+• 4×4 grid with single '#' cell (cannot form a cross) → NO
+• Various other grids testing edge cases with impossible cross formations → NO
+• 7×7 grid with '#' cells forming one valid cross → YES
+• Grids with '#' cells in patterns that don't allow proper cross coverage → NO
+
+=== RESPONSE ===
+TRUE
+
+The refined version is equivalent to the original problem and is more specific. It correctly captures all the key constraints:
+
+1. n×n grid with '.' and '#' cells
+2. Crosses are exactly 5 cells in a plus (+) shape
+3. Each cross must cover exactly 5 '#' cells
+4. Every '#' cell must be covered by exactly one cross
+5. No overlapping crosses allowed
+6. Output "YES" if possible, "NO" otherwise
+
+The refined version adds helpful specificity by:
+- Explicitly describing the cross shape as a "plus (+) shape"
+- Clarifying that each '#' cell must be covered by "exactly one cross"
+- Providing detailed explanations of the test cases that illustrate various scenarios including edge cases like grids with no '#' cells, impossible configurations due to cell count not being divisible by 5, and complex arrangements
+
+The refined version maintains the same input/output format requirements and doesn't change the fundamental meaning of the problem while making it clearer and more comprehensive.

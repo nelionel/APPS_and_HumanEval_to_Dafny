@@ -1,0 +1,4 @@
+split: test
+exported_ok: 3559
+failed: 1441
+total_processed: 5000

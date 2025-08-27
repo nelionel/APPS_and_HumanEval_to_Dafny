@@ -1,0 +1,30 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('RUDLUDR\n') == 'Yes\n'
+    assert solve('DULL\n') == 'No\n'
+    assert solve('UUUUUUUUUUUUUUU\n') == 'Yes\n'
+    assert solve('ULURU\n') == 'No\n'
+    assert solve('RDULULDURURLRDULRLR\n') == 'Yes\n'
+    assert solve('U\n') == 'Yes\n'
+    assert solve('L\n') == 'No\n'
+    assert solve('R\n') == 'Yes\n'
+    assert solve('D\n') == 'Yes\n'
+    assert solve('UUULRUUDRURLDDRLRLRURLUDRLUURDDUULRUULRDRDULUUDLRLRUDLUDRLULULRUDURURDRLUURLULRUULDURDUUUDULRDRLRLDL\n') == 'Yes\n'
+    assert solve('UDULUDULUUUUDUUURDDUUDDDRDDDUDDDDDDLRLUDRUDUDLDUUDRLRDUDDDULRDRLRDUURLRLRLDDRLUDDUULRUUDR\n') == 'Yes\n'
+    assert solve('UDUDRDDLRDDDRUDURUULULDUUURLDLDLRURLDDRDDDRUUDRUUDDDDUUURLDLULUDRUDDDUULDDLURDRDRUUURLUDUUDLRUUDULRD\n') == 'No\n'
+    assert solve('ULULRURDDDDDRLDLDURDDDUDDLDDRLDULLDURDRUUU\n') == 'No\n'
+    assert solve('UUULRULUUDDLDDULRDRDDDRLDLULRDDLDLRURURURUULUDRDRLDLUDDDUUDLDLUURLUUDLRDDDDUDDDURURDUDDLRLDUUUDLDLUD\n') == 'No\n'
+    assert solve('DLUDRDRLDDULDLURDUDLRURURLRDULRDDURLUDULRDUDDUUUDDDLRLULDDDDDDDLRUUURUDDDDULDUULDDRUDLUUDUDDRDRUDURL\n') == 'No\n'
+    assert solve('RDRDUDUUUDUDDLDDUDDLUUDLDDRLRLUDDDDUULRDUUUDUDUDDUULRLRDDURDUURUULUUUURUDUUURLDDULULRRRUDUULDURDUDDD\n') == 'No\n'
+    assert solve('RUUDDDDDUDRLUURURLUUUUDDRLDUDDUDRUURDLDUUDDUUUDDUDDLUDRDULRDDUUUDU\n') == 'No\n'
+    assert solve('UDLLURDLRLLR\n') == 'No\n'
+    assert solve('ULDURUULLUDDDRLRDDDDDURRDDDLDUUDUDRUUULDULLDLURRLDLRRDLUDLUURULRDLLDDUULDLRRDUDRRRRULR\n') == 'No\n'
+    assert solve('RUDDDDULDLULDURURDULDUUURLDUU\n') == 'Yes\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

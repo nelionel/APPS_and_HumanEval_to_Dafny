@@ -1,0 +1,20 @@
+## Problem Statement
+
+Given n flights from city A to city B and m flights from city B to city C, find the earliest possible arrival time at city C after an adversary cancels exactly k flights to maximize your arrival time.
+
+**Details:**
+- Flights A→B: depart at times a₁, a₂, ..., aₙ and take tₐ time to arrive at B
+- Flights B→C: depart at times b₁, b₂, ..., bₘ and take tᵦ time to arrive at C  
+- A connection is valid if the B→C flight departs at or after the A→B flight arrives at B
+- An adversary will cancel exactly k flights (from either A→B or B→C) to maximize your arrival time
+- You want to minimize your arrival time given the adversary's optimal strategy
+- If the adversary can make travel impossible by canceling k flights, return -1
+
+## Test Cases
+
+• 4 A→B flights, 5 B→C flights, tₐ=1, tᵦ=1, k=2: Expected arrival time 11
+• 2 A→B flights, 2 B→C flights, tₐ=4, tᵦ=4, k=2: Travel impossible, return -1
+• 4 A→B flights, 3 B→C flights, tₐ=2, tᵦ=3, k=1: Expected arrival time 1000000003
+• 1 A→B flight, 1 B→C flight, k=1: Travel impossible, return -1
+• Various scenarios with different flight counts and timing constraints: Some return -1 (impossible), others return specific arrival times
+• Edge cases testing when k equals or exceeds the number of available flights in either direction

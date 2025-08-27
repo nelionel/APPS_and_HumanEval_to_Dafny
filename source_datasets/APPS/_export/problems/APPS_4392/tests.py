@@ -1,0 +1,18 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('6\n3 2\n3 2 1\n1 2\n4 2\n4 1 2 3\n3 2\n5 1\n1 2 3 4 5\n1\n4 2\n2 1 4 3\n1 3\n4 2\n4 3 2 1\n1 3\n5 2\n2 1 2 3 3\n1 4\n') == 'YES\nNO\nYES\nYES\nNO\nYES\n'
+    assert solve('1\n6 4\n5 5 6 6 4 5\n1 4 5 3\n') == 'NO\n'
+    assert solve('1\n5 3\n3 2 3 2 5\n1 4 2\n') == 'NO\n'
+    assert solve('1\n4 2\n4 4 1 2\n2 1\n') == 'NO\n'
+    assert solve('1\n3 1\n3 1 1\n1\n') == 'NO\n'
+    assert solve('1\n8 6\n5 5 7 7 8 7 5 2\n3 5 4 1 7 6\n') == 'NO\n'
+    assert solve('1\n9 7\n1 7 7 7 7 4 7 9 3\n1 8 2 4 7 6 3\n') == 'NO\n'
+    assert solve('1\n7 4\n99 1 2 3 4 12 43\n1 3 4 2\n') == 'NO\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

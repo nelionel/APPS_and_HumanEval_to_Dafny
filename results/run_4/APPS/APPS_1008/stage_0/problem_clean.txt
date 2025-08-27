@@ -1,0 +1,28 @@
+**Problem Statement:**
+
+Given a string `s` containing lowercase English letters and an integer `k`, determine if the string `s` is a concatenation of exactly `k` palindromes where all palindromes have the same length.
+
+A palindrome reads the same forwards and backwards.
+
+**Input Format:**
+- First line: string `s` (1 ≤ |s| ≤ 1000, lowercase English letters only)
+- Second line: integer `k` (1 ≤ k ≤ 1000)
+
+**Output Format:**
+- Print "YES" if the string is a concatenation of k equal-length palindromes
+- Print "NO" otherwise
+
+**Test Cases:**
+
+• Input: s="saba", k=2 → Output: "NO" 
+• Input: s="saddastavvat", k=2 → Output: "YES"
+• Input: s="aaaaaaaaaa", k=3 → Output: "NO" 
+• Input: s="aaaaaa", k=3 → Output: "YES"
+• Input: s="abaacca", k=2 → Output: "NO"
+• Input: s="a", k=1 → Output: "YES"
+• Input: s="princeofpersia", k=1 → Output: "NO"
+• Input: very long palindrome string, k=1 → Output: "YES"
+• Input: various strings with length not divisible by k → Output: "NO"
+• Input: various strings with valid divisions but containing non-palindromic segments → Output: "NO"
+• Input: s="a", k=3 → Output: "NO"
+• Input: s="aa", k=2 → Output: "YES"

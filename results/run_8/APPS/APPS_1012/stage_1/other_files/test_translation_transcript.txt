@@ -1,0 +1,284 @@
+==================================================
+STAGE 1 – Dafny Test Translation (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+Translate the given Python tests into Dafny test methods. Use 'method {:test} Name()' and ensure each test checks the expected outcome. Do NOT include the solution code. If tests use stdin/run_io, call a method 'solve' that takes a single input string and returns the exact output string.
+
+=== USER ===
+Dafny Solution (for reference of signatures and names):
+                ```dafny
+                method solve(input: string) returns (output: string)
+{
+    var lines := SplitLines(input);
+    if |lines| == 0 { return ""; }
+
+    var t := StringToInt(lines[0]);
+    var result := "";
+
+    var i := 1;
+    while i <= t && i < |lines|
+        invariant 1 <= i <= t + 1
+        invariant i <= |lines|
+    {
+        var s := lines[i];
+        var sorted_s := SortString(s);
+
+        if |sorted_s| > 0 && sorted_s[0] == sorted_s[|sorted_s|-1] {
+            result := result + "-1\n";
+        } else {
+            result := result + sorted_s + "\n";
+        }
+        i := i + 1;
+    }
+
+    return result;
+}
+
+method SplitLines(s: string) returns (lines: seq<string>)
+{
+    lines := [];
+    var start := 0;
+    var i := 0;
+    while i < |s|
+        invariant 0 <= i <= |s|
+        invariant 0 <= start <= i
+    {
+        if s[i] == '\n' {
+            lines := lines + [s[start..i]];
+            start := i + 1;
+        }
+        i := i + 1;
+    }
+    if start < |s| {
+        lines := lines + [s[start..]];
+    }
+}
+
+method StringToInt(s: string) returns (n: int)
+{
+    n := 0;
+    var i := 0;
+    while i < |s|
+        invariant 0 <= i <= |s|
+    {
+        if '0' <= s[i] <= '9' {
+            n := n * 10 + (s[i] as int - '0' as int);
+        }
+        i := i + 1;
+    }
+}
+
+method SortString(s: string) returns (sorted: string)
+{
+    var chars := seq(|s|, i requires 0 <= i < |s| => s[i]);
+    chars := SortChars(chars);
+    sorted := chars;
+}
+
+method SortChars(chars: seq<char>) returns (sorted: seq<char>)
+{
+    sorted := chars;
+    var n := |sorted|;
+    var i := 0;
+    while i < n
+        invariant 0 <= i <= n
+    {
+        var j := i + 1;
+        while j < n
+            invariant i < j <= n
+        {
+            if sorted[j] < sorted[i] {
+                var temp := sorted[i];
+                sorted := sorted[i := sorted[j]][j := temp];
+            }
+            j := j + 1;
+        }
+        i := i + 1;
+    }
+}
+                ```
+
+                Python Tests:
+                ```python
+                import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3\naa\nabacaba\nxdd\n') == '-1\naaaabbc\nddx\n'
+    assert solve('100\naa\nb\ncbc\nc\nbab\nc\nbdb\ndd\nhfh\nebe\nb\nf\ngg\na\nm\nkkk\nqq\ni\noo\nss\ntt\nere\njgj\nqiq\nkk\nn\naaa\nb\naa\nb\nc\na\nf\ne\na\naa\nff\ne\na\nafa\no\nmom\nqq\nf\niii\nh\njj\njj\nkgk\nbb\nhih\nj\na\naaa\nbb\nbab\ne\naa\nd\nb\nfdf\nibi\nbb\nfhf\ncc\nf\ngig\nene\nbob\na\nrcr\ndd\nb\nvv\nl\nbb\nrr\njj\naa\nbab\naba\naa\ncbc\naa\ncec\nff\nici\naa\ndd\nglg\naha\nll\ngg\np\nll\nhh\nsls\nnon\nmm\noho\n') == '-1\n-1\nbcc\n-1\nabb\n-1\nbbd\n-1\nfhh\nbee\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\neer\ngjj\niqq\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\naaf\n-1\nmmo\n-1\n-1\n-1\n-1\n-1\n-1\ngkk\n-1\nhhi\n-1\n-1\n-1\n-1\nabb\n-1\n-1\n-1\n-1\ndff\nbii\n-1\nffh\n-1\n-1\nggi\neen\nbbo\n-1\ncrr\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\nabb\naab\n-1\nbcc\n-1\ncce\n-1\ncii\n-1\n-1\nggl\naah\n-1\n-1\n-1\n-1\n-1\nlss\nnno\n-1\nhoo\n'
+    assert solve('1\naabb\n') == 'aabb\n'
+    assert solve('1\nab\n') == 'ab\n'
+    assert solve('3\nab\na\nab\n') == 'ab\n-1\nab\n'
+    assert solve('1\nak\n') == 'ak\n'
+    assert solve('1\ncbacba\n') == 'aabbcc\n'
+    assert solve('1\nabb\n') == 'abb\n'
+    assert solve('1\nddx\n') == 'ddx\n'
+    assert solve('1\nxy\n') == 'xy\n'
+    assert solve('1\naab\n') == 'aab\n'
+    assert solve('1\nabc\n') == 'abc\n'
+    assert solve('1\naad\n') == 'aad\n'
+    assert solve('1\naaxx\n') == 'aaxx\n'
+    assert solve('1\naabbcc\n') == 'aabbcc\n'
+    assert solve('1\nyyz\n') == 'yyz\n'
+    assert solve('1\naaabb\n') == 'aaabb\n'
+    assert solve('1\nabbabab\n') == 'aaabbbb\n'
+    assert solve('1\naaab\n') == 'aaab\n'
+    assert solve('1\naax\n') == 'aax\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+                ```
+
+                Entry point function name in Python (use if present; otherwise assume 'solve'): solve
+
+                Ensure the generated tests compile with 'dafny test --no-verify'.
+
+=== THINKING ===
+I need to translate the Python tests into Dafny test methods. The Python tests call a `solve` method that takes a string input and returns a string output. 
+
+Looking at the tests, they all follow the pattern:
+```python
+assert solve('input_string') == 'expected_output'
+```
+
+I need to convert these to Dafny test methods that call the `solve` method and check the expected outcome using `expect` statements.
+
+Let me go through each test:
+
+1. `solve('3\naa\nabacaba\nxdd\n') == '-1\naaaabbc\nddx\n'`
+2. A very long test with 100 test cases
+3. `solve('1\naabb\n') == 'aabb\n'`
+4. `solve('1\nab\n') == 'ab\n'`
+5. `solve('3\nab\na\nab\n') == 'ab\n-1\nab\n'`
+6. And many more single test cases...
+
+I'll create individual test methods for each of these.
+
+=== RESPONSE ===
+```dafny
+method {:test} Test1()
+{
+    var result := solve("3\naa\nabacaba\nxdd\n");
+    expect result == "-1\naaaabbc\nddx\n";
+}
+
+method {:test} Test2()
+{
+    var result := solve("100\naa\nb\ncbc\nc\nbab\nc\nbdb\ndd\nhfh\nebe\nb\nf\ngg\na\nm\nkkk\nqq\ni\noo\nss\ntt\nere\njgj\nqiq\nkk\nn\naaa\nb\naa\nb\nc\na\nf\ne\na\naa\nff\ne\na\nafa\no\nmom\nqq\nf\niii\nh\njj\njj\nkgk\nbb\nhih\nj\na\naaa\nbb\nbab\ne\naa\nd\nb\nfdf\nibi\nbb\nfhf\ncc\nf\ngig\nene\nbob\na\nrcr\ndd\nb\nvv\nl\nbb\nrr\njj\naa\nbab\naba\naa\ncbc\naa\ncec\nff\nici\naa\ndd\nglg\naha\nll\ngg\np\nll\nhh\nsls\nnon\nmm\noho\n");
+    expect result == "-1\n-1\nbcc\n-1\nabb\n-1\nbbd\n-1\nfhh\nbee\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\neer\ngjj\niqq\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\naaf\n-1\nmmo\n-1\n-1\n-1\n-1\n-1\n-1\ngkk\n-1\nhhi\n-1\n-1\n-1\n-1\nabb\n-1\n-1\n-1\n-1\ndff\nbii\n-1\nffh\n-1\n-1\nggi\neen\nbbo\n-1\ncrr\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\nabb\naab\n-1\nbcc\n-1\ncce\n-1\ncii\n-1\n-1\nggl\naah\n-1\n-1\n-1\n-1\n-1\nlss\nnno\n-1\nhoo\n";
+}
+
+method {:test} Test3()
+{
+    var result := solve("1\naabb\n");
+    expect result == "aabb\n";
+}
+
+method {:test} Test4()
+{
+    var result := solve("1\nab\n");
+    expect result == "ab\n";
+}
+
+method {:test} Test5()
+{
+    var result := solve("3\nab\na\nab\n");
+    expect result == "ab\n-1\nab\n";
+}
+
+method {:test} Test6()
+{
+    var result := solve("1\nak\n");
+    expect result == "ak\n";
+}
+
+method {:test} Test7()
+{
+    var result := solve("1\ncbacba\n");
+    expect result == "aabbcc\n";
+}
+
+method {:test} Test8()
+{
+    var result := solve("1\nabb\n");
+    expect result == "abb\n";
+}
+
+method {:test} Test9()
+{
+    var result := solve("1\nddx\n");
+    expect result == "ddx\n";
+}
+
+method {:test} Test10()
+{
+    var result := solve("1\nxy\n");
+    expect result == "xy\n";
+}
+
+method {:test} Test11()
+{
+    var result := solve("1\naab\n");
+    expect result == "aab\n";
+}
+
+method {:test} Test12()
+{
+    var result := solve("1\nabc\n");
+    expect result == "abc\n";
+}
+
+method {:test} Test13()
+{
+    var result := solve("1\naad\n");
+    expect result == "aad\n";
+}
+
+method {:test} Test14()
+{
+    var result := solve("1\naaxx\n");
+    expect result == "aaxx\n";
+}
+
+method {:test} Test15()
+{
+    var result := solve("1\naabbcc\n");
+    expect result == "aabbcc\n";
+}
+
+method {:test} Test16()
+{
+    var result := solve("1\nyyz\n");
+    expect result == "yyz\n";
+}
+
+method {:test} Test17()
+{
+    var result := solve("1\naaabb\n");
+    expect result == "aaabb\n";
+}
+
+method {:test} Test18()
+{
+    var result := solve("1\nabbabab\n");
+    expect result == "aaabbbb\n";
+}
+
+method {:test} Test19()
+{
+    var result := solve("1\naaab\n");
+    expect result == "aaab\n";
+}
+
+method {:test} Test20()
+{
+    var result := solve("1\naax\n");
+    expect result == "aax\n";
+}
+```

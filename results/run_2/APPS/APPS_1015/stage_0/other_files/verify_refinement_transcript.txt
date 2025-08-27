@@ -1,0 +1,117 @@
+==================================================
+STAGE 0 – Equivalence Verification
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+A lighthouse keeper Peter commands an army of $n$ battle lemmings. He ordered his army to stand in a line and numbered the lemmings from $1$ to $n$ from left to right. Some of the lemmings hold shields. Each lemming cannot hold more than one shield.
+
+The more protected Peter's army is, the better. To calculate the protection of the army, he finds the number of protected pairs of lemmings, that is such pairs that both lemmings in the pair don't hold a shield, but there is a lemming with a shield between them.
+
+Now it's time to prepare for defence and increase the protection of the army. To do this, Peter can give orders. He chooses a lemming with a shield and gives him one of the two orders:   give the shield to the left neighbor if it exists and doesn't have a shield;  give the shield to the right neighbor if it exists and doesn't have a shield. 
+
+In one second Peter can give exactly one order.
+
+It's not clear how much time Peter has before the defence. So he decided to determine the maximal value of army protection for each $k$ from $0$ to $\frac{n(n-1)}2$, if he gives no more that $k$ orders. Help Peter to calculate it!
+
+
+-----Input-----
+
+First line contains a single integer $n$ ($1 \le n \le 80$), the number of lemmings in Peter's army.
+
+Second line contains $n$ integers $a_i$ ($0 \le a_i \le 1$). If $a_i = 1$, then the $i$-th lemming has a shield, otherwise $a_i = 0$.
+
+
+-----Output-----
+
+Print $\frac{n(n-1)}2 + 1$ numbers, the greatest possible protection after no more than $0, 1, \dots, \frac{n(n-1)}2$ orders.
+
+
+-----Examples-----
+Input
+5
+1 0 0 0 1
+
+Output
+0 2 3 3 3 3 3 3 3 3 3 
+
+Input
+12
+0 0 0 0 1 1 1 1 0 1 1 0
+
+Output
+9 12 13 14 14 14 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 
+
+
+
+-----Note-----
+
+Consider the first example.
+
+The protection is initially equal to zero, because for each pair of lemmings without shields there is no lemmings with shield.
+
+In one second Peter can order the first lemming give his shield to the right neighbor. In this case, the protection is two, as there are two protected pairs of lemmings, $(1, 3)$ and $(1, 4)$.
+
+In two seconds Peter can act in the following way. First, he orders the fifth lemming to give a shield to the left neighbor. Then, he orders the first lemming to give a shield to the right neighbor. In this case Peter has three protected pairs of lemmings — $(1, 3)$, $(1, 5)$ and $(3, 5)$.
+
+You can make sure that it's impossible to give orders in such a way that the protection becomes greater than three.
+
+Refined Problem:
+## Problem Statement
+
+Given an array of n positions where each position either has a shield (1) or doesn't (0), calculate the maximum "protection value" achievable using at most k operations, for each k from 0 to n(n-1)/2.
+
+**Protection value** is defined as the number of pairs of positions (i,j) where:
+- Both position i and position j do not have shields
+- There exists at least one position between i and j that has a shield
+
+**Operations allowed:**
+- Select a position that has a shield
+- Move that shield to an adjacent position (left or right neighbor) that doesn't already have a shield
+
+**Output:** For each k from 0 to n(n-1)/2, output the maximum protection value achievable using at most k operations.
+
+## Test Cases
+
+• n=5, shields=[1,0,0,0,1]: Expected outputs for k=0 to 10 are [0,2,3,3,3,3,3,3,3,3,3]
+• n=12, shields=[0,0,0,0,1,1,1,1,0,1,1,0]: Expected outputs start with [9,12,13,14,14,14,15,...] 
+• n=2, shields=[0,1]: Expected outputs [0,0]
+• n=1, shields=[0]: Expected output [0]
+• n=1, shields=[1]: Expected output [0] 
+• n=2, shields=[1,0]: Expected outputs [0,0]
+• n=2, shields=[0,0]: Expected outputs [0,0]
+• n=2, shields=[1,1]: Expected outputs [0,0]
+• n=3, shields=[0,0,0]: Expected outputs [0,0,0,0]
+• n=3, shields=[0,0,1]: Expected outputs [0,1,1,1]
+• n=3, shields=[0,1,0]: Expected outputs [1,1,1,1]
+• n=3, shields=[1,0,1]: Expected outputs [0,0,0,0]
+• Additional test cases with n=10 and various shield configurations
+
+=== RESPONSE ===
+FALSE
+
+The refined version changes the meaning of the problem in several ways:
+
+1. **Protection definition changed**: The original defines protected pairs as pairs where "both lemmings in the pair don't hold a shield, but there is a lemming with a shield between them." The refined version changes this to "There exists at least one position between i and j that has a shield" - this is the same core definition but the refined version doesn't explicitly state that both positions i and j must not have shields.
+
+2. **Operation description altered**: The original specifies that Peter "chooses a lemming with a shield and gives him one of the two orders: give the shield to the left neighbor if it exists and doesn't have a shield; give the shield to the right neighbor if it exists and doesn't have a shield." The refined version describes this as "Move that shield to an adjacent position" which could be interpreted as the shield physically moving, rather than being given as an order.
+
+3. **Added test cases not in original**: The refined version includes many additional test cases that were not present in the original problem statement. While these don't change the core problem, they add specificity that wasn't in the original.
+
+4. **Missing narrative context**: The refined version removes the story elements about Peter the lighthouse keeper and his army of battle lemmings, which while not affecting the mathematical problem, does change the presentation.
+
+The core algorithmic problem appears to be the same, but the changes in wording and the addition of test cases make this not strictly equivalent to the original statement.

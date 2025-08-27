@@ -1,0 +1,35 @@
+**Problem Statement:**
+
+Given n songs with durations t_1, t_2, ..., t_n minutes and a total event duration limit of d minutes, determine the maximum number of 5-minute jokes that can be scheduled.
+
+**Requirements:**
+- All n songs must be performed in sequence
+- After each song (except the last), there must be exactly 10 minutes of mandatory rest
+- During each 10-minute rest period, jokes can be performed (each joke takes exactly 5 minutes)
+- Any remaining time after all songs and mandatory rest periods can also be filled with jokes
+- The total event duration cannot exceed d minutes
+
+**Input Format:**
+- First line: two space-separated integers n and d
+- Second line: n space-separated integers t_1, t_2, ..., t_n
+
+**Constraints:**
+- 1 ≤ n ≤ 100
+- 1 ≤ d ≤ 10000  
+- 1 ≤ t_i ≤ 100
+
+**Output:**
+- Return the maximum number of jokes possible, or -1 if all songs cannot fit within the time limit
+
+**Calculation:**
+- Minimum required time = sum of all song durations + (n-1) × 10 minutes of mandatory rest
+- If minimum required time > d, return -1
+- Otherwise, total available time for jokes = d - sum of all song durations
+- Maximum jokes = floor(available time / 5)
+
+**Test Cases:**
+- n=3, d=30, songs=[2,2,1]: Expected 5 (songs=5min, rest=20min, total=25min, remaining=5min, jokes=(30-5)/5=5)
+- n=3, d=20, songs=[2,1,1]: Expected -1 (songs=4min, rest=20min, total=24min > 20min limit)
+- n=10, d=100, songs=[1,1,1,1,1,1,1,1,1,1]: Expected 18 (songs=10min, rest=90min, jokes=(100-10)/5=18)
+- Various test cases with different n values (39, 45, 50, 72, 81, 96, 100) and time limits up to 10000 minutes
+- Edge cases testing when total required time exactly equals or slightly exceeds the limit

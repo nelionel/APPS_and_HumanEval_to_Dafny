@@ -1,0 +1,95 @@
+==================================================
+STAGE 0 – Equivalence Verification
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Devu is a renowned classical singer. He is invited to many big functions/festivals. Recently he was invited to "All World Classical Singing Festival". Other than Devu, comedian Churu was also invited.
+
+Devu has provided organizers a list of the songs and required time for singing them. He will sing n songs, i^{th} song will take t_{i} minutes exactly. 
+
+The Comedian, Churu will crack jokes. All his jokes are of 5 minutes exactly.
+
+People have mainly come to listen Devu. But you know that he needs rest of 10 minutes after each song. On the other hand, Churu being a very active person, doesn't need any rest.
+
+You as one of the organizers should make an optimal sсhedule for the event. For some reasons you must follow the conditions:  The duration of the event must be no more than d minutes;  Devu must complete all his songs;  With satisfying the two previous conditions the number of jokes cracked by Churu should be as many as possible. 
+
+If it is not possible to find a way to conduct all the songs of the Devu, output -1. Otherwise find out maximum number of jokes that Churu can crack in the grand event.
+
+
+-----Input-----
+
+The first line contains two space separated integers n, d (1 ≤ n ≤ 100; 1 ≤ d ≤ 10000). The second line contains n space-separated integers: t_1, t_2, ..., t_{n} (1 ≤ t_{i} ≤ 100).
+
+
+-----Output-----
+
+If there is no way to conduct all the songs of Devu, output -1. Otherwise output the maximum number of jokes that Churu can crack in the grand event.
+
+
+-----Examples-----
+Input
+3 30
+2 2 1
+
+Output
+5
+
+Input
+3 20
+2 1 1
+
+Output
+-1
+
+
+
+-----Note-----
+
+Consider the first example. The duration of the event is 30 minutes. There could be maximum 5 jokes in the following way:  First Churu cracks a joke in 5 minutes.  Then Devu performs the first song for 2 minutes.  Then Churu cracks 2 jokes in 10 minutes.  Now Devu performs second song for 2 minutes.  Then Churu cracks 2 jokes in 10 minutes.  Now finally Devu will perform his last song in 1 minutes.  
+
+Total time spent is 5 + 2 + 10 + 2 + 10 + 1 = 30 minutes.
+
+Consider the second example. There is no way of organizing Devu's all songs. Hence the answer is -1.
+
+Refined Problem:
+**Problem Statement:**
+
+Given n songs with durations t₁, t₂, ..., tₙ minutes and a total event duration limit of d minutes, determine the maximum number of 5-minute jokes that can be scheduled.
+
+Requirements:
+- All n songs must be performed in order
+- After each song (except the last), there must be exactly 10 minutes of rest
+- During rest periods, jokes can be performed (each joke takes exactly 5 minutes)
+- Additional jokes can be performed before the first song or after the last song
+- The total event duration cannot exceed d minutes
+
+Return the maximum number of jokes possible, or -1 if it's impossible to fit all songs within the time limit.
+
+**Test Cases:**
+• 3 songs [2, 2, 1] with 30-minute limit → 5 jokes possible
+• 3 songs [2, 1, 1] with 20-minute limit → impossible (-1)
+• 50 songs with 10000-minute limit → 1943 jokes possible
+• 50 songs with 10000-minute limit → 1891 jokes possible  
+• 100 songs with 9000-minute limit → 1688 jokes possible
+• 100 songs with 8007-minute limit → 1391 jokes possible
+• Various other test cases with different numbers of songs, durations, and time limits, testing edge cases and different scenarios
+
+=== RESPONSE ===
+FALSE
+
+The refined version changes the meaning by stating "All n songs must be performed in order" when the original problem does not specify that songs must be performed in their given order. The original problem only states that Devu must complete all his songs, without any ordering constraint. This additional ordering requirement makes the refined version more restrictive than the original problem statement.

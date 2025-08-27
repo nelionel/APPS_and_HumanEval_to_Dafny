@@ -1,0 +1,106 @@
+Attempt: last
+
+SYSTEM:
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+USER:
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Simon has a rectangular table consisting of n rows and m columns. Simon numbered the rows of the table from top to bottom starting from one and the columns — from left to right starting from one. We'll represent the cell on the x-th row and the y-th column as a pair of numbers (x, y). The table corners are cells: (1, 1), (n, 1), (1, m), (n, m).
+
+Simon thinks that some cells in this table are good. Besides, it's known that no good cell is the corner of the table. 
+
+Initially, all cells of the table are colorless. Simon wants to color all cells of his table. In one move, he can choose any good cell of table (x_1, y_1), an arbitrary corner of the table (x_2, y_2) and color all cells of the table (p, q), which meet both inequations: min(x_1, x_2) ≤ p ≤ max(x_1, x_2), min(y_1, y_2) ≤ q ≤ max(y_1, y_2).
+
+Help Simon! Find the minimum number of operations needed to color all cells of the table. Note that you can color one cell multiple times.
+
+
+-----Input-----
+
+The first line contains exactly two integers n, m (3 ≤ n, m ≤ 50).
+
+Next n lines contain the description of the table cells. Specifically, the i-th line contains m space-separated integers a_{i}1, a_{i}2, ..., a_{im}. If a_{ij} equals zero, then cell (i, j) isn't good. Otherwise a_{ij} equals one. It is guaranteed that at least one cell is good. It is guaranteed that no good cell is a corner.
+
+
+-----Output-----
+
+Print a single number — the minimum number of operations Simon needs to carry out his idea.
+
+
+-----Examples-----
+Input
+3 3
+0 0 0
+0 1 0
+0 0 0
+
+Output
+4
+
+Input
+4 3
+0 0 0
+0 0 1
+1 0 0
+0 0 0
+
+Output
+2
+
+
+
+-----Note-----
+
+In the first sample, the sequence of operations can be like this: [Image]   For the first time you need to choose cell (2, 2) and corner (1, 1).  For the second time you need to choose cell (2, 2) and corner (3, 3).  For the third time you need to choose cell (2, 2) and corner (3, 1).  For the fourth time you need to choose cell (2, 2) and corner (1, 3). 
+
+In the second sample the sequence of operations can be like this: [Image]   For the first time you need to choose cell (3, 1) and corner (4, 3).  For the second time you need to choose cell (2, 3) and corner (1, 1).
+
+Refined Problem:
+## Problem Statement
+
+Given an n×m rectangular table where rows are numbered from top to bottom starting from 1 and columns from left to right starting from 1, determine the minimum number of coloring operations needed to color all cells in the table.
+
+**Input Format:**
+- First line: two integers n, m (3 ≤ n, m ≤ 50)
+- Next n lines: m space-separated integers (0 or 1) describing the table cells
+- 1 indicates a "good" cell, 0 indicates a non-good cell
+- At least one good cell exists
+- Corner cells (1,1), (n,1), (1,m), (n,m) are never good
+
+**Operation:**
+In one operation, you can choose:
+- Any good cell (x₁, y₁)  
+- Any corner cell (x₂, y₂) from {(1,1), (n,1), (1,m), (n,m)}
+- This colors all cells (p, q) in the rectangular region where min(x₁, x₂) ≤ p ≤ max(x₁, x₂) and min(y₁, y₂) ≤ q ≤ max(y₁, y₂)
+
+**Important:** You can color one cell multiple times. The goal is to ensure every cell in the table has been colored at least once.
+
+**Output Format:** A single integer representing the minimum number of operations required to color all cells in the table.
+
+## Test Cases
+
+• 3×3 table with single good cell at (2,2): requires 4 operations (using good cell with each of the 4 corners) → 4
+• 4×3 table with good cells at (3,1) and (2,3): can cover entire table with 2 operations → 2
+• Tables where at least one good cell is on an edge (first/last row or first/last column, but not corner): require 2 operations
+• Tables where all good cells are in interior positions (not on any edge): require 4 operations
+
+RESPONSE:
+FALSE
+
+The refined statement is missing a critical constraint from the original problem. The original states "no good cell is the corner of the table" as a general rule, while the refined version only mentions this as part of the input format description. More importantly, the refined statement fails to preserve the exact meaning of what constitutes a "good cell" - the original makes it clear that good cells are determined by the input values (1 = good, 0 = not good), but the refined version doesn't clearly establish this connection between the input format and the concept of "good cells" used in the operation description.
+
+Additionally, the refined version adds test case analysis that wasn't in the original problem, which changes the scope from a pure problem statement to include solution hints.

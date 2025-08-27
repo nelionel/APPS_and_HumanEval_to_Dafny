@@ -1,0 +1,18 @@
+## Problem Statement
+
+Given a string consisting only of lowercase Latin letters, determine if it's possible to rearrange the letters to form a good string. A good string is defined as a non-palindromic string. If possible, output any valid good string; otherwise, output -1.
+
+A palindrome is a string that reads the same from left to right as from right to left.
+
+**Input Format:** The first line contains one integer t (1 ≤ t ≤ 100) - the number of test cases. Each of the next t lines contains one string consisting only of lowercase Latin letters with length from 1 to 1000 (inclusive).
+
+**Output Format:** Print t lines. In the i-th line print the answer to the i-th query: -1 if it is impossible to obtain a good string by rearranging the letters, or any good string which can be obtained from the given string (by rearranging the letters) otherwise.
+
+## Test Cases
+
+• "aa" → "-1" (impossible to form non-palindrome)
+• "abacaba" → "abaacba" (can rearrange to form non-palindrome)
+• "xdd" → "xdd" (can rearrange to form non-palindrome)
+• "b" → "-1" (single character is always palindromic)
+• "ab" → "ab" (already non-palindromic)
+• "aabb" → "aabb" (can form non-palindrome)

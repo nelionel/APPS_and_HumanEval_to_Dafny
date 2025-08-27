@@ -1,0 +1,15 @@
+{
+  "stage": "stage_2",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-20250514",
+  "model_budgets": {
+    "max_tokens": 4096,
+    "thinking_budget_tokens": 1024
+  },
+  "spec_validation_budget": {
+    "input_tokens_used": 5754,
+    "output_tokens_used": 1502,
+    "max_tokens": 4096,
+    "thinking_budget_tokens": 1024
+  }
+}

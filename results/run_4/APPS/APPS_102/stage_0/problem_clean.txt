@@ -1,0 +1,14 @@
+**Problem Statement:**
+
+Given an integer score from 0 to 99, convert it to its English word representation using only lowercase letters and hyphens, with no spaces.
+
+**Input:** A single integer s where 0 ≤ s ≤ 99
+
+**Output:** A string containing the English word representation of the number, using only lowercase English letters and hyphens ('-'), with no spaces
+
+The conversion follows standard English numeral conventions as referenced in English numerals documentation.
+
+**Test Cases:**
+• Input 6 → Output "six"
+• Input 99 → Output "ninety-nine" 
+• Input 20 → Output "twenty"

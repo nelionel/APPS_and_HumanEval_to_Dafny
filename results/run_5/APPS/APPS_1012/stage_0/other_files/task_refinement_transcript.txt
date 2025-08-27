@@ -1,0 +1,760 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Conversational Transcript)
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== REFINEMENT (Attempt 1) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+You are given a string $s$ consisting only of lowercase Latin letters.
+
+You can rearrange all letters of this string as you wish. Your task is to obtain a good string by rearranging the letters of the given string or report that it is impossible to do it.
+
+Let's call a string good if it is not a palindrome. Palindrome is a string which is read from left to right the same as from right to left. For example, strings "abacaba", "aa" and "z" are palindromes and strings "bba", "xd" are not.
+
+You have to answer $t$ independent queries.
+
+
+-----Input-----
+
+The first line of the input contains one integer $t$ ($1 \le t \le 100$) — number of queries.
+
+Each of the next $t$ lines contains one string. The $i$-th line contains a string $s_i$ consisting only of lowercase Latin letter. It is guaranteed that the length of $s_i$ is from $1$ to $1000$ (inclusive).
+
+
+-----Output-----
+
+Print $t$ lines. In the $i$-th line print the answer to the $i$-th query: -1 if it is impossible to obtain a good string by rearranging the letters of $s_i$ and any good string which can be obtained from the given one (by rearranging the letters) otherwise.
+
+
+-----Example-----
+Input
+3
+aa
+abacaba
+xdd
+
+Output
+-1
+abaacba
+xdd
+
+
+-----Note-----
+
+In the first query we cannot rearrange letters to obtain a good string.
+
+Other examples (not all) of correct answers to the second query: "ababaca", "abcabaa", "baacaba".
+
+In the third query we can do nothing to obtain a good string.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "# map(int, input())\nt = int(input())\nfor i in range(t):\n\ts = sorted(input())\n\tif s[0] == s[-1]:\n\t\tprint(-1)\n\t\tcontinue\n\tprint(''.join(s))"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3\naa\nabacaba\nxdd\n') == '-1\naaaabbc\nddx\n'
+    assert solve('100\naa\nb\ncbc\nc\nbab\nc\nbdb\ndd\nhfh\nebe\nb\nf\ngg\na\nm\nkkk\nqq\ni\noo\nss\ntt\nere\njgj\nqiq\nkk\nn\naaa\nb\naa\nb\nc\na\nf\ne\na\naa\nff\ne\na\nafa\no\nmom\nqq\nf\niii\nh\njj\njj\nkgk\nbb\nhih\nj\na\naaa\nbb\nbab\ne\naa\nd\nb\nfdf\nibi\nbb\nfhf\ncc\nf\ngig\nene\nbob\na\nrcr\ndd\nb\nvv\nl\nbb\nrr\njj\naa\nbab\naba\naa\ncbc\naa\ncec\nff\nici\naa\ndd\nglg\naha\nll\ngg\np\nll\nhh\nsls\nnon\nmm\noho\n') == '-1\n-1\nbcc\n-1\nabb\n-1\nbbd\n-1\nfhh\nbee\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\neer\ngjj\niqq\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\naaf\n-1\nmmo\n-1\n-1\n-1\n-1\n-1\n-1\ngkk\n-1\nhhi\n-1\n-1\n-1\n-1\nabb\n-1\n-1\n-1\n-1\ndff\nbii\n-1\nffh\n-1\n-1\nggi\neen\nbbo\n-1\ncrr\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\nabb\naab\n-1\nbcc\n-1\ncce\n-1\ncii\n-1\n-1\nggl\naah\n-1\n-1\n-1\n-1\n-1\nlss\nnno\n-1\nhoo\n'
+    assert solve('1\naabb\n') == 'aabb\n'
+    assert solve('1\nab\n') == 'ab\n'
+    assert solve('3\nab\na\nab\n') == 'ab\n-1\nab\n'
+    assert solve('1\nak\n') == 'ak\n'
+    assert solve('1\ncbacba\n') == 'aabbcc\n'
+    assert solve('1\nabb\n') == 'abb\n'
+    assert solve('1\nddx\n') == 'ddx\n'
+    assert solve('1\nxy\n') == 'xy\n'
+    assert solve('1\naab\n') == 'aab\n'
+    assert solve('1\nabc\n') == 'abc\n'
+    assert solve('1\naad\n') == 'aad\n'
+    assert solve('1\naaxx\n') == 'aaxx\n'
+    assert solve('1\naabbcc\n') == 'aabbcc\n'
+    assert solve('1\nyyz\n') == 'yyz\n'
+    assert solve('1\naaabb\n') == 'aaabb\n'
+    assert solve('1\nabbabab\n') == 'aaabbbb\n'
+    assert solve('1\naaab\n') == 'aaab\n'
+    assert solve('1\naax\n') == 'aax\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given a string consisting only of lowercase Latin letters, determine if it's possible to rearrange the letters to form a non-palindromic string. If possible, output any valid non-palindromic rearrangement; otherwise, output -1.
+
+A palindrome is a string that reads the same forwards and backwards (e.g., "aa", "aba", "z"). A non-palindromic string (good string) does not have this property.
+
+**Input:** Multiple test cases. First line contains the number of test cases t (1 ≤ t ≤ 100). Each subsequent line contains a string of lowercase Latin letters with length 1 to 1000.
+
+**Output:** For each test case, output either "-1" if no non-palindromic rearrangement exists, or any valid non-palindromic rearrangement of the input string.
+
+## Test Cases
+
+• "aa" → "-1" (impossible - only one unique character)
+• "abacaba" → any non-palindromic arrangement like "aaaabbc" (possible - multiple unique characters)  
+• "xdd" → "ddx" or similar (possible - multiple unique characters)
+• Single character strings → "-1" (impossible - palindromes by definition)
+• Strings with all identical characters → "-1" (impossible - always palindromes)
+• Strings with at least 2 different characters → any non-palindromic arrangement (possible)
+• "aabb" → "aabb" or similar arrangement
+• "ab" → "ab" (already non-palindromic)
+• "cbacba" → "aabbcc" or similar arrangement
+• Various mixed character strings with multiple unique letters → corresponding sorted or rearranged non-palindromic forms
+
+====== VERIFIER INPUT (Attempt 1) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+You are given a string $s$ consisting only of lowercase Latin letters.
+
+You can rearrange all letters of this string as you wish. Your task is to obtain a good string by rearranging the letters of the given string or report that it is impossible to do it.
+
+Let's call a string good if it is not a palindrome. Palindrome is a string which is read from left to right the same as from right to left. For example, strings "abacaba", "aa" and "z" are palindromes and strings "bba", "xd" are not.
+
+You have to answer $t$ independent queries.
+
+
+-----Input-----
+
+The first line of the input contains one integer $t$ ($1 \le t \le 100$) — number of queries.
+
+Each of the next $t$ lines contains one string. The $i$-th line contains a string $s_i$ consisting only of lowercase Latin letter. It is guaranteed that the length of $s_i$ is from $1$ to $1000$ (inclusive).
+
+
+-----Output-----
+
+Print $t$ lines. In the $i$-th line print the answer to the $i$-th query: -1 if it is impossible to obtain a good string by rearranging the letters of $s_i$ and any good string which can be obtained from the given one (by rearranging the letters) otherwise.
+
+
+-----Example-----
+Input
+3
+aa
+abacaba
+xdd
+
+Output
+-1
+abaacba
+xdd
+
+
+-----Note-----
+
+In the first query we cannot rearrange letters to obtain a good string.
+
+Other examples (not all) of correct answers to the second query: "ababaca", "abcabaa", "baacaba".
+
+In the third query we can do nothing to obtain a good string.
+
+Refined Problem:
+## Problem Statement
+
+Given a string consisting only of lowercase Latin letters, determine if it's possible to rearrange the letters to form a non-palindromic string. If possible, output any valid non-palindromic rearrangement; otherwise, output -1.
+
+A palindrome is a string that reads the same forwards and backwards (e.g., "aa", "aba", "z"). A non-palindromic string (good string) does not have this property.
+
+**Input:** Multiple test cases. First line contains the number of test cases t (1 ≤ t ≤ 100). Each subsequent line contains a string of lowercase Latin letters with length 1 to 1000.
+
+**Output:** For each test case, output either "-1" if no non-palindromic rearrangement exists, or any valid non-palindromic rearrangement of the input string.
+
+## Test Cases
+
+• "aa" → "-1" (impossible - only one unique character)
+• "abacaba" → any non-palindromic arrangement like "aaaabbc" (possible - multiple unique characters)  
+• "xdd" → "ddx" or similar (possible - multiple unique characters)
+• Single character strings → "-1" (impossible - palindromes by definition)
+• Strings with all identical characters → "-1" (impossible - always palindromes)
+• Strings with at least 2 different characters → any non-palindromic arrangement (possible)
+• "aabb" → "aabb" or similar arrangement
+• "ab" → "ab" (already non-palindromic)
+• "cbacba" → "aabbcc" or similar arrangement
+• Various mixed character strings with multiple unique letters → corresponding sorted or rearranged non-palindromic forms
+
+=== REFINEMENT (Attempt 2) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+You are given a string $s$ consisting only of lowercase Latin letters.
+
+You can rearrange all letters of this string as you wish. Your task is to obtain a good string by rearranging the letters of the given string or report that it is impossible to do it.
+
+Let's call a string good if it is not a palindrome. Palindrome is a string which is read from left to right the same as from right to left. For example, strings "abacaba", "aa" and "z" are palindromes and strings "bba", "xd" are not.
+
+You have to answer $t$ independent queries.
+
+
+-----Input-----
+
+The first line of the input contains one integer $t$ ($1 \le t \le 100$) — number of queries.
+
+Each of the next $t$ lines contains one string. The $i$-th line contains a string $s_i$ consisting only of lowercase Latin letter. It is guaranteed that the length of $s_i$ is from $1$ to $1000$ (inclusive).
+
+
+-----Output-----
+
+Print $t$ lines. In the $i$-th line print the answer to the $i$-th query: -1 if it is impossible to obtain a good string by rearranging the letters of $s_i$ and any good string which can be obtained from the given one (by rearranging the letters) otherwise.
+
+
+-----Example-----
+Input
+3
+aa
+abacaba
+xdd
+
+Output
+-1
+abaacba
+xdd
+
+
+-----Note-----
+
+In the first query we cannot rearrange letters to obtain a good string.
+
+Other examples (not all) of correct answers to the second query: "ababaca", "abcabaa", "baacaba".
+
+In the third query we can do nothing to obtain a good string.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "# map(int, input())\nt = int(input())\nfor i in range(t):\n\ts = sorted(input())\n\tif s[0] == s[-1]:\n\t\tprint(-1)\n\t\tcontinue\n\tprint(''.join(s))"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3\naa\nabacaba\nxdd\n') == '-1\naaaabbc\nddx\n'
+    assert solve('100\naa\nb\ncbc\nc\nbab\nc\nbdb\ndd\nhfh\nebe\nb\nf\ngg\na\nm\nkkk\nqq\ni\noo\nss\ntt\nere\njgj\nqiq\nkk\nn\naaa\nb\naa\nb\nc\na\nf\ne\na\naa\nff\ne\na\nafa\no\nmom\nqq\nf\niii\nh\njj\njj\nkgk\nbb\nhih\nj\na\naaa\nbb\nbab\ne\naa\nd\nb\nfdf\nibi\nbb\nfhf\ncc\nf\ngig\nene\nbob\na\nrcr\ndd\nb\nvv\nl\nbb\nrr\njj\naa\nbab\naba\naa\ncbc\naa\ncec\nff\nici\naa\ndd\nglg\naha\nll\ngg\np\nll\nhh\nsls\nnon\nmm\noho\n') == '-1\n-1\nbcc\n-1\nabb\n-1\nbbd\n-1\nfhh\nbee\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\neer\ngjj\niqq\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\naaf\n-1\nmmo\n-1\n-1\n-1\n-1\n-1\n-1\ngkk\n-1\nhhi\n-1\n-1\n-1\n-1\nabb\n-1\n-1\n-1\n-1\ndff\nbii\n-1\nffh\n-1\n-1\nggi\neen\nbbo\n-1\ncrr\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\nabb\naab\n-1\nbcc\n-1\ncce\n-1\ncii\n-1\n-1\nggl\naah\n-1\n-1\n-1\n-1\n-1\nlss\nnno\n-1\nhoo\n'
+    assert solve('1\naabb\n') == 'aabb\n'
+    assert solve('1\nab\n') == 'ab\n'
+    assert solve('3\nab\na\nab\n') == 'ab\n-1\nab\n'
+    assert solve('1\nak\n') == 'ak\n'
+    assert solve('1\ncbacba\n') == 'aabbcc\n'
+    assert solve('1\nabb\n') == 'abb\n'
+    assert solve('1\nddx\n') == 'ddx\n'
+    assert solve('1\nxy\n') == 'xy\n'
+    assert solve('1\naab\n') == 'aab\n'
+    assert solve('1\nabc\n') == 'abc\n'
+    assert solve('1\naad\n') == 'aad\n'
+    assert solve('1\naaxx\n') == 'aaxx\n'
+    assert solve('1\naabbcc\n') == 'aabbcc\n'
+    assert solve('1\nyyz\n') == 'yyz\n'
+    assert solve('1\naaabb\n') == 'aaabb\n'
+    assert solve('1\nabbabab\n') == 'aaabbbb\n'
+    assert solve('1\naaab\n') == 'aaab\n'
+    assert solve('1\naax\n') == 'aax\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+## Problem Statement
+
+Given a string consisting only of lowercase Latin letters, determine if it's possible to rearrange the letters to form a non-palindromic string. If possible, output any valid non-palindromic rearrangement; otherwise, output -1.
+
+A palindrome is a string that reads the same forwards and backwards (e.g., "aa", "aba", "z"). A non-palindromic string (good string) does not have this property.
+
+**Input:** Multiple test cases. First line contains the number of test cases t (1 ≤ t ≤ 100). Each subsequent line contains a string of lowercase Latin letters with length 1 to 1000.
+
+**Output:** For each test case, output either "-1" if no non-palindromic rearrangement exists, or any valid non-palindromic rearrangement of the input string.
+
+## Test Cases
+
+• "aa" → "-1" (impossible - only one unique character)
+• "abacaba" → any non-palindromic arrangement like "aaaabbc" (possible - multiple unique characters)  
+• "xdd" → "ddx" or similar (possible - multiple unique characters)
+• Single character strings → "-1" (impossible - palindromes by definition)
+• Strings with all identical characters → "-1" (impossible - always palindromes)
+• Strings with at least 2 different characters → any non-palindromic arrangement (possible)
+• "aabb" → "aabb" or similar arrangement
+• "ab" → "ab" (already non-palindromic)
+• "cbacba" → "aabbcc" or similar arrangement
+• Various mixed character strings with multiple unique letters → corresponding sorted or rearranged non-palindromic forms
+
+[USER – verifier feedback]
+Previous refinement (attempt 1):
+## Problem Statement
+
+Given a string consisting only of lowercase Latin letters, determine if it's possible to rearrange the letters to form a non-palindromic string. If possible, output any valid non-palindromic rearrangement; otherwise, output -1.
+
+A palindrome is a string that reads the same forwards and backwards (e.g., "aa", "aba", "z"). A non-palindromic string (good string) does not have this property.
+
+**Input:** Multiple test cases. First line contains the number of test cases t (1 ≤ t ≤ 100). Each subsequent line contains a string of lowercase Latin letters with length 1 to 1000.
+
+**Output:** For each test case, output either "-1" if no non-palindromic rearrangement exists, or any valid non-palindromic rearrangement of the input string.
+
+## Test Cases
+
+• "aa" → "-1" (impossible - only one unique character)
+• "abacaba" → any non-palindromic arrangement like "aaaabbc" (possible - multiple unique characters)  
+• "xdd" → "ddx" or similar (possible - multiple unique characters)
+• Single character strings → "-1" (impossible - palindromes by definition)
+• Strings with all identical characters → "-1" (impossible - always palindromes)
+• Strings with at least 2 different characters → any non-palindromic arrangement (possible)
+• "aabb" → "aabb" or similar arrangement
+• "ab" → "ab" (already non-palindromic)
+• "cbacba" → "aabbcc" or similar arrangement
+• Various mixed character strings with multiple unique letters → corresponding sorted or rearranged non-palindromic forms
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement is less specific in several ways:
+
+1. **Missing constraint format**: The original specifies the exact input format with "The first line of the input contains one integer t" and "Each of the next t lines contains one string", while the refined version only gives a general description.
+
+2. **Output format specification lost**: The original clearly states "Print t lines. In the i-th line print the answer to the i-th query", which is missing in the refined version.
+
+3. **Example discrepancy**: The refined version shows "abacaba" → "aaaabbc" but the original example shows "abacaba" → "abaacba". The refined example appears to contain incorrect characters (extra 'b' and 'c' not in original string).
+
+4. **Test cases section adds new information**: The refined version includes additional test cases and explanations not present in the original, which changes the scope of the problem statement.
+
+5. **Less precise language**: The original uses specific terminology like "good string" and provides exact definitions, while the refined version uses more general language.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given a string consisting only of lowercase Latin letters, determine if it's possible to rearrange the letters to form a good string. A good string is defined as a non-palindromic string. If possible, output any valid good string; otherwise, output -1.
+
+A palindrome is a string that reads the same from left to right as from right to left.
+
+**Input Format:** The first line contains one integer t (1 ≤ t ≤ 100) - the number of test cases. Each of the next t lines contains one string consisting only of lowercase Latin letters with length from 1 to 1000 (inclusive).
+
+**Output Format:** Print t lines. In the i-th line print the answer to the i-th query: -1 if it is impossible to obtain a good string by rearranging the letters, or any good string which can be obtained from the given string (by rearranging the letters) otherwise.
+
+**Key Constraint:** A good string can only be formed if the input string contains at least two different characters. If all characters in the string are identical, no rearrangement can produce a non-palindromic result.
+
+## Test Cases
+
+• "aa" → "-1" (all characters identical)
+• "abacaba" → "abaacba" (contains different characters, can form non-palindrome)
+• "xdd" → "xdd" (contains different characters, can form non-palindrome)
+
+====== VERIFIER INPUT (Attempt 2) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+You are given a string $s$ consisting only of lowercase Latin letters.
+
+You can rearrange all letters of this string as you wish. Your task is to obtain a good string by rearranging the letters of the given string or report that it is impossible to do it.
+
+Let's call a string good if it is not a palindrome. Palindrome is a string which is read from left to right the same as from right to left. For example, strings "abacaba", "aa" and "z" are palindromes and strings "bba", "xd" are not.
+
+You have to answer $t$ independent queries.
+
+
+-----Input-----
+
+The first line of the input contains one integer $t$ ($1 \le t \le 100$) — number of queries.
+
+Each of the next $t$ lines contains one string. The $i$-th line contains a string $s_i$ consisting only of lowercase Latin letter. It is guaranteed that the length of $s_i$ is from $1$ to $1000$ (inclusive).
+
+
+-----Output-----
+
+Print $t$ lines. In the $i$-th line print the answer to the $i$-th query: -1 if it is impossible to obtain a good string by rearranging the letters of $s_i$ and any good string which can be obtained from the given one (by rearranging the letters) otherwise.
+
+
+-----Example-----
+Input
+3
+aa
+abacaba
+xdd
+
+Output
+-1
+abaacba
+xdd
+
+
+-----Note-----
+
+In the first query we cannot rearrange letters to obtain a good string.
+
+Other examples (not all) of correct answers to the second query: "ababaca", "abcabaa", "baacaba".
+
+In the third query we can do nothing to obtain a good string.
+
+Refined Problem:
+## Problem Statement
+
+Given a string consisting only of lowercase Latin letters, determine if it's possible to rearrange the letters to form a good string. A good string is defined as a non-palindromic string. If possible, output any valid good string; otherwise, output -1.
+
+A palindrome is a string that reads the same from left to right as from right to left.
+
+**Input Format:** The first line contains one integer t (1 ≤ t ≤ 100) - the number of test cases. Each of the next t lines contains one string consisting only of lowercase Latin letters with length from 1 to 1000 (inclusive).
+
+**Output Format:** Print t lines. In the i-th line print the answer to the i-th query: -1 if it is impossible to obtain a good string by rearranging the letters, or any good string which can be obtained from the given string (by rearranging the letters) otherwise.
+
+**Key Constraint:** A good string can only be formed if the input string contains at least two different characters. If all characters in the string are identical, no rearrangement can produce a non-palindromic result.
+
+## Test Cases
+
+• "aa" → "-1" (all characters identical)
+• "abacaba" → "abaacba" (contains different characters, can form non-palindrome)
+• "xdd" → "xdd" (contains different characters, can form non-palindrome)
+
+=== REFINEMENT (Attempt 3) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+You are given a string $s$ consisting only of lowercase Latin letters.
+
+You can rearrange all letters of this string as you wish. Your task is to obtain a good string by rearranging the letters of the given string or report that it is impossible to do it.
+
+Let's call a string good if it is not a palindrome. Palindrome is a string which is read from left to right the same as from right to left. For example, strings "abacaba", "aa" and "z" are palindromes and strings "bba", "xd" are not.
+
+You have to answer $t$ independent queries.
+
+
+-----Input-----
+
+The first line of the input contains one integer $t$ ($1 \le t \le 100$) — number of queries.
+
+Each of the next $t$ lines contains one string. The $i$-th line contains a string $s_i$ consisting only of lowercase Latin letter. It is guaranteed that the length of $s_i$ is from $1$ to $1000$ (inclusive).
+
+
+-----Output-----
+
+Print $t$ lines. In the $i$-th line print the answer to the $i$-th query: -1 if it is impossible to obtain a good string by rearranging the letters of $s_i$ and any good string which can be obtained from the given one (by rearranging the letters) otherwise.
+
+
+-----Example-----
+Input
+3
+aa
+abacaba
+xdd
+
+Output
+-1
+abaacba
+xdd
+
+
+-----Note-----
+
+In the first query we cannot rearrange letters to obtain a good string.
+
+Other examples (not all) of correct answers to the second query: "ababaca", "abcabaa", "baacaba".
+
+In the third query we can do nothing to obtain a good string.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "# map(int, input())\nt = int(input())\nfor i in range(t):\n\ts = sorted(input())\n\tif s[0] == s[-1]:\n\t\tprint(-1)\n\t\tcontinue\n\tprint(''.join(s))"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3\naa\nabacaba\nxdd\n') == '-1\naaaabbc\nddx\n'
+    assert solve('100\naa\nb\ncbc\nc\nbab\nc\nbdb\ndd\nhfh\nebe\nb\nf\ngg\na\nm\nkkk\nqq\ni\noo\nss\ntt\nere\njgj\nqiq\nkk\nn\naaa\nb\naa\nb\nc\na\nf\ne\na\naa\nff\ne\na\nafa\no\nmom\nqq\nf\niii\nh\njj\njj\nkgk\nbb\nhih\nj\na\naaa\nbb\nbab\ne\naa\nd\nb\nfdf\nibi\nbb\nfhf\ncc\nf\ngig\nene\nbob\na\nrcr\ndd\nb\nvv\nl\nbb\nrr\njj\naa\nbab\naba\naa\ncbc\naa\ncec\nff\nici\naa\ndd\nglg\naha\nll\ngg\np\nll\nhh\nsls\nnon\nmm\noho\n') == '-1\n-1\nbcc\n-1\nabb\n-1\nbbd\n-1\nfhh\nbee\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\neer\ngjj\niqq\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\naaf\n-1\nmmo\n-1\n-1\n-1\n-1\n-1\n-1\ngkk\n-1\nhhi\n-1\n-1\n-1\n-1\nabb\n-1\n-1\n-1\n-1\ndff\nbii\n-1\nffh\n-1\n-1\nggi\neen\nbbo\n-1\ncrr\n-1\n-1\n-1\n-1\n-1\n-1\n-1\n-1\nabb\naab\n-1\nbcc\n-1\ncce\n-1\ncii\n-1\n-1\nggl\naah\n-1\n-1\n-1\n-1\n-1\nlss\nnno\n-1\nhoo\n'
+    assert solve('1\naabb\n') == 'aabb\n'
+    assert solve('1\nab\n') == 'ab\n'
+    assert solve('3\nab\na\nab\n') == 'ab\n-1\nab\n'
+    assert solve('1\nak\n') == 'ak\n'
+    assert solve('1\ncbacba\n') == 'aabbcc\n'
+    assert solve('1\nabb\n') == 'abb\n'
+    assert solve('1\nddx\n') == 'ddx\n'
+    assert solve('1\nxy\n') == 'xy\n'
+    assert solve('1\naab\n') == 'aab\n'
+    assert solve('1\nabc\n') == 'abc\n'
+    assert solve('1\naad\n') == 'aad\n'
+    assert solve('1\naaxx\n') == 'aaxx\n'
+    assert solve('1\naabbcc\n') == 'aabbcc\n'
+    assert solve('1\nyyz\n') == 'yyz\n'
+    assert solve('1\naaabb\n') == 'aaabb\n'
+    assert solve('1\nabbabab\n') == 'aaabbbb\n'
+    assert solve('1\naaab\n') == 'aaab\n'
+    assert solve('1\naax\n') == 'aax\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+## Problem Statement
+
+Given a string consisting only of lowercase Latin letters, determine if it's possible to rearrange the letters to form a good string. A good string is defined as a non-palindromic string. If possible, output any valid good string; otherwise, output -1.
+
+A palindrome is a string that reads the same from left to right as from right to left.
+
+**Input Format:** The first line contains one integer t (1 ≤ t ≤ 100) - the number of test cases. Each of the next t lines contains one string consisting only of lowercase Latin letters with length from 1 to 1000 (inclusive).
+
+**Output Format:** Print t lines. In the i-th line print the answer to the i-th query: -1 if it is impossible to obtain a good string by rearranging the letters, or any good string which can be obtained from the given string (by rearranging the letters) otherwise.
+
+**Key Constraint:** A good string can only be formed if the input string contains at least two different characters. If all characters in the string are identical, no rearrangement can produce a non-palindromic result.
+
+## Test Cases
+
+• "aa" → "-1" (all characters identical)
+• "abacaba" → "abaacba" (contains different characters, can form non-palindrome)
+• "xdd" → "xdd" (contains different characters, can form non-palindrome)
+
+[USER – verifier feedback]
+Previous refinement (attempt 2):
+## Problem Statement
+
+Given a string consisting only of lowercase Latin letters, determine if it's possible to rearrange the letters to form a good string. A good string is defined as a non-palindromic string. If possible, output any valid good string; otherwise, output -1.
+
+A palindrome is a string that reads the same from left to right as from right to left.
+
+**Input Format:** The first line contains one integer t (1 ≤ t ≤ 100) - the number of test cases. Each of the next t lines contains one string consisting only of lowercase Latin letters with length from 1 to 1000 (inclusive).
+
+**Output Format:** Print t lines. In the i-th line print the answer to the i-th query: -1 if it is impossible to obtain a good string by rearranging the letters, or any good string which can be obtained from the given string (by rearranging the letters) otherwise.
+
+**Key Constraint:** A good string can only be formed if the input string contains at least two different characters. If all characters in the string are identical, no rearrangement can produce a non-palindromic result.
+
+## Test Cases
+
+• "aa" → "-1" (all characters identical)
+• "abacaba" → "abaacba" (contains different characters, can form non-palindrome)
+• "xdd" → "xdd" (contains different characters, can form non-palindrome)
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined version adds a "Key Constraint" that explicitly states the condition for when a good string can be formed ("A good string can only be formed if the input string contains at least two different characters"). While this constraint is mathematically correct, it reveals the solution strategy and is not present in the original problem statement. The original problem asks the solver to determine this condition themselves as part of the problem-solving process. Adding this explicit constraint makes the problem significantly easier and changes its educational intent.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given a string consisting only of lowercase Latin letters, determine if it's possible to rearrange the letters to form a good string. A good string is defined as a non-palindromic string. If possible, output any valid good string; otherwise, output -1.
+
+A palindrome is a string that reads the same from left to right as from right to left.
+
+**Input Format:** The first line contains one integer t (1 ≤ t ≤ 100) - the number of test cases. Each of the next t lines contains one string consisting only of lowercase Latin letters with length from 1 to 1000 (inclusive).
+
+**Output Format:** Print t lines. In the i-th line print the answer to the i-th query: -1 if it is impossible to obtain a good string by rearranging the letters, or any good string which can be obtained from the given string (by rearranging the letters) otherwise.
+
+## Test Cases
+
+• "aa" → "-1" (impossible to form non-palindrome)
+• "abacaba" → "abaacba" (can rearrange to form non-palindrome)
+• "xdd" → "xdd" (can rearrange to form non-palindrome)
+• "b" → "-1" (single character is always palindromic)
+• "ab" → "ab" (already non-palindromic)
+• "aabb" → "aabb" (can form non-palindrome)
+
+====== VERIFIER INPUT (Attempt 3) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+You are given a string $s$ consisting only of lowercase Latin letters.
+
+You can rearrange all letters of this string as you wish. Your task is to obtain a good string by rearranging the letters of the given string or report that it is impossible to do it.
+
+Let's call a string good if it is not a palindrome. Palindrome is a string which is read from left to right the same as from right to left. For example, strings "abacaba", "aa" and "z" are palindromes and strings "bba", "xd" are not.
+
+You have to answer $t$ independent queries.
+
+
+-----Input-----
+
+The first line of the input contains one integer $t$ ($1 \le t \le 100$) — number of queries.
+
+Each of the next $t$ lines contains one string. The $i$-th line contains a string $s_i$ consisting only of lowercase Latin letter. It is guaranteed that the length of $s_i$ is from $1$ to $1000$ (inclusive).
+
+
+-----Output-----
+
+Print $t$ lines. In the $i$-th line print the answer to the $i$-th query: -1 if it is impossible to obtain a good string by rearranging the letters of $s_i$ and any good string which can be obtained from the given one (by rearranging the letters) otherwise.
+
+
+-----Example-----
+Input
+3
+aa
+abacaba
+xdd
+
+Output
+-1
+abaacba
+xdd
+
+
+-----Note-----
+
+In the first query we cannot rearrange letters to obtain a good string.
+
+Other examples (not all) of correct answers to the second query: "ababaca", "abcabaa", "baacaba".
+
+In the third query we can do nothing to obtain a good string.
+
+Refined Problem:
+## Problem Statement
+
+Given a string consisting only of lowercase Latin letters, determine if it's possible to rearrange the letters to form a good string. A good string is defined as a non-palindromic string. If possible, output any valid good string; otherwise, output -1.
+
+A palindrome is a string that reads the same from left to right as from right to left.
+
+**Input Format:** The first line contains one integer t (1 ≤ t ≤ 100) - the number of test cases. Each of the next t lines contains one string consisting only of lowercase Latin letters with length from 1 to 1000 (inclusive).
+
+**Output Format:** Print t lines. In the i-th line print the answer to the i-th query: -1 if it is impossible to obtain a good string by rearranging the letters, or any good string which can be obtained from the given string (by rearranging the letters) otherwise.
+
+## Test Cases
+
+• "aa" → "-1" (impossible to form non-palindrome)
+• "abacaba" → "abaacba" (can rearrange to form non-palindrome)
+• "xdd" → "xdd" (can rearrange to form non-palindrome)
+• "b" → "-1" (single character is always palindromic)
+• "ab" → "ab" (already non-palindromic)
+• "aabb" → "aabb" (can form non-palindrome)

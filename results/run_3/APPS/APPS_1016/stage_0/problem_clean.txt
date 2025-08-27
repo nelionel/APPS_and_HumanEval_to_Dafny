@@ -1,0 +1,29 @@
+**Problem Statement:**
+
+Given n chemicals and m pairs that can react with each other, determine the maximum possible danger when pouring all chemicals one by one into a test tube.
+
+The danger calculation follows these rules:
+- Initial danger of empty test tube: 1
+- When pouring a chemical: if it can react with any chemical already in the tube, multiply danger by 2; otherwise danger stays the same
+- Goal: find the maximum possible danger by choosing optimal pouring order
+
+**Input Format:**
+- First line: two integers n (number of chemicals) and m (number of reaction pairs)
+- Next m lines: pairs (x, y) indicating chemicals x and y can react with each other
+
+**Output Format:**
+- Single integer representing the maximum possible danger
+
+**Test Cases:**
+• 1 chemical, 0 reactions → danger = 1
+• 2 chemicals, 1 reaction pair (1,2) → danger = 2
+• 3 chemicals, 2 reaction pairs (1,2), (2,3) → danger = 4
+• 10 chemicals, 10 reaction pairs → danger = 512
+• 20 chemicals, 20 reaction pairs → danger = 32768
+• 30 chemicals, 30 reaction pairs → danger = 67108864
+• 40 chemicals, 40 reaction pairs → danger = 34359738368
+• 50 chemicals, 50 reaction pairs → danger = 4398046511104
+• 50 chemicals, 0 reactions → danger = 1
+• 50 chemicals, 7 reactions → danger = 128
+• 7 chemicals, 20 reactions (complete graph) → danger = 64
+• Various other configurations testing different graph structures and connectivity patterns

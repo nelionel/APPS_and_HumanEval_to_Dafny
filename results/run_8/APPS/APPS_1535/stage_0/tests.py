@@ -1,0 +1,25 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('4 0 0\n1 1\n2 2\n2 0\n-1 -1\n') == '2\n'
+    assert solve('2 1 2\n1 1\n1 0\n') == '1\n'
+    assert solve('1 1 1\n0 0\n') == '1\n'
+    assert solve('2 0 0\n10000 -10000\n-10000 10000\n') == '1\n'
+    assert solve('2 0 0\n10000 -10000\n10000 10000\n') == '2\n'
+    assert solve('10 -4 -4\n2 -4\n2 0\n-4 2\n5 -4\n-3 -5\n1 4\n-4 2\n-3 5\n0 -3\n2 4\n') == '8\n'
+    assert solve('10 5 -3\n1 1\n2 -1\n2 2\n1 -2\n4 -5\n1 4\n0 1\n1 -4\n-2 0\n-4 -5\n') == '10\n'
+    assert solve('10 -3 3\n3 -5\n4 3\n0 -2\n0 0\n3 -3\n3 5\n4 1\n5 5\n4 -5\n4 -4\n') == '8\n'
+    assert solve('2 -10000 -10000\n10000 10000\n10000 9999\n') == '2\n'
+    assert solve('2 -10000 -10000\n9998 9999\n9999 10000\n') == '2\n'
+    assert solve('2 0 0\n0 1337\n3 9000\n') == '2\n'
+    assert solve('2 0 -1\n0 1\n1 10000\n') == '2\n'
+    assert solve('2 0 0\n0 10\n1 2000\n') == '2\n'
+    assert solve('2 0 0\n0 2\n1 90\n') == '2\n'
+    assert solve('2 0 0\n1001 0\n1001 1\n') == '2\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

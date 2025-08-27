@@ -1,0 +1,26 @@
+**Problem Statement:**
+
+Given a positive integer x, find the positive integer not exceeding x that has the maximum sum of digits. If multiple integers have the same maximum digit sum, return the largest such integer.
+
+**Test Cases:**
+
+• Input: 100, Expected: 99 (digit sum 18 vs 1 for 100)
+• Input: 48, Expected: 48 (48 already has maximum digit sum)
+• Input: 521, Expected: 499 (digit sum 22 vs 8 for 521)
+• Input: 1, Expected: 1 (single digit)
+• Input: 2, Expected: 2 (single digit)
+• Input: 3, Expected: 3 (single digit)
+• Input: 39188, Expected: 38999 (maximize 9s in trailing positions)
+• Input: 5, Expected: 5 (single digit)
+• Input: 6, Expected: 6 (single digit)
+• Input: 7, Expected: 7 (single digit)
+• Input: 8, Expected: 8 (single digit)
+• Input: 9, Expected: 9 (single digit)
+• Input: 10, Expected: 9 (9 has larger digit sum than 10)
+• Input: 59999154, Expected: 59998999 (reduce one digit and maximize trailing 9s)
+• Input: 1000, Expected: 999 (digit sum 27 vs 1)
+• Input: 10000, Expected: 9999 (digit sum 36 vs 1)
+• Input: 100000, Expected: 99999 (digit sum 45 vs 1)
+• Input: 1000000, Expected: 999999 (digit sum 54 vs 1)
+• Input: 10000000, Expected: 9999999 (digit sum 63 vs 1)
+• Input: 100000000, Expected: 99999999 (digit sum 72 vs 1)

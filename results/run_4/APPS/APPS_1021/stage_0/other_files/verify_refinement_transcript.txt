@@ -1,0 +1,117 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Grigory has $n$ magic stones, conveniently numbered from $1$ to $n$. The charge of the $i$-th stone is equal to $c_i$.
+
+Sometimes Grigory gets bored and selects some inner stone (that is, some stone with index $i$, where $2 \le i \le n - 1$), and after that synchronizes it with neighboring stones. After that, the chosen stone loses its own charge, but acquires the charges from neighboring stones. In other words, its charge $c_i$ changes to $c_i' = c_{i + 1} + c_{i - 1} - c_i$.
+
+Andrew, Grigory's friend, also has $n$ stones with charges $t_i$. Grigory is curious, whether there exists a sequence of zero or more synchronization operations, which transforms charges of Grigory's stones into charges of corresponding Andrew's stones, that is, changes $c_i$ into $t_i$ for all $i$?
+
+
+-----Input-----
+
+The first line contains one integer $n$ ($2 \le n \le 10^5$) — the number of magic stones.
+
+The second line contains integers $c_1, c_2, \ldots, c_n$ ($0 \le c_i \le 2 \cdot 10^9$) — the charges of Grigory's stones.
+
+The second line contains integers $t_1, t_2, \ldots, t_n$ ($0 \le t_i \le 2 \cdot 10^9$) — the charges of Andrew's stones.
+
+
+-----Output-----
+
+If there exists a (possibly empty) sequence of synchronization operations, which changes all charges to the required ones, print "Yes".
+
+Otherwise, print "No".
+
+
+-----Examples-----
+Input
+4
+7 2 4 12
+7 15 10 12
+
+Output
+Yes
+
+Input
+3
+4 4 4
+1 2 3
+
+Output
+No
+
+
+
+-----Note-----
+
+In the first example, we can perform the following synchronizations ($1$-indexed):  First, synchronize the third stone $[7, 2, \mathbf{4}, 12] \rightarrow [7, 2, \mathbf{10}, 12]$.  Then synchronize the second stone: $[7, \mathbf{2}, 10, 12] \rightarrow [7, \mathbf{15}, 10, 12]$. 
+
+In the second example, any operation with the second stone will not change its charge.
+
+Refined Problem:
+## Problem Statement
+
+Given two sequences of integers `c` and `t`, both of length `n`, determine if sequence `c` can be transformed into sequence `t` using synchronization operations.
+
+A synchronization operation can be performed on any inner element at index `i` (where `2 ≤ i ≤ n-1`). The operation replaces `c[i]` with `c[i-1] + c[i+1] - c[i]`.
+
+**Input:**
+- First line: integer `n` (2 ≤ n ≤ 10^5) - the length of both sequences
+- Second line: `n` integers representing sequence `c` (0 ≤ c[i] ≤ 2×10^9)  
+- Third line: `n` integers representing sequence `t` (0 ≤ t[i] ≤ 2×10^9)
+
+**Output:**
+- "Yes" if `c` can be transformed into `t` using zero or more synchronization operations
+- "No" otherwise
+
+**Constraints:**
+- The first and last elements (indices 1 and n) cannot be modified by synchronization operations
+- Only inner elements (indices 2 to n-1) can be synchronized
+- Any number of synchronization operations can be performed, including zero
+
+## Test Cases
+
+• Transform [7,2,4,12] to [7,15,10,12] → "Yes"
+• Transform [4,4,4] to [1,2,3] → "No"
+• Transform sequences of length 2 with identical values → "Yes"
+• Transform sequences of length 2 with different values → "No"
+• Transform sequences where first or last elements differ → "No"
+• Transform sequences with large integer values (up to 2×10^9) → depends on transformation possibility
+• Transform identical sequences → "Yes"
+• Transform sequences where transformation is mathematically impossible → "No"
+
+=== RESPONSE ===
+FALSE
+
+The refined version has a critical error in the input format specification. The original problem states that both the second and third lines contain the sequences c and t respectively, but the refined version incorrectly states "Second line: n integers representing sequence c" and "Third line: n integers representing sequence t". 
+
+However, the original problem clearly shows:
+- "The second line contains integers c₁, c₂, ..., cₙ"
+- "The second line contains integers t₁, t₂, ..., tₙ"
+
+This appears to be a typo in the original where both are described as "second line", but looking at the examples, it's clear that c is on the second line and t is on the third line. The refined version correctly identifies this as second and third lines, but this creates uncertainty about whether the refinement properly captures the original intent.
+
+Additionally, the refined version uses 0-based indexing notation (`c[i]`) while the original uses 1-based indexing, which could cause confusion about the actual constraints and operations.

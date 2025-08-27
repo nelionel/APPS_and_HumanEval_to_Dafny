@@ -1,0 +1,948 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Conversational Transcript)
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== REFINEMENT (Attempt 1) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+A lighthouse keeper Peter commands an army of $n$ battle lemmings. He ordered his army to stand in a line and numbered the lemmings from $1$ to $n$ from left to right. Some of the lemmings hold shields. Each lemming cannot hold more than one shield.
+
+The more protected Peter's army is, the better. To calculate the protection of the army, he finds the number of protected pairs of lemmings, that is such pairs that both lemmings in the pair don't hold a shield, but there is a lemming with a shield between them.
+
+Now it's time to prepare for defence and increase the protection of the army. To do this, Peter can give orders. He chooses a lemming with a shield and gives him one of the two orders:   give the shield to the left neighbor if it exists and doesn't have a shield;  give the shield to the right neighbor if it exists and doesn't have a shield. 
+
+In one second Peter can give exactly one order.
+
+It's not clear how much time Peter has before the defence. So he decided to determine the maximal value of army protection for each $k$ from $0$ to $\frac{n(n-1)}2$, if he gives no more that $k$ orders. Help Peter to calculate it!
+
+
+-----Input-----
+
+First line contains a single integer $n$ ($1 \le n \le 80$), the number of lemmings in Peter's army.
+
+Second line contains $n$ integers $a_i$ ($0 \le a_i \le 1$). If $a_i = 1$, then the $i$-th lemming has a shield, otherwise $a_i = 0$.
+
+
+-----Output-----
+
+Print $\frac{n(n-1)}2 + 1$ numbers, the greatest possible protection after no more than $0, 1, \dots, \frac{n(n-1)}2$ orders.
+
+
+-----Examples-----
+Input
+5
+1 0 0 0 1
+
+Output
+0 2 3 3 3 3 3 3 3 3 3 
+
+Input
+12
+0 0 0 0 1 1 1 1 0 1 1 0
+
+Output
+9 12 13 14 14 14 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 
+
+
+
+-----Note-----
+
+Consider the first example.
+
+The protection is initially equal to zero, because for each pair of lemmings without shields there is no lemmings with shield.
+
+In one second Peter can order the first lemming give his shield to the right neighbor. In this case, the protection is two, as there are two protected pairs of lemmings, $(1, 3)$ and $(1, 4)$.
+
+In two seconds Peter can act in the following way. First, he orders the fifth lemming to give a shield to the left neighbor. Then, he orders the first lemming to give a shield to the right neighbor. In this case Peter has three protected pairs of lemmings — $(1, 3)$, $(1, 5)$ and $(3, 5)$.
+
+You can make sure that it's impossible to give orders in such a way that the protection becomes greater than three.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "# import numpy as npy\n# idx=sorted(idx,key=functools.cmp_to_key(cmpx))\nimport bisect\nimport array\nimport functools\nimport math\n\nn=int(input())\na=array.array('i',map(int,input().split()))\ns=0\nq=[]\nq.append(0)\nfor i in range(n):\n    if a[i]==1:\n        q.append(i+1)\n        s=s+1\nq.append(n+1)\nm=n*(n-1)//2\nf=[[10000000 for i in range(82)] for i in range(3500)]\nf[0][0]=0\nfor i in range(1,s+2):\n    rlim=n+1-(s+1-i)\n    g=[[10000000 for i in range(82)] for i in range(3500)]\n    for j in range(i-1,rlim+1):\n        for S in range(m+1):\n            if (f[S][j]<1000000):\n                for k in range(j+1,rlim+1):\n                    nv=f[S][j]+(k-j-1)*(k-j-2)//2\n                    nS=S+abs(k-q[i])\n                    g[nS][k]=min(g[nS][k],nv)\n    f=g\nmn=0\nfor i in range(m+1):\n    mn=max(mn,(n-s)*(n-s-1)//2-f[i][n+1])\n    print(mn,end=' ')"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('5\n1 0 0 0 1\n') == '0 2 3 3 3 3 3 3 3 3 3 \n'
+    assert solve('12\n0 0 0 0 1 1 1 1 0 1 1 0\n') == '9 12 13 14 14 14 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 \n'
+    assert solve('2\n0 1\n') == '0 0 \n'
+    assert solve('1\n0\n') == '0 \n'
+    assert solve('1\n1\n') == '0 \n'
+    assert solve('2\n1 0\n') == '0 0 \n'
+    assert solve('2\n0 0\n') == '0 0 \n'
+    assert solve('2\n1 1\n') == '0 0 \n'
+    assert solve('3\n0 0 0\n') == '0 0 0 0 \n'
+    assert solve('3\n0 0 1\n') == '0 1 1 1 \n'
+    assert solve('3\n0 1 0\n') == '1 1 1 1 \n'
+    assert solve('3\n0 1 1\n') == '0 0 0 0 \n'
+    assert solve('3\n1 0 0\n') == '0 1 1 1 \n'
+    assert solve('3\n1 0 1\n') == '0 0 0 0 \n'
+    assert solve('3\n1 1 0\n') == '0 0 0 0 \n'
+    assert solve('3\n1 1 1\n') == '0 0 0 0 \n'
+    assert solve('10\n0 0 0 0 1 0 0 1 0 0\n') == '20 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 \n'
+    assert solve('10\n0 1 1 0 0 1 1 1 0 0\n') == '8 9 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 \n'
+    assert solve('10\n0 1 0 1 1 0 0 1 0 0\n') == '13 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 \n'
+    assert solve('10\n0 1 1 1 1 0 1 1 0 0\n') == '5 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 \n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given an array of n elements where each element is either 0 or 1, representing whether a position has a shield (1) or not (0). A "protected pair" is defined as two positions (i, j) where i < j, both positions have value 0, and there exists at least one position k where i < k < j and the position k has value 1.
+
+You can perform operations where you select a position with value 1 and move it to an adjacent position that currently has value 0. Each operation takes one unit of time.
+
+For each k from 0 to n(n-1)/2, determine the maximum number of protected pairs possible using at most k operations.
+
+## Test Cases
+
+• n=5, array=[1,0,0,0,1]: Initially 0 protected pairs. After 1 operation: 2 pairs. After 2 operations: 3 pairs (maximum).
+
+• n=12, array=[0,0,0,0,1,1,1,1,0,1,1,0]: Initially 9 protected pairs, can increase to maximum 15 with enough operations.
+
+• n=2, array=[0,1]: Always 0 protected pairs possible.
+
+• n=1 with any value: Always 0 protected pairs (only one position).
+
+• n=2, array=[1,0]: Always 0 protected pairs.
+
+• n=2, array=[0,0]: Always 0 protected pairs (no shields available).
+
+• n=2, array=[1,1]: Always 0 protected pairs (no unshielded positions).
+
+• n=3, array=[0,0,0]: Always 0 protected pairs (no shields to create protection).
+
+• n=3, array=[0,0,1]: Can achieve 1 protected pair by moving shield between positions 1 and 2.
+
+• n=3, array=[0,1,0]: Already has 1 protected pair, remains 1.
+
+• n=3, array=[0,1,1]: Always 0 protected pairs (position 1 is only unshielded position).
+
+• n=10 with various shield configurations showing different maximum achievable protected pair counts.
+
+====== VERIFIER INPUT (Attempt 1) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+A lighthouse keeper Peter commands an army of $n$ battle lemmings. He ordered his army to stand in a line and numbered the lemmings from $1$ to $n$ from left to right. Some of the lemmings hold shields. Each lemming cannot hold more than one shield.
+
+The more protected Peter's army is, the better. To calculate the protection of the army, he finds the number of protected pairs of lemmings, that is such pairs that both lemmings in the pair don't hold a shield, but there is a lemming with a shield between them.
+
+Now it's time to prepare for defence and increase the protection of the army. To do this, Peter can give orders. He chooses a lemming with a shield and gives him one of the two orders:   give the shield to the left neighbor if it exists and doesn't have a shield;  give the shield to the right neighbor if it exists and doesn't have a shield. 
+
+In one second Peter can give exactly one order.
+
+It's not clear how much time Peter has before the defence. So he decided to determine the maximal value of army protection for each $k$ from $0$ to $\frac{n(n-1)}2$, if he gives no more that $k$ orders. Help Peter to calculate it!
+
+
+-----Input-----
+
+First line contains a single integer $n$ ($1 \le n \le 80$), the number of lemmings in Peter's army.
+
+Second line contains $n$ integers $a_i$ ($0 \le a_i \le 1$). If $a_i = 1$, then the $i$-th lemming has a shield, otherwise $a_i = 0$.
+
+
+-----Output-----
+
+Print $\frac{n(n-1)}2 + 1$ numbers, the greatest possible protection after no more than $0, 1, \dots, \frac{n(n-1)}2$ orders.
+
+
+-----Examples-----
+Input
+5
+1 0 0 0 1
+
+Output
+0 2 3 3 3 3 3 3 3 3 3 
+
+Input
+12
+0 0 0 0 1 1 1 1 0 1 1 0
+
+Output
+9 12 13 14 14 14 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 
+
+
+
+-----Note-----
+
+Consider the first example.
+
+The protection is initially equal to zero, because for each pair of lemmings without shields there is no lemmings with shield.
+
+In one second Peter can order the first lemming give his shield to the right neighbor. In this case, the protection is two, as there are two protected pairs of lemmings, $(1, 3)$ and $(1, 4)$.
+
+In two seconds Peter can act in the following way. First, he orders the fifth lemming to give a shield to the left neighbor. Then, he orders the first lemming to give a shield to the right neighbor. In this case Peter has three protected pairs of lemmings — $(1, 3)$, $(1, 5)$ and $(3, 5)$.
+
+You can make sure that it's impossible to give orders in such a way that the protection becomes greater than three.
+
+Refined Problem:
+## Problem Statement
+
+Given an array of n elements where each element is either 0 or 1, representing whether a position has a shield (1) or not (0). A "protected pair" is defined as two positions (i, j) where i < j, both positions have value 0, and there exists at least one position k where i < k < j and the position k has value 1.
+
+You can perform operations where you select a position with value 1 and move it to an adjacent position that currently has value 0. Each operation takes one unit of time.
+
+For each k from 0 to n(n-1)/2, determine the maximum number of protected pairs possible using at most k operations.
+
+## Test Cases
+
+• n=5, array=[1,0,0,0,1]: Initially 0 protected pairs. After 1 operation: 2 pairs. After 2 operations: 3 pairs (maximum).
+
+• n=12, array=[0,0,0,0,1,1,1,1,0,1,1,0]: Initially 9 protected pairs, can increase to maximum 15 with enough operations.
+
+• n=2, array=[0,1]: Always 0 protected pairs possible.
+
+• n=1 with any value: Always 0 protected pairs (only one position).
+
+• n=2, array=[1,0]: Always 0 protected pairs.
+
+• n=2, array=[0,0]: Always 0 protected pairs (no shields available).
+
+• n=2, array=[1,1]: Always 0 protected pairs (no unshielded positions).
+
+• n=3, array=[0,0,0]: Always 0 protected pairs (no shields to create protection).
+
+• n=3, array=[0,0,1]: Can achieve 1 protected pair by moving shield between positions 1 and 2.
+
+• n=3, array=[0,1,0]: Already has 1 protected pair, remains 1.
+
+• n=3, array=[0,1,1]: Always 0 protected pairs (position 1 is only unshielded position).
+
+• n=10 with various shield configurations showing different maximum achievable protected pair counts.
+
+=== REFINEMENT (Attempt 2) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+A lighthouse keeper Peter commands an army of $n$ battle lemmings. He ordered his army to stand in a line and numbered the lemmings from $1$ to $n$ from left to right. Some of the lemmings hold shields. Each lemming cannot hold more than one shield.
+
+The more protected Peter's army is, the better. To calculate the protection of the army, he finds the number of protected pairs of lemmings, that is such pairs that both lemmings in the pair don't hold a shield, but there is a lemming with a shield between them.
+
+Now it's time to prepare for defence and increase the protection of the army. To do this, Peter can give orders. He chooses a lemming with a shield and gives him one of the two orders:   give the shield to the left neighbor if it exists and doesn't have a shield;  give the shield to the right neighbor if it exists and doesn't have a shield. 
+
+In one second Peter can give exactly one order.
+
+It's not clear how much time Peter has before the defence. So he decided to determine the maximal value of army protection for each $k$ from $0$ to $\frac{n(n-1)}2$, if he gives no more that $k$ orders. Help Peter to calculate it!
+
+
+-----Input-----
+
+First line contains a single integer $n$ ($1 \le n \le 80$), the number of lemmings in Peter's army.
+
+Second line contains $n$ integers $a_i$ ($0 \le a_i \le 1$). If $a_i = 1$, then the $i$-th lemming has a shield, otherwise $a_i = 0$.
+
+
+-----Output-----
+
+Print $\frac{n(n-1)}2 + 1$ numbers, the greatest possible protection after no more than $0, 1, \dots, \frac{n(n-1)}2$ orders.
+
+
+-----Examples-----
+Input
+5
+1 0 0 0 1
+
+Output
+0 2 3 3 3 3 3 3 3 3 3 
+
+Input
+12
+0 0 0 0 1 1 1 1 0 1 1 0
+
+Output
+9 12 13 14 14 14 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 
+
+
+
+-----Note-----
+
+Consider the first example.
+
+The protection is initially equal to zero, because for each pair of lemmings without shields there is no lemmings with shield.
+
+In one second Peter can order the first lemming give his shield to the right neighbor. In this case, the protection is two, as there are two protected pairs of lemmings, $(1, 3)$ and $(1, 4)$.
+
+In two seconds Peter can act in the following way. First, he orders the fifth lemming to give a shield to the left neighbor. Then, he orders the first lemming to give a shield to the right neighbor. In this case Peter has three protected pairs of lemmings — $(1, 3)$, $(1, 5)$ and $(3, 5)$.
+
+You can make sure that it's impossible to give orders in such a way that the protection becomes greater than three.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "# import numpy as npy\n# idx=sorted(idx,key=functools.cmp_to_key(cmpx))\nimport bisect\nimport array\nimport functools\nimport math\n\nn=int(input())\na=array.array('i',map(int,input().split()))\ns=0\nq=[]\nq.append(0)\nfor i in range(n):\n    if a[i]==1:\n        q.append(i+1)\n        s=s+1\nq.append(n+1)\nm=n*(n-1)//2\nf=[[10000000 for i in range(82)] for i in range(3500)]\nf[0][0]=0\nfor i in range(1,s+2):\n    rlim=n+1-(s+1-i)\n    g=[[10000000 for i in range(82)] for i in range(3500)]\n    for j in range(i-1,rlim+1):\n        for S in range(m+1):\n            if (f[S][j]<1000000):\n                for k in range(j+1,rlim+1):\n                    nv=f[S][j]+(k-j-1)*(k-j-2)//2\n                    nS=S+abs(k-q[i])\n                    g[nS][k]=min(g[nS][k],nv)\n    f=g\nmn=0\nfor i in range(m+1):\n    mn=max(mn,(n-s)*(n-s-1)//2-f[i][n+1])\n    print(mn,end=' ')"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('5\n1 0 0 0 1\n') == '0 2 3 3 3 3 3 3 3 3 3 \n'
+    assert solve('12\n0 0 0 0 1 1 1 1 0 1 1 0\n') == '9 12 13 14 14 14 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 \n'
+    assert solve('2\n0 1\n') == '0 0 \n'
+    assert solve('1\n0\n') == '0 \n'
+    assert solve('1\n1\n') == '0 \n'
+    assert solve('2\n1 0\n') == '0 0 \n'
+    assert solve('2\n0 0\n') == '0 0 \n'
+    assert solve('2\n1 1\n') == '0 0 \n'
+    assert solve('3\n0 0 0\n') == '0 0 0 0 \n'
+    assert solve('3\n0 0 1\n') == '0 1 1 1 \n'
+    assert solve('3\n0 1 0\n') == '1 1 1 1 \n'
+    assert solve('3\n0 1 1\n') == '0 0 0 0 \n'
+    assert solve('3\n1 0 0\n') == '0 1 1 1 \n'
+    assert solve('3\n1 0 1\n') == '0 0 0 0 \n'
+    assert solve('3\n1 1 0\n') == '0 0 0 0 \n'
+    assert solve('3\n1 1 1\n') == '0 0 0 0 \n'
+    assert solve('10\n0 0 0 0 1 0 0 1 0 0\n') == '20 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 \n'
+    assert solve('10\n0 1 1 0 0 1 1 1 0 0\n') == '8 9 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 \n'
+    assert solve('10\n0 1 0 1 1 0 0 1 0 0\n') == '13 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 \n'
+    assert solve('10\n0 1 1 1 1 0 1 1 0 0\n') == '5 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 \n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+## Problem Statement
+
+Given an array of n elements where each element is either 0 or 1, representing whether a position has a shield (1) or not (0). A "protected pair" is defined as two positions (i, j) where i < j, both positions have value 0, and there exists at least one position k where i < k < j and the position k has value 1.
+
+You can perform operations where you select a position with value 1 and move it to an adjacent position that currently has value 0. Each operation takes one unit of time.
+
+For each k from 0 to n(n-1)/2, determine the maximum number of protected pairs possible using at most k operations.
+
+## Test Cases
+
+• n=5, array=[1,0,0,0,1]: Initially 0 protected pairs. After 1 operation: 2 pairs. After 2 operations: 3 pairs (maximum).
+
+• n=12, array=[0,0,0,0,1,1,1,1,0,1,1,0]: Initially 9 protected pairs, can increase to maximum 15 with enough operations.
+
+• n=2, array=[0,1]: Always 0 protected pairs possible.
+
+• n=1 with any value: Always 0 protected pairs (only one position).
+
+• n=2, array=[1,0]: Always 0 protected pairs.
+
+• n=2, array=[0,0]: Always 0 protected pairs (no shields available).
+
+• n=2, array=[1,1]: Always 0 protected pairs (no unshielded positions).
+
+• n=3, array=[0,0,0]: Always 0 protected pairs (no shields to create protection).
+
+• n=3, array=[0,0,1]: Can achieve 1 protected pair by moving shield between positions 1 and 2.
+
+• n=3, array=[0,1,0]: Already has 1 protected pair, remains 1.
+
+• n=3, array=[0,1,1]: Always 0 protected pairs (position 1 is only unshielded position).
+
+• n=10 with various shield configurations showing different maximum achievable protected pair counts.
+
+[USER – verifier feedback]
+Previous refinement (attempt 1):
+## Problem Statement
+
+Given an array of n elements where each element is either 0 or 1, representing whether a position has a shield (1) or not (0). A "protected pair" is defined as two positions (i, j) where i < j, both positions have value 0, and there exists at least one position k where i < k < j and the position k has value 1.
+
+You can perform operations where you select a position with value 1 and move it to an adjacent position that currently has value 0. Each operation takes one unit of time.
+
+For each k from 0 to n(n-1)/2, determine the maximum number of protected pairs possible using at most k operations.
+
+## Test Cases
+
+• n=5, array=[1,0,0,0,1]: Initially 0 protected pairs. After 1 operation: 2 pairs. After 2 operations: 3 pairs (maximum).
+
+• n=12, array=[0,0,0,0,1,1,1,1,0,1,1,0]: Initially 9 protected pairs, can increase to maximum 15 with enough operations.
+
+• n=2, array=[0,1]: Always 0 protected pairs possible.
+
+• n=1 with any value: Always 0 protected pairs (only one position).
+
+• n=2, array=[1,0]: Always 0 protected pairs.
+
+• n=2, array=[0,0]: Always 0 protected pairs (no shields available).
+
+• n=2, array=[1,1]: Always 0 protected pairs (no unshielded positions).
+
+• n=3, array=[0,0,0]: Always 0 protected pairs (no shields to create protection).
+
+• n=3, array=[0,0,1]: Can achieve 1 protected pair by moving shield between positions 1 and 2.
+
+• n=3, array=[0,1,0]: Already has 1 protected pair, remains 1.
+
+• n=3, array=[0,1,1]: Always 0 protected pairs (position 1 is only unshielded position).
+
+• n=10 with various shield configurations showing different maximum achievable protected pair counts.
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement changes the meaning of the operations. In the original problem, a lemming with a shield can "give the shield to the left/right neighbor if it exists and doesn't have a shield." This means the shield transfers from one position to an adjacent position - the original position loses the shield while the adjacent position gains it.
+
+However, the refined statement describes this as "move it to an adjacent position that currently has value 0," which could be interpreted as copying rather than transferring. More importantly, the refined version lacks the critical constraint that you can only give orders to lemmings that currently have shields, and that the receiving neighbor must not already have a shield.
+
+The refined version also omits important details about the ordering and numbering of lemmings from left to right, and doesn't clearly specify that exactly one order can be given per second.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given n positions numbered 1 to n from left to right, where each position either has a shield (value 1) or doesn't have a shield (value 0). A "protected pair" is defined as two positions (i, j) where i < j, both positions have value 0 (no shields), and there exists at least one position k where i < k < j and position k has value 1 (has a shield).
+
+You can perform operations by selecting a position that currently has a shield and transferring that shield to an adjacent position (left or right neighbor) that currently doesn't have a shield. After the transfer, the original position loses its shield and the target position gains the shield. Each operation takes exactly one unit of time, and you can perform at most one operation per unit of time.
+
+For each k from 0 to n(n-1)/2, determine the maximum number of protected pairs achievable using at most k operations.
+
+## Test Cases
+
+• n=5, array=[1,0,0,0,1]: Initially 0 protected pairs. With 1 operation can achieve 2 pairs. With 2 operations can achieve 3 pairs (maximum possible).
+
+• n=12, array=[0,0,0,0,1,1,1,1,0,1,1,0]: Initially 9 protected pairs, can increase to maximum 15 with sufficient operations.
+
+• n=2, array=[0,1]: Always 0 protected pairs (insufficient positions for protection pattern).
+
+• n=1 with any configuration: Always 0 protected pairs (only one position exists).
+
+• n=2, array=[1,0] or [0,0] or [1,1]: Always 0 protected pairs (insufficient positions for protection pattern).
+
+• n=3, array=[0,0,0]: Always 0 protected pairs (no shields available to create protection).
+
+• n=3, array=[0,0,1]: Can achieve 1 protected pair by transferring shield to position 2.
+
+• n=3, array=[0,1,0]: Already has 1 protected pair, maximum remains 1.
+
+• n=3, array=[0,1,1] or [1,0,1] or [1,1,0] or [1,1,1]: Always 0 protected pairs (insufficient unshielded positions or no valid protection pattern possible).
+
+• n=10 with various shield configurations demonstrating different maximum achievable protected pair counts ranging from 5 to 21 depending on initial shield placement.
+
+====== VERIFIER INPUT (Attempt 2) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+A lighthouse keeper Peter commands an army of $n$ battle lemmings. He ordered his army to stand in a line and numbered the lemmings from $1$ to $n$ from left to right. Some of the lemmings hold shields. Each lemming cannot hold more than one shield.
+
+The more protected Peter's army is, the better. To calculate the protection of the army, he finds the number of protected pairs of lemmings, that is such pairs that both lemmings in the pair don't hold a shield, but there is a lemming with a shield between them.
+
+Now it's time to prepare for defence and increase the protection of the army. To do this, Peter can give orders. He chooses a lemming with a shield and gives him one of the two orders:   give the shield to the left neighbor if it exists and doesn't have a shield;  give the shield to the right neighbor if it exists and doesn't have a shield. 
+
+In one second Peter can give exactly one order.
+
+It's not clear how much time Peter has before the defence. So he decided to determine the maximal value of army protection for each $k$ from $0$ to $\frac{n(n-1)}2$, if he gives no more that $k$ orders. Help Peter to calculate it!
+
+
+-----Input-----
+
+First line contains a single integer $n$ ($1 \le n \le 80$), the number of lemmings in Peter's army.
+
+Second line contains $n$ integers $a_i$ ($0 \le a_i \le 1$). If $a_i = 1$, then the $i$-th lemming has a shield, otherwise $a_i = 0$.
+
+
+-----Output-----
+
+Print $\frac{n(n-1)}2 + 1$ numbers, the greatest possible protection after no more than $0, 1, \dots, \frac{n(n-1)}2$ orders.
+
+
+-----Examples-----
+Input
+5
+1 0 0 0 1
+
+Output
+0 2 3 3 3 3 3 3 3 3 3 
+
+Input
+12
+0 0 0 0 1 1 1 1 0 1 1 0
+
+Output
+9 12 13 14 14 14 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 
+
+
+
+-----Note-----
+
+Consider the first example.
+
+The protection is initially equal to zero, because for each pair of lemmings without shields there is no lemmings with shield.
+
+In one second Peter can order the first lemming give his shield to the right neighbor. In this case, the protection is two, as there are two protected pairs of lemmings, $(1, 3)$ and $(1, 4)$.
+
+In two seconds Peter can act in the following way. First, he orders the fifth lemming to give a shield to the left neighbor. Then, he orders the first lemming to give a shield to the right neighbor. In this case Peter has three protected pairs of lemmings — $(1, 3)$, $(1, 5)$ and $(3, 5)$.
+
+You can make sure that it's impossible to give orders in such a way that the protection becomes greater than three.
+
+Refined Problem:
+## Problem Statement
+
+Given n positions numbered 1 to n from left to right, where each position either has a shield (value 1) or doesn't have a shield (value 0). A "protected pair" is defined as two positions (i, j) where i < j, both positions have value 0 (no shields), and there exists at least one position k where i < k < j and position k has value 1 (has a shield).
+
+You can perform operations by selecting a position that currently has a shield and transferring that shield to an adjacent position (left or right neighbor) that currently doesn't have a shield. After the transfer, the original position loses its shield and the target position gains the shield. Each operation takes exactly one unit of time, and you can perform at most one operation per unit of time.
+
+For each k from 0 to n(n-1)/2, determine the maximum number of protected pairs achievable using at most k operations.
+
+## Test Cases
+
+• n=5, array=[1,0,0,0,1]: Initially 0 protected pairs. With 1 operation can achieve 2 pairs. With 2 operations can achieve 3 pairs (maximum possible).
+
+• n=12, array=[0,0,0,0,1,1,1,1,0,1,1,0]: Initially 9 protected pairs, can increase to maximum 15 with sufficient operations.
+
+• n=2, array=[0,1]: Always 0 protected pairs (insufficient positions for protection pattern).
+
+• n=1 with any configuration: Always 0 protected pairs (only one position exists).
+
+• n=2, array=[1,0] or [0,0] or [1,1]: Always 0 protected pairs (insufficient positions for protection pattern).
+
+• n=3, array=[0,0,0]: Always 0 protected pairs (no shields available to create protection).
+
+• n=3, array=[0,0,1]: Can achieve 1 protected pair by transferring shield to position 2.
+
+• n=3, array=[0,1,0]: Already has 1 protected pair, maximum remains 1.
+
+• n=3, array=[0,1,1] or [1,0,1] or [1,1,0] or [1,1,1]: Always 0 protected pairs (insufficient unshielded positions or no valid protection pattern possible).
+
+• n=10 with various shield configurations demonstrating different maximum achievable protected pair counts ranging from 5 to 21 depending on initial shield placement.
+
+=== REFINEMENT (Attempt 3) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+A lighthouse keeper Peter commands an army of $n$ battle lemmings. He ordered his army to stand in a line and numbered the lemmings from $1$ to $n$ from left to right. Some of the lemmings hold shields. Each lemming cannot hold more than one shield.
+
+The more protected Peter's army is, the better. To calculate the protection of the army, he finds the number of protected pairs of lemmings, that is such pairs that both lemmings in the pair don't hold a shield, but there is a lemming with a shield between them.
+
+Now it's time to prepare for defence and increase the protection of the army. To do this, Peter can give orders. He chooses a lemming with a shield and gives him one of the two orders:   give the shield to the left neighbor if it exists and doesn't have a shield;  give the shield to the right neighbor if it exists and doesn't have a shield. 
+
+In one second Peter can give exactly one order.
+
+It's not clear how much time Peter has before the defence. So he decided to determine the maximal value of army protection for each $k$ from $0$ to $\frac{n(n-1)}2$, if he gives no more that $k$ orders. Help Peter to calculate it!
+
+
+-----Input-----
+
+First line contains a single integer $n$ ($1 \le n \le 80$), the number of lemmings in Peter's army.
+
+Second line contains $n$ integers $a_i$ ($0 \le a_i \le 1$). If $a_i = 1$, then the $i$-th lemming has a shield, otherwise $a_i = 0$.
+
+
+-----Output-----
+
+Print $\frac{n(n-1)}2 + 1$ numbers, the greatest possible protection after no more than $0, 1, \dots, \frac{n(n-1)}2$ orders.
+
+
+-----Examples-----
+Input
+5
+1 0 0 0 1
+
+Output
+0 2 3 3 3 3 3 3 3 3 3 
+
+Input
+12
+0 0 0 0 1 1 1 1 0 1 1 0
+
+Output
+9 12 13 14 14 14 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 
+
+
+
+-----Note-----
+
+Consider the first example.
+
+The protection is initially equal to zero, because for each pair of lemmings without shields there is no lemmings with shield.
+
+In one second Peter can order the first lemming give his shield to the right neighbor. In this case, the protection is two, as there are two protected pairs of lemmings, $(1, 3)$ and $(1, 4)$.
+
+In two seconds Peter can act in the following way. First, he orders the fifth lemming to give a shield to the left neighbor. Then, he orders the first lemming to give a shield to the right neighbor. In this case Peter has three protected pairs of lemmings — $(1, 3)$, $(1, 5)$ and $(3, 5)$.
+
+You can make sure that it's impossible to give orders in such a way that the protection becomes greater than three.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "# import numpy as npy\n# idx=sorted(idx,key=functools.cmp_to_key(cmpx))\nimport bisect\nimport array\nimport functools\nimport math\n\nn=int(input())\na=array.array('i',map(int,input().split()))\ns=0\nq=[]\nq.append(0)\nfor i in range(n):\n    if a[i]==1:\n        q.append(i+1)\n        s=s+1\nq.append(n+1)\nm=n*(n-1)//2\nf=[[10000000 for i in range(82)] for i in range(3500)]\nf[0][0]=0\nfor i in range(1,s+2):\n    rlim=n+1-(s+1-i)\n    g=[[10000000 for i in range(82)] for i in range(3500)]\n    for j in range(i-1,rlim+1):\n        for S in range(m+1):\n            if (f[S][j]<1000000):\n                for k in range(j+1,rlim+1):\n                    nv=f[S][j]+(k-j-1)*(k-j-2)//2\n                    nS=S+abs(k-q[i])\n                    g[nS][k]=min(g[nS][k],nv)\n    f=g\nmn=0\nfor i in range(m+1):\n    mn=max(mn,(n-s)*(n-s-1)//2-f[i][n+1])\n    print(mn,end=' ')"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('5\n1 0 0 0 1\n') == '0 2 3 3 3 3 3 3 3 3 3 \n'
+    assert solve('12\n0 0 0 0 1 1 1 1 0 1 1 0\n') == '9 12 13 14 14 14 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 \n'
+    assert solve('2\n0 1\n') == '0 0 \n'
+    assert solve('1\n0\n') == '0 \n'
+    assert solve('1\n1\n') == '0 \n'
+    assert solve('2\n1 0\n') == '0 0 \n'
+    assert solve('2\n0 0\n') == '0 0 \n'
+    assert solve('2\n1 1\n') == '0 0 \n'
+    assert solve('3\n0 0 0\n') == '0 0 0 0 \n'
+    assert solve('3\n0 0 1\n') == '0 1 1 1 \n'
+    assert solve('3\n0 1 0\n') == '1 1 1 1 \n'
+    assert solve('3\n0 1 1\n') == '0 0 0 0 \n'
+    assert solve('3\n1 0 0\n') == '0 1 1 1 \n'
+    assert solve('3\n1 0 1\n') == '0 0 0 0 \n'
+    assert solve('3\n1 1 0\n') == '0 0 0 0 \n'
+    assert solve('3\n1 1 1\n') == '0 0 0 0 \n'
+    assert solve('10\n0 0 0 0 1 0 0 1 0 0\n') == '20 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 21 \n'
+    assert solve('10\n0 1 1 0 0 1 1 1 0 0\n') == '8 9 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 10 \n'
+    assert solve('10\n0 1 0 1 1 0 0 1 0 0\n') == '13 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 14 \n'
+    assert solve('10\n0 1 1 1 1 0 1 1 0 0\n') == '5 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 6 \n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+## Problem Statement
+
+Given n positions numbered 1 to n from left to right, where each position either has a shield (value 1) or doesn't have a shield (value 0). A "protected pair" is defined as two positions (i, j) where i < j, both positions have value 0 (no shields), and there exists at least one position k where i < k < j and position k has value 1 (has a shield).
+
+You can perform operations by selecting a position that currently has a shield and transferring that shield to an adjacent position (left or right neighbor) that currently doesn't have a shield. After the transfer, the original position loses its shield and the target position gains the shield. Each operation takes exactly one unit of time, and you can perform at most one operation per unit of time.
+
+For each k from 0 to n(n-1)/2, determine the maximum number of protected pairs achievable using at most k operations.
+
+## Test Cases
+
+• n=5, array=[1,0,0,0,1]: Initially 0 protected pairs. With 1 operation can achieve 2 pairs. With 2 operations can achieve 3 pairs (maximum possible).
+
+• n=12, array=[0,0,0,0,1,1,1,1,0,1,1,0]: Initially 9 protected pairs, can increase to maximum 15 with sufficient operations.
+
+• n=2, array=[0,1]: Always 0 protected pairs (insufficient positions for protection pattern).
+
+• n=1 with any configuration: Always 0 protected pairs (only one position exists).
+
+• n=2, array=[1,0] or [0,0] or [1,1]: Always 0 protected pairs (insufficient positions for protection pattern).
+
+• n=3, array=[0,0,0]: Always 0 protected pairs (no shields available to create protection).
+
+• n=3, array=[0,0,1]: Can achieve 1 protected pair by transferring shield to position 2.
+
+• n=3, array=[0,1,0]: Already has 1 protected pair, maximum remains 1.
+
+• n=3, array=[0,1,1] or [1,0,1] or [1,1,0] or [1,1,1]: Always 0 protected pairs (insufficient unshielded positions or no valid protection pattern possible).
+
+• n=10 with various shield configurations demonstrating different maximum achievable protected pair counts ranging from 5 to 21 depending on initial shield placement.
+
+[USER – verifier feedback]
+Previous refinement (attempt 2):
+## Problem Statement
+
+Given n positions numbered 1 to n from left to right, where each position either has a shield (value 1) or doesn't have a shield (value 0). A "protected pair" is defined as two positions (i, j) where i < j, both positions have value 0 (no shields), and there exists at least one position k where i < k < j and position k has value 1 (has a shield).
+
+You can perform operations by selecting a position that currently has a shield and transferring that shield to an adjacent position (left or right neighbor) that currently doesn't have a shield. After the transfer, the original position loses its shield and the target position gains the shield. Each operation takes exactly one unit of time, and you can perform at most one operation per unit of time.
+
+For each k from 0 to n(n-1)/2, determine the maximum number of protected pairs achievable using at most k operations.
+
+## Test Cases
+
+• n=5, array=[1,0,0,0,1]: Initially 0 protected pairs. With 1 operation can achieve 2 pairs. With 2 operations can achieve 3 pairs (maximum possible).
+
+• n=12, array=[0,0,0,0,1,1,1,1,0,1,1,0]: Initially 9 protected pairs, can increase to maximum 15 with sufficient operations.
+
+• n=2, array=[0,1]: Always 0 protected pairs (insufficient positions for protection pattern).
+
+• n=1 with any configuration: Always 0 protected pairs (only one position exists).
+
+• n=2, array=[1,0] or [0,0] or [1,1]: Always 0 protected pairs (insufficient positions for protection pattern).
+
+• n=3, array=[0,0,0]: Always 0 protected pairs (no shields available to create protection).
+
+• n=3, array=[0,0,1]: Can achieve 1 protected pair by transferring shield to position 2.
+
+• n=3, array=[0,1,0]: Already has 1 protected pair, maximum remains 1.
+
+• n=3, array=[0,1,1] or [1,0,1] or [1,1,0] or [1,1,1]: Always 0 protected pairs (insufficient unshielded positions or no valid protection pattern possible).
+
+• n=10 with various shield configurations demonstrating different maximum achievable protected pair counts ranging from 5 to 21 depending on initial shield placement.
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement is missing several critical specifications from the original:
+
+1. **Missing input format**: The original specifies "Second line contains n integers a_i (0 ≤ a_i ≤ 1)" but the refined version doesn't specify the input format.
+
+2. **Missing output format**: The original specifies "Print n(n-1)/2 + 1 numbers" but the refined version doesn't specify the expected output format.
+
+3. **Missing constraint details**: The original explicitly states constraints like "1 ≤ n ≤ 80" which are absent in the refined version.
+
+4. **Less specific operation description**: The original is more precise about the operation mechanics - "He chooses a lemming with a shield and gives him one of the two orders: give the shield to the left neighbor if it exists and doesn't have a shield; give the shield to the right neighbor if it exists and doesn't have a shield."
+
+5. **Missing algorithmic context**: The original provides specific examples with step-by-step explanations that clarify the problem mechanics, while the refined version's test cases are less detailed about the solution process.
+
+The refined version changes the problem from a competitive programming format to a more general description, losing important implementation details and constraints that would be necessary to solve the original problem correctly.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given n positions numbered 1 to n from left to right, where each position either has a shield (value 1) or doesn't have a shield (value 0). A "protected pair" is defined as two positions (i, j) where i < j, both positions have value 0 (no shields), and there exists at least one position k where i < k < j and position k has value 1 (has a shield).
+
+You can perform operations by selecting a position that currently has a shield and transferring that shield to an adjacent position (left or right neighbor) that currently doesn't have a shield, provided the neighbor exists. After the transfer, the original position loses its shield and the target position gains the shield.
+
+**Input**: First line contains integer n (1 ≤ n ≤ 80). Second line contains n integers a_i (0 ≤ a_i ≤ 1), where a_i = 1 means position i has a shield, a_i = 0 means no shield.
+
+**Output**: Print n(n-1)/2 + 1 numbers representing the maximum number of protected pairs achievable using at most k operations, for k = 0, 1, 2, ..., n(n-1)/2.
+
+## Test Cases
+
+• n=5, array=[1,0,0,0,1]: Output "0 2 3 3 3 3 3 3 3 3 3" - Initially 0 protected pairs, with 1 operation can achieve 2 pairs, with 2 operations can achieve 3 pairs (maximum), then plateaus.
+
+• n=12, array=[0,0,0,0,1,1,1,1,0,1,1,0]: Output starts "9 12 13 14 14 14 15..." - Initially 9 protected pairs, gradually increases to maximum 15 with sufficient operations.
+
+• n=2, array=[0,1]: Output "0 0" - Always 0 protected pairs regardless of operations.
+
+• n=1, array=[0] or [1]: Output "0" - Single position cannot form pairs.
+
+• n=2, arrays [1,0], [0,0], [1,1]: All output "0 0" - Two positions insufficient for protection pattern.
+
+• n=3, array=[0,0,0]: Output "0 0 0 0" - No shields available to create protection.
+
+• n=3, array=[0,0,1]: Output "0 1 1 1" - Can achieve 1 protected pair by moving shield to middle position.
+
+• n=3, array=[0,1,0]: Output "1 1 1 1" - Already has 1 protected pair (positions 1,3 protected by position 2).
+
+• n=3, arrays [0,1,1], [1,0,1], [1,1,0], [1,1,1]: All output "0 0 0 0" - Cannot form valid protection patterns.
+
+• n=10, array=[0,0,0,0,1,0,0,1,0,0]: Output starts "20 21 21..." - Can achieve up to 21 protected pairs.
+
+• n=10, array=[0,1,1,0,0,1,1,1,0,0]: Output starts "8 9 10 10..." - Initial configuration allows 8 pairs, optimizable to
+
+====== VERIFIER INPUT (Attempt 3) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+A lighthouse keeper Peter commands an army of $n$ battle lemmings. He ordered his army to stand in a line and numbered the lemmings from $1$ to $n$ from left to right. Some of the lemmings hold shields. Each lemming cannot hold more than one shield.
+
+The more protected Peter's army is, the better. To calculate the protection of the army, he finds the number of protected pairs of lemmings, that is such pairs that both lemmings in the pair don't hold a shield, but there is a lemming with a shield between them.
+
+Now it's time to prepare for defence and increase the protection of the army. To do this, Peter can give orders. He chooses a lemming with a shield and gives him one of the two orders:   give the shield to the left neighbor if it exists and doesn't have a shield;  give the shield to the right neighbor if it exists and doesn't have a shield. 
+
+In one second Peter can give exactly one order.
+
+It's not clear how much time Peter has before the defence. So he decided to determine the maximal value of army protection for each $k$ from $0$ to $\frac{n(n-1)}2$, if he gives no more that $k$ orders. Help Peter to calculate it!
+
+
+-----Input-----
+
+First line contains a single integer $n$ ($1 \le n \le 80$), the number of lemmings in Peter's army.
+
+Second line contains $n$ integers $a_i$ ($0 \le a_i \le 1$). If $a_i = 1$, then the $i$-th lemming has a shield, otherwise $a_i = 0$.
+
+
+-----Output-----
+
+Print $\frac{n(n-1)}2 + 1$ numbers, the greatest possible protection after no more than $0, 1, \dots, \frac{n(n-1)}2$ orders.
+
+
+-----Examples-----
+Input
+5
+1 0 0 0 1
+
+Output
+0 2 3 3 3 3 3 3 3 3 3 
+
+Input
+12
+0 0 0 0 1 1 1 1 0 1 1 0
+
+Output
+9 12 13 14 14 14 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 15 
+
+
+
+-----Note-----
+
+Consider the first example.
+
+The protection is initially equal to zero, because for each pair of lemmings without shields there is no lemmings with shield.
+
+In one second Peter can order the first lemming give his shield to the right neighbor. In this case, the protection is two, as there are two protected pairs of lemmings, $(1, 3)$ and $(1, 4)$.
+
+In two seconds Peter can act in the following way. First, he orders the fifth lemming to give a shield to the left neighbor. Then, he orders the first lemming to give a shield to the right neighbor. In this case Peter has three protected pairs of lemmings — $(1, 3)$, $(1, 5)$ and $(3, 5)$.
+
+You can make sure that it's impossible to give orders in such a way that the protection becomes greater than three.
+
+Refined Problem:
+## Problem Statement
+
+Given n positions numbered 1 to n from left to right, where each position either has a shield (value 1) or doesn't have a shield (value 0). A "protected pair" is defined as two positions (i, j) where i < j, both positions have value 0 (no shields), and there exists at least one position k where i < k < j and position k has value 1 (has a shield).
+
+You can perform operations by selecting a position that currently has a shield and transferring that shield to an adjacent position (left or right neighbor) that currently doesn't have a shield, provided the neighbor exists. After the transfer, the original position loses its shield and the target position gains the shield.
+
+**Input**: First line contains integer n (1 ≤ n ≤ 80). Second line contains n integers a_i (0 ≤ a_i ≤ 1), where a_i = 1 means position i has a shield, a_i = 0 means no shield.
+
+**Output**: Print n(n-1)/2 + 1 numbers representing the maximum number of protected pairs achievable using at most k operations, for k = 0, 1, 2, ..., n(n-1)/2.
+
+## Test Cases
+
+• n=5, array=[1,0,0,0,1]: Output "0 2 3 3 3 3 3 3 3 3 3" - Initially 0 protected pairs, with 1 operation can achieve 2 pairs, with 2 operations can achieve 3 pairs (maximum), then plateaus.
+
+• n=12, array=[0,0,0,0,1,1,1,1,0,1,1,0]: Output starts "9 12 13 14 14 14 15..." - Initially 9 protected pairs, gradually increases to maximum 15 with sufficient operations.
+
+• n=2, array=[0,1]: Output "0 0" - Always 0 protected pairs regardless of operations.
+
+• n=1, array=[0] or [1]: Output "0" - Single position cannot form pairs.
+
+• n=2, arrays [1,0], [0,0], [1,1]: All output "0 0" - Two positions insufficient for protection pattern.
+
+• n=3, array=[0,0,0]: Output "0 0 0 0" - No shields available to create protection.
+
+• n=3, array=[0,0,1]: Output "0 1 1 1" - Can achieve 1 protected pair by moving shield to middle position.
+
+• n=3, array=[0,1,0]: Output "1 1 1 1" - Already has 1 protected pair (positions 1,3 protected by position 2).
+
+• n=3, arrays [0,1,1], [1,0,1], [1,1,0], [1,1,1]: All output "0 0 0 0" - Cannot form valid protection patterns.
+
+• n=10, array=[0,0,0,0,1,0,0,1,0,0]: Output starts "20 21 21..." - Can achieve up to 21 protected pairs.
+
+• n=10, array=[0,1,1,0,0,1,1,1,0,0]: Output starts "8 9 10 10..." - Initial configuration allows 8 pairs, optimizable to

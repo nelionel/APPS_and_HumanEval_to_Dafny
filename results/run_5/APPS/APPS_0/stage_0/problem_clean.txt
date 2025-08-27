@@ -1,0 +1,35 @@
+## Problem Statement
+
+Given a string containing lowercase Latin letters and the characters `[`, `]`, `:`, and `|`, determine if it's possible to form an accordion by removing some characters (without reordering), and if so, find the maximum possible length.
+
+An accordion is defined as a string with the exact structure: `[: vertical_bars :]` where:
+- It starts with an opening bracket `[`
+- Followed by a colon `:`
+- Contains zero or more vertical bar characters `|` in sequence
+- Followed by another colon `:`
+- Ends with a closing bracket `]`
+
+The accordion length is the total number of characters in this structure (minimum length is 4 for `[::]`).
+
+To form a valid accordion from the input string, you must find:
+1. The leftmost `[` followed by the leftmost `:` after it
+2. The rightmost `]` preceded by the rightmost `:` before it
+3. These positions must form a valid sequence where the first colon comes before the second colon
+
+All `|` characters between the two identified colons contribute to the accordion length. The total length is 4 (for the brackets and colons) plus the count of vertical bars between the colons.
+
+Return the maximum possible accordion length, or -1 if no valid accordion can be formed.
+
+## Test Cases
+
+• Input `|[a:b:|]` → Output `4` (uses `[`, `:` at position 2, `:` at position 5, `]` to form `[::]`)
+• Input `|]:[|:]` → Output `-1` (no valid `[` before `:` pattern)
+• Input `:][:` → Output `-1` (no valid structure)
+• Input `:[]:` → Output `-1` (no valid `[` before `:` pattern)
+• Input `[[:]]` → Output `-1` (no colons present)
+• Input `[::]` → Output `4` (already a valid accordion)
+• Input `]:|:[` → Output `-1` (no valid sequence)
+• Input `[:|:]` → Output `5` (accordion with one vertical bar between colons)
+• Input `[a|[::]` → Output `4` (can form `[::]`)
+• Input `dsfdsfds` → Output `-1` (no required characters)
+• Various other invalid patterns → Output `-1`

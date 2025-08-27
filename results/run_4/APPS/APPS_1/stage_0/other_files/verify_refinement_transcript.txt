@@ -1,0 +1,86 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Anton has the integer x. He is interested what positive integer, which doesn't exceed x, has the maximum sum of digits.
+
+Your task is to help Anton and to find the integer that interests him. If there are several such integers, determine the biggest of them. 
+
+
+-----Input-----
+
+The first line contains the positive integer x (1 ≤ x ≤ 10^18) — the integer which Anton has. 
+
+
+-----Output-----
+
+Print the positive integer which doesn't exceed x and has the maximum sum of digits. If there are several such integers, print the biggest of them. Printed integer must not contain leading zeros.
+
+
+-----Examples-----
+Input
+100
+
+Output
+99
+
+Input
+48
+
+Output
+48
+
+Input
+521
+
+Output
+499
+
+Refined Problem:
+**Problem Statement:**
+
+Given a positive integer x, find the positive integer not exceeding x that has the maximum sum of digits. If multiple such integers exist, return the largest among them.
+
+**Input Format:**
+A single positive integer x (1 ≤ x ≤ 10^18)
+
+**Output Format:**
+A positive integer ≤ x with maximum digit sum. If multiple integers have the same maximum digit sum, output the largest. The output must not contain leading zeros.
+
+**Test Cases:**
+
+• Input: 100 → Output: 99
+• Input: 48 → Output: 48  
+• Input: 521 → Output: 499
+
+=== RESPONSE ===
+TRUE
+
+The refined statement preserves all essential elements of the original:
+- Same core task: find positive integer ≤ x with maximum digit sum
+- Same tie-breaking rule: if multiple exist, choose the largest
+- Same constraints: 1 ≤ x ≤ 10^18
+- Same output requirements: no leading zeros
+- Same examples provided
+- The formatting is cleaner and more structured, but the mathematical problem and all constraints remain identical

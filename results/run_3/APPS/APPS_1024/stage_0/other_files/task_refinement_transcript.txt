@@ -1,0 +1,137 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+You are given a permutation of integers from 1 to n. Exactly once you apply the following operation to this permutation: pick a random segment and shuffle its elements. Formally:  Pick a random segment (continuous subsequence) from l to r. All $\frac{n(n + 1)}{2}$ segments are equiprobable.  Let k = r - l + 1, i.e. the length of the chosen segment. Pick a random permutation of integers from 1 to k, p_1, p_2, ..., p_{k}. All k! permutation are equiprobable.  This permutation is applied to elements of the chosen segment, i.e. permutation a_1, a_2, ..., a_{l} - 1, a_{l}, a_{l} + 1, ..., a_{r} - 1, a_{r}, a_{r} + 1, ..., a_{n} is transformed to a_1, a_2, ..., a_{l} - 1, a_{l} - 1 + p_1, a_{l} - 1 + p_2, ..., a_{l} - 1 + p_{k} - 1, a_{l} - 1 + p_{k}, a_{r} + 1, ..., a_{n}. 
+
+Inversion if a pair of elements (not necessary neighbouring) with the wrong relative order. In other words, the number of inversion is equal to the number of pairs (i, j) such that i < j and a_{i} > a_{j}. Find the expected number of inversions after we apply exactly one operation mentioned above.
+
+
+-----Input-----
+
+The first line contains a single integer n (1 ≤ n ≤ 100 000) — the length of the permutation.
+
+The second line contains n distinct integers from 1 to n — elements of the permutation.
+
+
+-----Output-----
+
+Print one real value — the expected number of inversions. Your answer will be considered correct if its absolute or relative error does not exceed 10^{ - 9}. 
+
+Namely: let's assume that your answer is a, and the answer of the jury is b. The checker program will consider your answer correct, if $\frac{|a - b|}{\operatorname{max}(1, b)} \leq 10^{-9}$.
+
+
+-----Example-----
+Input
+3
+2 3 1
+
+Output
+1.916666666666666666666666666667
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\n\n# Python3 program to count inversions using  \n# Binary Indexed Tree  \n  \n# Returns sum of arr[0..index]. This function \n# assumes that the array is preprocessed and  \n# partial sums of array elements are stored  \n# in BITree[].  \ndef getSum( BITree, index): \n    sum = 0 # Initialize result  \n      \n    # Traverse ancestors of BITree[index]  \n    while (index > 0):  \n  \n        # Add current element of BITree to sum  \n        sum += BITree[index]  \n  \n        # Move index to parent node in getSum View  \n        index -= index & (-index)  \n  \n    return sum\n  \n# Updates a node in Binary Index Tree (BITree)  \n# at given index in BITree. The given value \n# 'val' is added to BITree[i] and all of its \n# ancestors in tree.  \ndef updateBIT(BITree, n, index, val): \n  \n    # Traverse all ancestors and add 'val'  \n    while (index <= n):  \n  \n        # Add 'val' to current node of BI Tree  \n        BITree[index] += val  \n  \n        # Update index to that of parent \n        # in update View  \n        index += index & (-index)  \n  \n# Returns count of inversions of size three  \ndef getInvCount(arr, n): \n  \n    invcount = 0 # Initialize result  \n  \n    # Find maximum element in arrays  \n    maxElement = max(arr) \n  \n    # Create a BIT with size equal to  \n    # maxElement+1 (Extra one is used  \n    # so that elements can be directly  \n    # be used as index) \n    BIT = [0] * (maxElement + 1)  \n    for i in range(1, maxElement + 1):  \n        BIT[i] = 0\n    for i in range(n - 1, -1, -1): \n        invcount += getSum(BIT, arr[i] - 1)  \n        updateBIT(BIT, maxElement, arr[i], 1)  \n    return invcount  \n\ndef getInvCountAdv(arr, n): \n  \n    invcount = 0 # Initialize result  \n  \n    # Find maximum element in arrays  \n    maxElement = max(arr) \n  \n    # Create a BIT with size equal to  \n    # maxElement+1 (Extra one is used  \n    # so that elements can be directly  \n    # be used as index) \n    BIT = [0] * (maxElement + 1)  \n    for i in range(1, maxElement + 1):  \n        BIT[i] = 0\n    for i in range(n - 1, -1, -1): \n        invcount += (i + 1) * getSum(BIT, arr[i] - 1)  \n        updateBIT(BIT, maxElement, arr[i], n-i)  \n    return invcount  \n      \n# Driver code  \nn = int(input())\na = list(map(int,input().split())) \nInvCount = getInvCount(a, n)\nInvCountAdv = getInvCountAdv(a,n)\nthirdSum = 0\nfor i in range(1,n+1):\n    thirdSum += i * (i - 1) * (n- i + 1) / 2\nprint(InvCount - InvCountAdv / (n * (n + 1)) * 2 + thirdSum / (n * (n + 1)))\n      \n# This code is contributed by \n# Shubham Singh(SHUBHAMSINGH10) \n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3\n2 3 1\n') == '1.916666666666666666666666666667\n'
+    assert solve('1\n1\n') == '0.000000000000000000000000000000\n'
+    assert solve('2\n1 2\n') == '0.166666666666666666666666666667\n'
+    assert solve('2\n2 1\n') == '0.833333333333333333333333333333\n'
+    assert solve('3\n1 2 3\n') == '0.416666666666666666666666666667\n'
+    assert solve('3\n2 1 3\n') == '1.083333333333333333333333333333\n'
+    assert solve('3\n3 1 2\n') == '1.916666666666666666666666666667\n'
+    assert solve('3\n1 3 2\n') == '1.083333333333333333333333333333\n'
+    assert solve('3\n3 2 1\n') == '2.583333333333333333333333333333\n'
+    assert solve('4\n1 4 2 3\n') == '2.150000000000000000000000000000\n'
+    assert solve('4\n4 2 3 1\n') == '4.650000000000000000000000000000\n'
+    assert solve('10\n1 2 3 4 5 6 7 8 9 10\n') == '4.500000000000000000000000000000\n'
+    assert solve('10\n10 1 9 2 8 3 7 4 6 5\n') == '24.863636363636363636363636363636\n'
+    assert solve('10\n1 6 2 7 3 8 4 9 5 10\n') == '11.954545454545454545454545454545\n'
+    assert solve('12\n2 12 9 3 6 11 8 1 4 10 7 5\n') == '34.480769230769230769230769230769\n'
+    assert solve('33\n16 17 8 15 3 29 1 18 21 14 4 31 30 20 13 7 19 22 23 25 5 11 27 24 26 9 6 33 12 2 28 32 10\n') == '235.611408199643493761140819964349\n'
+    assert solve('33\n9 16 4 17 13 32 5 6 1 31 22 8 11 27 15 7 33 25 20 3 12 29 14 10 21 2 30 26 24 23 18 28 19\n') == '218.028520499108734402852049910873\n'
+    assert solve('33\n11 9 16 30 33 31 8 5 21 3 7 18 32 26 28 27 29 1 24 2 6 20 17 13 14 12 25 23 19 22 4 10 15\n') == '286.689839572192513368983957219251\n'
+    assert solve('33\n24 7 31 16 10 13 14 20 28 23 29 2 18 25 8 19 17 30 32 4 9 26 5 15 3 1 33 11 12 21 6 27 22\n') == '274.721925133689839572192513368984\n'
+    assert solve('100\n30 99 96 51 67 72 33 35 93 70 25 24 6 9 22 83 86 5 79 46 29 88 66 20 87 47 45 71 48 52 61 37 19 40 44 11 8 42 63 92 31 94 2 4 28 77 21 75 13 95 76 14 53 69 54 38 59 60 98 55 39 68 85 23 15 18 58 78 43 49 16 1 82 91 7 84 34 89 17 27 90 26 36 81 64 74 50 57 10 73 12 62 3 100 80 32 56 41 97 65\n') == '2453.709603960396039603960396039604\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+=== RESPONSE ===
+**Problem Statement:**
+
+Given a permutation of integers from 1 to n, you perform exactly one operation: select a contiguous segment of the permutation and randomly shuffle the elements within that segment. Calculate the expected number of inversions in the resulting permutation.
+
+The operation works as follows:
+1. Choose a contiguous segment from position l to r (inclusive). All possible segments have equal probability.
+2. Randomly shuffle the elements within the chosen segment. All possible arrangements of the segment elements are equally likely.
+
+An inversion is a pair of positions (i, j) where i < j but a[i] > a[j].
+
+**Input:** 
+- First line: integer n (1 ≤ n ≤ 100,000)
+- Second line: n distinct integers from 1 to n representing the initial permutation
+
+**Output:**
+- The expected number of inversions after the operation (precision within 10^-9)
+
+**Test Cases:**
+• n=1, permutation=[1] → expected inversions ≈ 0.0
+• n=2, permutation=[1,2] → expected inversions ≈ 0.167
+• n=2, permutation=[2,1] → expected inversions ≈ 0.833
+• n=3, permutation=[1,2,3] → expected inversions ≈ 0.417
+• n=3, permutation=[2,3,1] → expected inversions ≈ 1.917
+• n=3, permutation=[2,1,3] → expected inversions ≈ 1.083
+• n=3, permutation=[3,1,2] → expected inversions ≈ 1.917
+• n=3, permutation=[1,3,2] → expected inversions ≈ 1.083
+• n=3, permutation=[3,2,1] → expected inversions ≈ 2.583
+• n=4, permutation=[1,4,2,3] → expected inversions ≈ 2.15
+• n=10, permutation=[1,2,3,4,5,6,7,8,9,10] → expected inversions = 4.5
+• Various larger test cases with n=33 and n=100

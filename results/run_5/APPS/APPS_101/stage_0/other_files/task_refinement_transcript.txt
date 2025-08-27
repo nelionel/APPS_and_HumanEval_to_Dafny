@@ -1,0 +1,320 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Conversational Transcript)
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== REFINEMENT (Attempt 1) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Vasya has n burles. One bottle of Ber-Cola costs a burles and one Bars bar costs b burles. He can buy any non-negative integer number of bottles of Ber-Cola and any non-negative integer number of Bars bars.
+
+Find out if it's possible to buy some amount of bottles of Ber-Cola and Bars bars and spend exactly n burles.
+
+In other words, you should find two non-negative integers x and y such that Vasya can buy x bottles of Ber-Cola and y Bars bars and x·a + y·b = n or tell that it's impossible.
+
+
+-----Input-----
+
+First line contains single integer n (1 ≤ n ≤ 10 000 000) — amount of money, that Vasya has.
+
+Second line contains single integer a (1 ≤ a ≤ 10 000 000) — cost of one bottle of Ber-Cola.
+
+Third line contains single integer b (1 ≤ b ≤ 10 000 000) — cost of one Bars bar.
+
+
+-----Output-----
+
+If Vasya can't buy Bars and Ber-Cola in such a way to spend exactly n burles print «NO» (without quotes).
+
+Otherwise in first line print «YES» (without quotes). In second line print two non-negative integers x and y — number of bottles of Ber-Cola and number of Bars bars Vasya should buy in order to spend exactly n burles, i.e. x·a + y·b = n. If there are multiple answers print any of them.
+
+Any of numbers x and y can be equal 0.
+
+
+-----Examples-----
+Input
+7
+2
+3
+
+Output
+YES
+2 1
+
+Input
+100
+25
+10
+
+Output
+YES
+0 10
+
+Input
+15
+4
+8
+
+Output
+NO
+
+Input
+9960594
+2551
+2557
+
+Output
+YES
+1951 1949
+
+
+
+-----Note-----
+
+In first example Vasya can buy two bottles of Ber-Cola and one Bars bar. He will spend exactly 2·2 + 1·3 = 7 burles.
+
+In second example Vasya can spend exactly n burles multiple ways:   buy two bottles of Ber-Cola and five Bars bars;  buy four bottles of Ber-Cola and don't buy Bars bars;  don't buy Ber-Cola and buy 10 Bars bars. 
+
+In third example it's impossible to but Ber-Cola and Bars bars in order to spend exactly n burles.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "def egcd(a, b):\n    x,y, u,v = 0,1, 1,0\n    while a != 0:\n        q, r = b//a, b%a\n        m, n = x-u*q, y-v*q\n        b,a, x,y, u,v = a,r, u,v, m,n\n    gcd = b\n    return gcd, x, y\n\n\nimport math\nn=int(input())\na=int(input())\nb=int(input())\ngcd,x,y=(egcd(a,b))\n\n\nstatus=0\nif((n%gcd)!=0):\n    print(\"NO\")\n    #print(\"point1\")\n\nelse:\n    multiply=n/gcd\n    x1=int(multiply*x)\n    y1=int(multiply*y)\n    #print(\"gcd and soln to n\")\n    #print(gcd,x1,y1)\n    d1=b/gcd\n    d2=a/gcd\n    rangemin= int(math.ceil(-x1/d1))\n    rangemax= int(y1//d2)\n    #print(\"rangemin and rangemax\")\n    #print(rangemin,rangemax)\n    if(rangemin>rangemax):\n        print(\"NO\")\n        #print(\"point2\")\n    else:\n        #print(\"YES\")\n        #solx=x1+rangemin*d1\n        #soly=y1-rangemin*d2\n        m=rangemin\n        while(m<=rangemax):\n            solx=x1+m*d1\n            soly=y1-m*d2\n            if(solx>=0 and soly>=0):\n                print(\"YES\")\n                status=1\n                print(str(int(solx))+\" \"+str(int(soly)))\n                break\n            m=m+1\n\n        if(status==0):\n            print(\"NO\")\n            #print(\"point3\")\n                \n        \n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('7\n2\n3\n') == 'YES\n2 1\n'
+    assert solve('100\n25\n10\n') == 'YES\n0 10\n'
+    assert solve('15\n4\n8\n') == 'NO\n'
+    assert solve('9960594\n2551\n2557\n') == 'YES\n1951 1949\n'
+    assert solve('10000000\n1\n1\n') == 'YES\n0 10000000\n'
+    assert solve('9999999\n9999\n9999\n') == 'NO\n'
+    assert solve('9963629\n2591\n2593\n') == 'YES\n635 3208\n'
+    assert solve('1\n7\n8\n') == 'NO\n'
+    assert solve('9963630\n2591\n2593\n') == 'YES\n1931 1913\n'
+    assert solve('7516066\n1601\n4793\n') == 'YES\n4027 223\n'
+    assert solve('6509546\n1607\n6221\n') == 'YES\n617 887\n'
+    assert solve('2756250\n8783\n29\n') == 'YES\n21 88683\n'
+    assert solve('7817510\n2377\n743\n') == 'YES\n560 8730\n'
+    assert solve('6087210\n1583\n1997\n') == 'YES\n1070 2200\n'
+    assert solve('4\n2\n2\n') == 'YES\n0 2\n'
+    assert solve('7996960\n4457\n5387\n') == 'YES\n727 883\n'
+    assert solve('7988988\n4021\n3169\n') == 'YES\n1789 251\n'
+    assert solve('4608528\n9059\n977\n') == 'YES\n349 1481\n'
+    assert solve('8069102\n2789\n47\n') == 'YES\n3 171505\n'
+    assert solve('3936174\n4783\n13\n') == 'YES\n5 300943\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – refiner response]
+**Problem Statement:**
+
+Given three positive integers n, a, and b, determine if there exist non-negative integers x and y such that x·a + y·b = n. If such integers exist, output any valid pair (x, y). If no such pair exists, indicate that it's impossible.
+
+**Constraints:**
+- 1 ≤ n ≤ 10,000,000
+- 1 ≤ a ≤ 10,000,000  
+- 1 ≤ b ≤ 10,000,000
+- x, y ≥ 0
+
+**Input:** Three integers n, a, b on separate lines.
+
+**Output:** 
+- If no solution exists: "NO"
+- If a solution exists: "YES" followed by two non-negative integers x and y such that x·a + y·b = n
+
+**Test Cases:**
+
+• n=7, a=2, b=3 → Solution exists: x=2, y=1 (since 2×2 + 1×3 = 7)
+• n=100, a=25, b=10 → Solution exists: x=0, y=10 (since 0×25 + 10×10 = 100)  
+• n=15, a=4, b=8 → No solution exists
+• n=9960594, a=2551, b=2557 → Solution exists: x=1951, y=1949
+• n=10000000, a=1, b=1 → Solution exists: x=0, y=10000000
+• n=9999999, a=9999, b=9999 → No solution exists
+• n=9963629, a=2591, b=2593 → Solution exists: x=635, y=3208
+• n=1, a=7, b=8 → No solution exists
+• n=9963630, a=2591, b=2593 → Solution exists: x=1931, y=1913
+• n=7516066, a=1601, b=4793 → Solution exists: x=4027, y=223
+• n=6509546, a=1607, b=6221 → Solution exists: x=617, y=887
+• n=2756250, a=8783, b=29 → Solution exists: x=21, y=88683
+• n=7817510, a=2377, b=743 → Solution exists: x=560, y=8730
+• n=6087210, a=1583, b=1997 → Solution exists: x=1070, y=2200
+• n=4, a=2, b=2 → Solution exists: x=0, y=2
+• n=7996960, a=4457, b=5387 → Solution exists: x=727, y=883
+• n=7988988, a=4021, b=3169 → Solution exists: x=1789, y=251
+• n=4608528, a=9059, b=977 → Solution exists: x=349, y=1481
+• n=8069102, a=2789, b=47 → Solution exists: x=3, y=171505
+• n=3936174, a=4783, b=13 → Solution exists: x=5, y=300943
+
+====== VERIFIER INPUT (Attempt 1) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Vasya has n burles. One bottle of Ber-Cola costs a burles and one Bars bar costs b burles. He can buy any non-negative integer number of bottles of Ber-Cola and any non-negative integer number of Bars bars.
+
+Find out if it's possible to buy some amount of bottles of Ber-Cola and Bars bars and spend exactly n burles.
+
+In other words, you should find two non-negative integers x and y such that Vasya can buy x bottles of Ber-Cola and y Bars bars and x·a + y·b = n or tell that it's impossible.
+
+
+-----Input-----
+
+First line contains single integer n (1 ≤ n ≤ 10 000 000) — amount of money, that Vasya has.
+
+Second line contains single integer a (1 ≤ a ≤ 10 000 000) — cost of one bottle of Ber-Cola.
+
+Third line contains single integer b (1 ≤ b ≤ 10 000 000) — cost of one Bars bar.
+
+
+-----Output-----
+
+If Vasya can't buy Bars and Ber-Cola in such a way to spend exactly n burles print «NO» (without quotes).
+
+Otherwise in first line print «YES» (without quotes). In second line print two non-negative integers x and y — number of bottles of Ber-Cola and number of Bars bars Vasya should buy in order to spend exactly n burles, i.e. x·a + y·b = n. If there are multiple answers print any of them.
+
+Any of numbers x and y can be equal 0.
+
+
+-----Examples-----
+Input
+7
+2
+3
+
+Output
+YES
+2 1
+
+Input
+100
+25
+10
+
+Output
+YES
+0 10
+
+Input
+15
+4
+8
+
+Output
+NO
+
+Input
+9960594
+2551
+2557
+
+Output
+YES
+1951 1949
+
+
+
+-----Note-----
+
+In first example Vasya can buy two bottles of Ber-Cola and one Bars bar. He will spend exactly 2·2 + 1·3 = 7 burles.
+
+In second example Vasya can spend exactly n burles multiple ways:   buy two bottles of Ber-Cola and five Bars bars;  buy four bottles of Ber-Cola and don't buy Bars bars;  don't buy Ber-Cola and buy 10 Bars bars. 
+
+In third example it's impossible to but Ber-Cola and Bars bars in order to spend exactly n burles.
+
+Refined Problem:
+**Problem Statement:**
+
+Given three positive integers n, a, and b, determine if there exist non-negative integers x and y such that x·a + y·b = n. If such integers exist, output any valid pair (x, y). If no such pair exists, indicate that it's impossible.
+
+**Constraints:**
+- 1 ≤ n ≤ 10,000,000
+- 1 ≤ a ≤ 10,000,000  
+- 1 ≤ b ≤ 10,000,000
+- x, y ≥ 0
+
+**Input:** Three integers n, a, b on separate lines.
+
+**Output:** 
+- If no solution exists: "NO"
+- If a solution exists: "YES" followed by two non-negative integers x and y such that x·a + y·b = n
+
+**Test Cases:**
+
+• n=7, a=2, b=3 → Solution exists: x=2, y=1 (since 2×2 + 1×3 = 7)
+• n=100, a=25, b=10 → Solution exists: x=0, y=10 (since 0×25 + 10×10 = 100)  
+• n=15, a=4, b=8 → No solution exists
+• n=9960594, a=2551, b=2557 → Solution exists: x=1951, y=1949
+• n=10000000, a=1, b=1 → Solution exists: x=0, y=10000000
+• n=9999999, a=9999, b=9999 → No solution exists
+• n=9963629, a=2591, b=2593 → Solution exists: x=635, y=3208
+• n=1, a=7, b=8 → No solution exists
+• n=9963630, a=2591, b=2593 → Solution exists: x=1931, y=1913
+• n=7516066, a=1601, b=4793 → Solution exists: x=4027, y=223
+• n=6509546, a=1607, b=6221 → Solution exists: x=617, y=887
+• n=2756250, a=8783, b=29 → Solution exists: x=21, y=88683
+• n=7817510, a=2377, b=743 → Solution exists: x=560, y=8730
+• n=6087210, a=1583, b=1997 → Solution exists: x=1070, y=2200
+• n=4, a=2, b=2 → Solution exists: x=0, y=2
+• n=7996960, a=4457, b=5387 → Solution exists: x=727, y=883
+• n=7988988, a=4021, b=3169 → Solution exists: x=1789, y=251
+• n=4608528, a=9059, b=977 → Solution exists: x=349, y=1481
+• n=8069102, a=2789, b=47 → Solution exists: x=3, y=171505
+• n=3936174, a=4783, b=13 → Solution exists: x=5, y=300943

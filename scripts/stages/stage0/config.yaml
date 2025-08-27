@@ -1,0 +1,17 @@
+provider: anthropic  # anthropic only
+model: claude-sonnet-4-20250514
+timeout_seconds: 60
+refine_attempts: 3
+verify_attempts: 3
+# Optional token budgets (input-side) to bound the refiner<->verifier conversation
+max_input_tokens: 120000
+context_limits:
+  refine_max_input_tokens: 60000
+  verify_max_input_tokens: 60000
+workers: 10
+prompts:
+  refine_path: ./prompts/refine.txt
+  verify_path: ./prompts/verify.txt
+
+
+

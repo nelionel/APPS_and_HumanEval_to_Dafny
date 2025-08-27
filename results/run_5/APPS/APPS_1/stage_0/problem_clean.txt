@@ -1,0 +1,19 @@
+**Problem Statement:**
+
+Given a positive integer x, find the positive integer not exceeding x that has the maximum sum of digits. If multiple integers have the same maximum digit sum, return the largest such integer.
+
+**Constraints:**
+- 1 ≤ x ≤ 10^18
+- The result must be a positive integer ≤ x
+- The result must not have leading zeros
+
+**Test Cases:**
+- x = 100 → 99 (digit sum 18 vs 1 for 100)
+- x = 48 → 48 (already has maximum digit sum)
+- x = 521 → 499 (digit sum 22 vs 8 for 521)
+- x = 1 → 1 (single digit case)
+- x = 2 through 9 → same number (single digits)
+- x = 10 → 9 (9 > 1+0)
+- x = 39188 → 38999 (reducing first non-9 digit and maximizing rest)
+- x = 59999154 → 59998999 (similar pattern)
+- Powers of 10 (1000, 10000, etc.) → all 9s with one fewer digit

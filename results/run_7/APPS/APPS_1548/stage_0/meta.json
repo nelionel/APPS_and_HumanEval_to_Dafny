@@ -1,0 +1,9 @@
+{
+  "stage": "stage_0",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-20250514",
+  "prompt_hashes": {
+    "refine": "c1921aeda22015995acbb2fdd91d979dc4d0cb86193c834d4dc6fbbe240c7172",
+    "verify": "c24953eaa6de2019f5fa91b6ab96418d9b8084c26391f0c2a9e03ec2c7118440"
+  }
+}

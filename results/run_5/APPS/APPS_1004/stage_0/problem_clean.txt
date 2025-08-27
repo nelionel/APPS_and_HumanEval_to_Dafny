@@ -1,0 +1,41 @@
+## Problem Statement
+
+Given a sequence of office entry and exit events, partition it into contiguous subsequences where each subsequence represents a valid day.
+
+**Input Format**: 
+- First line: integer n (1 ≤ n ≤ 10⁵)
+- Second line: n integers a₁, a₂, ..., aₙ (-10⁶ ≤ aᵢ ≤ 10⁶, aᵢ ≠ 0)
+
+**Event Representation**: 
+- Positive integer i: employee i enters the office
+- Negative integer -i: employee i leaves the office
+- There are 10⁶ employees numbered from 1 to 10⁶
+
+**Valid Day Rules**:
+1. An employee can enter the office at most once per day
+2. An employee cannot leave the office if they didn't enter it earlier that day
+3. In the beginning and at the end of every day, the office is empty (employees cannot stay overnight)
+4. The office may be empty at any moment during the day
+
+**Task**: Partition the event sequence into contiguous non-empty subsequences such that each subsequence represents a valid day. The partition must use all events exactly once and preserve their original order.
+
+**Output Format**:
+- If no valid partition exists: print -1
+- If valid partition exists:
+  - First line: number of days d (1 ≤ d ≤ n)
+  - Second line: d integers c₁, c₂, ..., cₐ where cᵢ is the number of events in day i
+  - Must satisfy: c₁ + c₂ + ... + cₐ = n and 1 ≤ cᵢ ≤ n
+
+**Note**: Any valid partition is acceptable; you do not need to minimize or maximize the number of days.
+
+## Test Cases
+
+• Input: n=6, events=[1,7,-7,3,-1,-3] → Output: d=1, lengths=[6] (valid single day)
+• Input: n=8, events=[1,-1,1,2,-1,-2,3,-3] → Output: d=2, lengths=[2,6] (can split into [1,-1] and [1,2,-1,-2,3,-3])
+• Input: n=6, events=[2,5,-5,5,-5,-2] → Output: -1 (employee 5 enters twice in same day)
+• Input: n=3, events=[-8,1,1] → Output: -1 (employee 8 leaves before entering)
+• Input: n=4, events=[1,-1,2,3] → Output: -1 (employees 2,3 don't leave by end of day)
+• Input: n=1, events=[-7] → Output: -1 (employee 7 leaves without entering)
+• Input: n=2, events=[-3,5] → Output: -1 (employee 3 leaves without entering)
+• Input: n=2, events=[100000,-100000] → Output: d=1, lengths=[2] (valid single day)
+• Input: n=20, events=[384933,946658,407136,242739,-242739,-407136,-946658,-384933,384933,-384933,319281,407136,804861,-407136,415987,946

@@ -1,0 +1,156 @@
+==================================================
+STAGE 0 – Clean NL Rewrite
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Simon has a rectangular table consisting of n rows and m columns. Simon numbered the rows of the table from top to bottom starting from one and the columns — from left to right starting from one. We'll represent the cell on the x-th row and the y-th column as a pair of numbers (x, y). The table corners are cells: (1, 1), (n, 1), (1, m), (n, m).
+
+Simon thinks that some cells in this table are good. Besides, it's known that no good cell is the corner of the table. 
+
+Initially, all cells of the table are colorless. Simon wants to color all cells of his table. In one move, he can choose any good cell of table (x_1, y_1), an arbitrary corner of the table (x_2, y_2) and color all cells of the table (p, q), which meet both inequations: min(x_1, x_2) ≤ p ≤ max(x_1, x_2), min(y_1, y_2) ≤ q ≤ max(y_1, y_2).
+
+Help Simon! Find the minimum number of operations needed to color all cells of the table. Note that you can color one cell multiple times.
+
+
+-----Input-----
+
+The first line contains exactly two integers n, m (3 ≤ n, m ≤ 50).
+
+Next n lines contain the description of the table cells. Specifically, the i-th line contains m space-separated integers a_{i}1, a_{i}2, ..., a_{im}. If a_{ij} equals zero, then cell (i, j) isn't good. Otherwise a_{ij} equals one. It is guaranteed that at least one cell is good. It is guaranteed that no good cell is a corner.
+
+
+-----Output-----
+
+Print a single number — the minimum number of operations Simon needs to carry out his idea.
+
+
+-----Examples-----
+Input
+3 3
+0 0 0
+0 1 0
+0 0 0
+
+Output
+4
+
+Input
+4 3
+0 0 0
+0 0 1
+1 0 0
+0 0 0
+
+Output
+2
+
+
+
+-----Note-----
+
+In the first sample, the sequence of operations can be like this: [Image]   For the first time you need to choose cell (2, 2) and corner (1, 1).  For the second time you need to choose cell (2, 2) and corner (3, 3).  For the third time you need to choose cell (2, 2) and corner (3, 1).  For the fourth time you need to choose cell (2, 2) and corner (1, 3). 
+
+In the second sample the sequence of operations can be like this: [Image]   For the first time you need to choose cell (3, 1) and corner (4, 3).  For the second time you need to choose cell (2, 3) and corner (1, 1).
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n, m = list(map(int, input().split()))\nA = [input().split() for i in range(n)]\nT = False\nfor i in range(n):\n    for j in range(m):\n        if A[i][j] == '1' and (i == 0 or j == 0 or i == n - 1 or j == m - 1):\n            T = True\nif T:\n    print(2)\nelse:\n    print(4)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3 3\n0 0 0\n0 1 0\n0 0 0\n') == '4\n'
+    assert solve('4 3\n0 0 0\n0 0 1\n1 0 0\n0 0 0\n') == '2\n'
+    assert solve('50 4\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 1 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n') == '4\n'
+    assert solve('5 50\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('4 32\n0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('7 4\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 0 0 0\n0 1 0 0\n') == '2\n'
+    assert solve('13 15\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n1 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\n') == '2\n'
+    assert solve('3 3\n0 1 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n0 0 0\n0 1 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n1 0 0\n0 0 0\n') == '2\n'
+    assert solve('3 3\n0 0 0\n0 0 1\n0 0 0\n') == '2\n'
+    assert solve('3 4\n0 1 0 0\n0 0 0 0\n0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 0 0 0\n0 0 0 1 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n1 0 0 0 0\n0 0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 0 0 1\n0 0 0 0 0\n') == '2\n'
+    assert solve('3 5\n0 0 0 0 0\n0 0 1 0 0\n0 0 0 0 0\n') == '4\n'
+    assert solve('4 3\n0 1 0\n0 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('4 3\n0 0 0\n0 0 0\n0 0 0\n0 1 0\n') == '2\n'
+    assert solve('5 3\n0 0 0\n0 0 0\n1 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    assert solve('5 3\n0 0 0\n0 0 1\n0 0 0\n0 0 0\n0 0 0\n') == '2\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+=== RESPONSE ===
+**Problem Statement:**
+
+Given an n×m rectangular grid, determine the minimum number of operations needed to color all cells. Each operation selects one "good" cell and one corner of the grid, then colors all cells in the rectangular region defined by these two points (including the boundary).
+
+Input:
+- First line: two integers n, m (3 ≤ n, m ≤ 50) representing grid dimensions
+- Next n lines: m integers each, where 1 indicates a "good" cell and 0 indicates a non-good cell
+- The four corners of the grid are never good cells
+- At least one good cell exists
+
+Output: The minimum number of operations required.
+
+**Test Cases:**
+
+• 3×3 grid with single good cell at center (2,2) → 4 operations
+• 4×3 grid with good cells at (2,3) and (3,1) → 2 operations  
+• 50×4 grid with single good cell at (11,2) → 4 operations
+• 5×50 grid with single good cell at (4,50) → 2 operations
+• 4×32 grid with single good cell at (1,12) → 2 operations
+• 7×4 grid with single good cell at (7,2) → 2 operations
+• 13×15 grid with single good cell at (7,1) → 2 operations
+• 3×3 grid with good cell at (1,2) → 2 operations
+• 3×3 grid with good cell at (3,2) → 2 operations
+• 3×3 grid with good cell at (2,1) → 2 operations
+• 3×3 grid with good cell at (2,3) → 2 operations
+• Various grids with good cells on edges → 2 operations
+• Grids with good cells not on edges → 4 operations

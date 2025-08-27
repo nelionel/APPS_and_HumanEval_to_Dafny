@@ -1,0 +1,23 @@
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "# python 3\n\"\"\"\n\"\"\"\n\n\ndef lefthanders_and_righthanders(n_int, student_list) -> list:\n    sitting_order = []\n    for i in range(n_int//2):\n        if student_list[i] == 'R' and student_list[i + n_int//2] == 'L':\n            sitting_order.append((i + n_int//2 + 1, i + 1))\n            print(i + n_int//2 + 1, i + 1)\n        else:\n            sitting_order.append((i + 1, i + n_int//2 + 1))\n            print(i + 1, i + n_int//2 + 1)\n    return sitting_order\n\n\ndef __starting_point():\n    \"\"\"\n    Inside of this is the test. \n    Outside is the API\n    \"\"\"\n    with open(\"input.txt\", 'r') as f_input:\n        n = int(f_input.readline())\n        students = f_input.readline()\n        # print(n, students)\n\n    sitting = lefthanders_and_righthanders(n, students)\n    with open(\"output.txt\", 'w') as f_output:\n        for each in sitting:\n            f_output.write(str(each[0]) + ' ' + str(each[1]) + '\\n')\n\n__starting_point()"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout

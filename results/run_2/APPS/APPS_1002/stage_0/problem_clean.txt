@@ -1,0 +1,21 @@
+**Problem Statement:**
+
+Given n songs with durations t₁, t₂, ..., tₙ minutes and a total event duration limit of d minutes, determine the maximum number of 5-minute jokes that can be scheduled.
+
+Requirements:
+- All n songs must be performed in order
+- After each song (except the last), there must be exactly 10 minutes of rest
+- During rest periods, jokes can be performed (each joke takes exactly 5 minutes)
+- Additional jokes can be performed before the first song or after the last song
+- The total event duration cannot exceed d minutes
+
+Return the maximum number of jokes possible, or -1 if it's impossible to fit all songs within the time limit.
+
+**Test Cases:**
+• 3 songs [2, 2, 1] with 30-minute limit → 5 jokes possible
+• 3 songs [2, 1, 1] with 20-minute limit → impossible (-1)
+• 50 songs with 10000-minute limit → 1943 jokes possible
+• 50 songs with 10000-minute limit → 1891 jokes possible  
+• 100 songs with 9000-minute limit → 1688 jokes possible
+• 100 songs with 8007-minute limit → 1391 jokes possible
+• Various other test cases with different numbers of songs, durations, and time limits, testing edge cases and different scenarios

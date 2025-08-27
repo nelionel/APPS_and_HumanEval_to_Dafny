@@ -1,0 +1,97 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Today Tavas got his test result as an integer score and he wants to share it with his girlfriend, Nafas.
+
+His phone operating system is Tavdroid, and its keyboard doesn't have any digits! He wants to share his score with Nafas via text, so he has no choice but to send this number using words. [Image] 
+
+He ate coffee mix without water again, so right now he's really messed up and can't think.
+
+Your task is to help him by telling him what to type.
+
+
+-----Input-----
+
+The first and only line of input contains an integer s (0 ≤ s ≤ 99), Tavas's score. 
+
+
+-----Output-----
+
+In the first and only line of output, print a single string consisting only from English lowercase letters and hyphens ('-'). Do not use spaces.
+
+
+-----Examples-----
+Input
+6
+
+Output
+six
+
+Input
+99
+
+Output
+ninety-nine
+
+Input
+20
+
+Output
+twenty
+
+
+
+-----Note-----
+
+You can find all you need to know about English numerals in http://en.wikipedia.org/wiki/English_numerals .
+
+Refined Problem:
+**Problem Statement:**
+
+Given an integer score from 0 to 99, convert it to its English word representation using only lowercase letters and hyphens, with no spaces.
+
+**Input:** A single integer s where 0 ≤ s ≤ 99
+
+**Output:** A string containing the English word representation of the number, using only lowercase English letters and hyphens ('-'), with no spaces
+
+The conversion follows standard English numeral conventions as referenced in English numerals documentation.
+
+**Test Cases:**
+• Input 6 → Output "six"
+• Input 99 → Output "ninety-nine" 
+• Input 20 → Output "twenty"
+
+=== RESPONSE ===
+FALSE
+
+The refined statement is missing several important details from the original:
+
+1. **Context and motivation**: The original provides the story about Tavas, his girlfriend Nafas, the Tavdroid phone system without digits, and the coffee mix situation. While this might seem like flavor text, it establishes the specific context for why this conversion is needed.
+
+2. **Explicit reference to authoritative source**: The original specifically mentions "You can find all you need to know about English numerals in http://en.wikipedia.org/wiki/English_numerals" which serves as the definitive reference for the expected conversion format. The refined version only vaguely mentions "standard English numeral conventions."
+
+3. **Character restrictions**: While both mention lowercase letters and hyphens, the original is more explicit about what characters are allowed in the output format.
+
+The refined version captures the core technical requirements but loses specificity in the conversion rules reference and context that could be relevant for edge cases or ambiguous number representations.

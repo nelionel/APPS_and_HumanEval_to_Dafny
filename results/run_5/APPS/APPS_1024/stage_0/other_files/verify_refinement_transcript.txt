@@ -1,0 +1,85 @@
+Attempt: last
+
+SYSTEM:
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+USER:
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+You are given a permutation of integers from 1 to n. Exactly once you apply the following operation to this permutation: pick a random segment and shuffle its elements. Formally:  Pick a random segment (continuous subsequence) from l to r. All $\frac{n(n + 1)}{2}$ segments are equiprobable.  Let k = r - l + 1, i.e. the length of the chosen segment. Pick a random permutation of integers from 1 to k, p_1, p_2, ..., p_{k}. All k! permutation are equiprobable.  This permutation is applied to elements of the chosen segment, i.e. permutation a_1, a_2, ..., a_{l} - 1, a_{l}, a_{l} + 1, ..., a_{r} - 1, a_{r}, a_{r} + 1, ..., a_{n} is transformed to a_1, a_2, ..., a_{l} - 1, a_{l} - 1 + p_1, a_{l} - 1 + p_2, ..., a_{l} - 1 + p_{k} - 1, a_{l} - 1 + p_{k}, a_{r} + 1, ..., a_{n}. 
+
+Inversion if a pair of elements (not necessary neighbouring) with the wrong relative order. In other words, the number of inversion is equal to the number of pairs (i, j) such that i < j and a_{i} > a_{j}. Find the expected number of inversions after we apply exactly one operation mentioned above.
+
+
+-----Input-----
+
+The first line contains a single integer n (1 ≤ n ≤ 100 000) — the length of the permutation.
+
+The second line contains n distinct integers from 1 to n — elements of the permutation.
+
+
+-----Output-----
+
+Print one real value — the expected number of inversions. Your answer will be considered correct if its absolute or relative error does not exceed 10^{ - 9}. 
+
+Namely: let's assume that your answer is a, and the answer of the jury is b. The checker program will consider your answer correct, if $\frac{|a - b|}{\operatorname{max}(1, b)} \leq 10^{-9}$.
+
+
+-----Example-----
+Input
+3
+2 3 1
+
+Output
+1.916666666666666666666666666667
+
+Refined Problem:
+**Problem Statement:**
+
+Given a permutation of integers from 1 to n, calculate the expected number of inversions after applying exactly one random shuffle operation.
+
+The shuffle operation works as follows:
+1. Pick a random segment [l, r] (continuous subsequence) from the permutation. All n(n+1)/2 possible segments are equiprobable.
+2. Let k = r - l + 1 be the length of the chosen segment. Pick a random permutation p₁, p₂, ..., pₖ of integers from 1 to k. All k! permutations are equiprobable.
+3. Apply this permutation to rearrange the elements within the chosen segment: if the original segment contains elements aₗ, aₗ₊₁, ..., aᵣ, then after shuffling it becomes aₗ₋₁₊ₚ₁, aₗ₋₁₊ₚ₂, ..., aₗ₋₁₊ₚₖ (where the subscripts refer to positions in the original array that get rearranged according to permutation p).
+
+An inversion is a pair of indices (i, j) where i < j but aᵢ > aⱼ.
+
+**Input:**
+- First line: integer n (1 ≤ n ≤ 100,000)
+- Second line: n distinct integers forming a permutation of 1 to n
+
+**Output:**
+- The expected number of inversions as a real number. The answer is considered correct if the absolute or relative error does not exceed 10⁻⁹. Specifically, if your answer is a and the correct answer is b, then |a - b|/max(1, b) ≤ 10⁻⁹.
+
+**Test Cases:**
+• n=1, permutation=[1] → expected inversions = 0.0
+• n=2, permutation=[1,2] → expected inversions = 0.166666666666666666666666666667
+• n=2, permutation=[2,1] → expected inversions = 0.833333333333333333333333333333
+• n=3, permutation=[1,2,3] → expected inversions = 0.416666666666666666666666666667
+• n=3, permutation=[2,1,3] → expected inversions = 1.083333333333333333333333333333
+• n=3, permutation=[2,3,1] → expected inversions = 1.916666666666666666666666666667
+• n=3, permutation=[1,3,2] → expected inversions = 1.083333333333333333333333333333
+• n=3, permutation=[3,1,2] → expected inversions = 1.916666666666666666666666666667
+• n=3, permutation=[3,2,1] → expected inversions = 2.583333333333333333333333333333
+
+RESPONSE:
+FALSE
+
+The refined statement changes the meaning of the shuffle operation. In the original problem, the permutation p₁, p₂, ..., pₖ is applied to rearrange the elements within the segment, meaning the element that was at position l+i-1 moves to position l+pᵢ-1. However, the refined statement describes it as "aₗ₋₁₊ₚ₁, aₗ₋₁₊ₚ₂, ..., aₗ₋₁₊ₚₖ" which incorrectly suggests adding the permutation values to array indices rather than using them as rearrangement positions.
+
+Additionally, the refined statement includes numerous test cases that are not present in the original problem, making it more specific in some ways but fundamentally incorrect in its core operation description.

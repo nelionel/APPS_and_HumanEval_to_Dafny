@@ -1,0 +1,4 @@
+APPS_1010	python_compilation_or_tests_failed
+APPS_1015	python_compilation_or_tests_failed
+APPS_1016	python_compilation_or_tests_failed
+APPS_1024	python_compilation_or_tests_failed

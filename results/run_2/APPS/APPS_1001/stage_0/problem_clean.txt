@@ -1,0 +1,26 @@
+## Problem Statement
+
+Given an array of n integers representing stickers on a wall, two players (Petya and Gena) take turns playing a game. Petya goes first.
+
+On each turn, a player must:
+1. Choose k stickers from the leftmost end (where 2 ≤ k ≤ current number of stickers)
+2. Remove these k stickers and calculate their sum
+3. Place a new sticker with this sum value at the leftmost position
+4. Add this sum to their personal score
+
+The game ends when only one sticker remains. Both players play optimally to maximize the difference between their own score and their opponent's score.
+
+Return the final score difference (Petya's score - Gena's score).
+
+## Test Cases
+
+• Array [2, 4, 8]: Petya takes all stickers for score 14, Gena scores 0 → difference is 14
+• Array [1, -7, -2, 3]: Petya takes first 3 stickers (sum -8), Gena takes remaining 2 stickers (sum -5) → difference is -3
+• Array [2, 1, 2]: Expected difference is 5
+• Array with 10 elements [35, 11, 35, 28, 48, 25, 2, 43, 23, 10]: Expected difference is 260
+• Large array with 100 positive integers: Expected difference is 26149
+• Arrays with negative numbers: Various expected differences including 211, 487, 813
+• Arrays with all identical positive values: Expected differences vary based on array length
+• Alternating positive/negative patterns: Small positive differences expected
+• Arrays with all negative values: Expected positive differences (choosing the least negative remaining)
+• Array [-10000, -10000]: Expected difference is -20000

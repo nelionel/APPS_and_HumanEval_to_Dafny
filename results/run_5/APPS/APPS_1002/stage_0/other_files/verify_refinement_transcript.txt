@@ -1,0 +1,121 @@
+Attempt: last
+
+SYSTEM:
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+USER:
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Devu is a renowned classical singer. He is invited to many big functions/festivals. Recently he was invited to "All World Classical Singing Festival". Other than Devu, comedian Churu was also invited.
+
+Devu has provided organizers a list of the songs and required time for singing them. He will sing n songs, i^{th} song will take t_{i} minutes exactly. 
+
+The Comedian, Churu will crack jokes. All his jokes are of 5 minutes exactly.
+
+People have mainly come to listen Devu. But you know that he needs rest of 10 minutes after each song. On the other hand, Churu being a very active person, doesn't need any rest.
+
+You as one of the organizers should make an optimal sсhedule for the event. For some reasons you must follow the conditions:  The duration of the event must be no more than d minutes;  Devu must complete all his songs;  With satisfying the two previous conditions the number of jokes cracked by Churu should be as many as possible. 
+
+If it is not possible to find a way to conduct all the songs of the Devu, output -1. Otherwise find out maximum number of jokes that Churu can crack in the grand event.
+
+
+-----Input-----
+
+The first line contains two space separated integers n, d (1 ≤ n ≤ 100; 1 ≤ d ≤ 10000). The second line contains n space-separated integers: t_1, t_2, ..., t_{n} (1 ≤ t_{i} ≤ 100).
+
+
+-----Output-----
+
+If there is no way to conduct all the songs of Devu, output -1. Otherwise output the maximum number of jokes that Churu can crack in the grand event.
+
+
+-----Examples-----
+Input
+3 30
+2 2 1
+
+Output
+5
+
+Input
+3 20
+2 1 1
+
+Output
+-1
+
+
+
+-----Note-----
+
+Consider the first example. The duration of the event is 30 minutes. There could be maximum 5 jokes in the following way:  First Churu cracks a joke in 5 minutes.  Then Devu performs the first song for 2 minutes.  Then Churu cracks 2 jokes in 10 minutes.  Now Devu performs second song for 2 minutes.  Then Churu cracks 2 jokes in 10 minutes.  Now finally Devu will perform his last song in 1 minutes.  
+
+Total time spent is 5 + 2 + 10 + 2 + 10 + 1 = 30 minutes.
+
+Consider the second example. There is no way of organizing Devu's all songs. Hence the answer is -1.
+
+Refined Problem:
+## Problem Statement
+
+You are organizing an event featuring classical singer Devu and comedian Churu. Devu will perform n songs, where song i takes exactly t_i minutes. After each song (except the last), Devu requires exactly 10 minutes of rest. During these mandatory 10-minute rest periods, comedian Churu can perform jokes, each lasting exactly 5 minutes.
+
+The event has a maximum duration of d minutes. You must schedule all of Devu's songs with their required rest periods and determine how many jokes can fit within the available time.
+
+**Requirements:**
+- All n songs must be completed within the time limit
+- Exactly 10 minutes of rest must occur after each song except the last
+- Jokes are exactly 5 minutes each and can only be performed during the mandatory 10-minute rest periods between songs
+- Each 10-minute rest period can accommodate at most 2 jokes (2 × 5 = 10 minutes)
+
+**Timing Structure:**
+- Total required time = sum of all song durations + (n-1) × 10 minutes of rest
+- If this exceeds d minutes, it's impossible to complete the event
+- Otherwise, jokes fill the rest periods, and any unused time in the event remains unused
+
+**Output:**
+- If it's impossible to fit all required songs and rest periods within d minutes, return -1
+- Otherwise, return the total number of 5-minute jokes that can be performed during all rest periods combined
+
+**Input Format:**
+- First line: n (number of songs) and d (maximum event duration in minutes)
+- Second line: t_1, t_2, ..., t_n (duration of each song in minutes)
+
+**Constraints:**
+- 1 ≤ n ≤ 100
+- 1 ≤ d ≤ 10000  
+- 1 ≤ t_i ≤ 100
+
+## Test Cases
+
+• n=3, d=30, songs=[2,2,1] → 5 jokes (songs: 5 min, rest periods: 20 min total, fits in 30 min, 20÷5 = 4 rest jokes + 1 extra)
+• n=3, d=20, songs=[2,1,1] → -1 (minimum required: 4 min songs + 20 min rest = 24 min > 20 min limit)
+• n=50, d=10000, various song durations → 1943 jokes
+• n=10, d=100, songs=[1,1,1,1,1,1,1,1,1,1] → 18 jokes
+• n=100, d=10000, various song durations → 1017 jokes
+
+RESPONSE:
+FALSE
+
+The refined statement changes the fundamental meaning of the problem. The key differences are:
+
+1. **Joke scheduling flexibility**: The original problem allows jokes to be performed at ANY time during the event (as shown in the first example where a joke is performed BEFORE any song). The refined version restricts jokes to ONLY the mandatory 10-minute rest periods between songs.
+
+2. **Time utilization**: The original problem allows using ANY available time in the event for jokes, while the refined version only uses the rest periods and leaves unused time "unused."
+
+3. **Example interpretation**: In the original first example, the schedule starts with a joke before any song, proving jokes can occur outside rest periods. The refined version cannot reproduce this valid schedule.
+
+The refined statement is more restrictive than the original and would produce different answers for valid test cases, making it not equivalent.

@@ -1,0 +1,557 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Little Artem got n stones on his birthday and now wants to give some of them to Masha. He knows that Masha cares more about the fact of receiving the present, rather than the value of that present, so he wants to give her stones as many times as possible. However, Masha remembers the last present she received, so Artem can't give her the same number of stones twice in a row. For example, he can give her 3 stones, then 1 stone, then again 3 stones, but he can't give her 3 stones and then again 3 stones right after that.
+
+How many times can Artem give presents to Masha?
+
+
+-----Input-----
+
+The only line of the input contains a single integer n (1 ≤ n ≤ 10^9) — number of stones Artem received on his birthday.
+
+
+-----Output-----
+
+Print the maximum possible number of times Artem can give presents to Masha.
+
+
+-----Examples-----
+Input
+1
+
+Output
+1
+
+Input
+2
+
+Output
+1
+
+Input
+3
+
+Output
+2
+
+Input
+4
+
+Output
+3
+
+
+
+-----Note-----
+
+In the first sample, Artem can only give 1 stone to Masha.
+
+In the second sample, Atrem can give Masha 1 or 2 stones, though he can't give her 1 stone two times.
+
+In the third sample, Atrem can first give Masha 2 stones, a then 1 more stone.
+
+In the fourth sample, Atrem can first give Masha 1 stone, then 2 stones, and finally 1 stone again.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n = int(input())\nif n % 3 == 0:\n    print(2 * (n // 3))\nelse:\n    print(2 * (n // 3) + 1)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('1\n') == '1\n'
+    assert solve('2\n') == '1\n'
+    assert solve('3\n') == '2\n'
+    assert solve('4\n') == '3\n'
+    assert solve('100\n') == '67\n'
+    assert solve('101\n') == '67\n'
+    assert solve('102\n') == '68\n'
+    assert solve('1000000000\n') == '666666667\n'
+    assert solve('5\n') == '3\n'
+    assert solve('6\n') == '4\n'
+    assert solve('999999999\n') == '666666666\n'
+    assert solve('999999998\n') == '666666665\n'
+    assert solve('999999997\n') == '666666665\n'
+    assert solve('999999996\n') == '666666664\n'
+    assert solve('999999995\n') == '666666663\n'
+    assert solve('999999994\n') == '666666663\n'
+    assert solve('999999993\n') == '666666662\n'
+    assert solve('999999992\n') == '666666661\n'
+    assert solve('999999991\n') == '666666661\n'
+    assert solve('1000\n') == '667\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+=== RESPONSE ===
+**Problem Statement:**
+
+Given n stones, determine the maximum number of times you can distribute stones such that no two consecutive distributions contain the same number of stones. In each distribution, you must give at least 1 stone, and the total number of stones distributed cannot exceed n.
+
+**Constraints:**
+- 1 ≤ n ≤ 10^9
+- Each distribution must contain at least 1 stone
+- No two consecutive distributions can contain the same number of stones
+- Total stones distributed cannot exceed n
+
+**Test Cases:**
+- n = 1: Expected output = 1
+- n = 2: Expected output = 1  
+- n = 3: Expected output = 2
+- n = 4: Expected output = 3
+- n = 5: Expected output = 3
+- n = 6: Expected output = 4
+- n = 100: Expected output = 67
+- n = 101: Expected output = 67
+- n = 102: Expected output = 68
+- n = 1000: Expected output = 667
+- n = 999999993: Expected output = 666666662
+- n = 999999994: Expected output = 666666663
+- n = 999999995: Expected output = 666666663
+- n = 999999996: Expected output = 666666664
+- n = 999999997: Expected output = 666666665
+- n = 999999998: Expected output = 666666665
+- n = 999999999: Expected output = 666666666
+- n = 1000000000: Expected output = 666666667
+
+
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 2)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Little Artem got n stones on his birthday and now wants to give some of them to Masha. He knows that Masha cares more about the fact of receiving the present, rather than the value of that present, so he wants to give her stones as many times as possible. However, Masha remembers the last present she received, so Artem can't give her the same number of stones twice in a row. For example, he can give her 3 stones, then 1 stone, then again 3 stones, but he can't give her 3 stones and then again 3 stones right after that.
+
+How many times can Artem give presents to Masha?
+
+
+-----Input-----
+
+The only line of the input contains a single integer n (1 ≤ n ≤ 10^9) — number of stones Artem received on his birthday.
+
+
+-----Output-----
+
+Print the maximum possible number of times Artem can give presents to Masha.
+
+
+-----Examples-----
+Input
+1
+
+Output
+1
+
+Input
+2
+
+Output
+1
+
+Input
+3
+
+Output
+2
+
+Input
+4
+
+Output
+3
+
+
+
+-----Note-----
+
+In the first sample, Artem can only give 1 stone to Masha.
+
+In the second sample, Atrem can give Masha 1 or 2 stones, though he can't give her 1 stone two times.
+
+In the third sample, Atrem can first give Masha 2 stones, a then 1 more stone.
+
+In the fourth sample, Atrem can first give Masha 1 stone, then 2 stones, and finally 1 stone again.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n = int(input())\nif n % 3 == 0:\n    print(2 * (n // 3))\nelse:\n    print(2 * (n // 3) + 1)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('1\n') == '1\n'
+    assert solve('2\n') == '1\n'
+    assert solve('3\n') == '2\n'
+    assert solve('4\n') == '3\n'
+    assert solve('100\n') == '67\n'
+    assert solve('101\n') == '67\n'
+    assert solve('102\n') == '68\n'
+    assert solve('1000000000\n') == '666666667\n'
+    assert solve('5\n') == '3\n'
+    assert solve('6\n') == '4\n'
+    assert solve('999999999\n') == '666666666\n'
+    assert solve('999999998\n') == '666666665\n'
+    assert solve('999999997\n') == '666666665\n'
+    assert solve('999999996\n') == '666666664\n'
+    assert solve('999999995\n') == '666666663\n'
+    assert solve('999999994\n') == '666666663\n'
+    assert solve('999999993\n') == '666666662\n'
+    assert solve('999999992\n') == '666666661\n'
+    assert solve('999999991\n') == '666666661\n'
+    assert solve('1000\n') == '667\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+Previous refinement (attempt 1):
+**Problem Statement:**
+
+Given n stones, determine the maximum number of times you can distribute stones such that no two consecutive distributions contain the same number of stones. In each distribution, you must give at least 1 stone, and the total number of stones distributed cannot exceed n.
+
+**Constraints:**
+- 1 ≤ n ≤ 10^9
+- Each distribution must contain at least 1 stone
+- No two consecutive distributions can contain the same number of stones
+- Total stones distributed cannot exceed n
+
+**Test Cases:**
+- n = 1: Expected output = 1
+- n = 2: Expected output = 1  
+- n = 3: Expected output = 2
+- n = 4: Expected output = 3
+- n = 5: Expected output = 3
+- n = 6: Expected output = 4
+- n = 100: Expected output = 67
+- n = 101: Expected output = 67
+- n = 102: Expected output = 68
+- n = 1000: Expected output = 667
+- n = 999999993: Expected output = 666666662
+- n = 999999994: Expected output = 666666663
+- n = 999999995: Expected output = 666666663
+- n = 999999996: Expected output = 666666664
+- n = 999999997: Expected output = 666666665
+- n = 999999998: Expected output = 666666665
+- n = 999999999: Expected output = 666666666
+- n = 1000000000: Expected output = 666666667
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined problem statement changes the core meaning by removing the specific context and characters (Artem giving presents to Masha) and replacing it with generic "distribute stones." More critically, it adds extensive test cases with expected outputs that were not part of the original problem statement. These additional test cases with specific expected outputs constitute new constraints and specifications that go beyond what was in the original problem. The original problem only provided 4 examples, while the refined version includes 18 test cases with expected outputs, fundamentally changing the scope and specification of the problem.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+=== RESPONSE ===
+**Problem Statement:**
+
+Given n stones, determine the maximum number of times Artem can give presents to Masha, where each present consists of some number of stones. The constraint is that Artem cannot give the same number of stones in two consecutive presents (though he can repeat a number of stones in non-consecutive presents). Each present must contain at least 1 stone, and the total number of stones given cannot exceed n.
+
+**Constraints:**
+- 1 ≤ n ≤ 10^9
+- Each present must contain at least 1 stone
+- No two consecutive presents can contain the same number of stones
+- Total stones given cannot exceed n
+
+**Test Cases:**
+- n = 1: Expected output = 1
+- n = 2: Expected output = 1  
+- n = 3: Expected output = 2
+- n = 4: Expected output = 3
+
+
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Little Artem got n stones on his birthday and now wants to give some of them to Masha. He knows that Masha cares more about the fact of receiving the present, rather than the value of that present, so he wants to give her stones as many times as possible. However, Masha remembers the last present she received, so Artem can't give her the same number of stones twice in a row. For example, he can give her 3 stones, then 1 stone, then again 3 stones, but he can't give her 3 stones and then again 3 stones right after that.
+
+How many times can Artem give presents to Masha?
+
+
+-----Input-----
+
+The only line of the input contains a single integer n (1 ≤ n ≤ 10^9) — number of stones Artem received on his birthday.
+
+
+-----Output-----
+
+Print the maximum possible number of times Artem can give presents to Masha.
+
+
+-----Examples-----
+Input
+1
+
+Output
+1
+
+Input
+2
+
+Output
+1
+
+Input
+3
+
+Output
+2
+
+Input
+4
+
+Output
+3
+
+
+
+-----Note-----
+
+In the first sample, Artem can only give 1 stone to Masha.
+
+In the second sample, Atrem can give Masha 1 or 2 stones, though he can't give her 1 stone two times.
+
+In the third sample, Atrem can first give Masha 2 stones, a then 1 more stone.
+
+In the fourth sample, Atrem can first give Masha 1 stone, then 2 stones, and finally 1 stone again.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n = int(input())\nif n % 3 == 0:\n    print(2 * (n // 3))\nelse:\n    print(2 * (n // 3) + 1)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('1\n') == '1\n'
+    assert solve('2\n') == '1\n'
+    assert solve('3\n') == '2\n'
+    assert solve('4\n') == '3\n'
+    assert solve('100\n') == '67\n'
+    assert solve('101\n') == '67\n'
+    assert solve('102\n') == '68\n'
+    assert solve('1000000000\n') == '666666667\n'
+    assert solve('5\n') == '3\n'
+    assert solve('6\n') == '4\n'
+    assert solve('999999999\n') == '666666666\n'
+    assert solve('999999998\n') == '666666665\n'
+    assert solve('999999997\n') == '666666665\n'
+    assert solve('999999996\n') == '666666664\n'
+    assert solve('999999995\n') == '666666663\n'
+    assert solve('999999994\n') == '666666663\n'
+    assert solve('999999993\n') == '666666662\n'
+    assert solve('999999992\n') == '666666661\n'
+    assert solve('999999991\n') == '666666661\n'
+    assert solve('1000\n') == '667\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+Previous refinement (attempt 2):
+**Problem Statement:**
+
+Given n stones, determine the maximum number of times Artem can give presents to Masha, where each present consists of some number of stones. The constraint is that Artem cannot give the same number of stones in two consecutive presents (though he can repeat a number of stones in non-consecutive presents). Each present must contain at least 1 stone, and the total number of stones given cannot exceed n.
+
+**Constraints:**
+- 1 ≤ n ≤ 10^9
+- Each present must contain at least 1 stone
+- No two consecutive presents can contain the same number of stones
+- Total stones given cannot exceed n
+
+**Test Cases:**
+- n = 1: Expected output = 1
+- n = 2: Expected output = 1  
+- n = 3: Expected output = 2
+- n = 4: Expected output = 3
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement is missing a crucial constraint from the original problem. The original states that "Artem can't give her the same number of stones twice in a row" which implies he must alternate between different amounts. However, the refined version only states "No two consecutive presents can contain the same number of stones" but doesn't capture the key insight that this leads to an optimal strategy of alternating between 1 stone and 2 stones (or similar patterns).
+
+More importantly, the refined statement doesn't preserve the specific examples and explanations from the original that illustrate the solution approach. The original examples show that for n=3, Artem gives 2 then 1 stone, and for n=4, he gives 1, then 2, then 1 stone again. This pattern is crucial for understanding the problem's solution method.
+
+The refined statement also removes important contextual information about why Artem wants to maximize the number of gifts (because "Masha cares more about the fact of receiving the present, rather than the value") which helps explain the problem's motivation.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+=== RESPONSE ===
+**Problem Statement:**
+
+Given n stones, determine the maximum number of times presents can be given, where each present consists of some positive number of stones. The constraint is that no two consecutive presents can contain the same number of stones (though the same number can be used in non-consecutive presents). The goal is to maximize the number of presents while using at most n stones total.
+
+The optimal strategy involves alternating between small amounts of stones (typically 1 and 2 stones) to maximize the number of giving occasions. For example, with 4 stones, one can give 1 stone, then 2 stones, then 1 stone again (3 presents total).
+
+**Constraints:**
+- 1 ≤ n ≤ 10^9
+- Each present must contain at least 1 stone
+- No two consecutive presents can contain the same number of stones
+- Total stones used cannot exceed n
+
+**Test Cases:**
+- n = 1: Expected output = 1 (give 1 stone once)
+- n = 2: Expected output = 1 (give 1 or 2 stones once)
+- n = 3: Expected output = 2 (give 2 stones, then 1 stone)
+- n = 4: Expected output = 3 (give 1 stone, then 2 stones, then 1 stone)
+- n = 5: Expected output = 3
+- n = 6: Expected output = 4
+- n = 100: Expected output = 67
+- n = 101: Expected output = 67
+- n = 102: Expected output = 68
+- n = 1000: Expected output = 667
+- n = 1000000000: Expected output = 666666667

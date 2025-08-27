@@ -1,0 +1,29 @@
+## Problem Statement
+
+Given an n × n chessboard with a white queen at position (1,1) and a black queen at position (1,n), with all other squares containing green pawns. Players alternate turns, with white moving first.
+
+**Mandatory constraint:** On each turn, a player must capture some piece with their queen. This means the player must move their queen to a square that contains either a green pawn or the enemy queen.
+
+Queens move along horizontal, vertical, or diagonal lines following standard chess rules. However, a queen cannot move to a square containing a piece if there is any other piece between the queen and the target square along the movement path.
+
+A player loses if either:
+- They cannot capture any piece during their turn, or 
+- Their queen was captured by the opponent on the previous turn
+
+Determine the winner under optimal play from both players.
+
+**Input:** A single integer n (2 ≤ n ≤ 10^9) representing the board size.
+
+**Output:** 
+- If white wins: Print "white" on the first line, followed by the row and column of white's optimal first move on the second line (if multiple optimal moves exist, choose minimum row, then minimum column)
+- If black wins: Print "black"
+
+## Test Cases
+
+- n=2: White wins with first move to (1,2)
+- n=3: Black wins
+- n=4: White wins with first move to (1,2)
+- n=11: Black wins
+- n=13: Black wins
+- Various other even values: White wins with first move to (1,2)
+- Various other odd values: Black wins

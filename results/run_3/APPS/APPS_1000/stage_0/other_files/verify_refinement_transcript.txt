@@ -1,0 +1,101 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Sasha is a very happy guy, that's why he is always on the move. There are $n$ cities in the country where Sasha lives. They are all located on one straight line, and for convenience, they are numbered from $1$ to $n$ in increasing order. The distance between any two adjacent cities is equal to $1$ kilometer. Since all roads in the country are directed, it's possible to reach the city $y$ from the city $x$ only if $x < y$. 
+
+Once Sasha decided to go on a trip around the country and to visit all $n$ cities. He will move with the help of his car, Cheetah-2677. The tank capacity of this model is $v$ liters, and it spends exactly $1$ liter of fuel for $1$ kilometer of the way. At the beginning of the journey, the tank is empty. Sasha is located in the city with the number $1$ and wants to get to the city with the number $n$. There is a gas station in each city. In the $i$-th city, the price of $1$ liter of fuel is $i$ dollars. It is obvious that at any moment of time, the tank can contain at most $v$ liters of fuel.
+
+Sasha doesn't like to waste money, that's why he wants to know what is the minimum amount of money is needed to finish the trip if he can buy fuel in any city he wants. Help him to figure it out!
+
+
+-----Input-----
+
+The first line contains two integers $n$ and $v$ ($2 \le n \le 100$, $1 \le v \le 100$)  — the number of cities in the country and the capacity of the tank.
+
+
+-----Output-----
+
+Print one integer — the minimum amount of money that is needed to finish the trip.
+
+
+-----Examples-----
+Input
+4 2
+
+Output
+4
+
+Input
+7 6
+
+Output
+6
+
+
+
+-----Note-----
+
+In the first example, Sasha can buy $2$ liters for $2$ dollars ($1$ dollar per liter) in the first city, drive to the second city, spend $1$ liter of fuel on it, then buy $1$ liter for $2$ dollars in the second city and then drive to the $4$-th city. Therefore, the answer is $1+1+2=4$.
+
+In the second example, the capacity of the tank allows to fill the tank completely in the first city, and drive to the last city without stops in other cities.
+
+Refined Problem:
+## Problem Statement
+
+Given n cities numbered 1 to n positioned on a straight line with 1 kilometer distance between adjacent cities, find the minimum cost to travel from city 1 to city n. You have a car with tank capacity v liters that consumes 1 liter per kilometer. The tank starts empty. In city i, fuel costs i dollars per liter. You can only travel from lower-numbered to higher-numbered cities.
+
+**Input:** Two integers n and v (2 ≤ n ≤ 100, 1 ≤ v ≤ 100) representing the number of cities and tank capacity.
+
+**Output:** The minimum cost in dollars to complete the trip.
+
+## Test Cases
+
+• n=4, v=2: Expected output 4
+• n=7, v=6: Expected output 6  
+• n=10, v=3: Expected output 30
+• n=12, v=89: Expected output 11
+• n=32, v=15: Expected output 167
+• n=77, v=1: Expected output 2926
+• n=2, v=56: Expected output 1
+• n=100, v=100: Expected output 99
+• n=91, v=14: Expected output 3016
+• n=92, v=84: Expected output 119
+• n=42, v=41: Expected output 41
+• n=20, v=1: Expected output 190
+• n=50, v=1: Expected output 1225
+• n=20, v=79: Expected output 19
+• n=56, v=13: Expected output 958
+• n=84, v=15: Expected output 2429
+• n=7, v=100: Expected output 6
+• n=99, v=97: Expected output 99
+• n=97, v=99: Expected output 96
+• n=99, v=98: Expected output 98
+
+=== RESPONSE ===
+TRUE
+
+The refined problem statement is equivalent to the original and maintains the same level of specificity. Both versions contain:
+
+1. The same core problem setup: n cities on a line, tank capacity v, 1 liter per kilometer consumption, fuel costs i dollars in city i
+2. Identical constraints: 2 ≤ n ≤ 100, 1 ≤ v ≤ 100
+3. Same input/output format requirements
+4. The same two example test cases with matching expected outputs
+
+The refined version successfully condenses the original problem into a more concise format while preserving all essential information including the constraint that you can only travel from lower to higher numbered cities, the empty starting tank, and the optimization objective. The additional test cases in the refined version provide more examples but don't change the problem specification.

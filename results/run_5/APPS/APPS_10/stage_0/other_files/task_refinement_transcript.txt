@@ -1,0 +1,694 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Conversational Transcript)
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== REFINEMENT (Attempt 1) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+On the planet Mars a year lasts exactly n days (there are no leap years on Mars). But Martians have the same weeks as earthlings — 5 work days and then 2 days off. Your task is to determine the minimum possible and the maximum possible number of days off per year on Mars.
+
+
+-----Input-----
+
+The first line of the input contains a positive integer n (1 ≤ n ≤ 1 000 000) — the number of days in a year on Mars.
+
+
+-----Output-----
+
+Print two integers — the minimum possible and the maximum possible number of days off per year on Mars.
+
+
+-----Examples-----
+Input
+14
+
+Output
+4 4
+
+Input
+2
+
+Output
+0 2
+
+
+
+-----Note-----
+
+In the first sample there are 14 days in a year on Mars, and therefore independently of the day a year starts with there will be exactly 4 days off .
+
+In the second sample there are only 2 days in a year on Mars, and they can both be either work days or days off.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n=int(input())\nr=n%7\nd=n//7\nprint(2*d+max(0,r-5),2*d+min(r,2))\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('14\n') == '4 4\n'
+    assert solve('2\n') == '0 2\n'
+    assert solve('1\n') == '0 1\n'
+    assert solve('3\n') == '0 2\n'
+    assert solve('4\n') == '0 2\n'
+    assert solve('5\n') == '0 2\n'
+    assert solve('6\n') == '1 2\n'
+    assert solve('7\n') == '2 2\n'
+    assert solve('8\n') == '2 3\n'
+    assert solve('9\n') == '2 4\n'
+    assert solve('10\n') == '2 4\n'
+    assert solve('11\n') == '2 4\n'
+    assert solve('12\n') == '2 4\n'
+    assert solve('13\n') == '3 4\n'
+    assert solve('1000000\n') == '285714 285715\n'
+    assert solve('16\n') == '4 6\n'
+    assert solve('17\n') == '4 6\n'
+    assert solve('18\n') == '4 6\n'
+    assert solve('19\n') == '4 6\n'
+    assert solve('20\n') == '5 6\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – refiner response]
+**Problem Statement:**
+
+Given a Martian year with exactly n days, determine the minimum and maximum possible number of days off during that year. The Martian week follows the same pattern as Earth: 5 consecutive work days followed by 2 consecutive days off, repeating cyclically. The year can start on any day of the week cycle.
+
+**Input:** A positive integer n (1 ≤ n ≤ 1,000,000) representing the number of days in the Martian year.
+
+**Output:** Two integers: the minimum possible number of days off, followed by the maximum possible number of days off.
+
+**Test Cases:**
+- n=1: minimum=0, maximum=1 days off
+- n=2: minimum=0, maximum=2 days off
+- n=3: minimum=0, maximum=2 days off
+- n=4: minimum=0, maximum=2 days off
+- n=5: minimum=0, maximum=2 days off
+- n=6: minimum=1, maximum=2 days off
+- n=7: minimum=2, maximum=2 days off
+- n=8: minimum=2, maximum=3 days off
+- n=9: minimum=2, maximum=4 days off
+- n=10: minimum=2, maximum=4 days off
+- n=11: minimum=2, maximum=4 days off
+- n=12: minimum=2, maximum=4 days off
+- n=13: minimum=3, maximum=4 days off
+- n=14: minimum=4, maximum=4 days off
+- n=16: minimum=4, maximum=6 days off
+- n=17: minimum=4, maximum=6 days off
+- n=18: minimum=4, maximum=6 days off
+- n=19: minimum=4, maximum=6 days off
+- n=20: minimum=5, maximum=6 days off
+- n=1,000,000: minimum=285,714, maximum=285,715 days off
+
+====== VERIFIER INPUT (Attempt 1) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+On the planet Mars a year lasts exactly n days (there are no leap years on Mars). But Martians have the same weeks as earthlings — 5 work days and then 2 days off. Your task is to determine the minimum possible and the maximum possible number of days off per year on Mars.
+
+
+-----Input-----
+
+The first line of the input contains a positive integer n (1 ≤ n ≤ 1 000 000) — the number of days in a year on Mars.
+
+
+-----Output-----
+
+Print two integers — the minimum possible and the maximum possible number of days off per year on Mars.
+
+
+-----Examples-----
+Input
+14
+
+Output
+4 4
+
+Input
+2
+
+Output
+0 2
+
+
+
+-----Note-----
+
+In the first sample there are 14 days in a year on Mars, and therefore independently of the day a year starts with there will be exactly 4 days off .
+
+In the second sample there are only 2 days in a year on Mars, and they can both be either work days or days off.
+
+Refined Problem:
+**Problem Statement:**
+
+Given a Martian year with exactly n days, determine the minimum and maximum possible number of days off during that year. The Martian week follows the same pattern as Earth: 5 consecutive work days followed by 2 consecutive days off, repeating cyclically. The year can start on any day of the week cycle.
+
+**Input:** A positive integer n (1 ≤ n ≤ 1,000,000) representing the number of days in the Martian year.
+
+**Output:** Two integers: the minimum possible number of days off, followed by the maximum possible number of days off.
+
+**Test Cases:**
+- n=1: minimum=0, maximum=1 days off
+- n=2: minimum=0, maximum=2 days off
+- n=3: minimum=0, maximum=2 days off
+- n=4: minimum=0, maximum=2 days off
+- n=5: minimum=0, maximum=2 days off
+- n=6: minimum=1, maximum=2 days off
+- n=7: minimum=2, maximum=2 days off
+- n=8: minimum=2, maximum=3 days off
+- n=9: minimum=2, maximum=4 days off
+- n=10: minimum=2, maximum=4 days off
+- n=11: minimum=2, maximum=4 days off
+- n=12: minimum=2, maximum=4 days off
+- n=13: minimum=3, maximum=4 days off
+- n=14: minimum=4, maximum=4 days off
+- n=16: minimum=4, maximum=6 days off
+- n=17: minimum=4, maximum=6 days off
+- n=18: minimum=4, maximum=6 days off
+- n=19: minimum=4, maximum=6 days off
+- n=20: minimum=5, maximum=6 days off
+- n=1,000,000: minimum=285,714, maximum=285,715 days off
+
+=== REFINEMENT (Attempt 2) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+On the planet Mars a year lasts exactly n days (there are no leap years on Mars). But Martians have the same weeks as earthlings — 5 work days and then 2 days off. Your task is to determine the minimum possible and the maximum possible number of days off per year on Mars.
+
+
+-----Input-----
+
+The first line of the input contains a positive integer n (1 ≤ n ≤ 1 000 000) — the number of days in a year on Mars.
+
+
+-----Output-----
+
+Print two integers — the minimum possible and the maximum possible number of days off per year on Mars.
+
+
+-----Examples-----
+Input
+14
+
+Output
+4 4
+
+Input
+2
+
+Output
+0 2
+
+
+
+-----Note-----
+
+In the first sample there are 14 days in a year on Mars, and therefore independently of the day a year starts with there will be exactly 4 days off .
+
+In the second sample there are only 2 days in a year on Mars, and they can both be either work days or days off.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n=int(input())\nr=n%7\nd=n//7\nprint(2*d+max(0,r-5),2*d+min(r,2))\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('14\n') == '4 4\n'
+    assert solve('2\n') == '0 2\n'
+    assert solve('1\n') == '0 1\n'
+    assert solve('3\n') == '0 2\n'
+    assert solve('4\n') == '0 2\n'
+    assert solve('5\n') == '0 2\n'
+    assert solve('6\n') == '1 2\n'
+    assert solve('7\n') == '2 2\n'
+    assert solve('8\n') == '2 3\n'
+    assert solve('9\n') == '2 4\n'
+    assert solve('10\n') == '2 4\n'
+    assert solve('11\n') == '2 4\n'
+    assert solve('12\n') == '2 4\n'
+    assert solve('13\n') == '3 4\n'
+    assert solve('1000000\n') == '285714 285715\n'
+    assert solve('16\n') == '4 6\n'
+    assert solve('17\n') == '4 6\n'
+    assert solve('18\n') == '4 6\n'
+    assert solve('19\n') == '4 6\n'
+    assert solve('20\n') == '5 6\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+**Problem Statement:**
+
+Given a Martian year with exactly n days, determine the minimum and maximum possible number of days off during that year. The Martian week follows the same pattern as Earth: 5 consecutive work days followed by 2 consecutive days off, repeating cyclically. The year can start on any day of the week cycle.
+
+**Input:** A positive integer n (1 ≤ n ≤ 1,000,000) representing the number of days in the Martian year.
+
+**Output:** Two integers: the minimum possible number of days off, followed by the maximum possible number of days off.
+
+**Test Cases:**
+- n=1: minimum=0, maximum=1 days off
+- n=2: minimum=0, maximum=2 days off
+- n=3: minimum=0, maximum=2 days off
+- n=4: minimum=0, maximum=2 days off
+- n=5: minimum=0, maximum=2 days off
+- n=6: minimum=1, maximum=2 days off
+- n=7: minimum=2, maximum=2 days off
+- n=8: minimum=2, maximum=3 days off
+- n=9: minimum=2, maximum=4 days off
+- n=10: minimum=2, maximum=4 days off
+- n=11: minimum=2, maximum=4 days off
+- n=12: minimum=2, maximum=4 days off
+- n=13: minimum=3, maximum=4 days off
+- n=14: minimum=4, maximum=4 days off
+- n=16: minimum=4, maximum=6 days off
+- n=17: minimum=4, maximum=6 days off
+- n=18: minimum=4, maximum=6 days off
+- n=19: minimum=4, maximum=6 days off
+- n=20: minimum=5, maximum=6 days off
+- n=1,000,000: minimum=285,714, maximum=285,715 days off
+
+[USER – verifier feedback]
+Previous refinement (attempt 1):
+**Problem Statement:**
+
+Given a Martian year with exactly n days, determine the minimum and maximum possible number of days off during that year. The Martian week follows the same pattern as Earth: 5 consecutive work days followed by 2 consecutive days off, repeating cyclically. The year can start on any day of the week cycle.
+
+**Input:** A positive integer n (1 ≤ n ≤ 1,000,000) representing the number of days in the Martian year.
+
+**Output:** Two integers: the minimum possible number of days off, followed by the maximum possible number of days off.
+
+**Test Cases:**
+- n=1: minimum=0, maximum=1 days off
+- n=2: minimum=0, maximum=2 days off
+- n=3: minimum=0, maximum=2 days off
+- n=4: minimum=0, maximum=2 days off
+- n=5: minimum=0, maximum=2 days off
+- n=6: minimum=1, maximum=2 days off
+- n=7: minimum=2, maximum=2 days off
+- n=8: minimum=2, maximum=3 days off
+- n=9: minimum=2, maximum=4 days off
+- n=10: minimum=2, maximum=4 days off
+- n=11: minimum=2, maximum=4 days off
+- n=12: minimum=2, maximum=4 days off
+- n=13: minimum=3, maximum=4 days off
+- n=14: minimum=4, maximum=4 days off
+- n=16: minimum=4, maximum=6 days off
+- n=17: minimum=4, maximum=6 days off
+- n=18: minimum=4, maximum=6 days off
+- n=19: minimum=4, maximum=6 days off
+- n=20: minimum=5, maximum=6 days off
+- n=1,000,000: minimum=285,714, maximum=285,715 days off
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement adds extensive test cases that were not present in the original problem. While the core problem description appears equivalent, the addition of specific test cases with expected outputs goes beyond what was provided in the original statement. The original only included two examples (n=14 and n=2), but the refined version includes 21 test cases with specific expected outputs.
+
+This makes the refined statement more specific than the original, but it also introduces potential correctness issues since these test case results are not verified against the original problem's intended solution. The verifier should not assume these additional test cases are correct without independent verification.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+**Problem Statement:**
+
+Given a Martian year with exactly n days, determine the minimum and maximum possible number of days off during that year. The Martian week follows the same pattern as Earth: 5 consecutive work days followed by 2 consecutive days off, repeating cyclically. The year can start on any day of the week cycle.
+
+**Input:** A positive integer n (1 ≤ n ≤ 1,000,000) representing the number of days in the Martian year.
+
+**Output:** Two integers: the minimum possible number of days off, followed by the maximum possible number of days off.
+
+**Test Cases:**
+- n=14: minimum=4, maximum=4 days off
+- n=2: minimum=0, maximum=2 days off
+
+====== VERIFIER INPUT (Attempt 2) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+On the planet Mars a year lasts exactly n days (there are no leap years on Mars). But Martians have the same weeks as earthlings — 5 work days and then 2 days off. Your task is to determine the minimum possible and the maximum possible number of days off per year on Mars.
+
+
+-----Input-----
+
+The first line of the input contains a positive integer n (1 ≤ n ≤ 1 000 000) — the number of days in a year on Mars.
+
+
+-----Output-----
+
+Print two integers — the minimum possible and the maximum possible number of days off per year on Mars.
+
+
+-----Examples-----
+Input
+14
+
+Output
+4 4
+
+Input
+2
+
+Output
+0 2
+
+
+
+-----Note-----
+
+In the first sample there are 14 days in a year on Mars, and therefore independently of the day a year starts with there will be exactly 4 days off .
+
+In the second sample there are only 2 days in a year on Mars, and they can both be either work days or days off.
+
+Refined Problem:
+**Problem Statement:**
+
+Given a Martian year with exactly n days, determine the minimum and maximum possible number of days off during that year. The Martian week follows the same pattern as Earth: 5 consecutive work days followed by 2 consecutive days off, repeating cyclically. The year can start on any day of the week cycle.
+
+**Input:** A positive integer n (1 ≤ n ≤ 1,000,000) representing the number of days in the Martian year.
+
+**Output:** Two integers: the minimum possible number of days off, followed by the maximum possible number of days off.
+
+**Test Cases:**
+- n=14: minimum=4, maximum=4 days off
+- n=2: minimum=0, maximum=2 days off
+
+=== REFINEMENT (Attempt 3) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+On the planet Mars a year lasts exactly n days (there are no leap years on Mars). But Martians have the same weeks as earthlings — 5 work days and then 2 days off. Your task is to determine the minimum possible and the maximum possible number of days off per year on Mars.
+
+
+-----Input-----
+
+The first line of the input contains a positive integer n (1 ≤ n ≤ 1 000 000) — the number of days in a year on Mars.
+
+
+-----Output-----
+
+Print two integers — the minimum possible and the maximum possible number of days off per year on Mars.
+
+
+-----Examples-----
+Input
+14
+
+Output
+4 4
+
+Input
+2
+
+Output
+0 2
+
+
+
+-----Note-----
+
+In the first sample there are 14 days in a year on Mars, and therefore independently of the day a year starts with there will be exactly 4 days off .
+
+In the second sample there are only 2 days in a year on Mars, and they can both be either work days or days off.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n=int(input())\nr=n%7\nd=n//7\nprint(2*d+max(0,r-5),2*d+min(r,2))\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('14\n') == '4 4\n'
+    assert solve('2\n') == '0 2\n'
+    assert solve('1\n') == '0 1\n'
+    assert solve('3\n') == '0 2\n'
+    assert solve('4\n') == '0 2\n'
+    assert solve('5\n') == '0 2\n'
+    assert solve('6\n') == '1 2\n'
+    assert solve('7\n') == '2 2\n'
+    assert solve('8\n') == '2 3\n'
+    assert solve('9\n') == '2 4\n'
+    assert solve('10\n') == '2 4\n'
+    assert solve('11\n') == '2 4\n'
+    assert solve('12\n') == '2 4\n'
+    assert solve('13\n') == '3 4\n'
+    assert solve('1000000\n') == '285714 285715\n'
+    assert solve('16\n') == '4 6\n'
+    assert solve('17\n') == '4 6\n'
+    assert solve('18\n') == '4 6\n'
+    assert solve('19\n') == '4 6\n'
+    assert solve('20\n') == '5 6\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+**Problem Statement:**
+
+Given a Martian year with exactly n days, determine the minimum and maximum possible number of days off during that year. The Martian week follows the same pattern as Earth: 5 consecutive work days followed by 2 consecutive days off, repeating cyclically. The year can start on any day of the week cycle.
+
+**Input:** A positive integer n (1 ≤ n ≤ 1,000,000) representing the number of days in the Martian year.
+
+**Output:** Two integers: the minimum possible number of days off, followed by the maximum possible number of days off.
+
+**Test Cases:**
+- n=14: minimum=4, maximum=4 days off
+- n=2: minimum=0, maximum=2 days off
+
+[USER – verifier feedback]
+Previous refinement (attempt 2):
+**Problem Statement:**
+
+Given a Martian year with exactly n days, determine the minimum and maximum possible number of days off during that year. The Martian week follows the same pattern as Earth: 5 consecutive work days followed by 2 consecutive days off, repeating cyclically. The year can start on any day of the week cycle.
+
+**Input:** A positive integer n (1 ≤ n ≤ 1,000,000) representing the number of days in the Martian year.
+
+**Output:** Two integers: the minimum possible number of days off, followed by the maximum possible number of days off.
+
+**Test Cases:**
+- n=14: minimum=4, maximum=4 days off
+- n=2: minimum=0, maximum=2 days off
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement is missing a crucial constraint from the original problem. The original explicitly states "there are no leap years on Mars," which is an important clarification that the year length is constant and there are no variations like Earth's leap years. While this may seem minor, it provides context about the planetary system and confirms that n represents a fixed year length rather than a variable one. The refined version omits this detail, making it less complete than the original.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+**Problem Statement:**
+
+Given a Martian year with exactly n days (there are no leap years on Mars), determine the minimum and maximum possible number of days off during that year. The Martian week follows the same pattern as Earth: 5 consecutive work days followed by 2 consecutive days off, repeating cyclically. The year can start on any day of the week cycle.
+
+**Input:** A positive integer n (1 ≤ n ≤ 1,000,000) representing the number of days in the Martian year.
+
+**Output:** Two integers: the minimum possible number of days off, followed by the maximum possible number of days off.
+
+**Test Cases:**
+- n=14: minimum=4, maximum=4 days off
+- n=2: minimum=0, maximum=2 days off
+
+====== VERIFIER INPUT (Attempt 3) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+On the planet Mars a year lasts exactly n days (there are no leap years on Mars). But Martians have the same weeks as earthlings — 5 work days and then 2 days off. Your task is to determine the minimum possible and the maximum possible number of days off per year on Mars.
+
+
+-----Input-----
+
+The first line of the input contains a positive integer n (1 ≤ n ≤ 1 000 000) — the number of days in a year on Mars.
+
+
+-----Output-----
+
+Print two integers — the minimum possible and the maximum possible number of days off per year on Mars.
+
+
+-----Examples-----
+Input
+14
+
+Output
+4 4
+
+Input
+2
+
+Output
+0 2
+
+
+
+-----Note-----
+
+In the first sample there are 14 days in a year on Mars, and therefore independently of the day a year starts with there will be exactly 4 days off .
+
+In the second sample there are only 2 days in a year on Mars, and they can both be either work days or days off.
+
+Refined Problem:
+**Problem Statement:**
+
+Given a Martian year with exactly n days (there are no leap years on Mars), determine the minimum and maximum possible number of days off during that year. The Martian week follows the same pattern as Earth: 5 consecutive work days followed by 2 consecutive days off, repeating cyclically. The year can start on any day of the week cycle.
+
+**Input:** A positive integer n (1 ≤ n ≤ 1,000,000) representing the number of days in the Martian year.
+
+**Output:** Two integers: the minimum possible number of days off, followed by the maximum possible number of days off.
+
+**Test Cases:**
+- n=14: minimum=4, maximum=4 days off
+- n=2: minimum=0, maximum=2 days off

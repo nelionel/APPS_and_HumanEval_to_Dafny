@@ -1,0 +1,20 @@
+**Problem Statement:**
+
+Given n flights from city A to city B and m flights from city B to city C, find the earliest possible arrival time at city C after optimally canceling at most k flights to maximize this arrival time.
+
+Flights from A to B depart at times a₁, a₂, ..., aₙ and take tₐ time units to complete. Flights from B to C depart at times b₁, b₂, ..., bₘ and take tᵦ time units to complete.
+
+A valid connection requires that the B-to-C flight departs no earlier than when the A-to-B flight arrives (bⱼ ≥ aᵢ + tₐ).
+
+You can cancel at most k flights to prevent their use. Your goal is to maximize the earliest possible arrival time at C. If you can make travel impossible by canceling k or fewer flights, return -1.
+
+**Test Cases:**
+
+• 4 A-to-B flights [1,3,5,7], 5 B-to-C flights [1,2,3,9,10], travel times 1,1, can cancel 2 flights → arrival time 11
+• 2 A-to-B flights [1,10], 2 B-to-C flights [10,20], travel times 4,4, can cancel 2 flights → impossible (-1)
+• 4 A-to-B flights [1,999999998,999999999,1000000000], 3 B-to-C flights [3,4,1000000000], travel times 2,3, can cancel 1 flight → arrival time 1000000003
+• 1 A-to-B flight [1], 1 B-to-C flight [2], travel times 1,1, can cancel 1 flight → impossible (-1)
+• 5 A-to-B flights, 10 B-to-C flights, travel times 20,10, can cancel 3 flights → impossible (-1)
+• 2 A-to-B flights [1,2], 2 B-to-C flights [3,4], travel times 1,1, can cancel 1 flight → arrival time 5
+• 2 A-to-B flights [1,2], 2 B-to-C flights [11,12], travel times 10,10, can cancel 1 flight → arrival time 22
+• Various edge cases testing scenarios where travel becomes impossible due to insufficient flights or connections

@@ -1,0 +1,266 @@
+==================================================
+STAGE 1 – Dafny Translation (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+Translate the formal problem statement and the provided Python solution into Dafny. Produce ONLY Dafny code in a ```dafny``` block. Do NOT include a Main method. Do NOT use print. Implement the required entry method exactly as specified below so that tests can call it. Ensure the code compiles with 'dafny build --no-verify'.
+
+=== USER ===
+Formal Problem Statement:
+                Today Tavas got his test result as an integer score and he wants to share it with his girlfriend, Nafas.
+
+His phone operating system is Tavdroid, and its keyboard doesn't have any digits! He wants to share his score with Nafas via text, so he has no choice but to send this number using words. [Image] 
+
+He ate coffee mix without water again, so right now he's really messed up and can't think.
+
+Your task is to help him by telling him what to type.
+
+
+-----Input-----
+
+The first and only line of input contains an integer s (0 ≤ s ≤ 99), Tavas's score. 
+
+
+-----Output-----
+
+In the first and only line of output, print a single string consisting only from English lowercase letters and hyphens ('-'). Do not use spaces.
+
+
+-----Examples-----
+Input
+6
+
+Output
+six
+
+Input
+99
+
+Output
+ninety-nine
+
+Input
+20
+
+Output
+twenty
+
+
+
+-----Note-----
+
+You can find all you need to know about English numerals in http://en.wikipedia.org/wiki/English_numerals .
+
+
+                Python Solution (context):
+                ```python
+                import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "n = int(input())\nif n == 0:\n\tprint('zero')\nelif n == 1:\n\tprint('one')\nelif n == 2:\n\tprint('two')\nelif n == 3:\n\tprint('three')\nelif n == 4:\n\tprint('four')\nelif n == 5:\n\tprint('five')\nelif n == 6:\n\tprint('six')\nelif n == 7:\n\tprint('seven')\nelif n == 8:\n\tprint('eight')\nelif n == 9:\n\tprint('nine')\nelif n == 10:\n\tprint('ten')\nelif n == 11:\n\tprint('eleven')\nelif n == 12:\n\tprint('twelve')\nelif n == 13:\n\tprint('thirteen')\nelif n == 14:\n\tprint('fourteen')\nelif n == 15:\n\tprint('fifteen')\nelif n == 16:\n\tprint('sixteen')\nelif n == 17:\n\tprint('seventeen')\nelif n == 18:\n\tprint('eighteen')\nelif n == 19:\n\tprint('nineteen')\nelse:\n\tif n // 10 == 2:\n\t\tres = 'twenty'\n\telif n // 10 == 3:\n\t\tres = 'thirty'\n\telif n // 10 == 4:\n\t\tres = 'forty'\n\telif n // 10 == 5:\n\t\tres = 'fifty'\n\telif n // 10 == 6:\n\t\tres = 'sixty'\n\telif n // 10 == 7:\n\t\tres = 'seventy'\n\telif n // 10 == 8:\n\t\tres = 'eighty'\n\telif n // 10 == 9:\n\t\tres = 'ninety'\n\n\tif n % 10 == 1:\n\t\tres += '-one'\n\telif n % 10 == 2:\n\t\tres += '-two'\n\telif n % 10 == 3:\n\t\tres += '-three'\n\telif n % 10 == 4:\n\t\tres += '-four'\n\telif n % 10 == 5:\n\t\tres += '-five'\n\telif n % 10 == 6:\n\t\tres += '-six'\n\telif n % 10 == 7:\n\t\tres += '-seven'\n\telif n % 10 == 8:\n\t\tres += '-eight'\n\telif n % 10 == 9:\n\t\tres += '-nine'\n\n\tprint(res)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+                ```
+
+                Entry point requirement:
+                You MUST implement a method or function named 'solve'. Match reasonable types derived from the Python solution; return a basic Dafny type or sequence.
+
+                Additional constraints:
+                - No Main method; no printing; return values from the entry method.
+                - Output ONLY Dafny code in a ```dafny``` block.
+
+=== THINKING ===
+Let me analyze the Python code to understand what it does:
+
+1. It reads an integer n from input
+2. It converts the integer to its English word representation
+3. For numbers 0-19, it has specific words
+4. For numbers 20-99, it combines tens (twenty, thirty, etc.) with ones using a hyphen
+
+The key logic:
+- 0-19: specific words like "zero", "one", "two", ..., "nineteen"
+- 20-99: tens place word + hyphen + ones place word (if ones place is not 0)
+
+For the Dafny implementation, I need to:
+1. Create a function that takes an integer and returns a string
+2. Handle the cases for 0-19 directly
+3. Handle 20-99 by combining tens and ones with hyphen
+4. The function should be named 'solve' and take an integer parameter
+
+Let me write the Dafny code:
+
+```dafny
+method solve(n: int) returns (result: string)
+  requires 0 <= n <= 99
+{
+  if n == 0 {
+    result := "zero";
+  } else if n == 1 {
+    result := "one";
+  } else if n == 2 {
+    result := "two";
+  } else if n == 3 {
+    result := "three";
+  } else if n == 4 {
+    result := "four";
+  } else if n == 5 {
+    result := "five";
+  } else if n == 6 {
+    result := "six";
+  } else if n == 7 {
+    result := "seven";
+  } else if n == 8 {
+    result := "eight";
+  } else if n == 9 {
+    result := "nine";
+  } else if n == 10 {
+    result := "ten";
+  } else if n == 11 {
+    result := "eleven";
+  } else if n == 12 {
+    result := "twelve";
+  } else if n == 13 {
+    result := "thirteen";
+  } else if n == 14 {
+    result := "fourteen";
+  } else if n == 15 {
+    result := "fifteen";
+  } else if n == 16 {
+    result := "sixteen";
+  } else if n == 17 {
+    result := "seventeen";
+  } else if n == 18 {
+    result := "eighteen";
+  } else if n == 19 {
+    result := "nineteen";
+  }
+
+I'll continue handling the remaining unique word representations for numbers between 11 and 19, ensuring each gets its specific string mapping.
+
+For numbers above 19, I'll break down the number into tens and ones places. I'll map the tens digit to its corresponding word representation like "twenty", "thirty", etc. Then I'll handle the ones digit separately to construct the full number word.
+
+If the tens place is zero, I'll just use the ones digit word. Otherwise, I'll combine the tens and ones words appropriately, creating a complete number representation.
+
+I'll use a hyphen to connect the tens and ones words, ensuring a grammatically correct number word like "twenty-three" or "fifty-seven".
+
+The code systematically converts numeric digits into their corresponding word representations, covering the entire range from zero to ninety-nine through nested conditional logic. This approach provides a comprehensive translation of numeric values into readable text.
+
+=== RESPONSE ===
+```dafny
+method solve(n: int) returns (result: string)
+  requires 0 <= n <= 99
+{
+  if n == 0 {
+    result := "zero";
+  } else if n == 1 {
+    result := "one";
+  } else if n == 2 {
+    result := "two";
+  } else if n == 3 {
+    result := "three";
+  } else if n == 4 {
+    result := "four";
+  } else if n == 5 {
+    result := "five";
+  } else if n == 6 {
+    result := "six";
+  } else if n == 7 {
+    result := "seven";
+  } else if n == 8 {
+    result := "eight";
+  } else if n == 9 {
+    result := "nine";
+  } else if n == 10 {
+    result := "ten";
+  } else if n == 11 {
+    result := "eleven";
+  } else if n == 12 {
+    result := "twelve";
+  } else if n == 13 {
+    result := "thirteen";
+  } else if n == 14 {
+    result := "fourteen";
+  } else if n == 15 {
+    result := "fifteen";
+  } else if n == 16 {
+    result := "sixteen";
+  } else if n == 17 {
+    result := "seventeen";
+  } else if n == 18 {
+    result := "eighteen";
+  } else if n == 19 {
+    result := "nineteen";
+  } else {
+    var tens := n / 10;
+    var ones := n % 10;
+    var tensWord: string;
+    
+    if tens == 2 {
+      tensWord := "twenty";
+    } else if tens == 3 {
+      tensWord := "thirty";
+    } else if tens == 4 {
+      tensWord := "forty";
+    } else if tens == 5 {
+      tensWord := "fifty";
+    } else if tens == 6 {
+      tensWord := "sixty";
+    } else if tens == 7 {
+      tensWord := "seventy";
+    } else if tens == 8 {
+      tensWord := "eighty";
+    } else if tens == 9 {
+      tensWord := "ninety";
+    } else {
+      tensWord := "";
+    }
+    
+    if ones == 0 {
+      result := tensWord;
+    } else {
+      var onesWord: string;
+      if ones == 1 {
+        onesWord := "one";
+      } else if ones == 2 {
+        onesWord := "two";
+      } else if ones == 3 {
+        onesWord := "three";
+      } else if ones == 4 {
+        onesWord := "four";
+      } else if ones == 5 {
+        onesWord := "five";
+      } else if ones == 6 {
+        onesWord := "six";
+      } else if ones == 7 {
+        onesWord := "seven";
+      } else if ones == 8 {
+        onesWord := "eight";
+      } else if ones == 9 {
+        onesWord := "nine";
+      } else {
+        onesWord := "";
+      }
+      result := tensWord + "-" + onesWord;
+    }
+  }
+}
+```

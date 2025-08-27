@@ -1,0 +1,29 @@
+## Problem Statement
+
+Given two teams' throw distances, determine the optimal threshold value `d` that maximizes the score difference (first team score minus second team score).
+
+**Scoring Rules:**
+- Throws with distance ≤ d earn 2 points
+- Throws with distance > d earn 3 points
+- d can be any non-negative integer
+
+**Input Format:**
+- Line 1: integer n (number of first team throws, 1 ≤ n ≤ 2×10⁵)
+- Line 2: n space-separated integers a₁, a₂, ..., aₙ (first team throw distances, 1 ≤ aᵢ ≤ 2×10⁹)
+- Line 3: integer m (number of second team throws, 1 ≤ m ≤ 2×10⁵)
+- Line 4: m space-separated integers b₁, b₂, ..., bₘ (second team throw distances, 1 ≤ bᵢ ≤ 2×10⁹)
+
+**Output Format:**
+- Single line in format "a:b" where a is first team score and b is second team score
+- Choose the optimal d that maximizes (a - b)
+- If multiple optimal solutions exist, choose the one with maximum value of a
+
+## Test Cases
+
+• Input: n=3, first team distances [1,2,3], m=2, second team distances [5,6] → Output: "9:6"
+• Input: n=5, first team distances [6,7,8,9,10], m=5, second team distances [1,2,3,4,5] → Output: "15:10"
+• Input: n=5, first team distances [1,2,3,4,5], m=5, second team distances [6,7,8,9,10] → Output: "15:15"
+• Input: n=3, first team distances [1,2,3], m=3, second team distances [6,4,5] → Output: "9:9"
+• Input: n=1, first team distances [1], m=2, second team distances [1,2] → Output: "2:4"
+• Input: n=3, first team distances [2,2,2], m=3, second team distances [1,1,1] → Output: "9:6"
+• Input: n=2, first team distances [2,2], m=2, second team distances [2,2] → Output: "6:6"

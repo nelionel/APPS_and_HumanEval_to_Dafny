@@ -1,0 +1,136 @@
+==================================================
+STAGE 0 – Clean NL Rewrite
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+An accordion is a string (yes, in the real world accordions are musical instruments, but let's forget about it for a while) which can be represented as a concatenation of: an opening bracket (ASCII code $091$), a colon (ASCII code $058$), some (possibly zero) vertical line characters (ASCII code $124$), another colon, and a closing bracket (ASCII code $093$). The length of the accordion is the number of characters in it.
+
+For example, [::], [:||:] and [:|||:] are accordions having length $4$, $6$ and $7$. (:|:), {:||:}, [:], ]:||:[ are not accordions. 
+
+You are given a string $s$. You want to transform it into an accordion by removing some (possibly zero) characters from it. Note that you may not insert new characters or reorder existing ones. Is it possible to obtain an accordion by removing characters from $s$, and if so, what is the maximum possible length of the result?
+
+
+-----Input-----
+
+The only line contains one string $s$ ($1 \le |s| \le 500000$). It consists of lowercase Latin letters and characters [, ], : and |.
+
+
+-----Output-----
+
+If it is not possible to obtain an accordion by removing some characters from $s$, print $-1$. Otherwise print maximum possible length of the resulting accordion.
+
+
+-----Examples-----
+Input
+|[a:b:|]
+
+Output
+4
+
+Input
+|]:[|:]
+
+Output
+-1
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "s = input()\nn = len(s)\nind = -1\nf = False\nfor i in range(n):\n    if s[i] == '[':\n        f = True\n    elif s[i] == ':':\n        if f:\n            ind = i\n            break\nbind = -1\nf = False\nfor i in range(n-1,-1,-1):\n    if s[i] == ']':\n        f = True\n    elif s[i] == ':':\n        if f:\n            bind = i\n            break\n# print(ind,bind)\nif ind == -1 or bind == -1:\n    print(-1)\nelif ind >= bind:\n    print(-1)\nelse:\n    ans = 4\n    for i in range(ind+1,bind):\n        if s[i] == '|':\n            ans += 1\n    print(ans)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('|[a:b:|]\n') == '4\n'
+    assert solve('|]:[|:]\n') == '-1\n'
+    assert solve(':][:\n') == '-1\n'
+    assert solve(':[]:\n') == '-1\n'
+    assert solve('[[:]]\n') == '-1\n'
+    assert solve('[::]\n') == '4\n'
+    assert solve(']:|:[\n') == '-1\n'
+    assert solve(':::::]\n') == '-1\n'
+    assert solve('::::]\n') == '-1\n'
+    assert solve('::[]\n') == '-1\n'
+    assert solve('[]\n') == '-1\n'
+    assert solve('[a|[::]\n') == '4\n'
+    assert solve('dsfdsfds\n') == '-1\n'
+    assert solve(':[||]:\n') == '-1\n'
+    assert solve('::]\n') == '-1\n'
+    assert solve(':::]\n') == '-1\n'
+    assert solve('[||]\n') == '-1\n'
+    assert solve(':[[[:]]]:\n') == '-1\n'
+    assert solve('::]::[:]::[::\n') == '-1\n'
+    assert solve('[:|:]\n') == '5\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+=== RESPONSE ===
+**Problem Statement:**
+
+Given a string, find the maximum length accordion that can be formed by removing some characters (without reordering). An accordion has the exact format: `[:|*:]` where `|*` represents zero or more vertical bar characters `|`. Return the maximum possible accordion length, or -1 if no accordion can be formed.
+
+**Test Cases:**
+
+• Input `|[a:b:|]` → Output `4` (forms `[::]`)
+• Input `|]:[|:]` → Output `-1` (cannot form valid accordion)
+• Input `:][:` → Output `-1` (missing required brackets)
+• Input `:[]:` → Output `-1` (missing colons in correct positions)
+• Input `[[:]]` → Output `-1` (missing colons)
+• Input `[::]` → Output `4` (already valid accordion)
+• Input `]:|:[` → Output `-1` (wrong bracket order)
+• Input `:::::]` → Output `-1` (missing opening bracket)
+• Input `::::]` → Output `-1` (missing opening bracket)
+• Input `::[` → Output `-1` (missing closing bracket and colon)
+• Input `[]` → Output `-1` (missing colons)
+• Input `[a|[::]` → Output `4` (forms `[::]`)
+• Input `dsfdsfds` → Output `-1` (no accordion characters)
+• Input `:[||]:` → Output `-1` (wrong bracket order)
+• Input `::]` → Output `-1` (missing opening bracket)
+• Input `:::]` → Output `-1` (missing opening bracket)
+• Input `[||]` → Output `-1` (missing colons)
+• Input `:[[[:]]]:\` → Output `-1` (invalid structure)
+• Input `::]::[:]::[::\` → Output `-1` (cannot form valid accordion)
+• Input `[:|:]` → Output `5` (forms `[:|:]` with one vertical bar)

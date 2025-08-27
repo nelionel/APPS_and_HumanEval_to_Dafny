@@ -1,0 +1,21 @@
+## Problem Statement
+
+Given a sequence of n pieces where each piece either contains a nut (1) or doesn't (0), determine the number of ways to partition the sequence such that each partition contains exactly one nut. Partitions are created by placing breaks between adjacent pieces.
+
+**Input:**
+- First line: integer n (1 ≤ n ≤ 100) - number of pieces
+- Second line: n integers, each either 0 or 1, where 1 represents a piece with a nut
+
+**Output:**
+- Number of valid ways to partition the sequence (0 if impossible)
+
+## Test Cases
+
+• Sequence [0,1,0]: Expected output 1 (no breaks needed, entire sequence forms one partition with one nut)
+• Sequence [1,0,1,0,1]: Expected output 4 (four different ways to place breaks between the three nuts)
+• Sequence [0,0,1,0,0,0,1,1,0,1]: Expected output 8
+• Single piece with no nut [0]: Expected output 0 (impossible)
+• Single piece with nut [1]: Expected output 1 (no breaks needed)
+• All pieces have nuts (various lengths): Expected output 1 (no breaks allowed, each piece forms its own partition)
+• No pieces have nuts (various lengths): Expected output 0 (impossible to satisfy constraint)
+• Multiple nuts with zero pieces between some adjacent nuts: Expected output varies based on positions where breaks can be placed

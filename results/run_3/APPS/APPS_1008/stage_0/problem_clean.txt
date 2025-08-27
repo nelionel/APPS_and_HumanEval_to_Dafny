@@ -1,0 +1,18 @@
+## Problem Statement
+
+Given a string `s` and an integer `k`, determine if the string can be split into exactly `k` consecutive substrings where each substring is a palindrome and all substrings have equal length.
+
+## Test Cases
+
+• String "saba" with k=2: Cannot be split into 2 equal-length palindromes → NO
+• String "saddastavvat" with k=2: Can be split into "saddas" and "tavvat" (both palindromes of length 6) → YES
+• String "aaaaaaaaaa" with k=3: Length 10 is not divisible by 3 → NO
+• String "aaaaaa" with k=3: Can be split into three "aa" palindromes → YES
+• String "abaacca" with k=2: Length not divisible by 2 → NO
+• String "a" with k=1: Single character is a palindrome → YES
+• String "princeofpersia" with k=1: Not a palindrome → NO
+• Very long palindromic string with k=1: Is a palindrome → YES
+• String "yfhqnbzaqeqmcvtsbcdn" with k=456: Length not divisible by 456 → NO
+• Various other strings with different k values testing edge cases and non-palindromic splits → NO
+• String "a" with k=3: Length not divisible by 3 → NO
+• String "aa" with k=2: Can be split into two "a" palindromes → YES

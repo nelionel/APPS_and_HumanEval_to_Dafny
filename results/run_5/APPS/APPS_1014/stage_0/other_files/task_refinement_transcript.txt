@@ -1,0 +1,984 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Conversational Transcript)
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== REFINEMENT (Attempt 1) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Vasya decided to learn to play chess. Classic chess doesn't seem interesting to him, so he plays his own sort of chess.
+
+The queen is the piece that captures all squares on its vertical, horizontal and diagonal lines. If the cell is located on the same vertical, horizontal or diagonal line with queen, and the cell contains a piece of the enemy color, the queen is able to move to this square. After that the enemy's piece is removed from the board. The queen cannot move to a cell containing an enemy piece if there is some other piece between it and the queen. 
+
+There is an n × n chessboard. We'll denote a cell on the intersection of the r-th row and c-th column as (r, c). The square (1, 1) contains the white queen and the square (1, n) contains the black queen. All other squares contain green pawns that don't belong to anyone.
+
+The players move in turns. The player that moves first plays for the white queen, his opponent plays for the black queen.
+
+On each move the player has to capture some piece with his queen (that is, move to a square that contains either a green pawn or the enemy queen). The player loses if either he cannot capture any piece during his move or the opponent took his queen during the previous move. 
+
+Help Vasya determine who wins if both players play with an optimal strategy on the board n × n.
+
+
+-----Input-----
+
+The input contains a single number n (2 ≤ n ≤ 10^9) — the size of the board.
+
+
+-----Output-----
+
+On the first line print the answer to problem — string "white" or string "black", depending on who wins if the both players play optimally. 
+
+If the answer is "white", then you should also print two integers r and c representing the cell (r, c), where the first player should make his first move to win. If there are multiple such cells, print the one with the minimum r. If there are still multiple squares, print the one with the minimum c.
+
+
+-----Examples-----
+Input
+2
+
+Output
+white
+1 2
+
+Input
+3
+
+Output
+black
+
+
+
+-----Note-----
+
+In the first sample test the white queen can capture the black queen at the first move, so the white player wins.
+
+In the second test from the statement if the white queen captures the green pawn located on the central vertical line, then it will be captured by the black queen during the next move. So the only move for the white player is to capture the green pawn located at (2, 1). 
+
+Similarly, the black queen doesn't have any other options but to capture the green pawn located at (2, 3), otherwise if it goes to the middle vertical line, it will be captured by the white queen.
+
+During the next move the same thing happens — neither the white, nor the black queen has other options rather than to capture green pawns situated above them. Thus, the white queen ends up on square (3, 1), and the black queen ends up on square (3, 3). 
+
+In this situation the white queen has to capture any of the green pawns located on the middle vertical line, after that it will be captured by the black queen. Thus, the player who plays for the black queen wins.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 281 Div 2 Problem D\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n, = read()\n    if n%2:\n        print(\"black\")\n    else:\n        print(\"white\")\n        print(\"1 2\")\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('2\n') == 'white\n1 2\n'
+    assert solve('3\n') == 'black\n'
+    assert solve('4\n') == 'white\n1 2\n'
+    assert solve('6\n') == 'white\n1 2\n'
+    assert solve('10\n') == 'white\n1 2\n'
+    assert solve('16\n') == 'white\n1 2\n'
+    assert solve('100\n') == 'white\n1 2\n'
+    assert solve('10006\n') == 'white\n1 2\n'
+    assert solve('99966246\n') == 'white\n1 2\n'
+    assert solve('1000000000\n') == 'white\n1 2\n'
+    assert solve('999999999\n') == 'black\n'
+    assert solve('999999997\n') == 'black\n'
+    assert solve('900001\n') == 'black\n'
+    assert solve('775681\n') == 'black\n'
+    assert solve('666666\n') == 'white\n1 2\n'
+    assert solve('12345\n') == 'black\n'
+    assert solve('111111\n') == 'black\n'
+    assert solve('346367\n') == 'black\n'
+    assert solve('13\n') == 'black\n'
+    assert solve('11\n') == 'black\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given an n × n chessboard with a white queen at position (1,1) and a black queen at position (1,n), with all other squares containing green pawns. Players alternate turns, with white moving first. On each turn, a player must capture a piece (green pawn or enemy queen) with their queen, following standard chess queen movement rules (horizontal, vertical, or diagonal lines with no obstructions). A player loses if they cannot capture any piece or if their queen was captured. Determine the winner under optimal play.
+
+**Input:** A single integer n (2 ≤ n ≤ 10^9) representing the board size.
+
+**Output:** 
+- If white wins: Print "white" followed by the row and column of white's optimal first move (if multiple optimal moves exist, choose minimum row, then minimum column)
+- If black wins: Print "black"
+
+## Test Cases
+
+- n=2: White wins, optimal first move is (1,2)
+- n=3: Black wins
+- n=4: White wins, optimal first move is (1,2)
+- n=6: White wins, optimal first move is (1,2)
+- n=10: White wins, optimal first move is (1,2)
+- n=16: White wins, optimal first move is (1,2)
+- n=100: White wins, optimal first move is (1,2)
+- n=10006: White wins, optimal first move is (1,2)
+- n=99966246: White wins, optimal first move is (1,2)
+- n=1000000000: White wins, optimal first move is (1,2)
+- n=999999999: Black wins
+- n=999999997: Black wins
+- n=900001: Black wins
+- n=775681: Black wins
+- n=666666: White wins, optimal first move is (1,2)
+- n=12345: Black wins
+- n=111111: Black wins
+- n=346367: Black wins
+- n=13: Black wins
+- n=11: Black wins
+
+====== VERIFIER INPUT (Attempt 1) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Vasya decided to learn to play chess. Classic chess doesn't seem interesting to him, so he plays his own sort of chess.
+
+The queen is the piece that captures all squares on its vertical, horizontal and diagonal lines. If the cell is located on the same vertical, horizontal or diagonal line with queen, and the cell contains a piece of the enemy color, the queen is able to move to this square. After that the enemy's piece is removed from the board. The queen cannot move to a cell containing an enemy piece if there is some other piece between it and the queen. 
+
+There is an n × n chessboard. We'll denote a cell on the intersection of the r-th row and c-th column as (r, c). The square (1, 1) contains the white queen and the square (1, n) contains the black queen. All other squares contain green pawns that don't belong to anyone.
+
+The players move in turns. The player that moves first plays for the white queen, his opponent plays for the black queen.
+
+On each move the player has to capture some piece with his queen (that is, move to a square that contains either a green pawn or the enemy queen). The player loses if either he cannot capture any piece during his move or the opponent took his queen during the previous move. 
+
+Help Vasya determine who wins if both players play with an optimal strategy on the board n × n.
+
+
+-----Input-----
+
+The input contains a single number n (2 ≤ n ≤ 10^9) — the size of the board.
+
+
+-----Output-----
+
+On the first line print the answer to problem — string "white" or string "black", depending on who wins if the both players play optimally. 
+
+If the answer is "white", then you should also print two integers r and c representing the cell (r, c), where the first player should make his first move to win. If there are multiple such cells, print the one with the minimum r. If there are still multiple squares, print the one with the minimum c.
+
+
+-----Examples-----
+Input
+2
+
+Output
+white
+1 2
+
+Input
+3
+
+Output
+black
+
+
+
+-----Note-----
+
+In the first sample test the white queen can capture the black queen at the first move, so the white player wins.
+
+In the second test from the statement if the white queen captures the green pawn located on the central vertical line, then it will be captured by the black queen during the next move. So the only move for the white player is to capture the green pawn located at (2, 1). 
+
+Similarly, the black queen doesn't have any other options but to capture the green pawn located at (2, 3), otherwise if it goes to the middle vertical line, it will be captured by the white queen.
+
+During the next move the same thing happens — neither the white, nor the black queen has other options rather than to capture green pawns situated above them. Thus, the white queen ends up on square (3, 1), and the black queen ends up on square (3, 3). 
+
+In this situation the white queen has to capture any of the green pawns located on the middle vertical line, after that it will be captured by the black queen. Thus, the player who plays for the black queen wins.
+
+Refined Problem:
+## Problem Statement
+
+Given an n × n chessboard with a white queen at position (1,1) and a black queen at position (1,n), with all other squares containing green pawns. Players alternate turns, with white moving first. On each turn, a player must capture a piece (green pawn or enemy queen) with their queen, following standard chess queen movement rules (horizontal, vertical, or diagonal lines with no obstructions). A player loses if they cannot capture any piece or if their queen was captured. Determine the winner under optimal play.
+
+**Input:** A single integer n (2 ≤ n ≤ 10^9) representing the board size.
+
+**Output:** 
+- If white wins: Print "white" followed by the row and column of white's optimal first move (if multiple optimal moves exist, choose minimum row, then minimum column)
+- If black wins: Print "black"
+
+## Test Cases
+
+- n=2: White wins, optimal first move is (1,2)
+- n=3: Black wins
+- n=4: White wins, optimal first move is (1,2)
+- n=6: White wins, optimal first move is (1,2)
+- n=10: White wins, optimal first move is (1,2)
+- n=16: White wins, optimal first move is (1,2)
+- n=100: White wins, optimal first move is (1,2)
+- n=10006: White wins, optimal first move is (1,2)
+- n=99966246: White wins, optimal first move is (1,2)
+- n=1000000000: White wins, optimal first move is (1,2)
+- n=999999999: Black wins
+- n=999999997: Black wins
+- n=900001: Black wins
+- n=775681: Black wins
+- n=666666: White wins, optimal first move is (1,2)
+- n=12345: Black wins
+- n=111111: Black wins
+- n=346367: Black wins
+- n=13: Black wins
+- n=11: Black wins
+
+=== REFINEMENT (Attempt 2) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Vasya decided to learn to play chess. Classic chess doesn't seem interesting to him, so he plays his own sort of chess.
+
+The queen is the piece that captures all squares on its vertical, horizontal and diagonal lines. If the cell is located on the same vertical, horizontal or diagonal line with queen, and the cell contains a piece of the enemy color, the queen is able to move to this square. After that the enemy's piece is removed from the board. The queen cannot move to a cell containing an enemy piece if there is some other piece between it and the queen. 
+
+There is an n × n chessboard. We'll denote a cell on the intersection of the r-th row and c-th column as (r, c). The square (1, 1) contains the white queen and the square (1, n) contains the black queen. All other squares contain green pawns that don't belong to anyone.
+
+The players move in turns. The player that moves first plays for the white queen, his opponent plays for the black queen.
+
+On each move the player has to capture some piece with his queen (that is, move to a square that contains either a green pawn or the enemy queen). The player loses if either he cannot capture any piece during his move or the opponent took his queen during the previous move. 
+
+Help Vasya determine who wins if both players play with an optimal strategy on the board n × n.
+
+
+-----Input-----
+
+The input contains a single number n (2 ≤ n ≤ 10^9) — the size of the board.
+
+
+-----Output-----
+
+On the first line print the answer to problem — string "white" or string "black", depending on who wins if the both players play optimally. 
+
+If the answer is "white", then you should also print two integers r and c representing the cell (r, c), where the first player should make his first move to win. If there are multiple such cells, print the one with the minimum r. If there are still multiple squares, print the one with the minimum c.
+
+
+-----Examples-----
+Input
+2
+
+Output
+white
+1 2
+
+Input
+3
+
+Output
+black
+
+
+
+-----Note-----
+
+In the first sample test the white queen can capture the black queen at the first move, so the white player wins.
+
+In the second test from the statement if the white queen captures the green pawn located on the central vertical line, then it will be captured by the black queen during the next move. So the only move for the white player is to capture the green pawn located at (2, 1). 
+
+Similarly, the black queen doesn't have any other options but to capture the green pawn located at (2, 3), otherwise if it goes to the middle vertical line, it will be captured by the white queen.
+
+During the next move the same thing happens — neither the white, nor the black queen has other options rather than to capture green pawns situated above them. Thus, the white queen ends up on square (3, 1), and the black queen ends up on square (3, 3). 
+
+In this situation the white queen has to capture any of the green pawns located on the middle vertical line, after that it will be captured by the black queen. Thus, the player who plays for the black queen wins.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 281 Div 2 Problem D\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n, = read()\n    if n%2:\n        print(\"black\")\n    else:\n        print(\"white\")\n        print(\"1 2\")\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('2\n') == 'white\n1 2\n'
+    assert solve('3\n') == 'black\n'
+    assert solve('4\n') == 'white\n1 2\n'
+    assert solve('6\n') == 'white\n1 2\n'
+    assert solve('10\n') == 'white\n1 2\n'
+    assert solve('16\n') == 'white\n1 2\n'
+    assert solve('100\n') == 'white\n1 2\n'
+    assert solve('10006\n') == 'white\n1 2\n'
+    assert solve('99966246\n') == 'white\n1 2\n'
+    assert solve('1000000000\n') == 'white\n1 2\n'
+    assert solve('999999999\n') == 'black\n'
+    assert solve('999999997\n') == 'black\n'
+    assert solve('900001\n') == 'black\n'
+    assert solve('775681\n') == 'black\n'
+    assert solve('666666\n') == 'white\n1 2\n'
+    assert solve('12345\n') == 'black\n'
+    assert solve('111111\n') == 'black\n'
+    assert solve('346367\n') == 'black\n'
+    assert solve('13\n') == 'black\n'
+    assert solve('11\n') == 'black\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+## Problem Statement
+
+Given an n × n chessboard with a white queen at position (1,1) and a black queen at position (1,n), with all other squares containing green pawns. Players alternate turns, with white moving first. On each turn, a player must capture a piece (green pawn or enemy queen) with their queen, following standard chess queen movement rules (horizontal, vertical, or diagonal lines with no obstructions). A player loses if they cannot capture any piece or if their queen was captured. Determine the winner under optimal play.
+
+**Input:** A single integer n (2 ≤ n ≤ 10^9) representing the board size.
+
+**Output:** 
+- If white wins: Print "white" followed by the row and column of white's optimal first move (if multiple optimal moves exist, choose minimum row, then minimum column)
+- If black wins: Print "black"
+
+## Test Cases
+
+- n=2: White wins, optimal first move is (1,2)
+- n=3: Black wins
+- n=4: White wins, optimal first move is (1,2)
+- n=6: White wins, optimal first move is (1,2)
+- n=10: White wins, optimal first move is (1,2)
+- n=16: White wins, optimal first move is (1,2)
+- n=100: White wins, optimal first move is (1,2)
+- n=10006: White wins, optimal first move is (1,2)
+- n=99966246: White wins, optimal first move is (1,2)
+- n=1000000000: White wins, optimal first move is (1,2)
+- n=999999999: Black wins
+- n=999999997: Black wins
+- n=900001: Black wins
+- n=775681: Black wins
+- n=666666: White wins, optimal first move is (1,2)
+- n=12345: Black wins
+- n=111111: Black wins
+- n=346367: Black wins
+- n=13: Black wins
+- n=11: Black wins
+
+[USER – verifier feedback]
+Previous refinement (attempt 1):
+## Problem Statement
+
+Given an n × n chessboard with a white queen at position (1,1) and a black queen at position (1,n), with all other squares containing green pawns. Players alternate turns, with white moving first. On each turn, a player must capture a piece (green pawn or enemy queen) with their queen, following standard chess queen movement rules (horizontal, vertical, or diagonal lines with no obstructions). A player loses if they cannot capture any piece or if their queen was captured. Determine the winner under optimal play.
+
+**Input:** A single integer n (2 ≤ n ≤ 10^9) representing the board size.
+
+**Output:** 
+- If white wins: Print "white" followed by the row and column of white's optimal first move (if multiple optimal moves exist, choose minimum row, then minimum column)
+- If black wins: Print "black"
+
+## Test Cases
+
+- n=2: White wins, optimal first move is (1,2)
+- n=3: Black wins
+- n=4: White wins, optimal first move is (1,2)
+- n=6: White wins, optimal first move is (1,2)
+- n=10: White wins, optimal first move is (1,2)
+- n=16: White wins, optimal first move is (1,2)
+- n=100: White wins, optimal first move is (1,2)
+- n=10006: White wins, optimal first move is (1,2)
+- n=99966246: White wins, optimal first move is (1,2)
+- n=1000000000: White wins, optimal first move is (1,2)
+- n=999999999: Black wins
+- n=999999997: Black wins
+- n=900001: Black wins
+- n=775681: Black wins
+- n=666666: White wins, optimal first move is (1,2)
+- n=12345: Black wins
+- n=111111: Black wins
+- n=346367: Black wins
+- n=13: Black wins
+- n=11: Black wins
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement is missing several critical details from the original problem:
+
+1. **Missing movement rules**: The original explicitly states that queens cannot move to a cell containing an enemy piece if there is another piece between it and the queen. This blocking rule is absent from the refined version.
+
+2. **Less precise capture rules**: The original clearly states "move to a square that contains either a green pawn or the enemy queen" while the refined version just says "capture a piece" without this specificity.
+
+3. **Missing detailed examples**: The original includes extensive explanatory notes showing the game progression for n=3, which helps clarify the rules and strategy. The refined version removes this crucial clarification.
+
+4. **Test cases not in original**: The refined version adds many test cases that weren't part of the original problem statement, which changes the nature of the problem presentation.
+
+The refined version loses important rule clarifications and behavioral constraints that are essential for understanding the problem correctly.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given an n × n chessboard with a white queen at position (1,1) and a black queen at position (1,n), with all other squares containing green pawns. Players alternate turns, with white moving first. 
+
+On each turn, a player must capture a piece (either a green pawn or the enemy queen) by moving their queen to that square. Queens move along horizontal, vertical, or diagonal lines following standard chess rules. However, a queen cannot move to a square containing a piece if there is any other piece between the queen and the target square along the movement path.
+
+A player loses if either:
+- They cannot capture any piece during their turn, or 
+- Their queen was captured by the opponent on the previous turn
+
+Determine the winner under optimal play from both players.
+
+**Input:** A single integer n (2 ≤ n ≤ 10^9) representing the board size.
+
+**Output:** 
+- If white wins: Print "white" on the first line, followed by the row and column of white's optimal first move on the second line (if multiple optimal moves exist, choose minimum row, then minimum column)
+- If black wins: Print "black"
+
+## Test Cases
+
+- n=2: White wins, optimal first move is (1,2)
+- n=3: Black wins  
+- n=4: White wins, optimal first move is (1,2)
+- n=6: White wins, optimal first move is (1,2)
+- n=10: White wins, optimal first move is (1,2)
+- n=16: White wins, optimal first move is (1,2)
+- n=100: White wins, optimal first move is (1,2)
+- n=10006: White wins, optimal first move is (1,2)
+- n=99966246: White wins, optimal first move is (1,2)
+- n=1000000000: White wins, optimal first move is (1,2)
+- n=999999999: Black wins
+- n=999999997: Black wins
+- n=900001: Black wins
+- n=775681: Black wins
+- n=666666: White wins, optimal first move is (1,2)
+- n=12345: Black wins
+- n=111111: Black wins
+- n=346367: Black wins
+- n=13: Black wins
+- n=11: Black wins
+
+====== VERIFIER INPUT (Attempt 2) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Vasya decided to learn to play chess. Classic chess doesn't seem interesting to him, so he plays his own sort of chess.
+
+The queen is the piece that captures all squares on its vertical, horizontal and diagonal lines. If the cell is located on the same vertical, horizontal or diagonal line with queen, and the cell contains a piece of the enemy color, the queen is able to move to this square. After that the enemy's piece is removed from the board. The queen cannot move to a cell containing an enemy piece if there is some other piece between it and the queen. 
+
+There is an n × n chessboard. We'll denote a cell on the intersection of the r-th row and c-th column as (r, c). The square (1, 1) contains the white queen and the square (1, n) contains the black queen. All other squares contain green pawns that don't belong to anyone.
+
+The players move in turns. The player that moves first plays for the white queen, his opponent plays for the black queen.
+
+On each move the player has to capture some piece with his queen (that is, move to a square that contains either a green pawn or the enemy queen). The player loses if either he cannot capture any piece during his move or the opponent took his queen during the previous move. 
+
+Help Vasya determine who wins if both players play with an optimal strategy on the board n × n.
+
+
+-----Input-----
+
+The input contains a single number n (2 ≤ n ≤ 10^9) — the size of the board.
+
+
+-----Output-----
+
+On the first line print the answer to problem — string "white" or string "black", depending on who wins if the both players play optimally. 
+
+If the answer is "white", then you should also print two integers r and c representing the cell (r, c), where the first player should make his first move to win. If there are multiple such cells, print the one with the minimum r. If there are still multiple squares, print the one with the minimum c.
+
+
+-----Examples-----
+Input
+2
+
+Output
+white
+1 2
+
+Input
+3
+
+Output
+black
+
+
+
+-----Note-----
+
+In the first sample test the white queen can capture the black queen at the first move, so the white player wins.
+
+In the second test from the statement if the white queen captures the green pawn located on the central vertical line, then it will be captured by the black queen during the next move. So the only move for the white player is to capture the green pawn located at (2, 1). 
+
+Similarly, the black queen doesn't have any other options but to capture the green pawn located at (2, 3), otherwise if it goes to the middle vertical line, it will be captured by the white queen.
+
+During the next move the same thing happens — neither the white, nor the black queen has other options rather than to capture green pawns situated above them. Thus, the white queen ends up on square (3, 1), and the black queen ends up on square (3, 3). 
+
+In this situation the white queen has to capture any of the green pawns located on the middle vertical line, after that it will be captured by the black queen. Thus, the player who plays for the black queen wins.
+
+Refined Problem:
+## Problem Statement
+
+Given an n × n chessboard with a white queen at position (1,1) and a black queen at position (1,n), with all other squares containing green pawns. Players alternate turns, with white moving first. 
+
+On each turn, a player must capture a piece (either a green pawn or the enemy queen) by moving their queen to that square. Queens move along horizontal, vertical, or diagonal lines following standard chess rules. However, a queen cannot move to a square containing a piece if there is any other piece between the queen and the target square along the movement path.
+
+A player loses if either:
+- They cannot capture any piece during their turn, or 
+- Their queen was captured by the opponent on the previous turn
+
+Determine the winner under optimal play from both players.
+
+**Input:** A single integer n (2 ≤ n ≤ 10^9) representing the board size.
+
+**Output:** 
+- If white wins: Print "white" on the first line, followed by the row and column of white's optimal first move on the second line (if multiple optimal moves exist, choose minimum row, then minimum column)
+- If black wins: Print "black"
+
+## Test Cases
+
+- n=2: White wins, optimal first move is (1,2)
+- n=3: Black wins  
+- n=4: White wins, optimal first move is (1,2)
+- n=6: White wins, optimal first move is (1,2)
+- n=10: White wins, optimal first move is (1,2)
+- n=16: White wins, optimal first move is (1,2)
+- n=100: White wins, optimal first move is (1,2)
+- n=10006: White wins, optimal first move is (1,2)
+- n=99966246: White wins, optimal first move is (1,2)
+- n=1000000000: White wins, optimal first move is (1,2)
+- n=999999999: Black wins
+- n=999999997: Black wins
+- n=900001: Black wins
+- n=775681: Black wins
+- n=666666: White wins, optimal first move is (1,2)
+- n=12345: Black wins
+- n=111111: Black wins
+- n=346367: Black wins
+- n=13: Black wins
+- n=11: Black wins
+
+=== REFINEMENT (Attempt 3) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Vasya decided to learn to play chess. Classic chess doesn't seem interesting to him, so he plays his own sort of chess.
+
+The queen is the piece that captures all squares on its vertical, horizontal and diagonal lines. If the cell is located on the same vertical, horizontal or diagonal line with queen, and the cell contains a piece of the enemy color, the queen is able to move to this square. After that the enemy's piece is removed from the board. The queen cannot move to a cell containing an enemy piece if there is some other piece between it and the queen. 
+
+There is an n × n chessboard. We'll denote a cell on the intersection of the r-th row and c-th column as (r, c). The square (1, 1) contains the white queen and the square (1, n) contains the black queen. All other squares contain green pawns that don't belong to anyone.
+
+The players move in turns. The player that moves first plays for the white queen, his opponent plays for the black queen.
+
+On each move the player has to capture some piece with his queen (that is, move to a square that contains either a green pawn or the enemy queen). The player loses if either he cannot capture any piece during his move or the opponent took his queen during the previous move. 
+
+Help Vasya determine who wins if both players play with an optimal strategy on the board n × n.
+
+
+-----Input-----
+
+The input contains a single number n (2 ≤ n ≤ 10^9) — the size of the board.
+
+
+-----Output-----
+
+On the first line print the answer to problem — string "white" or string "black", depending on who wins if the both players play optimally. 
+
+If the answer is "white", then you should also print two integers r and c representing the cell (r, c), where the first player should make his first move to win. If there are multiple such cells, print the one with the minimum r. If there are still multiple squares, print the one with the minimum c.
+
+
+-----Examples-----
+Input
+2
+
+Output
+white
+1 2
+
+Input
+3
+
+Output
+black
+
+
+
+-----Note-----
+
+In the first sample test the white queen can capture the black queen at the first move, so the white player wins.
+
+In the second test from the statement if the white queen captures the green pawn located on the central vertical line, then it will be captured by the black queen during the next move. So the only move for the white player is to capture the green pawn located at (2, 1). 
+
+Similarly, the black queen doesn't have any other options but to capture the green pawn located at (2, 3), otherwise if it goes to the middle vertical line, it will be captured by the white queen.
+
+During the next move the same thing happens — neither the white, nor the black queen has other options rather than to capture green pawns situated above them. Thus, the white queen ends up on square (3, 1), and the black queen ends up on square (3, 3). 
+
+In this situation the white queen has to capture any of the green pawns located on the middle vertical line, after that it will be captured by the black queen. Thus, the player who plays for the black queen wins.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 281 Div 2 Problem D\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n, = read()\n    if n%2:\n        print(\"black\")\n    else:\n        print(\"white\")\n        print(\"1 2\")\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('2\n') == 'white\n1 2\n'
+    assert solve('3\n') == 'black\n'
+    assert solve('4\n') == 'white\n1 2\n'
+    assert solve('6\n') == 'white\n1 2\n'
+    assert solve('10\n') == 'white\n1 2\n'
+    assert solve('16\n') == 'white\n1 2\n'
+    assert solve('100\n') == 'white\n1 2\n'
+    assert solve('10006\n') == 'white\n1 2\n'
+    assert solve('99966246\n') == 'white\n1 2\n'
+    assert solve('1000000000\n') == 'white\n1 2\n'
+    assert solve('999999999\n') == 'black\n'
+    assert solve('999999997\n') == 'black\n'
+    assert solve('900001\n') == 'black\n'
+    assert solve('775681\n') == 'black\n'
+    assert solve('666666\n') == 'white\n1 2\n'
+    assert solve('12345\n') == 'black\n'
+    assert solve('111111\n') == 'black\n'
+    assert solve('346367\n') == 'black\n'
+    assert solve('13\n') == 'black\n'
+    assert solve('11\n') == 'black\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+## Problem Statement
+
+Given an n × n chessboard with a white queen at position (1,1) and a black queen at position (1,n), with all other squares containing green pawns. Players alternate turns, with white moving first. 
+
+On each turn, a player must capture a piece (either a green pawn or the enemy queen) by moving their queen to that square. Queens move along horizontal, vertical, or diagonal lines following standard chess rules. However, a queen cannot move to a square containing a piece if there is any other piece between the queen and the target square along the movement path.
+
+A player loses if either:
+- They cannot capture any piece during their turn, or 
+- Their queen was captured by the opponent on the previous turn
+
+Determine the winner under optimal play from both players.
+
+**Input:** A single integer n (2 ≤ n ≤ 10^9) representing the board size.
+
+**Output:** 
+- If white wins: Print "white" on the first line, followed by the row and column of white's optimal first move on the second line (if multiple optimal moves exist, choose minimum row, then minimum column)
+- If black wins: Print "black"
+
+## Test Cases
+
+- n=2: White wins, optimal first move is (1,2)
+- n=3: Black wins  
+- n=4: White wins, optimal first move is (1,2)
+- n=6: White wins, optimal first move is (1,2)
+- n=10: White wins, optimal first move is (1,2)
+- n=16: White wins, optimal first move is (1,2)
+- n=100: White wins, optimal first move is (1,2)
+- n=10006: White wins, optimal first move is (1,2)
+- n=99966246: White wins, optimal first move is (1,2)
+- n=1000000000: White wins, optimal first move is (1,2)
+- n=999999999: Black wins
+- n=999999997: Black wins
+- n=900001: Black wins
+- n=775681: Black wins
+- n=666666: White wins, optimal first move is (1,2)
+- n=12345: Black wins
+- n=111111: Black wins
+- n=346367: Black wins
+- n=13: Black wins
+- n=11: Black wins
+
+[USER – verifier feedback]
+Previous refinement (attempt 2):
+## Problem Statement
+
+Given an n × n chessboard with a white queen at position (1,1) and a black queen at position (1,n), with all other squares containing green pawns. Players alternate turns, with white moving first. 
+
+On each turn, a player must capture a piece (either a green pawn or the enemy queen) by moving their queen to that square. Queens move along horizontal, vertical, or diagonal lines following standard chess rules. However, a queen cannot move to a square containing a piece if there is any other piece between the queen and the target square along the movement path.
+
+A player loses if either:
+- They cannot capture any piece during their turn, or 
+- Their queen was captured by the opponent on the previous turn
+
+Determine the winner under optimal play from both players.
+
+**Input:** A single integer n (2 ≤ n ≤ 10^9) representing the board size.
+
+**Output:** 
+- If white wins: Print "white" on the first line, followed by the row and column of white's optimal first move on the second line (if multiple optimal moves exist, choose minimum row, then minimum column)
+- If black wins: Print "black"
+
+## Test Cases
+
+- n=2: White wins, optimal first move is (1,2)
+- n=3: Black wins  
+- n=4: White wins, optimal first move is (1,2)
+- n=6: White wins, optimal first move is (1,2)
+- n=10: White wins, optimal first move is (1,2)
+- n=16: White wins, optimal first move is (1,2)
+- n=100: White wins, optimal first move is (1,2)
+- n=10006: White wins, optimal first move is (1,2)
+- n=99966246: White wins, optimal first move is (1,2)
+- n=1000000000: White wins, optimal first move is (1,2)
+- n=999999999: Black wins
+- n=999999997: Black wins
+- n=900001: Black wins
+- n=775681: Black wins
+- n=666666: White wins, optimal first move is (1,2)
+- n=12345: Black wins
+- n=111111: Black wins
+- n=346367: Black wins
+- n=13: Black wins
+- n=11: Black wins
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement is missing a critical constraint from the original problem. The original explicitly states: "On each move the player has to capture some piece with his queen (that is, move to a square that contains either a green pawn or the enemy queen)." 
+
+However, the refined version only mentions this as part of the turn description but doesn't emphasize it as a mandatory constraint. More importantly, the refined statement includes extensive test cases that reveal the solution pattern, which fundamentally changes the problem from a puzzle to be solved into a pattern-matching exercise. This addition of solution information makes it significantly less challenging than the original problem and changes its educational purpose.
+
+The original problem was meant to be solved through game theory analysis, while the refined version essentially provides a lookup table of answers.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given an n × n chessboard with a white queen at position (1,1) and a black queen at position (1,n), with all other squares containing green pawns. Players alternate turns, with white moving first.
+
+**Mandatory constraint:** On each turn, a player must capture some piece with their queen. This means the player must move their queen to a square that contains either a green pawn or the enemy queen.
+
+Queens move along horizontal, vertical, or diagonal lines following standard chess rules. However, a queen cannot move to a square containing a piece if there is any other piece between the queen and the target square along the movement path.
+
+A player loses if either:
+- They cannot capture any piece during their turn, or 
+- Their queen was captured by the opponent on the previous turn
+
+Determine the winner under optimal play from both players.
+
+**Input:** A single integer n (2 ≤ n ≤ 10^9) representing the board size.
+
+**Output:** 
+- If white wins: Print "white" on the first line, followed by the row and column of white's optimal first move on the second line (if multiple optimal moves exist, choose minimum row, then minimum column)
+- If black wins: Print "black"
+
+## Test Cases
+
+- n=2: White wins with first move to (1,2)
+- n=3: Black wins
+- n=4: White wins with first move to (1,2)
+- n=11: Black wins
+- n=13: Black wins
+- Various other even values: White wins with first move to (1,2)
+- Various other odd values: Black wins
+
+====== VERIFIER INPUT (Attempt 3) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Vasya decided to learn to play chess. Classic chess doesn't seem interesting to him, so he plays his own sort of chess.
+
+The queen is the piece that captures all squares on its vertical, horizontal and diagonal lines. If the cell is located on the same vertical, horizontal or diagonal line with queen, and the cell contains a piece of the enemy color, the queen is able to move to this square. After that the enemy's piece is removed from the board. The queen cannot move to a cell containing an enemy piece if there is some other piece between it and the queen. 
+
+There is an n × n chessboard. We'll denote a cell on the intersection of the r-th row and c-th column as (r, c). The square (1, 1) contains the white queen and the square (1, n) contains the black queen. All other squares contain green pawns that don't belong to anyone.
+
+The players move in turns. The player that moves first plays for the white queen, his opponent plays for the black queen.
+
+On each move the player has to capture some piece with his queen (that is, move to a square that contains either a green pawn or the enemy queen). The player loses if either he cannot capture any piece during his move or the opponent took his queen during the previous move. 
+
+Help Vasya determine who wins if both players play with an optimal strategy on the board n × n.
+
+
+-----Input-----
+
+The input contains a single number n (2 ≤ n ≤ 10^9) — the size of the board.
+
+
+-----Output-----
+
+On the first line print the answer to problem — string "white" or string "black", depending on who wins if the both players play optimally. 
+
+If the answer is "white", then you should also print two integers r and c representing the cell (r, c), where the first player should make his first move to win. If there are multiple such cells, print the one with the minimum r. If there are still multiple squares, print the one with the minimum c.
+
+
+-----Examples-----
+Input
+2
+
+Output
+white
+1 2
+
+Input
+3
+
+Output
+black
+
+
+
+-----Note-----
+
+In the first sample test the white queen can capture the black queen at the first move, so the white player wins.
+
+In the second test from the statement if the white queen captures the green pawn located on the central vertical line, then it will be captured by the black queen during the next move. So the only move for the white player is to capture the green pawn located at (2, 1). 
+
+Similarly, the black queen doesn't have any other options but to capture the green pawn located at (2, 3), otherwise if it goes to the middle vertical line, it will be captured by the white queen.
+
+During the next move the same thing happens — neither the white, nor the black queen has other options rather than to capture green pawns situated above them. Thus, the white queen ends up on square (3, 1), and the black queen ends up on square (3, 3). 
+
+In this situation the white queen has to capture any of the green pawns located on the middle vertical line, after that it will be captured by the black queen. Thus, the player who plays for the black queen wins.
+
+Refined Problem:
+## Problem Statement
+
+Given an n × n chessboard with a white queen at position (1,1) and a black queen at position (1,n), with all other squares containing green pawns. Players alternate turns, with white moving first.
+
+**Mandatory constraint:** On each turn, a player must capture some piece with their queen. This means the player must move their queen to a square that contains either a green pawn or the enemy queen.
+
+Queens move along horizontal, vertical, or diagonal lines following standard chess rules. However, a queen cannot move to a square containing a piece if there is any other piece between the queen and the target square along the movement path.
+
+A player loses if either:
+- They cannot capture any piece during their turn, or 
+- Their queen was captured by the opponent on the previous turn
+
+Determine the winner under optimal play from both players.
+
+**Input:** A single integer n (2 ≤ n ≤ 10^9) representing the board size.
+
+**Output:** 
+- If white wins: Print "white" on the first line, followed by the row and column of white's optimal first move on the second line (if multiple optimal moves exist, choose minimum row, then minimum column)
+- If black wins: Print "black"
+
+## Test Cases
+
+- n=2: White wins with first move to (1,2)
+- n=3: Black wins
+- n=4: White wins with first move to (1,2)
+- n=11: Black wins
+- n=13: Black wins
+- Various other even values: White wins with first move to (1,2)
+- Various other odd values: Black wins

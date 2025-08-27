@@ -1,0 +1,114 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Stepan has n pens. Every day he uses them, and on the i-th day he uses the pen number i. On the (n + 1)-th day again he uses the pen number 1, on the (n + 2)-th — he uses the pen number 2 and so on.
+
+On every working day (from Monday to Saturday, inclusive) Stepan spends exactly 1 milliliter of ink of the pen he uses that day. On Sunday Stepan has a day of rest, he does not stend the ink of the pen he uses that day. 
+
+Stepan knows the current volume of ink in each of his pens. Now it's the Monday morning and Stepan is going to use the pen number 1 today. Your task is to determine which pen will run out of ink before all the rest (that is, there will be no ink left in it), if Stepan will use the pens according to the conditions described above.
+
+
+-----Input-----
+
+The first line contains the integer n (1 ≤ n ≤ 50 000) — the number of pens Stepan has.
+
+The second line contains the sequence of integers a_1, a_2, ..., a_{n} (1 ≤ a_{i} ≤ 10^9), where a_{i} is equal to the number of milliliters of ink which the pen number i currently has.
+
+
+-----Output-----
+
+Print the index of the pen which will run out of ink before all (it means that there will be no ink left in it), if Stepan will use pens according to the conditions described above. 
+
+Pens are numbered in the order they are given in input data. The numeration begins from one. 
+
+Note that the answer is always unambiguous, since several pens can not end at the same time.
+
+
+-----Examples-----
+Input
+3
+3 3 3
+
+Output
+2
+
+Input
+5
+5 4 5 4 4
+
+Output
+5
+
+
+
+-----Note-----
+
+In the first test Stepan uses ink of pens as follows:   on the day number 1 (Monday) Stepan will use the pen number 1, after that there will be 2 milliliters of ink in it;  on the day number 2 (Tuesday) Stepan will use the pen number 2, after that there will be 2 milliliters of ink in it;  on the day number 3 (Wednesday) Stepan will use the pen number 3, after that there will be 2 milliliters of ink in it;  on the day number 4 (Thursday) Stepan will use the pen number 1, after that there will be 1 milliliters of ink in it;  on the day number 5 (Friday) Stepan will use the pen number 2, after that there will be 1 milliliters of ink in it;  on the day number 6 (Saturday) Stepan will use the pen number 3, after that there will be 1 milliliters of ink in it;  on the day number 7 (Sunday) Stepan will use the pen number 1, but it is a day of rest so he will not waste ink of this pen in it;  on the day number 8 (Monday) Stepan will use the pen number 2, after that this pen will run out of ink. 
+
+So, the first pen which will not have ink is the pen number 2.
+
+Refined Problem:
+**Problem Statement:**
+
+You have n pens numbered 1 to n, each containing a specific amount of ink (in milliliters). Starting on Monday, you use the pens in cyclic order: pen 1 on day 1, pen 2 on day 2, ..., pen n on day n, then pen 1 on day n+1, and so on.
+
+Each pen consumes exactly 1 milliliter of ink per day when used, except on Sundays (every 7th day) when no ink is consumed regardless of which pen is used.
+
+Determine which pen will be the first to run out of ink (reach 0 milliliters).
+
+**Test Cases:**
+
+• 3 pens with [3, 3, 3] milliliters → pen 2 runs out first
+• 5 pens with [5, 4, 5, 4, 4] milliliters → pen 5 runs out first
+• 28 pens all with 2033 milliliters → pen 1 runs out first
+• 7 pens all with 10 milliliters → pen 1 runs out first
+• 28 pens all with 1000 milliliters → pen 1 runs out first
+• 21 pens with mixed amounts around 995-996 milliliters → pen 2 runs out first
+• 28 pens with mixed amounts around 2033-2034 milliliters → pen 1 runs out first
+• 1 pen with 1 milliliter → pen 1 runs out first
+• 1 pen with 2 milliliters → pen 1 runs out first
+• 1 pen with 1123 milliliters → pen 1 runs out first
+• 1 pen with 1,000,000,000 milliliters → pen 1 runs out first
+• 2 pens with [1,000,000,000, 1,000,000,000] milliliters → pen 2 runs out first
+• 2 pens with [999,999,999, 999,999,999] milliliters → pen 1 runs out first
+• 3 pens with [1,000,000,000, 1,000,000,000, 1,000,000,000] milliliters → pen 2 runs out first
+• 3 pens with [999,999,999, 1,000,000,000, 1,000,000,000] milliliters → pen 1 runs out first
+• 4 pens all with 1,000,000,000 milliliters → pen 1 runs out first
+• 4 pens all with 999,999,999 milliliters → pen 1 runs out first
+• 5 pens all with 1,000,000,000 milliliters → pen 1 runs out first
+• 5 pens with alternating [999,999,999, 1,000,000,000] pattern → pen 1 runs out first
+• 6 pens all with 1,000,000,000 milliliters → pen 4 runs out first
+
+=== RESPONSE ===
+FALSE
+
+The refined version is missing critical constraints and specifications from the original problem:
+
+1. **Missing input/output format specifications**: The original clearly defines the input format (first line contains n, second line contains the sequence a_1, a_2, ..., a_n) and output format (print the index of the pen), while the refined version omits these entirely.
+
+2. **Missing constraint ranges**: The original specifies important constraints like 1 ≤ n ≤ 50,000 and 1 ≤ a_i ≤ 10^9, which are absent in the refined version.
+
+3. **Missing key clarifications**: The original includes important notes like "the answer is always unambiguous, since several pens cannot end at the same time" and "pens are numbered in the order they are given in input data, numeration begins from one."
+
+4. **Addition of non-equivalent test cases**: The refined version includes many additional test cases that weren't in the original problem, which changes the scope and potentially the understanding of the problem.
+
+5. **Missing detailed explanation**: The original includes a comprehensive step-by-step example in the notes section that helps clarify the Sunday rest day mechanics.
+
+While the core problem logic appears equivalent, the refined version is significantly less specific and missing essential constraint information needed for implementation.

@@ -1,0 +1,9 @@
+{
+  "dataset": "APPS",
+  "source_problem_dir": "/Users/lonel-emilionichiosa/Desktop/APPS_run/Translate_to_Dafny/clean_datasets/APPS/APPS_1366",
+  "run_id": "run_7",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-20250514",
+  "config_path": "/Users/lonel-emilionichiosa/Desktop/APPS_run/Translate_to_Dafny/scripts/stages/stage0/config.yaml",
+  "timestamp": "2025-08-25T06:10:29.101874Z"
+}

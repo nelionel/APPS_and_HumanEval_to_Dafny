@@ -1,0 +1,19 @@
+**Problem Statement:**
+
+A "zcy number" is defined as a palindromic number whose decimal representation has an even number of digits and contains no leading zeros. A palindromic number reads the same forwards and backwards when written in decimal representation with no leading zeros.
+
+Examples of palindromes: 12321 and 1221 are palindromes, while 123 and 12451 are not. Among these, 1221 is a zcy number (palindrome with even length) while 12321 is not (palindrome with odd length).
+
+Given two integers k and p where 1 ≤ k ≤ 10^5 and 1 ≤ p ≤ 10^9, compute the sum of the k smallest zcy numbers and return this sum modulo p.
+
+**Input:** The first line contains two integers k and p.
+
+**Output:** Output a single integer representing the answer.
+
+**Test Cases:**
+
+• k=2, p=100: The two smallest zcy numbers are 11 and 22, sum is 33
+• k=5, p=30: The five smallest zcy numbers are 11, 22, 33, 44, 55, sum modulo 30 is 15
+• k=42147, p=412393322: Expected output is 251637727
+• k=77809, p=868097296: Expected output is 440411873
+• k=100000, p=1000000000: Expected output is 495495496

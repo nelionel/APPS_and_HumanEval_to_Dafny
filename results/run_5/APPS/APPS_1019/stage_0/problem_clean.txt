@@ -1,0 +1,15 @@
+**Problem Statement:**
+
+Given an integer n, find the maximum proper irreducible fraction a/b such that a + b = n.
+
+A fraction a/b is proper if a < b (numerator is smaller than denominator).
+A fraction a/b is irreducible if gcd(a, b) = 1 (numerator and denominator are coprime).
+Among all proper irreducible fractions whose numerator and denominator sum to n, find the one with the largest value (i.e., the largest a/b ratio).
+
+**Input:** An integer n (3 ≤ n ≤ 1000)
+**Output:** Two space-separated integers a and b representing the numerator and denominator
+
+**Test Cases:**
+- n = 3 → output: 1 2
+- n = 4 → output: 1 3
+- n = 12 → output: 5 7

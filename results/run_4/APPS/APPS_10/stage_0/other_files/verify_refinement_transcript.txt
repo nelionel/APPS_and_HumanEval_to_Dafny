@@ -1,0 +1,95 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+On the planet Mars a year lasts exactly n days (there are no leap years on Mars). But Martians have the same weeks as earthlings — 5 work days and then 2 days off. Your task is to determine the minimum possible and the maximum possible number of days off per year on Mars.
+
+
+-----Input-----
+
+The first line of the input contains a positive integer n (1 ≤ n ≤ 1 000 000) — the number of days in a year on Mars.
+
+
+-----Output-----
+
+Print two integers — the minimum possible and the maximum possible number of days off per year on Mars.
+
+
+-----Examples-----
+Input
+14
+
+Output
+4 4
+
+Input
+2
+
+Output
+0 2
+
+
+
+-----Note-----
+
+In the first sample there are 14 days in a year on Mars, and therefore independently of the day a year starts with there will be exactly 4 days off .
+
+In the second sample there are only 2 days in a year on Mars, and they can both be either work days or days off.
+
+Refined Problem:
+**Problem Statement:**
+
+Given a Martian year of exactly n days, determine the minimum and maximum possible number of days off in that year. Martians follow a 7-day weekly cycle consisting of 5 consecutive work days followed by 2 consecutive days off. The year can start on any day within this 7-day weekly cycle.
+
+**Input:** A positive integer n (1 ≤ n ≤ 1,000,000) representing the number of days in the Martian year.
+
+**Output:** Two integers representing the minimum and maximum possible number of days off in the year.
+
+**Test Cases:**
+
+• n=1: minimum=0, maximum=1
+• n=2: minimum=0, maximum=2  
+• n=3: minimum=0, maximum=2
+• n=4: minimum=0, maximum=2
+• n=5: minimum=0, maximum=2
+• n=6: minimum=1, maximum=2
+• n=7: minimum=2, maximum=2
+• n=8: minimum=2, maximum=3
+• n=9: minimum=2, maximum=4
+• n=10: minimum=2, maximum=4
+• n=11: minimum=2, maximum=4
+• n=12: minimum=2, maximum=4
+• n=13: minimum=3, maximum=4
+• n=14: minimum=4, maximum=4
+• n=16: minimum=4, maximum=6
+• n=17: minimum=4, maximum=6
+• n=18: minimum=4, maximum=6
+• n=19: minimum=4, maximum=6
+• n=20: minimum=5, maximum=6
+• n=1000000: minimum=285714, maximum=285715
+
+=== RESPONSE ===
+FALSE
+
+The refined statement adds test cases that are not present in the original problem and changes the format significantly. While the core problem meaning appears preserved, the addition of extensive test cases with specific expected outputs goes beyond what was provided in the original statement. The original only included two examples (n=14 and n=2), but the refined version includes 16 additional test cases with specific expected results. This makes the refined version more specific in some ways, but it also introduces potential constraints or expectations that weren't in the original problem statement. The verifier should be conservative about equivalence when additional content is introduced that wasn't part of the original specification.

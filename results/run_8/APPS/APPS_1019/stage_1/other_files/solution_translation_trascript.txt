@@ -1,0 +1,147 @@
+==================================================
+STAGE 1 – Dafny Translation (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+Translate the formal problem statement and the provided Python solution into Dafny. Produce ONLY Dafny code in a ```dafny``` block. Do NOT include a Main method. Do NOT use print. Implement the required entry method exactly as specified below so that tests can call it. Ensure the code compiles with 'dafny build --no-verify'.
+
+=== USER ===
+Formal Problem Statement:
+                Petya is a big fan of mathematics, especially its part related to fractions. Recently he learned that a fraction $\frac{a}{b}$ is called proper iff its numerator is smaller than its denominator (a < b) and that the fraction is called irreducible if its numerator and its denominator are coprime (they do not have positive common divisors except 1).
+
+During his free time, Petya thinks about proper irreducible fractions and converts them to decimals using the calculator. One day he mistakenly pressed addition button ( + ) instead of division button (÷) and got sum of numerator and denominator that was equal to n instead of the expected decimal notation. 
+
+Petya wanted to restore the original fraction, but soon he realized that it might not be done uniquely. That's why he decided to determine maximum possible proper irreducible fraction $\frac{a}{b}$ such that sum of its numerator and denominator equals n. Help Petya deal with this problem.
+
+
+
+
+-----Input-----
+
+In the only line of input there is an integer n (3 ≤ n ≤ 1000), the sum of numerator and denominator of the fraction.
+
+
+-----Output-----
+
+Output two space-separated positive integers a and b, numerator and denominator of the maximum possible proper irreducible fraction satisfying the given sum.
+
+
+-----Examples-----
+Input
+3
+
+Output
+1 2
+
+Input
+4
+
+Output
+1 3
+
+Input
+12
+
+Output
+5 7
+
+
+                Python Solution (context):
+                ```python
+                import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "def gcd(a,b):\n\treturn gcd(b,a%b) if a%b else b\n\nn = int(input())\nfor i in range(n):\n\tnum = n - i\n\tif(num < i):\n\t\tif(gcd(num,i) == 1):\n\t\t\tprint(num,i)\n\t\t\tbreak"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+                ```
+
+                Entry point requirement:
+                You MUST implement a method or function named 'solve'. Match reasonable types derived from the Python solution; return a basic Dafny type or sequence.
+
+                Additional constraints:
+                - No Main method; no printing; return values from the entry method.
+                - Output ONLY Dafny code in a ```dafny``` block.
+
+=== THINKING ===
+Let me understand the problem first:
+
+1. We need to find a proper irreducible fraction a/b where a+b = n
+2. Proper means a < b 
+3. Irreducible means gcd(a,b) = 1
+4. We want the maximum such fraction
+
+Looking at the Python solution:
+- It iterates through possible values for i (which will be the denominator)
+- For each i, it calculates num = n - i (which will be the numerator)
+- It checks if num < i (proper fraction condition)
+- It checks if gcd(num, i) == 1 (irreducible condition)
+- When both conditions are met, it outputs num and i and breaks
+
+So the algorithm finds the first valid fraction when iterating i from 0 to n. Since we want the maximum fraction, and fractions are compared by their value a/b, we want to maximize a/b.
+
+Since a + b = n is fixed, to maximize a/b, we want to maximize a and minimize b subject to the constraints.
+
+Wait, let me think about this again. The Python code iterates i from 0 to n, so i increases. When it finds the first valid solution, num = n - i and i is the denominator. As i increases, num decreases. So the first valid solution will have the largest possible numerator (and smallest possible denominator) that satisfies the constraints.
+
+Let me trace through the examples:
+- n=3: i=0,1,2,3... num=3,2,1,0...
+  - i=0: num=3, but 3 >= 0, not proper
+  - i=1: num=2, but 2 >= 1, not proper  
+  - i=2: num=1, 1 < 2 (proper), gcd(1,2)=1 (irreducible) -> output 1 2
+- n=4: i=0,1,2,3,4...
+  - i=0: num=4, 4 >= 0, not proper
+  - i=1: num=3, 3 >= 1, not proper
+  - i=2: num=2, 2 >= 2, not proper
+  - i=3: num=1, 1 < 3 (proper), gcd(1,3)=1 (irreducible) -> output 1 3
+
+The pattern becomes clear. I'll implement a solution by creating a GCD function to check irreducibility, then systematically iterate through potential denominators. The goal is to find the first valid fraction that meets both the proper and irreducible conditions.
+
+When a valid pair is found, I'll immediately return that result, ensuring the most reduced fraction is identified efficiently.
+
+=== RESPONSE ===
+```dafny
+function gcd(a: int, b: int): int
+  requires a > 0 && b > 0
+  decreases a + b
+{
+  if a % b == 0 then b
+  else gcd(b, a % b)
+}
+
+method solve(n: int) returns (result: (int, int))
+  requires n >= 3
+{
+  var i := 0;
+  while i <= n
+    invariant 0 <= i <= n + 1
+  {
+    var num := n - i;
+    if num > 0 && num < i && gcd(num, i) == 1 {
+      return (num, i);
+    }
+    i := i + 1;
+  }
+  // This should never happen given the problem constraints
+  return (1, n - 1);
+}
+```

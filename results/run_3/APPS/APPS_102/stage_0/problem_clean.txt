@@ -1,0 +1,26 @@
+## Problem Statement
+
+Convert an integer between 0 and 99 (inclusive) to its English word representation using lowercase letters and hyphens. Use standard English number naming conventions where compound numbers from 21-99 are hyphenated (e.g., "twenty-one").
+
+## Test Cases
+
+- Input 0 → Output "zero"
+- Input 1 → Output "one"  
+- Input 2 → Output "two"
+- Input 6 → Output "six"
+- Input 8 → Output "eight"
+- Input 9 → Output "nine"
+- Input 10 → Output "ten"
+- Input 11 → Output "eleven"
+- Input 12 → Output "twelve"
+- Input 13 → Output "thirteen"
+- Input 14 → Output "fourteen"
+- Input 15 → Output "fifteen"
+- Input 16 → Output "sixteen"
+- Input 17 → Output "seventeen"
+- Input 18 → Output "eighteen"
+- Input 20 → Output "twenty"
+- Input 27 → Output "twenty-seven"
+- Input 40 → Output "forty"
+- Input 63 → Output "sixty-three"
+- Input 99 → Output "ninety-nine"

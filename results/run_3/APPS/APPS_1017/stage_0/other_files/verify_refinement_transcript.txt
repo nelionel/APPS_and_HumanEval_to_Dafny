@@ -1,0 +1,115 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Little Artem got n stones on his birthday and now wants to give some of them to Masha. He knows that Masha cares more about the fact of receiving the present, rather than the value of that present, so he wants to give her stones as many times as possible. However, Masha remembers the last present she received, so Artem can't give her the same number of stones twice in a row. For example, he can give her 3 stones, then 1 stone, then again 3 stones, but he can't give her 3 stones and then again 3 stones right after that.
+
+How many times can Artem give presents to Masha?
+
+
+-----Input-----
+
+The only line of the input contains a single integer n (1 ≤ n ≤ 10^9) — number of stones Artem received on his birthday.
+
+
+-----Output-----
+
+Print the maximum possible number of times Artem can give presents to Masha.
+
+
+-----Examples-----
+Input
+1
+
+Output
+1
+
+Input
+2
+
+Output
+1
+
+Input
+3
+
+Output
+2
+
+Input
+4
+
+Output
+3
+
+
+
+-----Note-----
+
+In the first sample, Artem can only give 1 stone to Masha.
+
+In the second sample, Atrem can give Masha 1 or 2 stones, though he can't give her 1 stone two times.
+
+In the third sample, Atrem can first give Masha 2 stones, a then 1 more stone.
+
+In the fourth sample, Atrem can first give Masha 1 stone, then 2 stones, and finally 1 stone again.
+
+Refined Problem:
+**Problem Statement:**
+
+Given n stones, find the maximum number of gift-giving occasions possible where:
+1. Each gift consists of giving some positive number of stones
+2. No two consecutive gifts can contain the same number of stones
+3. The total number of stones given across all gifts cannot exceed n
+
+**Test Cases:**
+
+• n = 1: Expected output = 1
+• n = 2: Expected output = 1  
+• n = 3: Expected output = 2
+• n = 4: Expected output = 3
+• n = 5: Expected output = 3
+• n = 6: Expected output = 4
+• n = 100: Expected output = 67
+• n = 101: Expected output = 67
+• n = 102: Expected output = 68
+• n = 1000: Expected output = 667
+• n = 999999993: Expected output = 666666662
+• n = 999999994: Expected output = 666666663
+• n = 999999995: Expected output = 666666663
+• n = 999999996: Expected output = 666666664
+• n = 999999997: Expected output = 666666665
+• n = 999999998: Expected output = 666666665
+• n = 999999999: Expected output = 666666666
+• n = 1000000000: Expected output = 666666667
+
+=== RESPONSE ===
+FALSE
+
+The refined problem is less specific than the original in several ways:
+
+1. **Missing input constraints**: The original specifies that n is constrained to 1 ≤ n ≤ 10^9, but the refined version doesn't mention this constraint.
+
+2. **Missing input/output format specifications**: The original clearly states the input format ("The only line of the input contains a single integer n") and output format ("Print the maximum possible number of times"), while the refined version omits these details.
+
+3. **Added unverified test cases**: The refined version includes many additional test cases with expected outputs that were not in the original problem. These test cases may or may not be correct, but they represent additional constraints not present in the original.
+
+4. **Missing contextual details**: The original problem provides helpful context (Artem giving stones to Masha as presents, the birthday scenario) and explanatory notes that help clarify the problem mechanics, which are absent in the refined version.
+
+While the core algorithmic problem remains the same, the refined version removes important specification details and adds unverified constraints, making it less complete than the original.

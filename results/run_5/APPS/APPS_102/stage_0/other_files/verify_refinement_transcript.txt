@@ -1,0 +1,106 @@
+Attempt: last
+
+SYSTEM:
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+USER:
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Today Tavas got his test result as an integer score and he wants to share it with his girlfriend, Nafas.
+
+His phone operating system is Tavdroid, and its keyboard doesn't have any digits! He wants to share his score with Nafas via text, so he has no choice but to send this number using words. [Image] 
+
+He ate coffee mix without water again, so right now he's really messed up and can't think.
+
+Your task is to help him by telling him what to type.
+
+
+-----Input-----
+
+The first and only line of input contains an integer s (0 ≤ s ≤ 99), Tavas's score. 
+
+
+-----Output-----
+
+In the first and only line of output, print a single string consisting only from English lowercase letters and hyphens ('-'). Do not use spaces.
+
+
+-----Examples-----
+Input
+6
+
+Output
+six
+
+Input
+99
+
+Output
+ninety-nine
+
+Input
+20
+
+Output
+twenty
+
+
+
+-----Note-----
+
+You can find all you need to know about English numerals in http://en.wikipedia.org/wiki/English_numerals .
+
+Refined Problem:
+## Problem Statement
+
+Tavas received his test score as an integer and wants to share it with his girlfriend Nafas via text message. However, his phone's operating system (Tavdroid) has a keyboard that doesn't have any digits, so he must send the number using only words.
+
+Convert an integer score between 0 and 99 (inclusive) into its English word representation for text messaging.
+
+**Input:** A single integer s where 0 ≤ s ≤ 99 representing Tavas's test score
+
+**Output:** A string containing the English word representation of the number using only lowercase English letters and hyphens (no spaces), suitable for text messaging without digit keys
+
+**Constraints:** Follow standard English numeral conventions. The output must contain only lowercase letters and hyphens, with no spaces.
+
+## Test Cases
+
+- Input 0 → "zero"
+- Input 1 → "one"  
+- Input 2 → "two"
+- Input 6 → "six"
+- Input 8 → "eight"
+- Input 9 → "nine"
+- Input 10 → "ten"
+- Input 11 → "eleven"
+- Input 12 → "twelve"
+- Input 13 → "thirteen"
+- Input 14 → "fourteen"
+- Input 15 → "fifteen"
+- Input 16 → "sixteen"
+- Input 17 → "seventeen"
+- Input 18 → "eighteen"
+- Input 20 → "twenty"
+- Input 27 → "twenty-seven"
+- Input 40 → "forty"
+- Input 63 → "sixty-three"
+- Input 99 → "ninety-nine"
+
+RESPONSE:
+FALSE
+
+The refined statement adds test cases that were not in the original problem, including specific outputs like "zero", "one", "two", etc. While these may be correct implementations, they weren't specified in the original problem statement. The original only provided three examples (6→"six", 99→"ninety-nine", 20→"twenty") and referenced Wikipedia for English numerals without explicitly defining all the mappings. By adding these specific test cases, the refined version is actually more specific than the original, but it introduces constraints that weren't explicitly stated in the original problem.

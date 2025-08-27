@@ -1,0 +1,21 @@
+## Problem Statement
+
+Given two teams' throw distances in a basketball game, determine the optimal threshold value `d` that maximizes the first team's point advantage. Throws from distance ≤ d are worth 2 points, and throws from distance > d are worth 3 points. Find the maximum possible score difference (team1_score - team2_score) and output the corresponding scores in format "a:b" where a is team1's score and b is team2's score. If multiple optimal solutions exist, choose the one with maximum team1 score.
+
+## Test Cases
+
+• Team1: [1,2,3], Team2: [5,6] → Expected: 9:6
+• Team1: [6,7,8,9,10], Team2: [1,2,3,4,5] → Expected: 15:10
+• Team1: [1,2,3,4,5], Team2: [6,7,8,9,10] → Expected: 15:15
+• Team1: [1,2,3], Team2: [6,4,5] → Expected: 9:9
+• Team1: [1,2,3,4,5,6,7,8,9,10], Team2: [11] → Expected: 30:3
+• Team1: [1,2,3,4,5,6,7,8,9,11], Team2: [10] → Expected: 30:3
+• Team1: [1,2,3], Team2: [1,2,3] → Expected: 9:9
+• Team1: [1,2,3], Team2: [3,4,5] → Expected: 9:9
+• Team1: [2,5,3,2], Team2: [1,5,6,2] → Expected: 12:11
+• Team1: [3,3], Team2: [1,3,3] → Expected: 6:8
+• Team1: [1,1,1], Team2: [1,3,1,1] → Expected: 6:8
+• Team1: [4,2,1,1], Team2: [3,2,2,2] → Expected: 9:8
+• Team1: [3,9,4], Team2: [10,1] → Expected: 9:5
+• Team1: [3,3,4], Team2: [2,2,3,3,3,3] → Expected: 7:12
+• Team1: [2,2,2], Team2: [1,1,1] → Expected: 9:6

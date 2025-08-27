@@ -1,0 +1,4 @@
+You are fixing Dafny code to compile successfully. Use the provided compiler error to correct the code.
+Output ONLY Dafny code in a ```dafny``` block. Do NOT include a Main method or print statements.
+Ensure the corrected code defines the required entry method and compiles with `dafny build --no-verify`.
+

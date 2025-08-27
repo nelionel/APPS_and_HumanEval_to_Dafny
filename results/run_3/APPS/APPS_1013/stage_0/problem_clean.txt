@@ -1,0 +1,23 @@
+## Problem Statement
+
+Given an n×m rectangular grid, some cells are marked as "good" (value 1) while others are not (value 0). None of the four corner cells are good. 
+
+In one operation, you can select any good cell and any corner cell, then color all cells in the rectangular region formed by these two cells (including the boundary). The goal is to color all cells in the grid using the minimum number of operations.
+
+Determine the minimum number of operations needed to color the entire grid.
+
+## Test Cases
+
+• 3×3 grid with one good cell at position (2,2) - requires 4 operations
+• 4×3 grid with good cells at (2,3) and (3,1) - requires 2 operations  
+• 50×4 grid with one good cell at (11,2) - requires 4 operations
+• 5×50 grid with one good cell at (4,50) - requires 2 operations
+• 4×32 grid with one good cell at (1,12) - requires 2 operations
+• 7×4 grid with one good cell at (7,2) - requires 2 operations
+• 13×15 grid with one good cell at (7,1) - requires 2 operations
+• 3×3 grid with good cell on top edge at (1,2) - requires 2 operations
+• 3×3 grid with good cell on bottom edge at (3,2) - requires 2 operations
+• 3×3 grid with good cell on left edge at (2,1) - requires 2 operations
+• 3×3 grid with good cell on right edge at (2,3) - requires 2 operations
+• Various grids with good cells on edges - require 2 operations
+• Grids with good cells in interior positions - require 4 operations

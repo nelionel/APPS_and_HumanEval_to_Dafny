@@ -1,0 +1,107 @@
+==================================================
+STAGE 0 – Equivalence Verification
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Bob loves everything sweet. His favorite chocolate bar consists of pieces, each piece may contain a nut. Bob wants to break the bar of chocolate into multiple pieces so that each part would contain exactly one nut and any break line goes between two adjacent pieces.
+
+You are asked to calculate the number of ways he can do it. Two ways to break chocolate are considered distinct if one of them contains a break between some two adjacent pieces and the other one doesn't. 
+
+Please note, that if Bob doesn't make any breaks, all the bar will form one piece and it still has to have exactly one nut.
+
+
+-----Input-----
+
+The first line of the input contains integer n (1 ≤ n ≤ 100) — the number of pieces in the chocolate bar.
+
+The second line contains n integers a_{i} (0 ≤ a_{i} ≤ 1), where 0 represents a piece without the nut and 1 stands for a piece with the nut.
+
+
+-----Output-----
+
+Print the number of ways to break the chocolate into multiple parts so that each part would contain exactly one nut.
+
+
+-----Examples-----
+Input
+3
+0 1 0
+
+Output
+1
+
+Input
+5
+1 0 1 0 1
+
+Output
+4
+
+
+
+-----Note-----
+
+In the first sample there is exactly one nut, so the number of ways equals 1 — Bob shouldn't make any breaks.
+
+In the second sample you can break the bar in four ways:
+
+10|10|1
+
+1|010|1
+
+10|1|01
+
+1|01|01
+
+Refined Problem:
+## Problem Statement
+
+Given an array of n pieces where each piece either contains a nut (1) or doesn't (0), determine the number of ways to partition the array such that each partition contains exactly one nut. Partitions are created by placing breaks between adjacent pieces.
+
+**Input:** 
+- First line: integer n (1 ≤ n ≤ 100) - number of pieces
+- Second line: n integers, each either 0 or 1
+
+**Output:** 
+- Number of valid ways to partition the array
+
+## Test Cases
+
+• Array [0,1,0] → 1 way (no breaks needed)
+• Array [1,0,1,0,1] → 4 ways 
+• Array [0,0,1,0,0,0,1,1,0,1] → 8 ways
+• Array with 20 pieces containing multiple nuts → 24 ways
+• Array with 50 pieces containing multiple nuts → 11520 ways
+• Array with 99 pieces containing multiple nuts → 17694720 ways
+• Array [0] (single piece, no nut) → 0 ways
+• Array with 100 alternating pieces [1,0,0,1,0,0,...] → 5559060566555523 ways
+• Array with 41 pieces, all zeros → 0 ways
+• Array with 100 pieces, all zeros → 0 ways
+• Array [1] (single piece with nut) → 1 way
+• Array with 18 pieces, all ones → 1 way
+• Array with 100 pieces, all ones → 1 way
+• Various other test cases with different patterns and sizes up to 100 pieces
+
+=== RESPONSE ===
+FALSE
+
+The refined version is missing a critical constraint from the original problem. The original problem explicitly states that "if Bob doesn't make any breaks, all the bar will form one piece and it still has to have exactly one nut." This means that if the entire chocolate bar (without any breaks) doesn't contain exactly one nut, then there are 0 valid ways to break it.
+
+The refined version doesn't clearly state this constraint, and some of the test cases actually contradict the original problem's logic. For example, the refined version claims that an array of all ones with multiple pieces should return 1 way, but according to the original constraint, if you don't make breaks (keeping it as one piece), that piece would contain multiple nuts, violating the "exactly one nut per piece" rule, so it should return 0 ways.
+
+The refined version also doesn't preserve the original problem's emphasis on the chocolate bar context and the specific constraint about the no-break scenario.

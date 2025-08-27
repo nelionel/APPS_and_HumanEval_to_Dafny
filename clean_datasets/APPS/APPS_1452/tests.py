@@ -1,0 +1,27 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3 4\n0 3 1\n0 2 3 0\n') == '2\n'
+    assert solve('1 1\n0\n1\n') == '0\n'
+    assert solve('19 16\n16 16 16 16 15 15 0 5 0 4 9 9 1 4 4 0 8 16 12\n6 12 19 15 8 6 19 19 14 6 9 16 10 11 15 4\n') == '797922655\n'
+    assert solve('4 4\n2 0 3 1\n1 3 0 3\n') == '0\n'
+    assert solve('3 6\n0 0 0\n0 0 0 0 0 0\n') == '1024\n'
+    assert solve('4 5\n2 5 2 2\n4 4 0 2 2\n') == '4\n'
+    assert solve('9 9\n9 9 9 9 9 9 9 9 9\n9 9 9 9 9 9 9 9 9\n') == '1\n'
+    assert solve('4 4\n3 0 0 0\n0 0 0 0\n') == '0\n'
+    assert solve('3 4\n4 4 4\n0 3 3 3\n') == '0\n'
+    assert solve('2 2\n1 1\n1 0\n') == '0\n'
+    assert solve('3 5\n4 3 2\n3 2 2 1 0\n') == '0\n'
+    assert solve('2 2\n1 1\n0 0\n') == '0\n'
+    assert solve('3 3\n3 3 3\n0 0 0\n') == '0\n'
+    assert solve('4 4\n4 4 3 3\n4 4 4 1\n') == '0\n'
+    assert solve('2 4\n2 2\n0 0 0 2\n') == '0\n'
+    assert solve('1 1\n1\n0\n') == '0\n'
+    assert solve('2 2\n2 1\n1 1\n') == '0\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

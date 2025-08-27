@@ -1,0 +1,28 @@
+## Problem Statement
+
+Given two teams' basketball throw distances, determine the optimal scoring system to maximize the first team's advantage.
+
+**Scoring System:**
+- Each successful throw scores either 2 or 3 points
+- A throw scores 2 points if its distance is ≤ d meters
+- A throw scores 3 points if its distance is > d meters
+- d is a non-negative integer that can be chosen optimally
+
+**Input:**
+- First team: n throw distances (a₁, a₂, ..., aₙ)
+- Second team: m throw distances (b₁, b₂, ..., bₘ)
+- All distances are positive integers
+
+**Output:**
+- The score in format "a:b" where a is the first team's score and b is the second team's score
+- Choose d to maximize (a - b)
+- If multiple solutions exist with the same maximum difference, choose the one with maximum a
+
+**Constraints:**
+- 1 ≤ n, m ≤ 2×10⁵
+- 1 ≤ aᵢ, bᵢ ≤ 2×10⁹
+
+## Test Cases
+
+• Team 1: [1,2,3], Team 2: [5,6] → Output: 9:6
+• Team 1: [6,7,8,9,10], Team 2: [1,2,3,4,5] → Output: 15:10

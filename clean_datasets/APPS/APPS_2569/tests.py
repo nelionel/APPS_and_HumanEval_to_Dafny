@@ -1,0 +1,12 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('7\n1\n2\n3\n4\n5\n100\n2000000\n') == '0\n0\n4\n4\n12\n990998587\n804665184\n'
+    assert solve('3\n1234567\n1268501\n1268499\n') == '788765312\n999997375\n999999350\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,38 @@
+## Problem Statement
+
+Given n children numbered 1 to n seated in a row from left to right, each child i receives some number of candies a_i where 1 ≤ a_i ≤ n. Each child calculates two values:
+
+- l_i: the number of indices j such that 1 ≤ j < i and a_j > a_i (children to the left with more candies)
+- r_i: the number of indices j such that i < j ≤ n and a_j > a_i (children to the right with more candies)
+
+Given the arrays l and r representing what each child calculated, determine if there exists a valid candy distribution a_1, a_2, ..., a_n that would produce these exact counts. The teacher forgot the original distribution and needs help reconstructing any valid assignment.
+
+**Key Properties:**
+- Children can receive equal numbers of candies
+- Each child must receive at least 1 candy and at most n candies
+- The left/right positioning is based on seating order (1 to n from left to right)
+
+**Input Format:**
+- First line: integer n (1 ≤ n ≤ 1000)
+- Second line: n integers l_1, l_2, ..., l_n separated by spaces (0 ≤ l_i ≤ n)
+- Third line: n integers r_1, r_2, ..., r_n separated by spaces (0 ≤ r_i ≤ n)
+
+**Output Format:**
+- If no valid distribution exists: print "NO" (without quotes)
+- If valid distribution exists: print "YES" (without quotes) on first line, followed by n space-separated integers a_1, a_2, ..., a_n on second line representing candy counts (1 ≤ a_i ≤ n)
+
+**Constraints:**
+- 1 ≤ n ≤ 1000
+- 0 ≤ l_i ≤ n for all i
+- 0 ≤ r_i ≤ n for all i
+- 1 ≤ a_i ≤ n for all i in any valid solution
+
+## Test Cases
+
+• n=5, l=[0,0,1,1,2], r=[2,0,1,0,0] → Valid distribution exists (example: a=[1,3,1,2,1])
+• n=4, l=[0,0,2,0], r=[1,1,1,1] → No valid distribution (child 4 claims 1 child to right has more candies, but no children exist to the right)
+• n=3, l=[0,0,0], r=[0,0,0] → Valid distribution exists (all children can have same number of candies)
+• n=1, l=[0], r=[0] → Valid distribution exists (single child with 1 candy)
+• n=5, l=[0,0,0,0,0], r=[0,0,0,0,0] → Valid distribution exists (all children have same candy count)
+• n=3, l=[0,0,1], r=[1,0,0] → Valid distribution exists
+• n=1, l=[1], r=[0] → No valid distribution (child 1 claims 1 to left, but is leftmost)

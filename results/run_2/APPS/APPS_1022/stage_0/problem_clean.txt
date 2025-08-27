@@ -1,0 +1,21 @@
+**Problem Statement:**
+
+Given n children numbered 1 to n, each child i reports two values:
+- l_i: the number of children to their left who have more candies than them
+- r_i: the number of children to their right who have more candies than them
+
+Determine if there exists a valid assignment of candies to children such that all reported values are correct. Each child must receive between 1 and n candies (inclusive). If a valid assignment exists, output any such assignment; otherwise, indicate it's impossible.
+
+**Test Cases:**
+
+• n=5, l=[0,0,1,1,2], r=[2,0,1,0,0] → Valid assignment exists (e.g., [3,5,3,4,3])
+• n=4, l=[0,0,2,0], r=[1,1,1,1] → No valid assignment (child 4 claims 1 child to right has more candies, but no children exist to the right)
+• n=3, l=[0,0,0], r=[0,0,0] → Valid assignment exists (all children have same number of candies)
+• n=1, l=[0], r=[0] → Valid assignment exists (single child)
+• n=5, l=[0,0,0,0,0], r=[0,0,0,0,0] → Valid assignment exists (all children have same number of candies)
+• n=3, l=[0,0,1], r=[1,0,0] → Valid assignment exists
+• Various larger test cases with n=20, 30, 50 → Valid assignments exist
+• n=1 with invalid l or r values (non-zero when impossible) → No valid assignment
+• n=2 with various invalid combinations where l_i or r_i exceed possible bounds → No valid assignment
+• n=2, l=[0,1], r=[0,0] → Valid assignment exists
+• n=2, l=[0,0], r=[1,0] → Valid assignment exists

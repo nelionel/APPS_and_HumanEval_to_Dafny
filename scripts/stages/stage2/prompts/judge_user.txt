@@ -1,0 +1,19 @@
+Act as an adversarial verifier. If the specifications are incomplete or too weak, you MUST return "THE SCRIPT HAD NOT A PROPER SPEC".
+Otherwise return "THE SCRIPT HAS PROPER SPECS". Then provide the complete Dafny code.
+
+Python Function:
+````python
+{python_code}
+````
+
+Current Dafny Code (with specifications):
+````dafny
+{dafny_code}
+````
+
+Additional context (cleaned problem statement):
+{problem_clean}
+
+
+
+

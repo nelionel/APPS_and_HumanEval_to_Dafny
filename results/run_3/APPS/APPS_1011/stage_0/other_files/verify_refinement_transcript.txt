@@ -1,0 +1,82 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Vasya follows a basketball game and marks the distances from which each team makes a throw. He knows that each successful throw has value of either 2 or 3 points. A throw is worth 2 points if the distance it was made from doesn't exceed some value of d meters, and a throw is worth 3 points if the distance is larger than d meters, where d is some non-negative integer.
+
+Vasya would like the advantage of the points scored by the first team (the points of the first team minus the points of the second team) to be maximum. For that he can mentally choose the value of d. Help him to do that.
+
+
+-----Input-----
+
+The first line contains integer n (1 ≤ n ≤ 2·10^5) — the number of throws of the first team. Then follow n integer numbers — the distances of throws a_{i} (1 ≤ a_{i} ≤ 2·10^9). 
+
+Then follows number m (1 ≤ m ≤ 2·10^5) — the number of the throws of the second team. Then follow m integer numbers — the distances of throws of b_{i} (1 ≤ b_{i} ≤ 2·10^9).
+
+
+-----Output-----
+
+Print two numbers in the format a:b — the score that is possible considering the problem conditions where the result of subtraction a - b is maximum. If there are several such scores, find the one in which number a is maximum.
+
+
+-----Examples-----
+Input
+3
+1 2 3
+2
+5 6
+
+Output
+9:6
+
+Input
+5
+6 7 8 9 10
+5
+1 2 3 4 5
+
+Output
+15:10
+
+Refined Problem:
+## Problem Statement
+
+You are given the throw distances for two basketball teams. Each successful throw is worth either 2 or 3 points based on a threshold distance d that you can choose:
+- Throws with distance ≤ d are worth 2 points
+- Throws with distance > d are worth 3 points
+
+Find the value of d that maximizes the score difference (Team 1 score - Team 2 score). Output the final scores in the format "a:b" where a is Team 1's score and b is Team 2's score. If multiple values of d give the same maximum difference, choose the one that maximizes Team 1's score.
+
+## Test Cases
+
+• Team 1 distances: [1,2,3], Team 2 distances: [5,6] → Expected: "9:6"
+• Team 1 distances: [6,7,8,9,10], Team 2 distances: [1,2,3,4,5] → Expected: "15:10"  
+• Team 1 distances: [1,2,3,4,5], Team 2 distances: [6,7,8,9,10] → Expected: "15:15"
+• Team 1 distances: [1,2,3], Team 2 distances: [6,4,5] → Expected: "9:9"
+• Team 1 distances: [1,2,3,4,5,6,7,8,9,10], Team 2 distances: [11] → Expected: "30:3"
+• Team 1 distances: [1,2,3,4,5,6,7,8,9,11], Team 2 distances: [10] → Expected: "30:3"
+• Team 1 distances: [1,2,3], Team 2 distances: [1,2,3] → Expected: "9:9"
+• Team 1 distances: [1,2,3], Team 2 distances: [3,4,5] → Expected: "9:9"
+• Team 1 distances: [2,5,3,2], Team 2 distances: [1,5,6,2] → Expected: "12:11"
+• Team 1 distances: [3,3], Team 2 distances: [1,3,3] → Expected: "6:8"
+
+=== RESPONSE ===
+FALSE
+
+The refined version changes a critical constraint from the original problem. The original specifies that d must be "some non-negative integer," while the refined version removes this explicit constraint on d being a non-negative integer. Additionally, the refined version includes many additional test cases that were not in the original problem, which while potentially helpful, represent added content rather than refinement of the original specification. The core algorithm and input/output format remain equivalent, but the constraint modification makes the refined version less precise about the valid values of d.

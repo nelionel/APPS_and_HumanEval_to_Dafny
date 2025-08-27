@@ -1,0 +1,10 @@
+The previous Dafny code failed to compile with the following output:
+```
+{compile_error}
+```
+
+Please provide a complete corrected Dafny solution that defines the required entry method
+({entry_point_label}) and compiles with `dafny build --no-verify`.
+
+Output ONLY Dafny code in a ```dafny``` block.
+

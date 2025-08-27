@@ -1,0 +1,866 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Conversational Transcript)
+==================================================
+
+=== SYSTEM ===
+You are an expert technical writer for formal verification.
+Your task is to rewrite programming problem statements into clear, concise,
+and unambiguous natural language suitable as context for formal specification.
+Focus on:
+- removing storytelling, irrelevant examples, and UI/IO boilerplate
+- clarifying inputs, outputs, constraints, edge cases
+- stating invariants and expected behaviors precisely
+Do not invent new requirements; preserve the original intent.
+
+=== REFINEMENT (Attempt 1) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Vasya has n pairs of socks. In the morning of each day Vasya has to put on a pair of socks before he goes to school. When he comes home in the evening, Vasya takes off the used socks and throws them away. Every m-th day (at days with numbers m, 2m, 3m, ...) mom buys a pair of socks to Vasya. She does it late in the evening, so that Vasya cannot put on a new pair of socks before the next day. How many consecutive days pass until Vasya runs out of socks?
+
+
+-----Input-----
+
+The single line contains two integers n and m (1 ≤ n ≤ 100; 2 ≤ m ≤ 100), separated by a space.
+
+
+-----Output-----
+
+Print a single integer — the answer to the problem.
+
+
+-----Examples-----
+Input
+2 2
+
+Output
+3
+
+Input
+9 3
+
+Output
+13
+
+
+
+-----Note-----
+
+In the first sample Vasya spends the first two days wearing the socks that he had initially. Then on day three he puts on the socks that were bought on day two.
+
+In the second sample Vasya spends the first nine days wearing the socks that he had initially. Then he spends three days wearing the socks that were bought on the third, sixth and ninth days. Than he spends another day wearing the socks that were bought on the twelfth day.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 262 Div 2 Problem A\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n,m = read()\n    i = 0\n    while n:\n        n -= 1\n        i += 1\n        if not i%m: n += 1\n    print(i)\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('2 2\n') == '3\n'
+    assert solve('9 3\n') == '13\n'
+    assert solve('1 2\n') == '1\n'
+    assert solve('2 3\n') == '2\n'
+    assert solve('1 99\n') == '1\n'
+    assert solve('4 4\n') == '5\n'
+    assert solve('10 2\n') == '19\n'
+    assert solve('10 9\n') == '11\n'
+    assert solve('100 100\n') == '101\n'
+    assert solve('2 27\n') == '2\n'
+    assert solve('99 100\n') == '99\n'
+    assert solve('99 2\n') == '197\n'
+    assert solve('100 3\n') == '149\n'
+    assert solve('98 3\n') == '146\n'
+    assert solve('4 4\n') == '5\n'
+    assert solve('100 2\n') == '199\n'
+    assert solve('62 4\n') == '82\n'
+    assert solve('99 10\n') == '109\n'
+    assert solve('100 5\n') == '124\n'
+    assert solve('80 80\n') == '81\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given `n` initial pairs of socks and a replenishment interval `m`, determine how many consecutive days pass until all socks are exhausted.
+
+Each day:
+1. One pair of socks is used and discarded
+2. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is added at the end of the day
+
+The process continues until no socks remain at the start of a day.
+
+**Input:** Two integers `n` and `m` where `1 ≤ n ≤ 100` and `2 ≤ m ≤ 100`
+
+**Output:** The number of days until running out of socks
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days
+
+====== VERIFIER INPUT (Attempt 1) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Vasya has n pairs of socks. In the morning of each day Vasya has to put on a pair of socks before he goes to school. When he comes home in the evening, Vasya takes off the used socks and throws them away. Every m-th day (at days with numbers m, 2m, 3m, ...) mom buys a pair of socks to Vasya. She does it late in the evening, so that Vasya cannot put on a new pair of socks before the next day. How many consecutive days pass until Vasya runs out of socks?
+
+
+-----Input-----
+
+The single line contains two integers n and m (1 ≤ n ≤ 100; 2 ≤ m ≤ 100), separated by a space.
+
+
+-----Output-----
+
+Print a single integer — the answer to the problem.
+
+
+-----Examples-----
+Input
+2 2
+
+Output
+3
+
+Input
+9 3
+
+Output
+13
+
+
+
+-----Note-----
+
+In the first sample Vasya spends the first two days wearing the socks that he had initially. Then on day three he puts on the socks that were bought on day two.
+
+In the second sample Vasya spends the first nine days wearing the socks that he had initially. Then he spends three days wearing the socks that were bought on the third, sixth and ninth days. Than he spends another day wearing the socks that were bought on the twelfth day.
+
+Refined Problem:
+## Problem Statement
+
+Given `n` initial pairs of socks and a replenishment interval `m`, determine how many consecutive days pass until all socks are exhausted.
+
+Each day:
+1. One pair of socks is used and discarded
+2. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is added at the end of the day
+
+The process continues until no socks remain at the start of a day.
+
+**Input:** Two integers `n` and `m` where `1 ≤ n ≤ 100` and `2 ≤ m ≤ 100`
+
+**Output:** The number of days until running out of socks
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days
+
+=== REFINEMENT (Attempt 2) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Vasya has n pairs of socks. In the morning of each day Vasya has to put on a pair of socks before he goes to school. When he comes home in the evening, Vasya takes off the used socks and throws them away. Every m-th day (at days with numbers m, 2m, 3m, ...) mom buys a pair of socks to Vasya. She does it late in the evening, so that Vasya cannot put on a new pair of socks before the next day. How many consecutive days pass until Vasya runs out of socks?
+
+
+-----Input-----
+
+The single line contains two integers n and m (1 ≤ n ≤ 100; 2 ≤ m ≤ 100), separated by a space.
+
+
+-----Output-----
+
+Print a single integer — the answer to the problem.
+
+
+-----Examples-----
+Input
+2 2
+
+Output
+3
+
+Input
+9 3
+
+Output
+13
+
+
+
+-----Note-----
+
+In the first sample Vasya spends the first two days wearing the socks that he had initially. Then on day three he puts on the socks that were bought on day two.
+
+In the second sample Vasya spends the first nine days wearing the socks that he had initially. Then he spends three days wearing the socks that were bought on the third, sixth and ninth days. Than he spends another day wearing the socks that were bought on the twelfth day.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 262 Div 2 Problem A\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n,m = read()\n    i = 0\n    while n:\n        n -= 1\n        i += 1\n        if not i%m: n += 1\n    print(i)\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('2 2\n') == '3\n'
+    assert solve('9 3\n') == '13\n'
+    assert solve('1 2\n') == '1\n'
+    assert solve('2 3\n') == '2\n'
+    assert solve('1 99\n') == '1\n'
+    assert solve('4 4\n') == '5\n'
+    assert solve('10 2\n') == '19\n'
+    assert solve('10 9\n') == '11\n'
+    assert solve('100 100\n') == '101\n'
+    assert solve('2 27\n') == '2\n'
+    assert solve('99 100\n') == '99\n'
+    assert solve('99 2\n') == '197\n'
+    assert solve('100 3\n') == '149\n'
+    assert solve('98 3\n') == '146\n'
+    assert solve('4 4\n') == '5\n'
+    assert solve('100 2\n') == '199\n'
+    assert solve('62 4\n') == '82\n'
+    assert solve('99 10\n') == '109\n'
+    assert solve('100 5\n') == '124\n'
+    assert solve('80 80\n') == '81\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+## Problem Statement
+
+Given `n` initial pairs of socks and a replenishment interval `m`, determine how many consecutive days pass until all socks are exhausted.
+
+Each day:
+1. One pair of socks is used and discarded
+2. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is added at the end of the day
+
+The process continues until no socks remain at the start of a day.
+
+**Input:** Two integers `n` and `m` where `1 ≤ n ≤ 100` and `2 ≤ m ≤ 100`
+
+**Output:** The number of days until running out of socks
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days
+
+[USER – verifier feedback]
+Previous refinement (attempt 1):
+## Problem Statement
+
+Given `n` initial pairs of socks and a replenishment interval `m`, determine how many consecutive days pass until all socks are exhausted.
+
+Each day:
+1. One pair of socks is used and discarded
+2. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is added at the end of the day
+
+The process continues until no socks remain at the start of a day.
+
+**Input:** Two integers `n` and `m` where `1 ≤ n ≤ 100` and `2 ≤ m ≤ 100`
+
+**Output:** The number of days until running out of socks
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement changes the problem's stopping condition. The original asks "How many consecutive days pass until Vasya runs out of socks?" which means counting days until he cannot put on socks (i.e., has 0 socks at the start of a day). However, the refined version states "The process continues until no socks remain at the start of a day" and asks for "The number of days until running out of socks."
+
+This creates ambiguity about whether we count the day when he runs out or stop before that day. The original problem's examples and explanation clearly indicate we count all days he actually wears socks, including the last day when he uses his final pair. The refined version's phrasing could be interpreted as stopping one day earlier, which would change the answer for all test cases.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given `n` initial pairs of socks and a replenishment interval `m`, determine how many days Vasya can wear socks before running out.
+
+Daily process:
+1. Vasya uses one pair of socks (if available) and discards it
+2. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is added at the end of the day after use
+
+Count all days on which Vasya actually wears socks, including the final day when he uses his last pair.
+
+**Input:** Two integers `n` and `m` where `1 ≤ n ≤ 100` and `2 ≤ m ≤ 100`
+
+**Output:** The total number of days Vasya wears socks
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days
+
+====== VERIFIER INPUT (Attempt 2) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Vasya has n pairs of socks. In the morning of each day Vasya has to put on a pair of socks before he goes to school. When he comes home in the evening, Vasya takes off the used socks and throws them away. Every m-th day (at days with numbers m, 2m, 3m, ...) mom buys a pair of socks to Vasya. She does it late in the evening, so that Vasya cannot put on a new pair of socks before the next day. How many consecutive days pass until Vasya runs out of socks?
+
+
+-----Input-----
+
+The single line contains two integers n and m (1 ≤ n ≤ 100; 2 ≤ m ≤ 100), separated by a space.
+
+
+-----Output-----
+
+Print a single integer — the answer to the problem.
+
+
+-----Examples-----
+Input
+2 2
+
+Output
+3
+
+Input
+9 3
+
+Output
+13
+
+
+
+-----Note-----
+
+In the first sample Vasya spends the first two days wearing the socks that he had initially. Then on day three he puts on the socks that were bought on day two.
+
+In the second sample Vasya spends the first nine days wearing the socks that he had initially. Then he spends three days wearing the socks that were bought on the third, sixth and ninth days. Than he spends another day wearing the socks that were bought on the twelfth day.
+
+Refined Problem:
+## Problem Statement
+
+Given `n` initial pairs of socks and a replenishment interval `m`, determine how many days Vasya can wear socks before running out.
+
+Daily process:
+1. Vasya uses one pair of socks (if available) and discards it
+2. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is added at the end of the day after use
+
+Count all days on which Vasya actually wears socks, including the final day when he uses his last pair.
+
+**Input:** Two integers `n` and `m` where `1 ≤ n ≤ 100` and `2 ≤ m ≤ 100`
+
+**Output:** The total number of days Vasya wears socks
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days
+
+=== REFINEMENT (Attempt 3) ===
+
+[USER]
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+Vasya has n pairs of socks. In the morning of each day Vasya has to put on a pair of socks before he goes to school. When he comes home in the evening, Vasya takes off the used socks and throws them away. Every m-th day (at days with numbers m, 2m, 3m, ...) mom buys a pair of socks to Vasya. She does it late in the evening, so that Vasya cannot put on a new pair of socks before the next day. How many consecutive days pass until Vasya runs out of socks?
+
+
+-----Input-----
+
+The single line contains two integers n and m (1 ≤ n ≤ 100; 2 ≤ m ≤ 100), separated by a space.
+
+
+-----Output-----
+
+Print a single integer — the answer to the problem.
+
+
+-----Examples-----
+Input
+2 2
+
+Output
+3
+
+Input
+9 3
+
+Output
+13
+
+
+
+-----Note-----
+
+In the first sample Vasya spends the first two days wearing the socks that he had initially. Then on day three he puts on the socks that were bought on day two.
+
+In the second sample Vasya spends the first nine days wearing the socks that he had initially. Then he spends three days wearing the socks that were bought on the third, sixth and ninth days. Than he spends another day wearing the socks that were bought on the twelfth day.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "\"\"\"\nCodeforces Contest 262 Div 2 Problem A\n\nAuthor  : chaotic_iak\nLanguage: Python 3.3.4\n\"\"\"\n\ndef main():\n    n,m = read()\n    i = 0\n    while n:\n        n -= 1\n        i += 1\n        if not i%m: n += 1\n    print(i)\n\n################################### NON-SOLUTION STUFF BELOW\n\ndef read(mode=2):\n    # 0: String\n    # 1: List of strings\n    # 2: List of integers\n    inputs = input().strip()\n    if mode == 0: return inputs\n    if mode == 1: return inputs.split()\n    if mode == 2: return list(map(int, inputs.split()))\n\ndef write(s=\"\\n\"):\n    if s is None: s = \"\"\n    if isinstance(s, list): s = \" \".join(map(str, s))\n    s = str(s)\n    print(s, end=\"\")\n\nwrite(main())"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('2 2\n') == '3\n'
+    assert solve('9 3\n') == '13\n'
+    assert solve('1 2\n') == '1\n'
+    assert solve('2 3\n') == '2\n'
+    assert solve('1 99\n') == '1\n'
+    assert solve('4 4\n') == '5\n'
+    assert solve('10 2\n') == '19\n'
+    assert solve('10 9\n') == '11\n'
+    assert solve('100 100\n') == '101\n'
+    assert solve('2 27\n') == '2\n'
+    assert solve('99 100\n') == '99\n'
+    assert solve('99 2\n') == '197\n'
+    assert solve('100 3\n') == '149\n'
+    assert solve('98 3\n') == '146\n'
+    assert solve('4 4\n') == '5\n'
+    assert solve('100 2\n') == '199\n'
+    assert solve('62 4\n') == '82\n'
+    assert solve('99 10\n') == '109\n'
+    assert solve('100 5\n') == '124\n'
+    assert solve('80 80\n') == '81\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+[ASSISTANT – previous refinement]
+## Problem Statement
+
+Given `n` initial pairs of socks and a replenishment interval `m`, determine how many days Vasya can wear socks before running out.
+
+Daily process:
+1. Vasya uses one pair of socks (if available) and discards it
+2. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is added at the end of the day after use
+
+Count all days on which Vasya actually wears socks, including the final day when he uses his last pair.
+
+**Input:** Two integers `n` and `m` where `1 ≤ n ≤ 100` and `2 ≤ m ≤ 100`
+
+**Output:** The total number of days Vasya wears socks
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days
+
+[USER – verifier feedback]
+Previous refinement (attempt 2):
+## Problem Statement
+
+Given `n` initial pairs of socks and a replenishment interval `m`, determine how many days Vasya can wear socks before running out.
+
+Daily process:
+1. Vasya uses one pair of socks (if available) and discards it
+2. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is added at the end of the day after use
+
+Count all days on which Vasya actually wears socks, including the final day when he uses his last pair.
+
+**Input:** Two integers `n` and `m` where `1 ≤ n ≤ 100` and `2 ≤ m ≤ 100`
+
+**Output:** The total number of days Vasya wears socks
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days
+
+Verifier feedback from previous attempt:
+FALSE
+
+The refined statement changes a key constraint from the original problem. The original states that mom buys socks "late in the evening, so that Vasya cannot put on a new pair of socks before the next day," meaning the new socks become available the day after they are bought. However, the refined statement says "one new pair of socks is added at the end of the day after use," which suggests the socks are available immediately after being added on the same day, just after that day's usage.
+
+This timing difference would affect the calculation and result in different answers for the same inputs, making the statements not equivalent.
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+
+[ASSISTANT – refiner response]
+## Problem Statement
+
+Given `n` initial pairs of socks and a replenishment interval `m`, determine how many days Vasya can wear socks before running out.
+
+Daily process:
+1. Vasya uses one pair of socks (if available) and discards it
+2. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is purchased late in the evening
+3. New socks purchased on day k become available for use starting on day k+1
+
+Count all days on which Vasya actually wears socks, including the final day when he uses his last pair.
+
+**Input:** Two integers `n` and `m` where `1 ≤ n ≤ 100` and `2 ≤ m ≤ 100`
+
+**Output:** The total number of days Vasya wears socks
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days
+
+====== VERIFIER INPUT (Attempt 3) ======
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Vasya has n pairs of socks. In the morning of each day Vasya has to put on a pair of socks before he goes to school. When he comes home in the evening, Vasya takes off the used socks and throws them away. Every m-th day (at days with numbers m, 2m, 3m, ...) mom buys a pair of socks to Vasya. She does it late in the evening, so that Vasya cannot put on a new pair of socks before the next day. How many consecutive days pass until Vasya runs out of socks?
+
+
+-----Input-----
+
+The single line contains two integers n and m (1 ≤ n ≤ 100; 2 ≤ m ≤ 100), separated by a space.
+
+
+-----Output-----
+
+Print a single integer — the answer to the problem.
+
+
+-----Examples-----
+Input
+2 2
+
+Output
+3
+
+Input
+9 3
+
+Output
+13
+
+
+
+-----Note-----
+
+In the first sample Vasya spends the first two days wearing the socks that he had initially. Then on day three he puts on the socks that were bought on day two.
+
+In the second sample Vasya spends the first nine days wearing the socks that he had initially. Then he spends three days wearing the socks that were bought on the third, sixth and ninth days. Than he spends another day wearing the socks that were bought on the twelfth day.
+
+Refined Problem:
+## Problem Statement
+
+Given `n` initial pairs of socks and a replenishment interval `m`, determine how many days Vasya can wear socks before running out.
+
+Daily process:
+1. Vasya uses one pair of socks (if available) and discards it
+2. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is purchased late in the evening
+3. New socks purchased on day k become available for use starting on day k+1
+
+Count all days on which Vasya actually wears socks, including the final day when he uses his last pair.
+
+**Input:** Two integers `n` and `m` where `1 ≤ n ≤ 100` and `2 ≤ m ≤ 100`
+
+**Output:** The total number of days Vasya wears socks
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days

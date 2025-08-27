@@ -1,0 +1,95 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 2)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Sasha is a very happy guy, that's why he is always on the move. There are $n$ cities in the country where Sasha lives. They are all located on one straight line, and for convenience, they are numbered from $1$ to $n$ in increasing order. The distance between any two adjacent cities is equal to $1$ kilometer. Since all roads in the country are directed, it's possible to reach the city $y$ from the city $x$ only if $x < y$. 
+
+Once Sasha decided to go on a trip around the country and to visit all $n$ cities. He will move with the help of his car, Cheetah-2677. The tank capacity of this model is $v$ liters, and it spends exactly $1$ liter of fuel for $1$ kilometer of the way. At the beginning of the journey, the tank is empty. Sasha is located in the city with the number $1$ and wants to get to the city with the number $n$. There is a gas station in each city. In the $i$-th city, the price of $1$ liter of fuel is $i$ dollars. It is obvious that at any moment of time, the tank can contain at most $v$ liters of fuel.
+
+Sasha doesn't like to waste money, that's why he wants to know what is the minimum amount of money is needed to finish the trip if he can buy fuel in any city he wants. Help him to figure it out!
+
+
+-----Input-----
+
+The first line contains two integers $n$ and $v$ ($2 \le n \le 100$, $1 \le v \le 100$)  — the number of cities in the country and the capacity of the tank.
+
+
+-----Output-----
+
+Print one integer — the minimum amount of money that is needed to finish the trip.
+
+
+-----Examples-----
+Input
+4 2
+
+Output
+4
+
+Input
+7 6
+
+Output
+6
+
+
+
+-----Note-----
+
+In the first example, Sasha can buy $2$ liters for $2$ dollars ($1$ dollar per liter) in the first city, drive to the second city, spend $1$ liter of fuel on it, then buy $1$ liter for $2$ dollars in the second city and then drive to the $4$-th city. Therefore, the answer is $1+1+2=4$.
+
+In the second example, the capacity of the tank allows to fill the tank completely in the first city, and drive to the last city without stops in other cities.
+
+Refined Problem:
+**Problem Statement:**
+
+There are n cities numbered 1 to n located on a straight line, with exactly 1 kilometer distance between any two adjacent cities. Travel is only possible from a lower-numbered city to a higher-numbered city (i.e., from city x to city y only if x < y).
+
+A traveler starts in city 1 with an empty fuel tank and wants to reach city n. The car has a tank capacity of v liters and consumes exactly 1 liter of fuel per kilometer traveled. Each city i has a gas station where fuel costs i dollars per liter. The tank can hold at most v liters at any time.
+
+Determine the minimum cost in dollars to complete the journey from city 1 to city n.
+
+**Input:** Two integers n and v where 2 ≤ n ≤ 100 and 1 ≤ v ≤ 100.
+
+**Output:** The minimum cost in dollars to complete the trip.
+
+**Test Cases:**
+• n=4, v=2 → cost=4 (buy 2 liters in city 1 for $2, drive to city 2, buy 1 liter in city 2 for $2, drive to city 4; total: $4)
+• n=7, v=6 → cost=6 (buy 6 liters in city 1 for $6, drive directly to city 7; total: $6)
+
+=== RESPONSE ===
+TRUE
+
+The refined statement is equivalent to the original and maintains all essential information:
+
+- Same problem setup: n cities numbered 1 to n on a straight line, 1km apart
+- Same movement constraint: can only travel from lower to higher numbered cities
+- Same starting conditions: empty tank in city 1, goal is city n
+- Same car specifications: v liter capacity, 1 liter per kilometer consumption
+- Same fuel pricing: city i sells fuel at i dollars per liter
+- Same objective: minimize total cost
+- Same input/output format and constraints
+- Test cases correctly demonstrate the solution approach
+
+The refined version is actually more structured and clearer while preserving all behavioral constraints and edge cases from the original.

@@ -1,0 +1,17 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('135\n1\n15\n') == '2\n'
+    assert solve('10000\n0\n9\n') == '1\n'
+    assert solve('7460991283\n4\n61\n') == '0\n'
+    assert solve('8698272232067125804692796793285996652907461532074057999849092982935510140661249431760679611642931478\n6\n68270\n') == '336970248\n'
+    assert solve('1254298816872758107814873768638894851215334772406487549640220733524354123084977151799244616404710412\n35\n9634401298\n') == '254154042\n'
+    assert solve('123\n0\n0\n') == '0\n'
+    assert solve('12212222221212222221221221222222121222222122\n22222111112222222222221221222222121222222122\n22222111112222222222221221222222121222222122\n') == '0\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

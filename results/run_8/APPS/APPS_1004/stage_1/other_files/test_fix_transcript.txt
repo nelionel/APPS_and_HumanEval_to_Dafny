@@ -1,0 +1,1544 @@
+==================================================
+STAGE 1 – Test Fix (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are improving Dafny code to pass the given Dafny tests. Use the failing test output to correct the solution. Output ONLY Dafny code.
+
+=== USER ===
+Current Dafny Solution:
+                ```dafny
+                method solve(n: int, a: seq<int>) returns (result: seq<int>)
+{
+    // First pass: check if we can partition into valid days
+    var inOffice := {};
+    var valid := true;
+    var dayCounts := [];
+    var currentCount := 0;
+    var i := 0;
+
+    while i < |a| && valid
+    {
+        currentCount := currentCount + 1;
+        var event := a[i];
+
+        if event > 0 {
+            inOffice := inOffice + {event};
+        } else {
+            var employee := -event;
+            if employee !in inOffice {
+                valid := false;
+            } else {
+                inOffice := inOffice - {employee};
+            }
+        }
+
+        if inOffice == {} {
+            dayCounts := dayCounts + [currentCount];
+            currentCount := 0;
+        }
+
+        i := i + 1;
+    }
+
+    // If there are still people in office at the end, invalid
+    if currentCount > 0 {
+        valid := false;
+    }
+
+    // Second pass: check for duplicate entries within same day
+    if valid {
+        var startIdx := 0;
+        var dayIdx := 0;
+
+        while dayIdx < |dayCounts| && valid {
+            var dayLength := dayCounts[dayIdx];
+            var employeeCount := map[];
+            var j := 0;
+
+            while j < dayLength {
+                var event := a[startIdx + j];
+                var employee := if event >= 0 then event else -event;
+
+                if employee in employeeCount {
+                    employeeCount := employeeCount[employee := employeeCount[employee] + 1];
+                } else {
+                    employeeCount := employeeCount[employee := 1];
+                }
+                j := j + 1;
+            }
+
+            // Check if any employee appears more than 2 times in this day
+            var employees := employeeCount.Keys;
+            while employees != {} && valid {
+                var emp :| emp in employees;
+                if employeeCount[emp] > 2 {
+                    valid := false;
+                }
+                employees := employees - {emp};
+            }
+
+            startIdx := startIdx + dayLength;
+            dayIdx := dayIdx + 1;
+        }
+    }
+
+    if valid {
+        result := [|dayCounts|] + dayCounts;
+    } else {
+        result := [-1];
+    }
+}
+                ```
+
+                Dafny Tests (do not modify tests):
+                ```dafny
+                method {:test} Test1() {
+    var result := solve("6\n1 7 -7 3 -1 -3\n");
+    expect result == "1\n6\n";
+}
+
+method {:test} Test2() {
+    var result := solve("8\n1 -1 1 2 -1 -2 3 -3\n");
+    expect result == "3\n2 4 2\n";
+}
+
+method {:test} Test3() {
+    var result := solve("6\n2 5 -5 5 -5 -2\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test4() {
+    var result := solve("3\n-8 1 1\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test5() {
+    var result := solve("4\n1 -1 2 3\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test6() {
+    var result := solve("1\n-7\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test7() {
+    var result := solve("2\n-3 5\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test8() {
+    var result := solve("2\n100000 -100000\n");
+    expect result == "1\n2\n";
+}
+
+method {:test} Test9() {
+    var result := solve("20\n384933 946658 407136 242739 -242739 -407136 -946658 -384933 384933 -384933 319281 407136 804861 -407136 415987 946658 -946658 -415987 -804861 -319281\n");
+    expect result == "3\n8 2 10\n";
+}
+
+method {:test} Test10() {
+    var result := solve("4\n1 -1 -3 5\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test11() {
+    var result := solve("4\n1 -3 5 -1\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test12() {
+    var result := solve("2\n-4 4\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test13() {
+    var result := solve("4\n1 -1 -4 4\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test14() {
+    var result := solve("4\n1 -4 4 -1\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test15() {
+    var result := solve("6\n1 -1 2 1 -1 -2\n");
+    expect result == "2\n2 4\n";
+}
+
+method {:test} Test16() {
+    var result := solve("3\n1 1 -1\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test17() {
+    var result := solve("4\n1 2 -2 -2\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test18() {
+    var result := solve("4\n2 3 -1 -4\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test19() {
+    var result := solve("2\n1 -3\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test20() {
+    var result := solve("4\n1 2 -1 -1\n");
+    expect result == "-1\n";
+}
+                ```
+
+                Failing test output:
+                ```
+                combined_test.dfy(84,23): Error: wrong number of arguments (got 1, but method 'solve' expects 2: (n: int, a: seq<int>))
+   |
+84 |     var result := solve("6\n1 7 -7 3 -1 -3\n");
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(84,24): Error: incorrect argument type for method in-parameter 'n' (expected int, found string)
+   |
+84 |     var result := solve("6\n1 7 -7 3 -1 -3\n");
+   |                         ^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(85,18): Error: arguments must have comparable types (got seq<int> and string)
+   |
+85 |     expect result == "1\n6\n";
+   |            ^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(89,23): Error: wrong number of arguments (got 1, but method 'solve' expects 2: (n: int, a: seq<int>))
+   |
+89 |     var result := solve("8\n1 -1 1 2 -1 -2 3 -3\n");
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(89,24): Error: incorrect argument type for method in-parameter 'n' (expected int, found string)
+   |
+89 |     var result := solve("8\n1 -1 1 2 -1 -2 3 -3\n");
+   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(90,18): Error: arguments must have comparable types (got seq<int> and string)
+   |
+90 |     expect result == "3\n2 4 2\n";
+   |            ^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(94,23): Error: wrong number of arguments (got 1, but method 'solve' expects 2: (n: int, a: seq<int>))
+   |
+94 |     var result := solve("6\n2 5 -5 5 -5 -2\n");
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(94,24): Error: incorrect argument type for method in-parameter 'n' (expected int, found string)
+   |
+94 |     var result := solve("6\n2 5 -5 5 -5 -2\n");
+   |                         ^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(95,18): Error: arguments must have comparable types (got seq<int> and string)
+   |
+95 |     expect result == "-1\n";
+   |            ^^^^^^^^^^^^^^^^
+
+combined_test.dfy(99,23): Error: wrong number of arguments (got 1, but method 'solve' exp...
+                ```
+
+                Provide a corrected COMPLETE Dafny solution that passes these tests.
+
+=== THINKING ===
+The tests are calling the `solve` method with a single string argument, but my current solution expects two arguments: `n: int` and `a: seq<int>`. The tests expect a string to be returned, not a `seq<int>`. 
+
+Looking at the test format, it seems like:
+- The input is a string in the format "n\nvalues\n" where n is the number of elements and values are space-separated integers
+- The output should be a string, either "-1\n" for invalid cases or "numDays\nday1Length day2Length ...\n" for valid cases
+
+I need to:
+1. Change the method signature to take a string input
+2. Parse the string to extract n and the sequence of integers
+3. Return a string instead of seq<int>
+4. Keep the same logic for solving the problem
+
+Let me rewrite the solution:
+
+=== RESPONSE ===
+```dafny
+method solve(input: string) returns (result: string)
+{
+    // Parse input
+    var lines := SplitLines(input);
+    if |lines| < 2 {
+        result := "-1\n";
+        return;
+    }
+    
+    var n := ParseInt(lines[0]);
+    if n <= 0 {
+        result := "-1\n";
+        return;
+    }
+    
+    var values := ParseInts(lines[1]);
+    if |values| != n {
+        result := "-1\n";
+        return;
+    }
+    
+    var a := values;
+    
+    // First pass: check if we can partition into valid days
+    var inOffice := {};
+    var valid := true;
+    var dayCounts := [];
+    var currentCount := 0;
+    var i := 0;
+
+    while i < |a| && valid
+    {
+        currentCount := currentCount + 1;
+        var event := a[i];
+
+        if event > 0 {
+            inOffice := inOffice + {event};
+        } else {
+            var employee := -event;
+            if employee !in inOffice {
+                valid := false;
+            } else {
+                inOffice := inOffice - {employee};
+            }
+        }
+
+        if inOffice == {} {
+            dayCounts := dayCounts + [currentCount];
+            currentCount := 0;
+        }
+
+        i := i + 1;
+    }
+
+    // If there are still people in office at the end, invalid
+    if currentCount > 0 {
+        valid := false;
+    }
+
+    // Second pass: check for duplicate entries within same day
+    if valid {
+        var startIdx := 0;
+        var dayIdx := 0;
+
+        while dayIdx < |dayCounts| && valid {
+            var dayLength := dayCounts[dayIdx];
+            var employeeCount := map[];
+            var j := 0;
+
+            while j < dayLength {
+                var event := a[startIdx + j];
+                var employee := if event >= 0 then event else -event;
+
+                if employee in employeeCount {
+                    employeeCount := employeeCount[employee := employeeCount[employee] + 1];
+                } else {
+                    employeeCount := employeeCount[employee := 1];
+                }
+                j := j + 1;
+            }
+
+            // Check if any employee appears more than 2 times in this day
+            var employees := employeeCount.Keys;
+            while employees != {} && valid {
+                var emp :| emp in employees;
+                if employeeCount[emp] > 2 {
+                    valid := false;
+                }
+                employees := employees - {emp};
+            }
+
+            startIdx := startIdx + dayLength;
+            dayIdx := dayIdx + 1;
+        }
+    }
+
+    if valid {
+        result := IntToString(|dayCounts|) + "\n";
+        var i := 0;
+        while i < |dayCounts| {
+            if i > 0 {
+                result := result + " ";
+            }
+            result := result + IntToString(dayCounts[i]);
+            i := i + 1;
+        }
+        result := result + "\n";
+    } else {
+        result := "-1\n";
+    }
+}
+
+method SplitLines(s: string) returns (lines: seq<string>)
+{
+    lines := [];
+    var start := 0;
+    var i := 0;
+    while i <= |s| {
+        if i == |s| || s[i] == '\n' {
+            if i > start {
+                lines := lines + [s[start..i]];
+            }
+            start := i + 1;
+        }
+        i := i + 1;
+    }
+}
+
+method ParseInt(s: string) returns (n: int)
+{
+    n := 0;
+    var negative := false;
+    var i := 0;
+    
+    if |s| > 0 && s[0] == '-' {
+        negative := true;
+        i := 1;
+    }
+    
+    while i < |s| {
+        if '0' <= s[i] <= '9' {
+            n := n * 10 + (s[i] as int - '0' as int);
+        }
+        i := i + 1;
+    }
+    
+    if negative {
+        n := -n;
+    }
+}
+
+method ParseInts(s: string) returns (nums: seq<int>)
+{
+    nums := [];
+    var start := 0;
+    var i := 0;
+    
+    while i <= |s| {
+        if i == |s| || s[i] == ' ' {
+            if i > start {
+                var numStr := s[start..i];
+                var num := ParseInt(numStr);
+                nums := nums + [num];
+            }
+            start := i + 1;
+        }
+        i := i + 1;
+    }
+}
+
+method IntToString(n: int) returns (s: string)
+{
+    if n == 0 {
+        s := "0";
+        return;
+    }
+    
+    var negative := n < 0;
+    var num := if negative then -n else n;
+    s := "";
+    
+    while num > 0 {
+        var digit := num % 10;
+        s := (('0' as int + digit) as char) + s;
+        num := num / 10;
+    }
+    
+    if negative {
+        s := "-" + s;
+    }
+}
+```
+
+==================================================
+STAGE 1 – Test Fix (Attempt 2)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are improving Dafny code to pass the given Dafny tests. Use the failing test output to correct the solution. Output ONLY Dafny code.
+
+=== USER ===
+Current Dafny Solution:
+                ```dafny
+                method solve(input: string) returns (result: string)
+{
+    // Parse input
+    var lines := SplitLines(input);
+    if |lines| < 2 {
+        result := "-1\n";
+        return;
+    }
+
+    var n := ParseInt(lines[0]);
+    if n <= 0 {
+        result := "-1\n";
+        return;
+    }
+
+    var values := ParseInts(lines[1]);
+    if |values| != n {
+        result := "-1\n";
+        return;
+    }
+
+    var a := values;
+
+    // First pass: check if we can partition into valid days
+    var inOffice := {};
+    var valid := true;
+    var dayCounts := [];
+    var currentCount := 0;
+    var i := 0;
+
+    while i < |a| && valid
+    {
+        currentCount := currentCount + 1;
+        var event := a[i];
+
+        if event > 0 {
+            inOffice := inOffice + {event};
+        } else {
+            var employee := -event;
+            if employee !in inOffice {
+                valid := false;
+            } else {
+                inOffice := inOffice - {employee};
+            }
+        }
+
+        if inOffice == {} {
+            dayCounts := dayCounts + [currentCount];
+            currentCount := 0;
+        }
+
+        i := i + 1;
+    }
+
+    // If there are still people in office at the end, invalid
+    if currentCount > 0 {
+        valid := false;
+    }
+
+    // Second pass: check for duplicate entries within same day
+    if valid {
+        var startIdx := 0;
+        var dayIdx := 0;
+
+        while dayIdx < |dayCounts| && valid {
+            var dayLength := dayCounts[dayIdx];
+            var employeeCount := map[];
+            var j := 0;
+
+            while j < dayLength {
+                var event := a[startIdx + j];
+                var employee := if event >= 0 then event else -event;
+
+                if employee in employeeCount {
+                    employeeCount := employeeCount[employee := employeeCount[employee] + 1];
+                } else {
+                    employeeCount := employeeCount[employee := 1];
+                }
+                j := j + 1;
+            }
+
+            // Check if any employee appears more than 2 times in this day
+            var employees := employeeCount.Keys;
+            while employees != {} && valid {
+                var emp :| emp in employees;
+                if employeeCount[emp] > 2 {
+                    valid := false;
+                }
+                employees := employees - {emp};
+            }
+
+            startIdx := startIdx + dayLength;
+            dayIdx := dayIdx + 1;
+        }
+    }
+
+    if valid {
+        var tmpCall1 := IntToString(|dayCounts|);
+        result := tmpCall1 + "\n";
+        var i := 0;
+        while i < |dayCounts| {
+            if i > 0 {
+                result := result + " ";
+            }
+            var tmpCall2 := IntToString(dayCounts[i]);
+            result := result + tmpCall2;
+            i := i + 1;
+        }
+        result := result + "\n";
+    } else {
+        result := "-1\n";
+    }
+}
+
+method SplitLines(s: string) returns (lines: seq<string>)
+{
+    lines := [];
+    var start := 0;
+    var i := 0;
+    while i <= |s| {
+        if i == |s| || s[i] == '\n' {
+            if i > start {
+                lines := lines + [s[start..i]];
+            }
+            start := i + 1;
+        }
+        i := i + 1;
+    }
+}
+
+method ParseInt(s: string) returns (n: int)
+{
+    n := 0;
+    var negative := false;
+    var i := 0;
+
+    if |s| > 0 && s[0] == '-' {
+        negative := true;
+        i := 1;
+    }
+
+    while i < |s| {
+        if '0' <= s[i] <= '9' {
+            n := n * 10 + (s[i] as int - '0' as int);
+        }
+        i := i + 1;
+    }
+
+    if negative {
+        n := -n;
+    }
+}
+
+method ParseInts(s: string) returns (nums: seq<int>)
+{
+    nums := [];
+    var start := 0;
+    var i := 0;
+
+    while i <= |s| {
+        if i == |s| || s[i] == ' ' {
+            if i > start {
+                var numStr := s[start..i];
+                var num := ParseInt(numStr);
+                nums := nums + [num];
+            }
+            start := i + 1;
+        }
+        i := i + 1;
+    }
+}
+
+method IntToString(n: int) returns (s: string)
+{
+    if n == 0 {
+        s := "0";
+        return;
+    }
+
+    var negative := n < 0;
+    var num := if negative then -n else n;
+    s := "";
+
+    while num > 0 {
+        var digit := num % 10;
+        s := (('0' as int + digit) as char) + s;
+        num := num / 10;
+    }
+
+    if negative {
+        s := "-" + s;
+    }
+}
+                ```
+
+                Dafny Tests (do not modify tests):
+                ```dafny
+                method {:test} Test1() {
+    var result := solve("6\n1 7 -7 3 -1 -3\n");
+    expect result == "1\n6\n";
+}
+
+method {:test} Test2() {
+    var result := solve("8\n1 -1 1 2 -1 -2 3 -3\n");
+    expect result == "3\n2 4 2\n";
+}
+
+method {:test} Test3() {
+    var result := solve("6\n2 5 -5 5 -5 -2\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test4() {
+    var result := solve("3\n-8 1 1\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test5() {
+    var result := solve("4\n1 -1 2 3\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test6() {
+    var result := solve("1\n-7\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test7() {
+    var result := solve("2\n-3 5\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test8() {
+    var result := solve("2\n100000 -100000\n");
+    expect result == "1\n2\n";
+}
+
+method {:test} Test9() {
+    var result := solve("20\n384933 946658 407136 242739 -242739 -407136 -946658 -384933 384933 -384933 319281 407136 804861 -407136 415987 946658 -946658 -415987 -804861 -319281\n");
+    expect result == "3\n8 2 10\n";
+}
+
+method {:test} Test10() {
+    var result := solve("4\n1 -1 -3 5\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test11() {
+    var result := solve("4\n1 -3 5 -1\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test12() {
+    var result := solve("2\n-4 4\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test13() {
+    var result := solve("4\n1 -1 -4 4\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test14() {
+    var result := solve("4\n1 -4 4 -1\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test15() {
+    var result := solve("6\n1 -1 2 1 -1 -2\n");
+    expect result == "2\n2 4\n";
+}
+
+method {:test} Test16() {
+    var result := solve("3\n1 1 -1\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test17() {
+    var result := solve("4\n1 2 -2 -2\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test18() {
+    var result := solve("4\n2 3 -1 -4\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test19() {
+    var result := solve("2\n1 -3\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test20() {
+    var result := solve("4\n1 2 -1 -1\n");
+    expect result == "-1\n";
+}
+                ```
+
+                Failing test output:
+                ```
+                combined_test.dfy(186,44): Error: type of right argument to + (string) must agree with the result type (char)
+    |
+186 |         s := (('0' as int + digit) as char) + s;
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+combined_test.dfy(186,10): Error: RHS (of type char) not assignable to LHS (of type string)
+    |
+186 |         s := (('0' as int + digit) as char) + s;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+2 resolution/type errors detected in combined_test.dfy
+                ```
+
+                Provide a corrected COMPLETE Dafny solution that passes these tests.
+
+=== THINKING ===
+The error is in the `IntToString` method. I'm trying to do:
+
+```dafny
+s := (('0' as int + digit) as char) + s;
+```
+
+But this is trying to add a char to a string, which isn't allowed in Dafny. I need to convert the char to a string first, or use string concatenation properly.
+
+Let me fix this:
+
+```dafny
+var charStr := [('0' as int + digit) as char];
+s := charStr + s;
+```
+
+Or I can use string concatenation:
+
+```dafny
+s := string([('0' as int + digit) as char]) + s;
+```
+
+Actually, let me check the correct syntax for converting a character to a string in Dafny. I think I need to create a string from a sequence of characters:
+
+```dafny
+s := [('0' as int + digit) as char] + s;
+```
+
+Wait, that's still not right. Let me think about this more carefully. In Dafny, a string is a sequence of characters. So to prepend a character to a string, I need to create a sequence with that character and concatenate it:
+
+```dafny
+s := [('0' as int + digit) as char] + s;
+```
+
+This should work because `s` is a string (sequence of chars) and `[('0' as int + digit) as char]` is also a sequence of chars.
+
+=== RESPONSE ===
+Looking at the error, the issue is in the `IntToString` method where I'm trying to add a `char` to a `string`. In Dafny, I need to convert the character to a string first by creating a sequence with that character.
+
+```dafny
+method solve(input: string) returns (result: string)
+{
+    // Parse input
+    var lines := SplitLines(input);
+    if |lines| < 2 {
+        result := "-1\n";
+        return;
+    }
+
+    var n := ParseInt(lines[0]);
+    if n <= 0 {
+        result := "-1\n";
+        return;
+    }
+
+    var values := ParseInts(lines[1]);
+    if |values| != n {
+        result := "-1\n";
+        return;
+    }
+
+    var a := values;
+
+    // First pass: check if we can partition into valid days
+    var inOffice := {};
+    var valid := true;
+    var dayCounts := [];
+    var currentCount := 0;
+    var i := 0;
+
+    while i < |a| && valid
+    {
+        currentCount := currentCount + 1;
+        var event := a[i];
+
+        if event > 0 {
+            inOffice := inOffice + {event};
+        } else {
+            var employee := -event;
+            if employee !in inOffice {
+                valid := false;
+            } else {
+                inOffice := inOffice - {employee};
+            }
+        }
+
+        if inOffice == {} {
+            dayCounts := dayCounts + [currentCount];
+            currentCount := 0;
+        }
+
+        i := i + 1;
+    }
+
+    // If there are still people in office at the end, invalid
+    if currentCount > 0 {
+        valid := false;
+    }
+
+    // Second pass: check for duplicate entries within same day
+    if valid {
+        var startIdx := 0;
+        var dayIdx := 0;
+
+        while dayIdx < |dayCounts| && valid {
+            var dayLength := dayCounts[dayIdx];
+            var employeeCount := map[];
+            var j := 0;
+
+            while j < dayLength {
+                var event := a[startIdx + j];
+                var employee := if event >= 0 then event else -event;
+
+                if employee in employeeCount {
+                    employeeCount := employeeCount[employee := employeeCount[employee] + 1];
+                } else {
+                    employeeCount := employeeCount[employee := 1];
+                }
+                j := j + 1;
+            }
+
+            // Check if any employee appears more than 2 times in this day
+            var employees := employeeCount.Keys;
+            while employees != {} && valid {
+                var emp :| emp in employees;
+                if employeeCount[emp] > 2 {
+                    valid := false;
+                }
+                employees := employees - {emp};
+            }
+
+            startIdx := startIdx + dayLength;
+            dayIdx := dayIdx + 1;
+        }
+    }
+
+    if valid {
+        var tmpCall1 := IntToString(|dayCounts|);
+        result := tmpCall1 + "\n";
+        var i := 0;
+        while i < |dayCounts| {
+            if i > 0 {
+                result := result + " ";
+            }
+            var tmpCall2 := IntToString(dayCounts[i]);
+            result := result + tmpCall2;
+            i := i + 1;
+        }
+        result := result + "\n";
+    } else {
+        result := "-1\n";
+    }
+}
+
+method SplitLines(s: string) returns (lines: seq<string>)
+{
+    lines := [];
+    var start := 0;
+    var i := 0;
+    while i <= |s| {
+        if i == |s| || s[i] == '\n' {
+            if i > start {
+                lines := lines + [s[start..i]];
+            }
+            start := i + 1;
+        }
+        i := i + 1;
+    }
+}
+
+method ParseInt(s: string) returns (n: int)
+{
+    n := 0;
+    var negative := false;
+    var i := 0;
+
+    if |s| > 0 && s[0] == '-' {
+        negative := true;
+        i := 1;
+    }
+
+    while i < |s| {
+        if '0' <= s[i] <= '9' {
+            n := n * 10 + (s[i] as int - '0' as int);
+        }
+        i := i + 1;
+    }
+
+    if negative {
+        n := -n;
+    }
+}
+
+method ParseInts(s: string) returns (nums: seq<int>)
+{
+    nums := [];
+    var start := 0;
+    var i := 0;
+
+    while i <= |s| {
+        if i == |s| || s[i] == ' ' {
+            if i > start {
+                var numStr := s[start..i];
+                var num := ParseInt(numStr);
+                nums := nums + [num];
+            }
+            start := i + 1;
+        }
+        i := i + 1;
+    }
+}
+
+method IntToString(n: int) returns (s: string)
+{
+    if n == 0 {
+        s := "0";
+        return;
+    }
+
+    var negative := n < 0;
+    var num := if negative then -n else n;
+    s := "";
+
+    while num > 0 {
+        var digit := num % 10;
+        s := [('0' as int + digit) as char] + s;
+        num := num / 10;
+    }
+
+    if negative {
+        s := "-" + s;
+    }
+}
+
+==================================================
+STAGE 1 – Test Fix (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are improving Dafny code to pass the given Dafny tests. Use the failing test output to correct the solution. Output ONLY Dafny code.
+
+=== USER ===
+Current Dafny Solution:
+                ```dafny
+                Looking at the error, the issue is in the `IntToString` method where I'm trying to add a `char` to a `string`. In Dafny, I need to convert the character to a string first by creating a sequence with that character.
+
+```dafny
+method solve(input: string) returns (result: string)
+{
+    // Parse input
+    var lines := SplitLines(input);
+    if |lines| < 2 {
+        result := "-1\n";
+        return;
+    }
+
+    var n := ParseInt(lines[0]);
+    if n <= 0 {
+        result := "-1\n";
+        return;
+    }
+
+    var values := ParseInts(lines[1]);
+    if |values| != n {
+        result := "-1\n";
+        return;
+    }
+
+    var a := values;
+
+    // First pass: check if we can partition into valid days
+    var inOffice := {};
+    var valid := true;
+    var dayCounts := [];
+    var currentCount := 0;
+    var i := 0;
+
+    while i < |a| && valid
+    {
+        currentCount := currentCount + 1;
+        var event := a[i];
+
+        if event > 0 {
+            inOffice := inOffice + {event};
+        } else {
+            var employee := -event;
+            if employee !in inOffice {
+                valid := false;
+            } else {
+                inOffice := inOffice - {employee};
+            }
+        }
+
+        if inOffice == {} {
+            dayCounts := dayCounts + [currentCount];
+            currentCount := 0;
+        }
+
+        i := i + 1;
+    }
+
+    // If there are still people in office at the end, invalid
+    if currentCount > 0 {
+        valid := false;
+    }
+
+    // Second pass: check for duplicate entries within same day
+    if valid {
+        var startIdx := 0;
+        var dayIdx := 0;
+
+        while dayIdx < |dayCounts| && valid {
+            var dayLength := dayCounts[dayIdx];
+            var employeeCount := map[];
+            var j := 0;
+
+            while j < dayLength {
+                var event := a[startIdx + j];
+                var employee := if event >= 0 then event else -event;
+
+                if employee in employeeCount {
+                    employeeCount := employeeCount[employee := employeeCount[employee] + 1];
+                } else {
+                    employeeCount := employeeCount[employee := 1];
+                }
+                j := j + 1;
+            }
+
+            // Check if any employee appears more than 2 times in this day
+            var employees := employeeCount.Keys;
+            while employees != {} && valid {
+                var emp :| emp in employees;
+                if employeeCount[emp] > 2 {
+                    valid := false;
+                }
+                employees := employees - {emp};
+            }
+
+            startIdx := startIdx + dayLength;
+            dayIdx := dayIdx + 1;
+        }
+    }
+
+    if valid {
+        var tmpCall1 := IntToString(|dayCounts|);
+        result := tmpCall1 + "\n";
+        var i := 0;
+        while i < |dayCounts| {
+            if i > 0 {
+                result := result + " ";
+            }
+            var tmpCall2 := IntToString(dayCounts[i]);
+            result := result + tmpCall2;
+            i := i + 1;
+        }
+        result := result + "\n";
+    } else {
+        result := "-1\n";
+    }
+}
+
+method SplitLines(s: string) returns (lines: seq<string>)
+{
+    lines := [];
+    var start := 0;
+    var i := 0;
+    while i <= |s| {
+        if i == |s| || s[i] == '\n' {
+            if i > start {
+                lines := lines + [s[start..i]];
+            }
+            start := i + 1;
+        }
+        i := i + 1;
+    }
+}
+
+method ParseInt(s: string) returns (n: int)
+{
+    n := 0;
+    var negative := false;
+    var i := 0;
+
+    if |s| > 0 && s[0] == '-' {
+        negative := true;
+        i := 1;
+    }
+
+    while i < |s| {
+        if '0' <= s[i] <= '9' {
+            n := n * 10 + (s[i] as int - '0' as int);
+        }
+        i := i + 1;
+    }
+
+    if negative {
+        n := -n;
+    }
+}
+
+method ParseInts(s: string) returns (nums: seq<int>)
+{
+    nums := [];
+    var start := 0;
+    var i := 0;
+
+    while i <= |s| {
+        if i == |s| || s[i] == ' ' {
+            if i > start {
+                var numStr := s[start..i];
+                var num := ParseInt(numStr);
+                nums := nums + [num];
+            }
+            start := i + 1;
+        }
+        i := i + 1;
+    }
+}
+
+method IntToString(n: int) returns (s: string)
+{
+    if n == 0 {
+        s := "0";
+        return;
+    }
+
+    var negative := n < 0;
+    var num := if negative then -n else n;
+    s := "";
+
+    while num > 0 {
+        var digit := num % 10;
+        s := [('0' as int + digit) as char] + s;
+        num := num / 10;
+    }
+
+    if negative {
+        s := "-" + s;
+    }
+}
+                ```
+
+                Dafny Tests (do not modify tests):
+                ```dafny
+                method {:test} Test1() {
+    var result := solve("6\n1 7 -7 3 -1 -3\n");
+    expect result == "1\n6\n";
+}
+
+method {:test} Test2() {
+    var result := solve("8\n1 -1 1 2 -1 -2 3 -3\n");
+    expect result == "3\n2 4 2\n";
+}
+
+method {:test} Test3() {
+    var result := solve("6\n2 5 -5 5 -5 -2\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test4() {
+    var result := solve("3\n-8 1 1\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test5() {
+    var result := solve("4\n1 -1 2 3\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test6() {
+    var result := solve("1\n-7\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test7() {
+    var result := solve("2\n-3 5\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test8() {
+    var result := solve("2\n100000 -100000\n");
+    expect result == "1\n2\n";
+}
+
+method {:test} Test9() {
+    var result := solve("20\n384933 946658 407136 242739 -242739 -407136 -946658 -384933 384933 -384933 319281 407136 804861 -407136 415987 946658 -946658 -415987 -804861 -319281\n");
+    expect result == "3\n8 2 10\n";
+}
+
+method {:test} Test10() {
+    var result := solve("4\n1 -1 -3 5\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test11() {
+    var result := solve("4\n1 -3 5 -1\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test12() {
+    var result := solve("2\n-4 4\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test13() {
+    var result := solve("4\n1 -1 -4 4\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test14() {
+    var result := solve("4\n1 -4 4 -1\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test15() {
+    var result := solve("6\n1 -1 2 1 -1 -2\n");
+    expect result == "2\n2 4\n";
+}
+
+method {:test} Test16() {
+    var result := solve("3\n1 1 -1\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test17() {
+    var result := solve("4\n1 2 -2 -2\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test18() {
+    var result := solve("4\n2 3 -1 -4\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test19() {
+    var result := solve("2\n1 -3\n");
+    expect result == "-1\n";
+}
+
+method {:test} Test20() {
+    var result := solve("4\n1 2 -1 -1\n");
+    expect result == "-1\n";
+}
+                ```
+
+                Failing test output:
+                ```
+                combined_test.dfy(1,0): Error: this symbol not expected in Dafny
+  |
+1 | Looking at the error, the issue is in the `IntToString` method where I'm trying to add a `char` to a `string`. In Dafny, I need to convert the character to a string first by creating a sequence with that character.
+  | ^
+
+1 parse errors detected in combined_test.dfy
+                ```
+
+                Provide a corrected COMPLETE Dafny solution that passes these tests.
+
+=== THINKING ===
+The error shows that there's some text at the beginning of the file that shouldn't be there. The Dafny code looks correct from what I can see, but it's wrapped in markdown or has some explanation text that's causing the parse error.
+
+Let me provide just the clean Dafny code without any explanatory text.
+
+=== RESPONSE ===
+```dafny
+method solve(input: string) returns (result: string)
+{
+    // Parse input
+    var lines := SplitLines(input);
+    if |lines| < 2 {
+        result := "-1\n";
+        return;
+    }
+
+    var n := ParseInt(lines[0]);
+    if n <= 0 {
+        result := "-1\n";
+        return;
+    }
+
+    var values := ParseInts(lines[1]);
+    if |values| != n {
+        result := "-1\n";
+        return;
+    }
+
+    var a := values;
+
+    // First pass: check if we can partition into valid days
+    var inOffice := {};
+    var valid := true;
+    var dayCounts := [];
+    var currentCount := 0;
+    var i := 0;
+
+    while i < |a| && valid
+    {
+        currentCount := currentCount + 1;
+        var event := a[i];
+
+        if event > 0 {
+            inOffice := inOffice + {event};
+        } else {
+            var employee := -event;
+            if employee !in inOffice {
+                valid := false;
+            } else {
+                inOffice := inOffice - {employee};
+            }
+        }
+
+        if inOffice == {} {
+            dayCounts := dayCounts + [currentCount];
+            currentCount := 0;
+        }
+
+        i := i + 1;
+    }
+
+    // If there are still people in office at the end, invalid
+    if currentCount > 0 {
+        valid := false;
+    }
+
+    // Second pass: check for duplicate entries within same day
+    if valid {
+        var startIdx := 0;
+        var dayIdx := 0;
+
+        while dayIdx < |dayCounts| && valid {
+            var dayLength := dayCounts[dayIdx];
+            var employeeCount := map[];
+            var j := 0;
+
+            while j < dayLength {
+                var event := a[startIdx + j];
+                var employee := if event >= 0 then event else -event;
+
+                if employee in employeeCount {
+                    employeeCount := employeeCount[employee := employeeCount[employee] + 1];
+                } else {
+                    employeeCount := employeeCount[employee := 1];
+                }
+                j := j + 1;
+            }
+
+            // Check if any employee appears more than 2 times in this day
+            var employees := employeeCount.Keys;
+            while employees != {} && valid {
+                var emp :| emp in employees;
+                if employeeCount[emp] > 2 {
+                    valid := false;
+                }
+                employees := employees - {emp};
+            }
+
+            startIdx := startIdx + dayLength;
+            dayIdx := dayIdx + 1;
+        }
+    }
+
+    if valid {
+        var tmpCall1 := IntToString(|dayCounts|);
+        result := tmpCall1 + "\n";
+        var i := 0;
+        while i < |dayCounts| {
+            if i > 0 {
+                result := result + " ";
+            }
+            var tmpCall2 := IntToString(dayCounts[i]);
+            result := result + tmpCall2;
+            i := i + 1;
+        }
+        result := result + "\n";
+    } else {
+        result := "-1\n";
+    }
+}
+
+method SplitLines(s: string) returns (lines: seq<string>)
+{
+    lines := [];
+    var start := 0;
+    var i := 0;
+    while i <= |s| {
+        if i == |s| || s[i] == '\n' {
+            if i > start {
+                lines := lines + [s[start..i]];
+            }
+            start := i + 1;
+        }
+        i := i + 1;
+    }
+}
+
+method ParseInt(s: string) returns (n: int)
+{
+    n := 0;
+    var negative := false;
+    var i := 0;
+
+    if |s| > 0 && s[0] == '-' {
+        negative := true;
+        i := 1;
+    }
+
+    while i < |s| {
+        if '0' <= s[i] <= '9' {
+            n := n * 10 + (s[i] as int - '0' as int);
+        }
+        i := i + 1;
+    }
+
+    if negative {
+        n := -n;
+    }
+}
+
+method ParseInts(s: string) returns (nums: seq<int>)
+{
+    nums := [];
+    var start := 0;
+    var i := 0;
+
+    while i <= |s| {
+        if i == |s| || s[i] == ' ' {
+            if i > start {
+                var numStr := s[start..i];
+                var num := ParseInt(numStr);
+                nums := nums + [num];
+            }
+            start := i + 1;
+        }
+        i := i + 1;
+    }
+}
+
+method IntToString(n: int) returns (s: string)
+{
+    if n == 0 {
+        s := "0";
+        return;
+    }
+
+    var negative := n < 0;
+    var num := if negative then -n else n;
+    s := "";
+
+    while num > 0 {
+        var digit := num % 10;
+        s := [('0' as int + digit) as char] + s;
+        num := num / 10;
+    }
+
+    if negative {
+        s := "-" + s;
+    }
+}
+```

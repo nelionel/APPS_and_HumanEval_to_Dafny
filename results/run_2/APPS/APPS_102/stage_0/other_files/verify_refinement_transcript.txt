@@ -1,0 +1,110 @@
+==================================================
+STAGE 0 – Equivalence Verification
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Today Tavas got his test result as an integer score and he wants to share it with his girlfriend, Nafas.
+
+His phone operating system is Tavdroid, and its keyboard doesn't have any digits! He wants to share his score with Nafas via text, so he has no choice but to send this number using words. [Image] 
+
+He ate coffee mix without water again, so right now he's really messed up and can't think.
+
+Your task is to help him by telling him what to type.
+
+
+-----Input-----
+
+The first and only line of input contains an integer s (0 ≤ s ≤ 99), Tavas's score. 
+
+
+-----Output-----
+
+In the first and only line of output, print a single string consisting only from English lowercase letters and hyphens ('-'). Do not use spaces.
+
+
+-----Examples-----
+Input
+6
+
+Output
+six
+
+Input
+99
+
+Output
+ninety-nine
+
+Input
+20
+
+Output
+twenty
+
+
+
+-----Note-----
+
+You can find all you need to know about English numerals in http://en.wikipedia.org/wiki/English_numerals .
+
+Refined Problem:
+## Problem Statement
+
+Given an integer between 0 and 99 (inclusive), convert it to its English word representation using only lowercase letters and hyphens. No spaces should be used in the output.
+
+## Test Cases
+
+• Input: 0 → Output: "zero"
+• Input: 1 → Output: "one" 
+• Input: 2 → Output: "two"
+• Input: 6 → Output: "six"
+• Input: 8 → Output: "eight"
+• Input: 9 → Output: "nine"
+• Input: 10 → Output: "ten"
+• Input: 11 → Output: "eleven"
+• Input: 12 → Output: "twelve"
+• Input: 13 → Output: "thirteen"
+• Input: 14 → Output: "fourteen"
+• Input: 15 → Output: "fifteen"
+• Input: 16 → Output: "sixteen"
+• Input: 17 → Output: "seventeen"
+• Input: 18 → Output: "eighteen"
+• Input: 20 → Output: "twenty"
+• Input: 27 → Output: "twenty-seven"
+• Input: 40 → Output: "forty"
+• Input: 63 → Output: "sixty-three"
+• Input: 99 → Output: "ninety-nine"
+
+=== RESPONSE ===
+TRUE
+
+The refined version is equivalent to the original and more specific. It preserves all key elements:
+
+1. **Same core task**: Convert integer to English word representation
+2. **Same constraints**: Input range 0-99 inclusive
+3. **Same output format**: Lowercase letters and hyphens only, no spaces
+4. **Same examples**: All original examples (6→"six", 99→"ninety-nine", 20→"twenty") are included
+
+The refined version adds significant value by providing comprehensive test cases that cover:
+- Single digits (0-9)
+- Special teen cases (10-18)
+- Multiples of ten (20, 40)
+- Compound numbers (27, 63)
+- Edge cases (0, 99)
+
+This additional specificity helps clarify the expected behavior without changing the problem's meaning or removing any constraints from the original.

@@ -1,0 +1,26 @@
+## Problem Statement
+
+Given three positive integers n, a, and b, determine if there exist non-negative integers x and y such that x·a + y·b = n. If such integers exist, output any valid pair (x, y). If no such pair exists, indicate that it's impossible.
+
+## Test Cases
+
+• n=7, a=2, b=3: Should output YES with a valid pair (expected: x=2, y=1)
+• n=100, a=25, b=10: Should output YES with a valid pair (expected: x=0, y=10)  
+• n=15, a=4, b=8: Should output NO (no valid solution exists)
+• n=9960594, a=2551, b=2557: Should output YES with a valid pair (expected: x=1951, y=1949)
+• n=10000000, a=1, b=1: Should output YES with a valid pair (expected: x=0, y=10000000)
+• n=9999999, a=9999, b=9999: Should output NO (no valid solution exists)
+• n=9963629, a=2591, b=2593: Should output YES with a valid pair (expected: x=635, y=3208)
+• n=1, a=7, b=8: Should output NO (no valid solution exists)
+• n=9963630, a=2591, b=2593: Should output YES with a valid pair (expected: x=1931, y=1913)
+• n=7516066, a=1601, b=4793: Should output YES with a valid pair (expected: x=4027, y=223)
+• n=6509546, a=1607, b=6221: Should output YES with a valid pair (expected: x=617, y=887)
+• n=2756250, a=8783, b=29: Should output YES with a valid pair (expected: x=21, y=88683)
+• n=7817510, a=2377, b=743: Should output YES with a valid pair (expected: x=560, y=8730)
+• n=6087210, a=1583, b=1997: Should output YES with a valid pair (expected: x=1070, y=2200)
+• n=4, a=2, b=2: Should output YES with a valid pair (expected: x=0, y=2)
+• n=7996960, a=4457, b=5387: Should output YES with a valid pair (expected: x=727, y=883)
+• n=7988988, a=4021, b=3169: Should output YES with a valid pair (expected: x=1789, y=251)
+• n=4608528, a=9059, b=977: Should output YES with a valid pair (expected: x=349, y=1481)
+• n=8069102, a=2789, b=47: Should output YES with a valid pair (expected: x=3, y=171505)
+• n=3936174, a=4783, b=13: Should output YES with a valid pair (expected: x=5, y=300943)

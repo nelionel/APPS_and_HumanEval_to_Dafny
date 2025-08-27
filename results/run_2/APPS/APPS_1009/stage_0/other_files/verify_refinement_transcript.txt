@@ -1,0 +1,101 @@
+==================================================
+STAGE 0 – Equivalence Verification
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Kevin Sun wants to move his precious collection of n cowbells from Naperthrill to Exeter, where there is actually grass instead of corn. Before moving, he must pack his cowbells into k boxes of a fixed size. In order to keep his collection safe during transportation, he won't place more than two cowbells into a single box. Since Kevin wishes to minimize expenses, he is curious about the smallest size box he can use to pack his entire collection. 
+
+Kevin is a meticulous cowbell collector and knows that the size of his i-th (1 ≤ i ≤ n) cowbell is an integer s_{i}. In fact, he keeps his cowbells sorted by size, so s_{i} - 1 ≤ s_{i} for any i > 1. Also an expert packer, Kevin can fit one or two cowbells into a box of size s if and only if the sum of their sizes does not exceed s. Given this information, help Kevin determine the smallest s for which it is possible to put all of his cowbells into k boxes of size s.
+
+
+-----Input-----
+
+The first line of the input contains two space-separated integers n and k (1 ≤ n ≤ 2·k ≤ 100 000), denoting the number of cowbells and the number of boxes, respectively.
+
+The next line contains n space-separated integers s_1, s_2, ..., s_{n} (1 ≤ s_1 ≤ s_2 ≤ ... ≤ s_{n} ≤ 1 000 000), the sizes of Kevin's cowbells. It is guaranteed that the sizes s_{i} are given in non-decreasing order.
+
+
+-----Output-----
+
+Print a single integer, the smallest s for which it is possible for Kevin to put all of his cowbells into k boxes of size s.
+
+
+-----Examples-----
+Input
+2 1
+2 5
+
+Output
+7
+
+Input
+4 3
+2 3 5 9
+
+Output
+9
+
+Input
+3 2
+3 5 7
+
+Output
+8
+
+
+
+-----Note-----
+
+In the first sample, Kevin must pack his two cowbells into the same box. 
+
+In the second sample, Kevin can pack together the following sets of cowbells: {2, 3}, {5} and {9}.
+
+In the third sample, the optimal solution is {3, 5} and {7}.
+
+Refined Problem:
+**Problem Statement:**
+
+Given n cowbells with sizes s₁, s₂, ..., sₙ (sorted in non-decreasing order) and k boxes, find the minimum box size such that all cowbells can be packed into the k boxes. Each box can hold at most 2 cowbells, and the sum of cowbell sizes in each box cannot exceed the box size.
+
+**Test Cases:**
+
+• 2 cowbells [2, 5] with 1 box → minimum box size is 7
+• 4 cowbells [2, 3, 5, 9] with 3 boxes → minimum box size is 9
+• 3 cowbells [3, 5, 7] with 2 boxes → minimum box size is 8
+• 20 cowbells [all size 1] with 11 boxes → minimum box size is 2
+• 10 cowbells [3, 15, 31, 61, 63, 63, 68, 94, 98, 100] with 10 boxes → minimum box size is 100
+• 1 cowbell [12345] with 2342 boxes → minimum box size is 12345
+• 10 cowbells [15, 15, 20, 28, 38, 44, 46, 52, 69, 94] with 5 boxes → minimum box size is 109
+• Various other test cases with different combinations of cowbell counts, sizes, and box counts testing edge cases and larger inputs
+
+=== RESPONSE ===
+FALSE
+
+The refined version is less specific than the original problem. It omits several important constraints and details:
+
+1. **Missing input/output format specification**: The original clearly specifies the exact input format (two lines with specific spacing) and output format (single integer), while the refined version only gives a general problem description.
+
+2. **Missing constraint details**: The original specifies important constraints like 1 ≤ n ≤ 2·k ≤ 100,000 and 1 ≤ s₁ ≤ s₂ ≤ ... ≤ sₙ ≤ 1,000,000, which are completely absent in the refined version.
+
+3. **Missing constraint relationship**: The original explicitly states that n ≤ 2·k, which is crucial for the problem's solvability, but this is not mentioned in the refined version.
+
+4. **Less formal specification**: The original provides a complete problem specification suitable for a programming contest, while the refined version reads more like an informal summary.
+
+5. **Changed focus**: While the refined version includes additional test cases, it removes the formal structure and constraints that define the problem boundaries, making it less suitable as a complete problem statement.
+
+The refined version captures the core logic but fails to maintain the specificity and completeness of the original problem statement.

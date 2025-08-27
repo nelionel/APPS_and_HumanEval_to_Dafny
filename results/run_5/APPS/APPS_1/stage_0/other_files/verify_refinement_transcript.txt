@@ -1,0 +1,89 @@
+Attempt: last
+
+SYSTEM:
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+USER:
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Anton has the integer x. He is interested what positive integer, which doesn't exceed x, has the maximum sum of digits.
+
+Your task is to help Anton and to find the integer that interests him. If there are several such integers, determine the biggest of them. 
+
+
+-----Input-----
+
+The first line contains the positive integer x (1 ≤ x ≤ 10^18) — the integer which Anton has. 
+
+
+-----Output-----
+
+Print the positive integer which doesn't exceed x and has the maximum sum of digits. If there are several such integers, print the biggest of them. Printed integer must not contain leading zeros.
+
+
+-----Examples-----
+Input
+100
+
+Output
+99
+
+Input
+48
+
+Output
+48
+
+Input
+521
+
+Output
+499
+
+Refined Problem:
+**Problem Statement:**
+
+Given a positive integer x, find the positive integer not exceeding x that has the maximum sum of digits. If multiple integers have the same maximum digit sum, return the largest such integer.
+
+**Constraints:**
+- 1 ≤ x ≤ 10^18
+- The result must be a positive integer ≤ x
+- The result must not have leading zeros
+
+**Test Cases:**
+- x = 100 → 99 (digit sum 18 vs 1 for 100)
+- x = 48 → 48 (already has maximum digit sum)
+- x = 521 → 499 (digit sum 22 vs 8 for 521)
+- x = 1 → 1 (single digit case)
+- x = 2 through 9 → same number (single digits)
+- x = 10 → 9 (9 > 1+0)
+- x = 39188 → 38999 (reducing first non-9 digit and maximizing rest)
+- x = 59999154 → 59998999 (similar pattern)
+- Powers of 10 (1000, 10000, etc.) → all 9s with one fewer digit
+
+RESPONSE:
+TRUE
+
+The refined version preserves all the essential requirements and constraints of the original problem:
+- Find positive integer ≤ x with maximum digit sum
+- If tie, choose the largest such integer
+- Same input constraints (1 ≤ x ≤ 10^18)
+- Same output format requirements (no leading zeros)
+- Includes the original test cases with explanations
+- Adds helpful additional test cases that illustrate edge cases and the underlying pattern
+
+The refined version is actually more specific by providing additional test cases and clearer explanations while maintaining complete equivalence to the original problem statement.

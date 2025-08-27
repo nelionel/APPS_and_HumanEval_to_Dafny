@@ -1,0 +1,11 @@
+/Users/lonel-emilionichiosa/Desktop/APPS_run/Translate_to_Dafny/results/run_8/APPS/APPS_1/stage_2/obj/Debug/net8.0/solution_build.GeneratedMSBuildEditorConfig.editorconfig
+/Users/lonel-emilionichiosa/Desktop/APPS_run/Translate_to_Dafny/results/run_8/APPS/APPS_1/stage_2/obj/Debug/net8.0/solution_build.AssemblyInfoInputs.cache
+/Users/lonel-emilionichiosa/Desktop/APPS_run/Translate_to_Dafny/results/run_8/APPS/APPS_1/stage_2/obj/Debug/net8.0/solution_build.AssemblyInfo.cs
+/Users/lonel-emilionichiosa/Desktop/APPS_run/Translate_to_Dafny/results/run_8/APPS/APPS_1/stage_2/obj/Debug/net8.0/solution_build.csproj.CoreCompileInputs.cache
+/Users/lonel-emilionichiosa/Desktop/APPS_run/Translate_to_Dafny/results/run_8/APPS/APPS_1/stage_2/obj/Debug/net8.0/solution_build.dll
+/Users/lonel-emilionichiosa/Desktop/APPS_run/Translate_to_Dafny/results/run_8/APPS/APPS_1/stage_2/obj/Debug/net8.0/refint/solution_build.dll
+/Users/lonel-emilionichiosa/Desktop/APPS_run/Translate_to_Dafny/results/run_8/APPS/APPS_1/stage_2/obj/Debug/net8.0/solution_build.pdb
+/Users/lonel-emilionichiosa/Desktop/APPS_run/Translate_to_Dafny/results/run_8/APPS/APPS_1/stage_2/solution_build.deps.json
+/Users/lonel-emilionichiosa/Desktop/APPS_run/Translate_to_Dafny/results/run_8/APPS/APPS_1/stage_2/solution_build.dll
+/Users/lonel-emilionichiosa/Desktop/APPS_run/Translate_to_Dafny/results/run_8/APPS/APPS_1/stage_2/obj/Debug/net8.0/ref/solution_build.dll
+/Users/lonel-emilionichiosa/Desktop/APPS_run/Translate_to_Dafny/results/run_8/APPS/APPS_1/stage_2/solution_build.pdb

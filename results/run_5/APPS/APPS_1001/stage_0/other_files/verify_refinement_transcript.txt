@@ -1,0 +1,116 @@
+Attempt: last
+
+SYSTEM:
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+USER:
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Once upon a time Petya and Gena gathered after another programming competition and decided to play some game. As they consider most modern games to be boring, they always try to invent their own games. They have only stickers and markers, but that won't stop them.
+
+The game they came up with has the following rules. Initially, there are n stickers on the wall arranged in a row. Each sticker has some number written on it. Now they alternate turn, Petya moves first.
+
+One move happens as follows. Lets say there are m ≥ 2 stickers on the wall. The player, who makes the current move, picks some integer k from 2 to m and takes k leftmost stickers (removes them from the wall). After that he makes the new sticker, puts it to the left end of the row, and writes on it the new integer, equal to the sum of all stickers he took on this move. 
+
+Game ends when there is only one sticker left on the wall. The score of the player is equal to the sum of integers written on all stickers he took during all his moves. The goal of each player is to maximize the difference between his score and the score of his opponent.
+
+Given the integer n and the initial sequence of stickers on the wall, define the result of the game, i.e. the difference between the Petya's and Gena's score if both players play optimally. 
+
+
+-----Input-----
+
+The first line of input contains a single integer n (2 ≤ n ≤ 200 000) — the number of stickers, initially located on the wall.
+
+The second line contains n integers a_1, a_2, ..., a_{n} ( - 10 000 ≤ a_{i} ≤ 10 000) — the numbers on stickers in order from left to right.
+
+
+-----Output-----
+
+Print one integer — the difference between the Petya's score and Gena's score at the end of the game if both players play optimally.
+
+
+-----Examples-----
+Input
+3
+2 4 8
+
+Output
+14
+
+Input
+4
+1 -7 -2 3
+
+Output
+-3
+
+
+
+-----Note-----
+
+In the first sample, the optimal move for Petya is to take all the stickers. As a result, his score will be equal to 14 and Gena's score will be equal to 0.
+
+In the second sample, the optimal sequence of moves is the following. On the first move Petya will take first three sticker and will put the new sticker with value  - 8. On the second move Gena will take the remaining two stickers. The Petya's score is 1 + ( - 7) + ( - 2) =  - 8, Gena's score is ( - 8) + 3 =  - 5, i.e. the score difference will be  - 3.
+
+Refined Problem:
+## Problem Statement
+
+Given n stickers arranged in a row, each with an integer value, two players (Petya and Gena) take turns playing a game. Petya moves first.
+
+On each turn, a player must:
+1. Choose an integer k where 2 ≤ k ≤ m (where m is the current number of stickers on the wall, m ≥ 2)
+2. Remove the k leftmost stickers from the wall
+3. Create a new sticker with value equal to the sum of the removed stickers
+4. Place this new sticker at the leftmost position
+
+The game ends when only one sticker remains. Each player's score is the sum of all values they wrote on stickers during their turns. Both players play optimally to maximize the difference between their own score and their opponent's score.
+
+**Input:** 
+- First line: integer n (2 ≤ n ≤ 200,000)
+- Second line: n integers a₁, a₂, ..., aₙ (-10,000 ≤ aᵢ ≤ 10,000) representing the sticker values from left to right
+
+**Output:** 
+Print one integer — the difference between Petya's score and Gena's score when both players play optimally.
+
+## Test Cases
+
+• Input: n=3, stickers="2 4 8" → Output: 14
+• Input: n=4, stickers="1 -7 -2 3" → Output: -3  
+• Input: n=10, stickers="35 11 35 28 48 25 2 43 23 10" → Output: 260
+• Input: n=3, stickers="2 1 2" → Output: 5
+• Input: n=2, stickers="-10000 -10000" → Output: -20000
+• Large arrays with 100+ elements containing various positive/negative values
+• Arrays with all identical positive values (e.g., all 256s, all 102s, all 212s)
+• Arrays with alternating positive/negative values (e.g., 256,-256,256,-256,...)
+• Arrays with all negative values
+
+RESPONSE:
+TRUE
+
+The refined problem statement is equivalent to the original and maintains all essential constraints and behaviors:
+
+1. **Game mechanics**: Both versions correctly describe the turn-based game where players remove k leftmost stickers (2 ≤ k ≤ current number of stickers), sum their values, and place a new sticker with that sum at the leftmost position.
+
+2. **Constraints**: All input constraints are preserved (2 ≤ n ≤ 200,000, -10,000 ≤ aᵢ ≤ 10,000).
+
+3. **Winning condition**: Both specify that players play optimally to maximize the difference between their score and opponent's score.
+
+4. **Input/Output format**: Identical specifications maintained.
+
+5. **Game flow**: Petya moves first, game ends when one sticker remains, scoring is sum of values written during player's turns.
+
+The refined version actually enhances clarity by reorganizing information and adding test cases, but doesn't alter any fundamental rules or constraints from the original problem.

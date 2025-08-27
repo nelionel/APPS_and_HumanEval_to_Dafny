@@ -1,0 +1,111 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+An accordion is a string (yes, in the real world accordions are musical instruments, but let's forget about it for a while) which can be represented as a concatenation of: an opening bracket (ASCII code $091$), a colon (ASCII code $058$), some (possibly zero) vertical line characters (ASCII code $124$), another colon, and a closing bracket (ASCII code $093$). The length of the accordion is the number of characters in it.
+
+For example, [::], [:||:] and [:|||:] are accordions having length $4$, $6$ and $7$. (:|:), {:||:}, [:], ]:||:[ are not accordions. 
+
+You are given a string $s$. You want to transform it into an accordion by removing some (possibly zero) characters from it. Note that you may not insert new characters or reorder existing ones. Is it possible to obtain an accordion by removing characters from $s$, and if so, what is the maximum possible length of the result?
+
+
+-----Input-----
+
+The only line contains one string $s$ ($1 \le |s| \le 500000$). It consists of lowercase Latin letters and characters [, ], : and |.
+
+
+-----Output-----
+
+If it is not possible to obtain an accordion by removing some characters from $s$, print $-1$. Otherwise print maximum possible length of the resulting accordion.
+
+
+-----Examples-----
+Input
+|[a:b:|]
+
+Output
+4
+
+Input
+|]:[|:]
+
+Output
+-1
+
+Refined Problem:
+**Problem Statement:**
+
+Given a string s containing lowercase Latin letters and the characters '[', ']', ':', and '|', determine if it's possible to form an accordion by removing some characters from s, and if so, find the maximum possible length of the resulting accordion.
+
+An accordion is defined as a string with exactly this structure:
+- An opening bracket '['
+- A colon ':'
+- Zero or more vertical bar characters '|'
+- Another colon ':'
+- A closing bracket ']'
+
+The accordion length is the total number of characters in this structure (minimum 4 when no vertical bars are present).
+
+To form an accordion from s, you may only remove characters - you cannot insert new characters or reorder existing ones. The remaining characters must appear in their original relative order and form a valid accordion sequence.
+
+If no accordion can be formed, return -1. Otherwise, return the maximum possible length of an accordion that can be formed.
+
+**Test Cases:**
+- "|[a:b:|]" → 4 (can form accordion "[::]")
+- "|]:[|:]" → -1 (cannot form valid accordion)
+- ":][:" → -1 (cannot form valid accordion)
+- ":[]:" → -1 (cannot form valid accordion)
+- "[[:]]]" → -1 (cannot form valid accordion)
+- "[:::]" → 4 (already valid accordion)
+- "]:|:[" → -1 (cannot form valid accordion)
+- "::::::]" → -1 (cannot form valid accordion)
+- ":::::]" → -1 (cannot form valid accordion)
+- "::[]]" → -1 (cannot form valid accordion)
+- "[]" → -1 (cannot form valid accordion)
+- "[a|[:::]" → 4 (can form accordion "[::]")
+- "dsfdsfds" → -1 (cannot form valid accordion)
+- ":[||]:" → -1 (cannot form valid accordion)
+- ":::]" → -1 (cannot form valid accordion)
+- ":::]" → -1 (cannot form valid accordion)
+- "[||]" → -1 (cannot form valid accordion)
+- ":[[[:]]]:" → -1 (cannot form valid accordion)
+- "::]::[:]::[::" → -1 (cannot form valid accordion)
+- "[:|:]" → 5 (already valid accordion with one vertical bar)
+
+=== RESPONSE ===
+FALSE
+
+The refined statement is missing several key specifications from the original:
+
+1. **ASCII code references**: The original explicitly mentions ASCII codes (091, 058, 124, 093) for the required characters, which the refined version omits.
+
+2. **Input constraints**: The original specifies the string length constraint (1 ≤ |s| ≤ 500000), which is missing in the refined version.
+
+3. **Input format section**: The original has a dedicated "Input" section specifying the input format, which is absent in the refined version.
+
+4. **Output format section**: The original has a dedicated "Output" section specifying the exact output format, which is missing in the refined version.
+
+5. **Excessive test cases**: The refined version includes many additional test cases that weren't in the original problem, which changes the scope and focus of the problem statement.
+
+The refined version captures the core logic correctly but lacks the formal structure and specific constraints of the original problem statement, making it less complete and specific than required.

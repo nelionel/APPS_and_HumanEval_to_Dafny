@@ -1,0 +1,38 @@
+## Problem Statement
+
+Given `n` children numbered 1 to n, determine if there exists a valid candy distribution where each child `i` receives `a_i` candies (1 ≤ a_i ≤ n) that matches the provided left and right counts.
+
+For each child `i`, define:
+- `l_i`: the number of indices `j` where `1 ≤ j < i` and `a_j > a_i` (children to the left with more candies)
+- `r_i`: the number of indices `j` where `i < j ≤ n` and `a_j > a_i` (children to the right with more candies)
+
+Given arrays `l` and `r` containing each child's calculated values, find any valid candy distribution that produces these exact counts, or determine that no such distribution exists.
+
+**Input Format:**
+- First line: integer `n` (1 ≤ n ≤ 1000)
+- Second line: `n` integers `l_1, l_2, ..., l_n` (0 ≤ l_i ≤ n)
+- Third line: `n` integers `r_1, r_2, ..., r_n` (0 ≤ r_i ≤ n)
+
+**Output Format:**
+- If no valid distribution exists: print "NO"
+- If a valid distribution exists: print "YES" on first line, then on second line print `n` integers `a_1, a_2, ..., a_n` representing the candy counts
+- Each `a_i` must satisfy 1 ≤ a_i ≤ n
+- Multiple children can receive the same number of candies
+- If multiple valid solutions exist, output any one of them
+
+**Constraints:**
+- `1 ≤ n ≤ 1000`
+- `0 ≤ l_i ≤ n` for all i
+- `0 ≤ r_i ≤ n` for all i
+- Each child must receive at least 1 candy and at most n candies
+
+## Test Cases
+
+• **n=5, l=[0,0,1,1,2], r=[2,0,1,0,0]** → Output "YES" with valid distribution like [1,3,1,2,1]
+• **n=4, l=[0,0,2,0], r=[1,1,1,1]** → Output "NO" (child 4 has no right neighbors but claims r₄=1)
+• **n=3, l=[0,0,0], r=[0,0,0]** → Output "YES" with equal distribution like [1,1,1]
+• **n=1, l=[0], r=[0]** → Output "YES" with [1]
+• **n=5, l=[0,0,0,0,0], r=[0,0,0,0,0]** → Output "YES" with equal distribution
+• **n=3, l=[0,0,1], r=[1,0,0]** → Output "YES" with valid distribution
+• **n=1, l=[1], r=[0]** → Output "NO" (child 1 has no left neighbors but claims l₁=1)
+• **n=1, l=[0], r=[1]**

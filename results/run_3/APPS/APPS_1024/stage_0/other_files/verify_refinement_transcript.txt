@@ -1,0 +1,93 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+You are given a permutation of integers from 1 to n. Exactly once you apply the following operation to this permutation: pick a random segment and shuffle its elements. Formally:  Pick a random segment (continuous subsequence) from l to r. All $\frac{n(n + 1)}{2}$ segments are equiprobable.  Let k = r - l + 1, i.e. the length of the chosen segment. Pick a random permutation of integers from 1 to k, p_1, p_2, ..., p_{k}. All k! permutation are equiprobable.  This permutation is applied to elements of the chosen segment, i.e. permutation a_1, a_2, ..., a_{l} - 1, a_{l}, a_{l} + 1, ..., a_{r} - 1, a_{r}, a_{r} + 1, ..., a_{n} is transformed to a_1, a_2, ..., a_{l} - 1, a_{l} - 1 + p_1, a_{l} - 1 + p_2, ..., a_{l} - 1 + p_{k} - 1, a_{l} - 1 + p_{k}, a_{r} + 1, ..., a_{n}. 
+
+Inversion if a pair of elements (not necessary neighbouring) with the wrong relative order. In other words, the number of inversion is equal to the number of pairs (i, j) such that i < j and a_{i} > a_{j}. Find the expected number of inversions after we apply exactly one operation mentioned above.
+
+
+-----Input-----
+
+The first line contains a single integer n (1 ≤ n ≤ 100 000) — the length of the permutation.
+
+The second line contains n distinct integers from 1 to n — elements of the permutation.
+
+
+-----Output-----
+
+Print one real value — the expected number of inversions. Your answer will be considered correct if its absolute or relative error does not exceed 10^{ - 9}. 
+
+Namely: let's assume that your answer is a, and the answer of the jury is b. The checker program will consider your answer correct, if $\frac{|a - b|}{\operatorname{max}(1, b)} \leq 10^{-9}$.
+
+
+-----Example-----
+Input
+3
+2 3 1
+
+Output
+1.916666666666666666666666666667
+
+Refined Problem:
+**Problem Statement:**
+
+Given a permutation of integers from 1 to n, you perform exactly one operation: select a contiguous segment of the permutation and randomly shuffle the elements within that segment. Calculate the expected number of inversions in the resulting permutation.
+
+The operation works as follows:
+1. Choose a contiguous segment from position l to r (inclusive). All possible segments have equal probability.
+2. Randomly shuffle the elements within the chosen segment. All possible arrangements of the segment elements are equally likely.
+
+An inversion is a pair of positions (i, j) where i < j but a[i] > a[j].
+
+**Input:** 
+- First line: integer n (1 ≤ n ≤ 100,000)
+- Second line: n distinct integers from 1 to n representing the initial permutation
+
+**Output:**
+- The expected number of inversions after the operation (precision within 10^-9)
+
+**Test Cases:**
+• n=1, permutation=[1] → expected inversions ≈ 0.0
+• n=2, permutation=[1,2] → expected inversions ≈ 0.167
+• n=2, permutation=[2,1] → expected inversions ≈ 0.833
+• n=3, permutation=[1,2,3] → expected inversions ≈ 0.417
+• n=3, permutation=[2,3,1] → expected inversions ≈ 1.917
+• n=3, permutation=[2,1,3] → expected inversions ≈ 1.083
+• n=3, permutation=[3,1,2] → expected inversions ≈ 1.917
+• n=3, permutation=[1,3,2] → expected inversions ≈ 1.083
+• n=3, permutation=[3,2,1] → expected inversions ≈ 2.583
+• n=4, permutation=[1,4,2,3] → expected inversions ≈ 2.15
+• n=10, permutation=[1,2,3,4,5,6,7,8,9,10] → expected inversions = 4.5
+• Various larger test cases with n=33 and n=100
+
+=== RESPONSE ===
+FALSE
+
+The refined version contains several issues that make it less equivalent to the original:
+
+1. **Missing critical mathematical detail**: The original problem contains a specific mathematical formula for segment probability ($\frac{n(n+1)}{2}$ total segments) which is omitted in the refined version.
+
+2. **Incomplete transformation specification**: The original provides the exact mathematical transformation formula showing how elements are rearranged (a_1, a_2, ..., a_{l-1}, a_{l-1+p_1}, a_{l-1+p_2}, ...), while the refined version only gives a high-level description.
+
+3. **Addition of unverified test cases**: The refined version adds numerous specific test cases with expected outputs that are not present in the original problem. These could be incorrect and change the problem's meaning if they contain errors.
+
+4. **Less precise error specification**: While both mention 10^-9 precision, the original provides the specific mathematical formula for error calculation, which the refined version simplifies.
+
+The refined version, while more readable, loses important mathematical precision and adds potentially incorrect information not present in the original problem statement.

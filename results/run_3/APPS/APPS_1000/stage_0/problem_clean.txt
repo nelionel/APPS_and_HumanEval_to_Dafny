@@ -1,0 +1,30 @@
+## Problem Statement
+
+Given n cities numbered 1 to n positioned on a straight line with 1 kilometer distance between adjacent cities, find the minimum cost to travel from city 1 to city n. You have a car with tank capacity v liters that consumes 1 liter per kilometer. The tank starts empty. In city i, fuel costs i dollars per liter. You can only travel from lower-numbered to higher-numbered cities.
+
+**Input:** Two integers n and v (2 ≤ n ≤ 100, 1 ≤ v ≤ 100) representing the number of cities and tank capacity.
+
+**Output:** The minimum cost in dollars to complete the trip.
+
+## Test Cases
+
+• n=4, v=2: Expected output 4
+• n=7, v=6: Expected output 6  
+• n=10, v=3: Expected output 30
+• n=12, v=89: Expected output 11
+• n=32, v=15: Expected output 167
+• n=77, v=1: Expected output 2926
+• n=2, v=56: Expected output 1
+• n=100, v=100: Expected output 99
+• n=91, v=14: Expected output 3016
+• n=92, v=84: Expected output 119
+• n=42, v=41: Expected output 41
+• n=20, v=1: Expected output 190
+• n=50, v=1: Expected output 1225
+• n=20, v=79: Expected output 19
+• n=56, v=13: Expected output 958
+• n=84, v=15: Expected output 2429
+• n=7, v=100: Expected output 6
+• n=99, v=97: Expected output 99
+• n=97, v=99: Expected output 96
+• n=99, v=98: Expected output 98

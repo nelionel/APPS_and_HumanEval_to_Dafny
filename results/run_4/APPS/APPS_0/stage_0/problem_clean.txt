@@ -1,0 +1,38 @@
+**Problem Statement:**
+
+Given a string s containing lowercase Latin letters and the characters '[', ']', ':', and '|', determine if it's possible to form an accordion by removing some characters from s, and if so, find the maximum possible length of the resulting accordion.
+
+An accordion is defined as a string with exactly this structure:
+- An opening bracket '['
+- A colon ':'
+- Zero or more vertical bar characters '|'
+- Another colon ':'
+- A closing bracket ']'
+
+The accordion length is the total number of characters in this structure (minimum 4 when no vertical bars are present).
+
+To form an accordion from s, you may only remove characters - you cannot insert new characters or reorder existing ones. The remaining characters must appear in their original relative order and form a valid accordion sequence.
+
+If no accordion can be formed, return -1. Otherwise, return the maximum possible length of an accordion that can be formed.
+
+**Test Cases:**
+- "|[a:b:|]" → 4 (can form accordion "[::]")
+- "|]:[|:]" → -1 (cannot form valid accordion)
+- ":][:" → -1 (cannot form valid accordion)
+- ":[]:" → -1 (cannot form valid accordion)
+- "[[:]]]" → -1 (cannot form valid accordion)
+- "[:::]" → 4 (already valid accordion)
+- "]:|:[" → -1 (cannot form valid accordion)
+- "::::::]" → -1 (cannot form valid accordion)
+- ":::::]" → -1 (cannot form valid accordion)
+- "::[]]" → -1 (cannot form valid accordion)
+- "[]" → -1 (cannot form valid accordion)
+- "[a|[:::]" → 4 (can form accordion "[::]")
+- "dsfdsfds" → -1 (cannot form valid accordion)
+- ":[||]:" → -1 (cannot form valid accordion)
+- ":::]" → -1 (cannot form valid accordion)
+- ":::]" → -1 (cannot form valid accordion)
+- "[||]" → -1 (cannot form valid accordion)
+- ":[[[:]]]:" → -1 (cannot form valid accordion)
+- "::]::[:]::[::" → -1 (cannot form valid accordion)
+- "[:|:]" → 5 (already valid accordion with one vertical bar)

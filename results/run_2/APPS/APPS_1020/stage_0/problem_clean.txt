@@ -1,0 +1,32 @@
+**Problem Statement:**
+
+Given a rectangular grid of width `w` and height `h`, calculate the total number of cells that belong to the first `k` concentric rings around the perimeter.
+
+- The 1st ring consists of all cells on the border of the rectangle
+- The 2nd ring consists of all cells on the border of the inner rectangle after removing 2 cells from each side
+- The i-th ring consists of all cells on the border of the rectangle with dimensions (w - 4(i-1)) × (h - 4(i-1))
+
+Each ring has a width of 1 cell. Return the total count of cells across all k rings.
+
+**Test Cases:**
+
+• 3×3 grid with 1 ring → 8 cells
+• 7×9 grid with 1 ring → 28 cells  
+• 7×9 grid with 2 rings → 40 cells
+• 18×26 grid with 3 rings → 204 cells
+• 63×34 grid with 8 rings → 1072 cells
+• 100×100 grid with 25 rings → 5100 cells
+• 4×3 grid with 1 ring → 10 cells
+• 3×4 grid with 1 ring → 10 cells
+• 3×10 grid with 1 ring → 22 cells
+• 12×3 grid with 1 ring → 26 cells
+• 4×4 grid with 1 ring → 12 cells
+• 10×4 grid with 1 ring → 24 cells
+• 4×12 grid with 1 ring → 28 cells
+• 10×10 grid with 1 ring → 36 cells
+• 10×10 grid with 2 rings → 56 cells
+• 12×10 grid with 1 ring → 40 cells
+• 10×12 grid with 2 rings → 64 cells
+• 12×11 grid with 1 ring → 42 cells
+• 11×12 grid with 2 rings → 68 cells
+• 12×11 grid with 3 rings → 78 cells

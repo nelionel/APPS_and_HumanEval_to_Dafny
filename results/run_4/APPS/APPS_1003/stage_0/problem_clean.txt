@@ -1,0 +1,31 @@
+## Problem Statement
+
+Given n initial pairs of socks and a replenishment interval m, determine how many consecutive days pass until Vasya runs out of socks.
+
+Each day, Vasya uses exactly one pair of socks and discards it at the end of the day. On every m-th day (days m, 2m, 3m, ...), one new pair of socks is added to the supply at the end of that day, making it available for use starting the next day. The question asks for the total number of days that pass until Vasya has no socks available to wear (i.e., the first day he cannot wear socks).
+
+**Input:** Two integers n and m where 1 ≤ n ≤ 100 and 2 ≤ m ≤ 100.
+
+**Output:** The number of days that pass until Vasya runs out of socks.
+
+## Test Cases
+
+• n=2, m=2 → 3 days
+• n=9, m=3 → 13 days  
+• n=1, m=2 → 1 day
+• n=2, m=3 → 2 days
+• n=1, m=99 → 1 day
+• n=4, m=4 → 5 days
+• n=10, m=2 → 19 days
+• n=10, m=9 → 11 days
+• n=100, m=100 → 101 days
+• n=2, m=27 → 2 days
+• n=99, m=100 → 99 days
+• n=99, m=2 → 197 days
+• n=100, m=3 → 149 days
+• n=98, m=3 → 146 days
+• n=100, m=2 → 199 days
+• n=62, m=4 → 82 days
+• n=99, m=10 → 109 days
+• n=100, m=5 → 124 days
+• n=80, m=80 → 81 days

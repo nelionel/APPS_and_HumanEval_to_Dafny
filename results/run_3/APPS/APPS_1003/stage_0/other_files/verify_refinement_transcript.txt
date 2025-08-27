@@ -1,0 +1,93 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Vasya has n pairs of socks. In the morning of each day Vasya has to put on a pair of socks before he goes to school. When he comes home in the evening, Vasya takes off the used socks and throws them away. Every m-th day (at days with numbers m, 2m, 3m, ...) mom buys a pair of socks to Vasya. She does it late in the evening, so that Vasya cannot put on a new pair of socks before the next day. How many consecutive days pass until Vasya runs out of socks?
+
+
+-----Input-----
+
+The single line contains two integers n and m (1 ≤ n ≤ 100; 2 ≤ m ≤ 100), separated by a space.
+
+
+-----Output-----
+
+Print a single integer — the answer to the problem.
+
+
+-----Examples-----
+Input
+2 2
+
+Output
+3
+
+Input
+9 3
+
+Output
+13
+
+
+
+-----Note-----
+
+In the first sample Vasya spends the first two days wearing the socks that he had initially. Then on day three he puts on the socks that were bought on day two.
+
+In the second sample Vasya spends the first nine days wearing the socks that he had initially. Then he spends three days wearing the socks that were bought on the third, sixth and ninth days. Than he spends another day wearing the socks that were bought on the twelfth day.
+
+Refined Problem:
+## Problem Statement
+
+Given n initial pairs of socks and a replenishment interval m, determine how many days pass until no socks remain. Each day, one pair of socks is used and discarded. Every m-th day (days m, 2m, 3m, ...), one new pair of socks is added at the end of that day and can be used starting the next day.
+
+## Test Cases
+
+• n=2, m=2: Expected output 3
+• n=9, m=3: Expected output 13
+• n=1, m=2: Expected output 1
+• n=2, m=3: Expected output 2
+• n=1, m=99: Expected output 1
+• n=4, m=4: Expected output 5
+• n=10, m=2: Expected output 19
+• n=10, m=9: Expected output 11
+• n=100, m=100: Expected output 101
+• n=2, m=27: Expected output 2
+• n=99, m=100: Expected output 99
+• n=99, m=2: Expected output 197
+• n=100, m=3: Expected output 149
+• n=98, m=3: Expected output 146
+• n=100, m=2: Expected output 199
+• n=62, m=4: Expected output 82
+• n=99, m=10: Expected output 109
+• n=100, m=5: Expected output 124
+• n=80, m=80: Expected output 81
+
+=== RESPONSE ===
+FALSE
+
+The refined version is missing several important specifications from the original problem:
+
+1. **Input format constraints**: The original specifies "1 ≤ n ≤ 100; 2 ≤ m ≤ 100" but the refined version omits these constraints entirely.
+
+2. **Input/Output format**: The original clearly specifies the input format ("single line contains two integers n and m separated by a space") and output format ("Print a single integer"), while the refined version doesn't specify these formatting requirements.
+
+3. **Context and narrative**: While not strictly necessary for solving, the original provides important context about Vasya, going to school, and the timing of when mom buys socks, which helps clarify the problem mechanics.
+
+Although the refined version adds many test cases which could be helpful, it removes essential constraints and formatting specifications that were present in the original problem statement, making it less specific in these important aspects.

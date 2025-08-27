@@ -1,0 +1,21 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('1\n2\n') == '1\n2 0\n'
+    assert solve('8\n1 2 1 3 1 2 1 5\n') == '4\n1 2\n2 4\n3 0\n5 0\n'
+    assert solve('3\n1 10 5\n') == '3\n1 0\n5 0\n10 0\n'
+    assert solve('4\n9 9 3 5\n') == '3\n3 0\n5 0\n9 1\n'
+    assert solve('6\n1 2 2 1 1 2\n') == '0\n'
+    assert solve('6\n2 6 3 8 7 2\n') == '5\n2 5\n3 0\n6 0\n7 0\n8 0\n'
+    assert solve('7\n2 1 2 1 2 1 2\n') == '2\n1 2\n2 2\n'
+    assert solve('8\n1 1 1 1 1 1 1 1\n') == '1\n1 1\n'
+    assert solve('9\n2 3 3 3 2 1 2 3 2\n') == '1\n1 0\n'
+    assert solve('10\n3 1 1 1 1 3 1 2 2 1\n') == '2\n2 1\n3 5\n'
+    assert solve('12\n10 9 8 7 7 8 9 10 10 9 8 7\n') == '0\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

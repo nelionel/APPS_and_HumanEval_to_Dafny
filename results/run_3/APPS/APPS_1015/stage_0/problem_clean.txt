@@ -1,0 +1,23 @@
+**Problem Statement:**
+
+Given n positions in a line numbered 1 to n, where some positions have shields (represented by 1) and others don't (represented by 0). 
+
+A "protected pair" is defined as two positions (i,j) where i < j, both positions i and j have no shields, but there exists at least one position k where i < k < j that has a shield.
+
+You can perform operations where you move a shield from one position to an adjacent position that doesn't already have a shield. Each operation takes 1 second.
+
+For each k from 0 to n(n-1)/2, find the maximum number of protected pairs achievable using at most k operations.
+
+**Test Cases:**
+
+• n=5, shields=[1,0,0,0,1]: Initially 0 protected pairs, can achieve 2 after 1 operation, 3 after 2 operations, max stays 3
+• n=12, shields=[0,0,0,0,1,1,1,1,0,1,1,0]: Initially 9 protected pairs, increases to 12, then 13, 14, peaks at 15
+• n=2, shields=[0,1]: Always 0 protected pairs (need at least 3 positions for a protected pair)
+• n=1, shields=[0] or [1]: Always 0 protected pairs
+• n=2, any configuration: Always 0 protected pairs
+• n=3, shields=[0,0,0]: No shields available, always 0 protected pairs
+• n=3, shields=[0,0,1]: Can achieve 1 protected pair by moving shield to middle
+• n=3, shields=[0,1,0]: Already has 1 protected pair, stays at 1
+• n=3, shields=[1,0,0]: Can achieve 1 protected pair by moving shield to middle
+• n=3 with multiple shields: Cannot form protected pairs (not enough unshielded positions)
+• n=10 with various shield configurations: Different starting values and maximum achievable protected pairs

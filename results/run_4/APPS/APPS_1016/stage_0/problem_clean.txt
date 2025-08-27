@@ -1,0 +1,29 @@
+**Problem Statement:**
+
+Given n chemicals numbered from 1 to n and m pairs of chemicals that can react with each other, determine the maximum possible danger when pouring all chemicals into a test tube one by one in optimal order.
+
+The danger calculation works as follows:
+- An empty test tube has danger level 1
+- When pouring a chemical, if there are already one or more chemicals in the test tube that can react with it, the danger is multiplied by 2
+- Otherwise, the danger remains unchanged
+- Find the maximum possible danger after pouring all chemicals in the optimal order
+
+**Input:**
+- First line: two integers n and m (1 ≤ n ≤ 50; 0 ≤ m ≤ n(n-1)/2)
+- Next m lines: two integers xi and yi (1 ≤ xi < yi ≤ n) representing chemicals that react with each other
+- Each pair of chemicals appears at most once in the input
+- Consider all chemicals numbered from 1 to n in some order
+
+**Output:**
+- Single integer representing the maximum possible danger
+
+**Test Cases:**
+• 1 chemical, 0 reactions → danger = 1
+• 2 chemicals with 1 reaction (1-2) → danger = 2  
+• 3 chemicals with 2 reactions (1-2, 2-3) → danger = 4
+• 10 chemicals with 10 reactions → danger = 512
+• 20 chemicals with 20 reactions → danger = 32768
+• Larger test cases with varying connectivity patterns
+• 50 chemicals with 0 reactions → danger = 1
+• Sparse connectivity cases with small number of reactions
+• Dense connectivity cases approaching maximum edges

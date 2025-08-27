@@ -1,0 +1,32 @@
+## Problem Statement
+
+Given a sequence of n integers representing employee entrance and departure events, partition the sequence into contiguous subarrays where each subarray represents a valid day.
+
+**Employee System:** There are 10^6 employees numbered from 1 to 10^6. Positive integer i represents employee i entering the office, and negative integer -i represents employee i leaving the office.
+
+**Valid Day Rules:**
+- Each employee can enter at most once per day
+- An employee cannot leave without having entered earlier that same day  
+- The office must be empty at the beginning and end of each day (all employees who entered must have left)
+- The office may be empty at any moment during the day
+
+**Task:** Partition the given sequence into contiguous subarrays such that each subarray represents a valid day, or determine if no such partition exists.
+
+**Input Format:**
+- First line: single integer n (1 ≤ n ≤ 10^5)
+- Second line: n integers a₁, a₂, ..., aₙ (-10^6 ≤ aᵢ ≤ 10^6, aᵢ ≠ 0)
+
+**Output Format:**
+- If no valid partition exists: print -1
+- If a valid partition exists:
+  - First line: number of days d (1 ≤ d ≤ n)
+  - Second line: d integers c₁, c₂, ..., cₐ where cᵢ is the number of events in the i-th day
+  - Constraints: 1 ≤ cᵢ ≤ n and c₁ + c₂ + ... + cₐ = n
+- Any valid partition is acceptable (no need to minimize or maximize the number of days)
+
+## Test Cases
+
+• Input: [1, 7, -7, 3, -1, -3] → Output: 1 day of length 6
+• Input: [1, -1, 1, 2, -1, -2, 3, -3] → Output: 2 days of lengths [2, 6] (or 3 days of lengths [2, 4, 2])
+• Input: [2, 5, -5, 5, -5, -2] → Output: -1 (employee 5 enters twice)
+• Input: [-8, 1, 1] → Output: -1 (employee 8 leaves without entering)

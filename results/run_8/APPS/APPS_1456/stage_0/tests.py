@@ -1,0 +1,27 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('5\noxxxx\nx...x\nx...x\nx...x\nxxxxo\n') == 'YES\nxxxxxxxxx\nx...xxxxx\nx...xxxxx\nx...xxxxx\nxxxxoxxxx\nxxxxx...x\nxxxxx...x\nxxxxx...x\nxxxxxxxxx\n'
+    assert solve('6\n.x.x..\nx.x.x.\n.xo..x\nx..ox.\n.x.x.x\n..x.x.\n') == 'YES\nxxxxxxxxxxx\nxxxxxxxxxxx\nxx.x.x..xxx\nxxx.x.x..xx\nxx.x...x.xx\nxxx..o..xxx\nxx.x...x.xx\nxx..x.x.xxx\nxxx..x.x.xx\nxxxxxxxxxxx\nxxxxxxxxxxx\n'
+    assert solve('3\no.x\noxx\no.x\n') == 'NO\n'
+    assert solve('1\no\n') == 'YES\no\n'
+    assert solve('2\nox\n.o\n') == 'YES\nxxx\n.ox\nx.x\n'
+    assert solve('5\n.xxo.\n..oxo\nx.oxo\no..xo\noooox\n') == 'NO\n'
+    assert solve('8\n..xox.xo\n..xxx.xx\n........\n........\n........\n........\n........\n........\n') == 'YES\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\n..xx..xox.xxxxx\n..xx..xxx.xxxxx\n............xxx\n............xxx\n............xxx\n............xxx\n............xxx\n............xxx\n'
+    assert solve('8\n..x.xxx.\nx.x.xxxx\nxxxxxxox\nxxoxxxxx\n.xxxx.x.\nx.xxx.x.\n..x..xx.\n.xx...x.\n') == 'YES\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxx..x.xxx.xx\nx..x.x.x.xxxxxx\nxx.x.xxxxxxxxxx\nxxxxxxxoxxxxxxx\nxxxxx.xxxx.x.xx\nx.xxxx.x.x.x.xx\nxx.xx..x..xx.xx\nx..x..xx...x.xx\nx.xx...x.xxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\n'
+    assert solve('8\noxxxxxxx\nxoxxxoxx\nxx...x..\nxx...x..\nxx...x..\nxx...x..\noxxxxxxx\nxx...x..\n') == 'YES\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxx...x..\nxxxxxxxxx...x..\nxxxxxxxxx...x..\nxxxxxxxxx...x..\nxxxxxxxoxxxxxxx\nxxxx...x.......\nxxxx...x.......\nxxxx...x.......\nxxxx...x.......\nxxxxxxxxx...x..\nxxxx...x...x..x\nxxxxxxxxx...x..\n'
+    assert solve('8\nx.......\n.x.....x\nx.x...x.\nxx.x.x..\nxxx.x..x\n.xxx.xxx\n..oxxxx.\n.x.xoo.o\n') == 'YES\nx..........xxxx\n.x...........xx\nx.x.........xxx\nxx.x.......x.xx\nxxx.x.....x..xx\n.x...x...x..xxx\n......x.x..xxxx\n.x.....o..xx.xx\nxxxxx.x.xxx.xxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\n'
+    assert solve('8\n........\n........\n........\n..xxxx..\n.xx..xx.\n..xoox..\noxx..xx.\n..xxox..\n') == 'YES\nxxx........xxxx\nxxx............\nxxx............\nxxx............\nxxx.........x..\nxxx...x.x...xx.\nxxx..x...x..x..\nxxx...xox...xx.\nxxxxxx...x..x..\nxxx...xxx...xxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxx\n'
+    assert solve('8\n....o...\n..o.x...\n..x..o..\n.....oo.\n.....xx.\n........\n.o...o..\n.x...x.o\n') == 'YES\n....x...xxxxxxx\n..........x...x\n..........x...x\n...........x..x\n...........xx.x\n...........xx.x\n..............x\n.......o......x\nx......x.....xx\nx..........x.xx\nx..........x.xx\nx............xx\nxx...........xx\nxxx.x.......xxx\nxxx.x...x.xxxxx\n'
+    assert solve('8\n.o....o.\n.....x..\n.....o..\n..x.....\n..o...x.\n...x..o.\n...oxx..\n....oo..\n') == 'YES\nxx.........xxxx\nxx..........xxx\nx...........xxx\nx............xx\nx............xx\nx............xx\nx......x.....xx\nx......o......x\nx.............x\nx.............x\nx.............x\nx...........x.x\nx...........x.x\nx...xx...xxx..x\nx....x....xx..x\n'
+    assert solve('10\n...o.xxx.x\n..ooxxxxxx\n.x..x.x...\nx.xxx..ox.\nxx.xoo.xxx\n.......xxx\n.x.x.xx...\nxo..xo..xx\n....x....o\n.ox.xxx..x\n') == 'YES\nxxxxxxxx...x.xxx.xx\n...x.xxx..xxxxxxxxx\n..xx...x......x...x\n.x....x...xxx..xx.x\nx.xx..............x\nxx.x...........xx.x\n.......x.x.x.x....x\n.x..............xxx\nxx................x\n....x....o..xx...xx\n.xx..............xx\nxx........x......xx\nxx.x.x........x.xxx\nxxxx..........xxxxx\nxx...............xx\nxx.xx..x...x....xxx\nxxxxxx..........xxx\nxxxxxx..........xxx\nxxxxxx.xx.xxx..xxxx\n'
+    assert solve('10\no....o....\n..........\nx.........\n...o......\n..o.......\no..oo....x\n..........\nx....x....\n.o........\n.....oo...\n') == 'YES\nxxxx..........xxxxx\nxxx...............x\nxxxx..............x\nxxx...............x\nxxx................\nxxxx...............\nxxx................\nxxxx...............\nxxx................\nxxx......o.........\nxxxx...............\nxxxxx..............\nxxxx...............\nxxxx...............\nxxxxx.............x\nxxxx...............\nxxxxx....x....x....\nxxxx.x.............\nxxxx..........xx...\n'
+    assert solve('20\nxxxxxx.xxxxxxxxxxxxx\n.xx.x.x.xx.xxxxxxxxx\nxxxxxx.xx.xx.xxx.xxx\nxx.xxxoxxx..xxxxxxxx\nxoxx.x..xx.xx.xo.xox\n.xxxxxxxxx.xxxxxxxxx\no.xxxxxoxxx..xx.oxox\nxxx.xxxx....xxx.xx.x\nxxxxxxo.xoxxoxxxxxxx\n.x..xx.xxxx...xx..xx\nxxxxxxxxxxxx..xxxxxx\nxxx.x.xxxxxxxx..xxxx\nxxxxxxx.xxoxxxx.xxx.\nx.x.xx.xxx.xxxxxxxx.\no.xxxx.xx.oxxxxx..xx\nx.oxxxxxx.x.xx.xx.x.\n.xoxx.xxxx..xx...x.x\nxxxx.x.xxxxxoxxxoxxx\noxx.xxxxx.xxxxxxxxx.\nxxxxxxoxxxxxx.xxxxxx\n') == 'NO\n'
+    assert solve('20\n.xooxo.oxx.xo..xxox.\nox.oo.xoox.xxo.xx.x.\noo..o.o.xoo.oox....o\nooo.ooxox.ooxox..oox\n.o.xx.x.ox.xo.xxoox.\nxooo.oo.xox.o.o.xxxo\noxxoox...oo.oox.xo.x\no.oxoxxx.oo.xooo..o.\no..xoxox.xo.xoooxo.x\n.oxoxxoo..o.xxoxxo..\nooxxooooox.o.x.x.ox.\noxxxx.oooooox.oxxxo.\nxoo...xoxoo.xx.x.oo.\noo..xxxox.xo.xxoxoox\nxxxoo..oo...ox.xo.o.\no..ooxoxo..xoo.xxxxo\no....oo..x.ox..oo.xo\n.x.xox.xo.o.oo.oxo.o\nooxoxoxxxox.x..xx.x.\n.xooxx..xo.xxoo.oo..\n') == 'NO\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

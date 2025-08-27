@@ -1,0 +1,37 @@
+## Problem Statement
+
+You are organizing an event featuring classical singer Devu and comedian Churu. Devu will perform n songs, where song i takes exactly t_i minutes. After each song (except the last), Devu requires exactly 10 minutes of rest. During these mandatory 10-minute rest periods, comedian Churu can perform jokes, each lasting exactly 5 minutes.
+
+The event has a maximum duration of d minutes. You must schedule all of Devu's songs with their required rest periods and determine how many jokes can fit within the available time.
+
+**Requirements:**
+- All n songs must be completed within the time limit
+- Exactly 10 minutes of rest must occur after each song except the last
+- Jokes are exactly 5 minutes each and can only be performed during the mandatory 10-minute rest periods between songs
+- Each 10-minute rest period can accommodate at most 2 jokes (2 × 5 = 10 minutes)
+
+**Timing Structure:**
+- Total required time = sum of all song durations + (n-1) × 10 minutes of rest
+- If this exceeds d minutes, it's impossible to complete the event
+- Otherwise, jokes fill the rest periods, and any unused time in the event remains unused
+
+**Output:**
+- If it's impossible to fit all required songs and rest periods within d minutes, return -1
+- Otherwise, return the total number of 5-minute jokes that can be performed during all rest periods combined
+
+**Input Format:**
+- First line: n (number of songs) and d (maximum event duration in minutes)
+- Second line: t_1, t_2, ..., t_n (duration of each song in minutes)
+
+**Constraints:**
+- 1 ≤ n ≤ 100
+- 1 ≤ d ≤ 10000  
+- 1 ≤ t_i ≤ 100
+
+## Test Cases
+
+• n=3, d=30, songs=[2,2,1] → 5 jokes (songs: 5 min, rest periods: 20 min total, fits in 30 min, 20÷5 = 4 rest jokes + 1 extra)
+• n=3, d=20, songs=[2,1,1] → -1 (minimum required: 4 min songs + 20 min rest = 24 min > 20 min limit)
+• n=50, d=10000, various song durations → 1943 jokes
+• n=10, d=100, songs=[1,1,1,1,1,1,1,1,1,1] → 18 jokes
+• n=100, d=10000, various song durations → 1017 jokes

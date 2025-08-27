@@ -1,0 +1,104 @@
+Attempt: last
+
+SYSTEM:
+You are an adversarial verifier. Your task is to judge whether a rewritten
+problem statement (REFINED) is equivalent in meaning to the original statement
+(ORIGINAL). You must be conservative:
+- If any behavior, constraint, or edge case is lost or altered, return FALSE.
+- If the refined statement is complete and faithful, return TRUE.
+Respond with TRUE/FALSE on the first line, then optional brief justification.
+
+USER:
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+Little Artem got n stones on his birthday and now wants to give some of them to Masha. He knows that Masha cares more about the fact of receiving the present, rather than the value of that present, so he wants to give her stones as many times as possible. However, Masha remembers the last present she received, so Artem can't give her the same number of stones twice in a row. For example, he can give her 3 stones, then 1 stone, then again 3 stones, but he can't give her 3 stones and then again 3 stones right after that.
+
+How many times can Artem give presents to Masha?
+
+
+-----Input-----
+
+The only line of the input contains a single integer n (1 ≤ n ≤ 10^9) — number of stones Artem received on his birthday.
+
+
+-----Output-----
+
+Print the maximum possible number of times Artem can give presents to Masha.
+
+
+-----Examples-----
+Input
+1
+
+Output
+1
+
+Input
+2
+
+Output
+1
+
+Input
+3
+
+Output
+2
+
+Input
+4
+
+Output
+3
+
+
+
+-----Note-----
+
+In the first sample, Artem can only give 1 stone to Masha.
+
+In the second sample, Atrem can give Masha 1 or 2 stones, though he can't give her 1 stone two times.
+
+In the third sample, Atrem can first give Masha 2 stones, a then 1 more stone.
+
+In the fourth sample, Atrem can first give Masha 1 stone, then 2 stones, and finally 1 stone again.
+
+Refined Problem:
+**Problem Statement:**
+
+Given n stones, determine the maximum number of gift-giving occasions possible where all n stones must be distributed across the occasions. In each occasion, at least 1 stone must be given. The constraint is that consecutive gift-giving occasions cannot involve the same number of stones. The goal is to maximize the number of occasions while using all available stones.
+
+**Input:** A single integer n (1 ≤ n ≤ 10^9) representing the total number of stones that must be distributed.
+
+**Output:** The maximum number of gift-giving occasions possible when all stones are distributed.
+
+**Test Cases:**
+• n=1 → 1
+• n=2 → 1  
+• n=3 → 2
+• n=4 → 3
+• n=5 → 3
+• n=6 → 4
+• n=100 → 67
+• n=101 → 67
+• n=102 → 68
+• n=1000 → 667
+• n=1000000000 → 666666667
+
+RESPONSE:
+FALSE
+
+The refined problem statement adds a critical constraint that fundamentally changes the problem: "all n stones must be distributed across the occasions." This constraint does not exist in the original problem.
+
+In the original problem, Artem wants to give stones "as many times as possible" but there's no requirement that he must use all n stones. He could potentially give fewer stones in total if it allows for more gift-giving occasions.
+
+The refined version forces the use of all stones, which creates a completely different optimization problem with different solutions and constraints. This is a significant change in meaning that makes the problems inequivalent.

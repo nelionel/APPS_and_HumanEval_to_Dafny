@@ -1,0 +1,18 @@
+## Problem Statement
+
+Given n cowbells with sizes s₁, s₂, ..., sₙ (sorted in non-decreasing order) and k boxes, find the minimum box size such that all cowbells can be packed into the k boxes. Each box can contain at most 2 cowbells, and the sum of cowbell sizes in each box cannot exceed the box size.
+
+**Constraints:**
+- 1 ≤ n ≤ 2·k ≤ 100,000
+- 1 ≤ s₁ ≤ s₂ ≤ ... ≤ sₙ ≤ 1,000,000
+
+## Test Cases
+
+• n=2, k=1, cowbells=[2,5] → expected output: 7
+• n=4, k=3, cowbells=[2,3,5,9] → expected output: 9  
+• n=3, k=2, cowbells=[3,5,7] → expected output: 8
+• n=20, k=11, cowbells=[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1] → expected output: 2
+• n=10, k=10, cowbells=[3,15,31,61,63,63,68,94,98,100] → expected output: 100
+• n=1, k=2342, cowbells=[12345] → expected output: 12345
+• n=10, k=5, cowbells=[15,15,20,28,38,44,46,52,69,94] → expected output: 109
+• Multiple additional test cases with various combinations of n, k, and cowbell arrays testing edge cases and larger inputs

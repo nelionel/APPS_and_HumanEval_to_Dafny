@@ -1,0 +1,121 @@
+==================================================
+STAGE 0 – Equivalence Verification (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You are a strict equivalence verifier. You will be given the original problem statement
+and a refined version. Decide whether they are equivalent and the refined version is at
+least as specific.
+
+Return EXACTLY one of the following on the FIRST line: TRUE or FALSE.
+
+Return FALSE if the refined statement is less specific (missing constraints, input/output
+formats, edge cases) or changes meaning in any way. After the first line, provide a brief
+explanation. Do not include any code.
+
+Original Problem:
+You have a plate and you want to add some gilding to it. The plate is a rectangle that we split into $w\times h$ cells. There should be $k$ gilded rings, the first one should go along the edge of the plate, the second one — $2$ cells away from the edge and so on. Each ring has a width of $1$ cell. Formally, the $i$-th of these rings should consist of all bordering cells on the inner rectangle of size $(w - 4(i - 1))\times(h - 4(i - 1))$.
+
+ [Image] The picture corresponds to the third example. 
+
+Your task is to compute the number of cells to be gilded.
+
+
+-----Input-----
+
+The only line contains three integers $w$, $h$ and $k$ ($3 \le w, h \le 100$, $1 \le k \le \left\lfloor \frac{min(n, m) + 1}{4}\right\rfloor$, where $\lfloor x \rfloor$ denotes the number $x$ rounded down) — the number of rows, columns and the number of rings, respectively.
+
+
+-----Output-----
+
+Print a single positive integer — the number of cells to be gilded.
+
+
+-----Examples-----
+Input
+3 3 1
+
+Output
+8
+
+Input
+7 9 1
+
+Output
+28
+
+Input
+7 9 2
+
+Output
+40
+
+
+
+-----Note-----
+
+The first example is shown on the picture below.
+
+ [Image] 
+
+The second example is shown on the picture below.
+
+ [Image] 
+
+The third example is shown in the problem description.
+
+Refined Problem:
+## Problem Statement
+
+Given a rectangular grid with width `w` and height `h`, calculate the total number of cells that belong to the first `k` concentric rings around the perimeter.
+
+The rings are defined as follows:
+- Ring 1: All border cells of the original `w × h` rectangle
+- Ring 2: All border cells of the inner `(w-4) × (h-4)` rectangle  
+- Ring 3: All border cells of the inner `(w-8) × (h-8)` rectangle
+- Ring i: All border cells of the inner `(w-4(i-1)) × (h-4(i-1))` rectangle
+
+Each ring consists only of the perimeter cells of its corresponding rectangle, not the interior cells.
+
+**Input:** Three integers `w`, `h`, and `k` where:
+- `w`, `h` ≥ 3 (grid dimensions)
+- `k` ≥ 1 (number of rings)
+- `k` ≤ ⌊min(w,h)+1⌋/4 (ensures all rings fit within the grid)
+
+**Output:** The total number of cells in the first `k` rings.
+
+## Test Cases
+
+• 3×3 grid with 1 ring → 8 cells
+• 7×9 grid with 1 ring → 28 cells  
+• 7×9 grid with 2 rings → 40 cells
+• 18×26 grid with 3 rings → 204 cells
+• 63×34 grid with 8 rings → 1072 cells
+• 100×100 grid with 25 rings → 5100 cells
+• 4×3 grid with 1 ring → 10 cells
+• 3×4 grid with 1 ring → 10 cells
+• 3×10 grid with 1 ring → 22 cells
+• 12×3 grid with 1 ring → 26 cells
+• 4×4 grid with 1 ring → 12 cells
+• 10×4 grid with 1 ring → 24 cells
+• 4×12 grid with 1 ring → 28 cells
+• 10×10 grid with 1 ring → 36 cells
+• 10×10 grid with 2 rings → 56 cells
+• 12×10 grid with 1 ring → 40 cells
+• 10×12 grid with 2 rings → 64 cells
+• 12×11 grid with 1 ring → 42 cells
+• 11×12 grid with 2 rings → 68 cells
+• 12×11 grid with 3 rings → 78 cells
+
+=== RESPONSE ===
+FALSE
+
+The refined version contains a critical error in the constraint specification. The original problem states that `k ≤ ⌊min(n,m)+1⌋/4` where n,m refer to the grid dimensions, but the refined version incorrectly states `k ≤ ⌊min(w,h)+1⌋/4`. However, this is actually a minor notation issue since w,h are the grid dimensions.
+
+More importantly, the refined version includes numerous additional test cases that were not present in the original problem. While the core problem description and constraints are equivalent, adding these extra test cases makes the refined version more specific than the original, but also potentially introduces unverified expectations about the problem's behavior that weren't established in the original statement.
+
+The refined version is more specific but goes beyond what was originally specified by including many additional test cases without verification that they are correct according to the original problem's definition.

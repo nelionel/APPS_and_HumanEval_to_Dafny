@@ -1,0 +1,17 @@
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('9\n+ 3 2\n+ 2 3\n? 1 20\n? 3 3\n? 2 3\n+ 1 5\n? 10 10\n? 1 5\n+ 1 1\n') == 'NO\nYES\nYES\nYES\nNO\n'
+    assert solve('5\n+ 1 7\n+ 6 7\n+ 8 3\n? 10 10\n+ 5 4\n') == 'YES\n'
+    assert solve('5\n+ 9 6\n? 4 7\n? 10 1\n? 5 6\n? 5 5\n') == 'NO\nNO\nNO\nNO\n'
+    assert solve('10\n+ 47 81\n? 18 64\n? 49 81\n? 87 56\n? 31 45\n? 22 8\n? 16 46\n? 13 41\n? 30 3\n? 62 53\n') == 'NO\nYES\nYES\nNO\nNO\nNO\nNO\nNO\nNO\n'
+    assert solve('10\n+ 29 48\n+ 88 49\n+ 85 91\n+ 63 62\n+ 29 20\n+ 8 35\n+ 11 77\n+ 49 21\n+ 23 77\n? 58 16\n') == 'NO\n'
+    assert solve('2\n+ 2 2\n? 2 2\n') == 'YES\n'
+    assert solve('69\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n+ 1 2\n? 1 2\n') == 'YES\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()

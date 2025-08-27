@@ -1,0 +1,171 @@
+==================================================
+STAGE 0 – Clean NL Rewrite (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+
+
+=== USER ===
+You will be provided with a programming task, its Python solution, and the original tests.
+Rewrite the problem statement so that it is clear, concise, non-story-like, and unambiguous.
+Then clearly list the test cases in natural language. Do not include any code.
+
+Problem Statement (original):
+You have a plate and you want to add some gilding to it. The plate is a rectangle that we split into $w\times h$ cells. There should be $k$ gilded rings, the first one should go along the edge of the plate, the second one — $2$ cells away from the edge and so on. Each ring has a width of $1$ cell. Formally, the $i$-th of these rings should consist of all bordering cells on the inner rectangle of size $(w - 4(i - 1))\times(h - 4(i - 1))$.
+
+ [Image] The picture corresponds to the third example. 
+
+Your task is to compute the number of cells to be gilded.
+
+
+-----Input-----
+
+The only line contains three integers $w$, $h$ and $k$ ($3 \le w, h \le 100$, $1 \le k \le \left\lfloor \frac{min(n, m) + 1}{4}\right\rfloor$, where $\lfloor x \rfloor$ denotes the number $x$ rounded down) — the number of rows, columns and the number of rings, respectively.
+
+
+-----Output-----
+
+Print a single positive integer — the number of cells to be gilded.
+
+
+-----Examples-----
+Input
+3 3 1
+
+Output
+8
+
+Input
+7 9 1
+
+Output
+28
+
+Input
+7 9 2
+
+Output
+40
+
+
+
+-----Note-----
+
+The first example is shown on the picture below.
+
+ [Image] 
+
+The second example is shown on the picture below.
+
+ [Image] 
+
+The third example is shown in the problem description.
+
+Python Solution (context only):
+```python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "w, h, k = map(int, input().split())\nans = 0\nfor i in range(k):\n\tans += w * 2 + (h - 2) * 2\n\t#print(ans, h, w)\n\tw -= 4\n\th -= 4\nprint(ans)"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+```
+
+Original Python Tests (context only):
+```python
+import importlib
+
+def main():
+    mod = importlib.import_module('solution')
+    solve = getattr(mod, 'solve', None)
+    assert callable(solve), 'solution.solve(stdin_input) not found' 
+    assert solve('3 3 1\n') == '8\n'
+    assert solve('7 9 1\n') == '28\n'
+    assert solve('7 9 2\n') == '40\n'
+    assert solve('18 26 3\n') == '204\n'
+    assert solve('63 34 8\n') == '1072\n'
+    assert solve('100 100 25\n') == '5100\n'
+    assert solve('4 3 1\n') == '10\n'
+    assert solve('3 4 1\n') == '10\n'
+    assert solve('3 10 1\n') == '22\n'
+    assert solve('12 3 1\n') == '26\n'
+    assert solve('4 4 1\n') == '12\n'
+    assert solve('10 4 1\n') == '24\n'
+    assert solve('4 12 1\n') == '28\n'
+    assert solve('10 10 1\n') == '36\n'
+    assert solve('10 10 2\n') == '56\n'
+    assert solve('12 10 1\n') == '40\n'
+    assert solve('10 12 2\n') == '64\n'
+    assert solve('12 11 1\n') == '42\n'
+    assert solve('11 12 2\n') == '68\n'
+    assert solve('12 11 3\n') == '78\n'
+    print('OK')
+
+if __name__ == '__main__':
+    main()
+
+```
+
+Output ONLY the refined problem statement followed by a short bullet list of test cases.
+
+=== RESPONSE ===
+## Problem Statement
+
+Given a rectangular grid with width `w` and height `h`, calculate the total number of cells that belong to the first `k` concentric rings around the perimeter.
+
+The rings are defined as follows:
+- Ring 1: All border cells of the original `w × h` rectangle
+- Ring 2: All border cells of the inner `(w-4) × (h-4)` rectangle  
+- Ring 3: All border cells of the inner `(w-8) × (h-8)` rectangle
+- Ring i: All border cells of the inner `(w-4(i-1)) × (h-4(i-1))` rectangle
+
+Each ring consists only of the perimeter cells of its corresponding rectangle, not the interior cells.
+
+**Input:** Three integers `w`, `h`, and `k` where:
+- `w`, `h` ≥ 3 (grid dimensions)
+- `k` ≥ 1 (number of rings)
+- `k` ≤ ⌊min(w,h)+1⌋/4 (ensures all rings fit within the grid)
+
+**Output:** The total number of cells in the first `k` rings.
+
+## Test Cases
+
+• 3×3 grid with 1 ring → 8 cells
+• 7×9 grid with 1 ring → 28 cells  
+• 7×9 grid with 2 rings → 40 cells
+• 18×26 grid with 3 rings → 204 cells
+• 63×34 grid with 8 rings → 1072 cells
+• 100×100 grid with 25 rings → 5100 cells
+• 4×3 grid with 1 ring → 10 cells
+• 3×4 grid with 1 ring → 10 cells
+• 3×10 grid with 1 ring → 22 cells
+• 12×3 grid with 1 ring → 26 cells
+• 4×4 grid with 1 ring → 12 cells
+• 10×4 grid with 1 ring → 24 cells
+• 4×12 grid with 1 ring → 28 cells
+• 10×10 grid with 1 ring → 36 cells
+• 10×10 grid with 2 rings → 56 cells
+• 12×10 grid with 1 ring → 40 cells
+• 10×12 grid with 2 rings → 64 cells
+• 12×11 grid with 1 ring → 42 cells
+• 11×12 grid with 2 rings → 68 cells
+• 12×11 grid with 3 rings → 78 cells

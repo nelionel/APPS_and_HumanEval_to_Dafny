@@ -1,0 +1,39 @@
+## Problem Statement
+
+Given two sets of flights and the ability to cancel up to k flights, find the earliest possible arrival time at destination C when an adversary optimally cancels flights to maximize this time.
+
+**Input Format:**
+- First line: five integers n, m, tₐ, tᵦ, k
+- Second line: n distinct integers a₁, a₂, ..., aₙ in increasing order (departure times A→B)
+- Third line: m distinct integers b₁, b₂, ..., bₘ in increasing order (departure times B→C)
+
+**Problem Definition:**
+- n flights from A to B depart at times a₁ < a₂ < ... < aₙ, each taking tₐ time units
+- m flights from B to C depart at times b₁ < b₂ < ... < bₘ, each taking tᵦ time units
+- k: maximum number of flights that can be cancelled (0 ≤ cancelled ≤ k)
+- Connection constraint: flight i (A→B) connects to flight j (B→C) if and only if bⱼ ≥ aᵢ + tₐ
+- Connection time is negligible
+
+**Objective:**
+- An adversary cancels at most k flights to maximize the earliest possible arrival time at C
+- Find this maximized earliest arrival time
+
+**Output Format:**
+- If cancelling at most k flights can eliminate all valid A→B→C paths, print -1
+- Otherwise, print the earliest arrival time at C when at most k flights are cancelled optimally to maximize this time
+
+**Constraints:**
+- 1 ≤ n, m ≤ 2×10⁵
+- 1 ≤ k ≤ n + m
+- 1 ≤ tₐ, tᵦ ≤ 10⁹
+- 1 ≤ a₁ < a₂ < ... < aₙ ≤ 10⁹
+- 1 ≤ b₁ < b₂ < ... < bₘ ≤ 10⁹
+
+## Test Cases
+
+• n=4, m=5, tₐ=1, tᵦ=1, k=2; A→B flights [1,3,5,7]; B→C flights [1,2,3,9,10] → 11
+• n=2, m=2, tₐ=4, tᵦ=4, k=2; A→B flights [1,10]; B→C flights [10,20] → -1
+• n=4, m=3, tₐ=2, tᵦ=3, k=1; A→B flights [1,999999998,999999999,1000000000]; B→C flights [3,4,1000000000] → 1000000003
+• n=1, m=1, tₐ=1, tᵦ=1, k=1; A→B flights [1]; B→C flights [2] → -1
+• Various cases where cancelling at most k flights can eliminate all paths → -1
+• Cases with different optimal cancellation counts (0 to k flights) → specific arrival times

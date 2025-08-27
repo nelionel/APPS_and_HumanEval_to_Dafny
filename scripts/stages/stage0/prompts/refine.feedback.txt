@@ -1,0 +1,9 @@
+Previous refinement (attempt {{ATTEMPT_PREV}}):
+{{PREV_REFINED}}
+
+Verifier feedback from previous attempt:
+{{VERIFIER_FEEDBACK}}
+
+Please incorporate the verifier feedback and improve clarity or completeness
+without changing the intended behavior. Preserve all constraints and edge cases.
+

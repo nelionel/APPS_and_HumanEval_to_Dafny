@@ -1,0 +1,20 @@
+**Problem Statement:**
+
+Given n stones, determine the maximum number of gift-giving occasions possible where all n stones must be distributed across the occasions. In each occasion, at least 1 stone must be given. The constraint is that consecutive gift-giving occasions cannot involve the same number of stones. The goal is to maximize the number of occasions while using all available stones.
+
+**Input:** A single integer n (1 ≤ n ≤ 10^9) representing the total number of stones that must be distributed.
+
+**Output:** The maximum number of gift-giving occasions possible when all stones are distributed.
+
+**Test Cases:**
+• n=1 → 1
+• n=2 → 1  
+• n=3 → 2
+• n=4 → 3
+• n=5 → 3
+• n=6 → 4
+• n=100 → 67
+• n=101 → 67
+• n=102 → 68
+• n=1000 → 667
+• n=1000000000 → 666666667

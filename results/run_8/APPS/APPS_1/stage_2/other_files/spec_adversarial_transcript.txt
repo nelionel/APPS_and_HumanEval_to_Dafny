@@ -1,0 +1,605 @@
+==================================================
+STAGE 2 – Adversarial Validation (Attempt 1)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+Act as an adversarial verifier. Decide whether the refined Dafny specifications are complete and correct.
+Return EXACTLY one of the following on the FIRST line: THE SCRIPT HAS PROPER SPECS or THE SCRIPT HAD NOT A PROPER SPEC.
+After the first line, provide the complete Dafny code (either unchanged or with improved specifications).
+
+=== USER ===
+Act as an adversarial verifier. If the specifications are incomplete or too weak, you MUST return "THE SCRIPT HAD NOT A PROPER SPEC".
+Otherwise return "THE SCRIPT HAS PROPER SPECS". Then provide the complete Dafny code.
+
+Python Function:
+````python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "num = list(map(int, input()))\nbest = num[:]\nfor i in range(-1, -len(num) - 1, -1):\n    if num[i] == 0:\n        continue\n    num[i] -= 1\n    for j in range(i + 1, 0):\n        num[j] = 9\n    if sum(num) > sum(best):\n        best = num[:]\ns = ''.join(map(str, best)).lstrip('0')\nprint(s)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+````
+
+Current Dafny Code (with specifications):
+````dafny
+method solve(input: string) returns (result: string)
+    requires |input| > 0
+    requires input[|input|-1] == '\n' || (|input| > 0 && forall i :: 0 <= i < |input| ==> '0' <= input[i] <= '9')
+    ensures |result| > 0
+    ensures result[|result|-1] == '\n'
+    ensures forall i :: 0 <= i < |result|-1 ==> '0' <= result[i] <= '9' || result[i] == '\n'
+    ensures |result| >= 2 ==> result[0] != '0' // no leading zeros (except for single digit case)
+{
+    // Parse the input number into digits
+    var digits: seq<int> := [];
+    var i := 0;
+    while i < |input| && input[i] != '\n'
+    {
+        if '0' <= input[i] <= '9' {
+            digits := digits + [input[i] as int - '0' as int];
+        }
+        i := i + 1;
+    }
+
+    var best := digits;
+    var bestSum := sumDigits(best);
+
+    // Try reducing each digit and setting following digits to 9
+    i := |digits| - 1;
+    while i >= 0
+    {
+        if digits[i] > 0 {
+            var tmpCall1 := seq(|digits| - i - 1, _ => 9);
+            var candidate := digits[..i] + [digits[i] - 1] + tmpCall1;
+            var candidateSum := sumDigits(candidate);
+            if candidateSum > bestSum {
+                best := candidate;
+                bestSum := candidateSum;
+            }
+        }
+        i := i - 1;
+    }
+
+    // Convert back to string, removing leading zeros
+    result := "";
+    var started := false;
+    var j := 0;
+    while j < |best|
+    {
+        if best[j] != 0 || started || j == |best| - 1 {
+            result := result + [best[j] as char + '0' as char];
+            started := true;
+        }
+        j := j + 1;
+    }
+    
+    // Add newline at the end
+    result := result + "\n";
+}
+
+function sumDigits(digits: seq<int>): int
+{
+    if |digits| == 0 then 0 else digits[0] + sumDigits(digits[1..])
+}
+````
+
+Additional context (cleaned problem statement):
+Anton has the integer x. He is interested what positive integer, which doesn't exceed x, has the maximum sum of digits.
+
+Your task is to help Anton and to find the integer that interests him. If there are several such integers, determine the biggest of them. 
+
+
+-----Input-----
+
+The first line contains the positive integer x (1 ≤ x ≤ 10^18) — the integer which Anton has. 
+
+
+-----Output-----
+
+Print the positive integer which doesn't exceed x and has the maximum sum of digits. If there are several such integers, print the biggest of them. Printed integer must not contain leading zeros.
+
+
+-----Examples-----
+Input
+100
+
+Output
+99
+
+Input
+48
+
+Output
+48
+
+Input
+521
+
+Output
+499
+
+=== RESPONSE ===
+THE SCRIPT HAD NOT A PROPER SPEC
+
+```dafny
+method solve(input: string) returns (result: string)
+    requires |input| > 0
+    requires input[|input|-1] == '\n'
+    requires forall i :: 0 <= i < |input|-1 ==> '0' <= input[i] <= '9'
+    requires |input| >= 2  // at least one digit plus newline
+    ensures |result| > 0
+    ensures result[|result|-1] == '\n'
+    ensures forall i :: 0 <= i < |result|-1 ==> '0' <= result[i] <= '9'
+    ensures |result| >= 2  // at least one digit plus newline
+    ensures |result| == 2 || result[0] != '0'  // no leading zeros unless single digit "0"
+    ensures parseNumber(result[..|result|-1]) <= parseNumber(input[..|input|-1])
+    ensures forall y :: 0 < y <= parseNumber(input[..|input|-1]) ==> 
+        sumOfDigits(parseNumber(result[..|result|-1])) >= sumOfDigits(y)
+    ensures forall y :: 0 < y <= parseNumber(input[..|input|-1]) && 
+        sumOfDigits(y) == sumOfDigits(parseNumber(result[..|result|-1])) ==> 
+        y <= parseNumber(result[..|result|-1])
+{
+    // Parse the input number into digits
+    var digits: seq<int> := [];
+    var i := 0;
+    while i < |input| && input[i] != '\n'
+        invariant 0 <= i <= |input|
+        invariant forall j :: 0 <= j < |digits| ==> 0 <= digits[j] <= 9
+        invariant |digits| == i
+    {
+        if '0' <= input[i] <= '9' {
+            digits := digits + [input[i] as int - '0' as int];
+        }
+        i := i + 1;
+    }
+
+    var best := digits;
+    var bestSum := sumDigits(best);
+
+    // Try reducing each digit and setting following digits to 9
+    i := |digits| - 1;
+    while i >= 0
+        invariant -1 <= i < |digits|
+        invariant forall j :: 0 <= j < |best| ==> 0 <= best[j] <= 9
+        invariant bestSum == sumDigits(best)
+        invariant numberValue(best) <= numberValue(digits)
+        invariant forall candidate :: validCandidate(digits, candidate, i+1) ==> 
+            sumDigits(candidate) <= bestSum || 
+            (sumDigits(candidate) == bestSum && numberValue(candidate) <= numberValue(best))
+    {
+        if digits[i] > 0 {
+            var nines := seq(|digits| - i - 1, _ => 9);
+            var candidate := digits[..i] + [digits[i] - 1] + nines;
+            var candidateSum := sumDigits(candidate);
+            if candidateSum > bestSum || (candidateSum == bestSum && numberValue(candidate) > numberValue(best)) {
+                best
+
+
+==================================================
+STAGE 2 – Adversarial Validation (Attempt 2)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+Act as an adversarial verifier. Decide whether the refined Dafny specifications are complete and correct.
+Return EXACTLY one of the following on the FIRST line: THE SCRIPT HAS PROPER SPECS or THE SCRIPT HAD NOT A PROPER SPEC.
+After the first line, provide the complete Dafny code (either unchanged or with improved specifications).
+
+=== USER ===
+Act as an adversarial verifier. If the specifications are incomplete or too weak, you MUST return "THE SCRIPT HAD NOT A PROPER SPEC".
+Otherwise return "THE SCRIPT HAS PROPER SPECS". Then provide the complete Dafny code.
+
+Python Function:
+````python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "num = list(map(int, input()))\nbest = num[:]\nfor i in range(-1, -len(num) - 1, -1):\n    if num[i] == 0:\n        continue\n    num[i] -= 1\n    for j in range(i + 1, 0):\n        num[j] = 9\n    if sum(num) > sum(best):\n        best = num[:]\ns = ''.join(map(str, best)).lstrip('0')\nprint(s)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+````
+
+Current Dafny Code (with specifications):
+````dafny
+Looking at the Python function and the current Dafny specifications, I can see several issues:
+
+1. The current `requires` clause allows input without a newline, but the Python function expects input ending with '\n'
+2. The specifications don't capture the core mathematical property: finding the number ≤ x with maximum digit sum
+3. The specifications don't ensure the result is actually optimal
+4. Missing constraints on input format (should be a valid number)
+
+The previous judge's specifications are much more comprehensive and capture the mathematical essence of the problem. Here's the improved Dafny code:
+
+```dafny
+method solve(input: string) returns (result: string)
+    requires |input| > 0
+    requires input[|input|-1] == '\n'
+    requires forall i :: 0 <= i < |input|-1 ==> '0' <= input[i] <= '9'
+    requires |input| >= 2  // at least one digit plus newline
+    ensures |result| > 0
+    ensures result[|result|-1] == '\n'
+    ensures forall i :: 0 <= i < |result|-1 ==> '0' <= result[i] <= '9'
+    ensures |result| >= 2  // at least one digit plus newline
+    ensures |result| == 2 || result[0] != '0'  // no leading zeros unless single digit "0"
+    ensures parseNumber(result[..|result|-1]) <= parseNumber(input[..|input|-1])
+    ensures forall y :: 0 < y <= parseNumber(input[..|input|-1]) ==> 
+        sumOfDigits(parseNumber(result[..|result|-1])) >= sumOfDigits(y)
+    ensures forall y :: 0 < y <= parseNumber(input[..|input|-1]) && 
+        sumOfDigits(y) == sumOfDigits(parseNumber(result[..|result|-1])) ==> 
+        y <= parseNumber(result[..|result|-1])
+{
+    // Parse the input number into digits
+    var digits: seq<int> := [];
+    var i := 0;
+    while i < |input| && input[i] != '\n'
+        invariant 0 <= i <= |input|
+        invariant forall j :: 0 <= j < |digits| ==> 0 <= digits[j] <= 9
+        invariant |digits| == i
+    {
+        if '0' <= input[i] <= '9' {
+            digits := digits + [input[i] as int - '0' as int];
+        }
+        i := i + 1;
+    }
+
+    var best := digits;
+    var bestSum := sumDigits(best);
+
+    // Try reducing each digit and setting following digits to 9
+    i := |digits| - 1;
+    while i >= 0
+        invariant -1 <= i < |digits|
+        invariant forall j :: 0 <= j < |best| ==> 0 <= best[j] <= 9
+        invariant bestSum == sumDigits(best)
+        invariant numberValue(best) <= numberValue(digits)
+        invariant forall candidate :: validCandidate(digits, candidate, i+1) ==> 
+            sumDigits(candidate) <= bestSum ||
+````
+
+Additional context (cleaned problem statement):
+Anton has the integer x. He is interested what positive integer, which doesn't exceed x, has the maximum sum of digits.
+
+Your task is to help Anton and to find the integer that interests him. If there are several such integers, determine the biggest of them. 
+
+
+-----Input-----
+
+The first line contains the positive integer x (1 ≤ x ≤ 10^18) — the integer which Anton has. 
+
+
+-----Output-----
+
+Print the positive integer which doesn't exceed x and has the maximum sum of digits. If there are several such integers, print the biggest of them. Printed integer must not contain leading zeros.
+
+
+-----Examples-----
+Input
+100
+
+Output
+99
+
+Input
+48
+
+Output
+48
+
+Input
+521
+
+Output
+499
+
+=== RESPONSE ===
+THE SCRIPT HAD NOT A PROPER SPEC
+
+```dafny
+function parseNumber(s: string): int
+    requires forall i :: 0 <= i < |s| ==> '0' <= s[i] <= '9'
+    requires |s| > 0
+{
+    if |s| == 1 then s[0] as int - '0' as int
+    else (s[0] as int - '0' as int) * pow10(|s|-1) + parseNumber(s[1..])
+}
+
+function pow10(n: int): int
+    requires n >= 0
+{
+    if n == 0 then 1 else 10 * pow10(n-1)
+}
+
+function sumOfDigits(n: int): int
+    requires n >= 0
+{
+    if n == 0 then 0
+    else (n % 10) + sumOfDigits(n / 10)
+}
+
+function sumDigits(digits: seq<int>): int
+    requires forall i :: 0 <= i < |digits| ==> 0 <= digits[i] <= 9
+{
+    if |digits| == 0 then 0
+    else digits[0] + sumDigits(digits[1..])
+}
+
+function numberValue(digits: seq<int>): int
+    requires forall i :: 0 <= i < |digits| ==> 0 <= digits[i] <= 9
+{
+    if |digits| == 0 then 0
+    else digits[0] * pow10(|digits|-1) + numberValue(digits[1..])
+}
+
+predicate validCandidate(original: seq<int>, candidate: seq<int>, fromIndex: int)
+    requires forall i :: 0 <= i < |original| ==> 0 <= original[i] <= 9
+    requires forall i :: 0 <= i < |candidate| ==> 0 <= candidate[i] <= 9
+    requires 0 <= fromIndex <= |original|
+{
+    |candidate| == |original| &&
+    numberValue(candidate) <= numberValue(original) &&
+    (fromIndex == |original| || 
+     (exists k :: fromIndex <= k < |original| && 
+      candidate[k] < original[k] &&
+      forall j :: fromIndex <= j < k ==> candidate[j] == original[j] &&
+      forall j :: k < j < |original| ==> candidate[j] == 9))
+}
+
+method solve(input: string) returns (result: string)
+    requires |input| > 0
+    requires input[|input|-1] == '\n'
+    requires forall i :: 0 <= i < |input|-1 ==> '0' <= input[i] <= '9'
+    requires |input| >= 2
+    ensures |result| > 0
+    ensures result[|result|-1] == '\n'
+    ensures forall i :: 0 <= i < |result|-1 ==> '0' <= result[i] <= '9'
+    ensures |result| >= 2
+    ensures |result| == 2 || result[0] != '0'
+    ensures parseNumber(result[..|result|-1]) <= parseNumber(input[..|input|-1])
+    ensures forall y :: 0 < y <= parseNumber(
+
+
+==================================================
+STAGE 2 – Adversarial Validation (Attempt 3)
+MODEL: claude-sonnet-4-20250514
+==================================================
+
+=== SYSTEM ===
+Act as an adversarial verifier. Decide whether the refined Dafny specifications are complete and correct.
+Return EXACTLY one of the following on the FIRST line: THE SCRIPT HAS PROPER SPECS or THE SCRIPT HAD NOT A PROPER SPEC.
+After the first line, provide the complete Dafny code (either unchanged or with improved specifications).
+
+=== USER ===
+Act as an adversarial verifier. If the specifications are incomplete or too weak, you MUST return "THE SCRIPT HAD NOT A PROPER SPEC".
+Otherwise return "THE SCRIPT HAS PROPER SPECS". Then provide the complete Dafny code.
+
+Python Function:
+````python
+import sys, os, math
+from io import StringIO
+
+def solve(stdin_input: str) -> str:
+    _old_stdin = sys.stdin
+    _old_stdout = sys.stdout
+    _buf = stdin_input if isinstance(stdin_input, str) else str(stdin_input)
+    if not _buf.endswith('\n'): _buf = _buf + '\n'
+    sys.stdin = StringIO(_buf)
+    sys.stdout = StringIO()
+    try:
+        _SRC = "num = list(map(int, input()))\nbest = num[:]\nfor i in range(-1, -len(num) - 1, -1):\n    if num[i] == 0:\n        continue\n    num[i] -= 1\n    for j in range(i + 1, 0):\n        num[j] = 9\n    if sum(num) > sum(best):\n        best = num[:]\ns = ''.join(map(str, best)).lstrip('0')\nprint(s)\n"
+        _env = {'__name__': '__main__'}
+        try:
+            exec(compile(_SRC, '<apps_solution>', 'exec'), _env)
+        except SystemExit:
+            pass
+        return sys.stdout.getvalue()
+    except Exception:
+        return sys.stdout.getvalue()
+    finally:
+        sys.stdin = _old_stdin
+        sys.stdout = _old_stdout
+
+````
+
+Current Dafny Code (with specifications):
+````dafny
+function parseNumber(s: string): int
+    requires forall i :: 0 <= i < |s| ==> '0' <= s[i] <= '9'
+    requires |s| > 0
+{
+    if |s| == 1 then s[0] as int - '0' as int
+    else (s[0] as int - '0' as int) * pow10(|s|-1) + parseNumber(s[1..])
+}
+
+function pow10(n: int): int
+    requires n >= 0
+{
+    if n == 0 then 1 else 10 * pow10(n-1)
+}
+
+function sumOfDigits(n: int): int
+    requires n >= 0
+{
+    if n == 0 then 0
+    else (n % 10) + sumOfDigits(n / 10)
+}
+
+function sumDigits(digits: seq<int>): int
+    requires forall i :: 0 <= i < |digits| ==> 0 <= digits[i] <= 9
+{
+    if |digits| == 0 then 0
+    else digits[0] + sumDigits(digits[1..])
+}
+
+function numberValue(digits: seq<int>): int
+    requires forall i :: 0 <= i < |digits| ==> 0 <= digits[i] <= 9
+{
+    if |digits| == 0 then 0
+    else digits[0] * pow10(|digits|-1) + numberValue(digits[1..])
+}
+
+predicate validCandidate(original: seq<int>, candidate: seq<int>, fromIndex: int)
+    requires forall i :: 0 <= i < |original| ==> 0 <= original[i] <= 9
+    requires forall i :: 0 <= i < |candidate| ==> 0 <= candidate[i] <= 9
+    requires 0 <= fromIndex <= |original|
+{
+    |candidate| == |original| &&
+    numberValue(candidate) <= numberValue(original) &&
+    (fromIndex == |original| || 
+     (exists k :: fromIndex <= k < |original| && 
+      candidate[k] < original[k] &&
+      forall j :: fromIndex <= j < k ==> candidate[j] == original[j] &&
+      forall j :: k < j < |original| ==> candidate[j] == 9))
+}
+
+method solve(input: string) returns (result: string)
+    requires |input| > 0
+    requires input[|input|-1] == '\n'
+    requires forall i :: 0 <= i < |input|-1 ==> '0' <= input[i] <= '9'
+    requires |input| >= 2
+    ensures |result| > 0
+    ensures result[|result|-1] == '\n'
+    ensures forall i :: 0 <= i < |result|-1 ==> '0' <= result[i] <= '9'
+    ensures |result| >= 2
+    ensures |result| == 2 || result[0] != '0'
+    ensures parseNumber(result[..|result|-1]) <= parseNumber(input[..|input|-1])
+    ensures forall y :: 0 < y <= parseNumber(
+````
+
+Additional context (cleaned problem statement):
+Anton has the integer x. He is interested what positive integer, which doesn't exceed x, has the maximum sum of digits.
+
+Your task is to help Anton and to find the integer that interests him. If there are several such integers, determine the biggest of them. 
+
+
+-----Input-----
+
+The first line contains the positive integer x (1 ≤ x ≤ 10^18) — the integer which Anton has. 
+
+
+-----Output-----
+
+Print the positive integer which doesn't exceed x and has the maximum sum of digits. If there are several such integers, print the biggest of them. Printed integer must not contain leading zeros.
+
+
+-----Examples-----
+Input
+100
+
+Output
+99
+
+Input
+48
+
+Output
+48
+
+Input
+521
+
+Output
+499
+
+=== RESPONSE ===
+THE SCRIPT HAD NOT A PROPER SPEC
+
+```dafny
+function parseNumber(s: string): int
+    requires forall i :: 0 <= i < |s| ==> '0' <= s[i] <= '9'
+    requires |s| > 0
+{
+    if |s| == 1 then s[0] as int - '0' as int
+    else (s[0] as int - '0' as int) * pow10(|s|-1) + parseNumber(s[1..])
+}
+
+function pow10(n: int): int
+    requires n >= 0
+{
+    if n == 0 then 1 else 10 * pow10(n-1)
+}
+
+function sumOfDigits(n: int): int
+    requires n >= 0
+{
+    if n == 0 then 0
+    else (n % 10) + sumOfDigits(n / 10)
+}
+
+function sumDigits(digits: seq<int>): int
+    requires forall i :: 0 <= i < |digits| ==> 0 <= digits[i] <= 9
+{
+    if |digits| == 0 then 0
+    else digits[0] + sumDigits(digits[1..])
+}
+
+function numberValue(digits: seq<int>): int
+    requires forall i :: 0 <= i < |digits| ==> 0 <= digits[i] <= 9
+{
+    if |digits| == 0 then 0
+    else digits[0] * pow10(|digits|-1) + numberValue(digits[1..])
+}
+
+predicate validCandidate(original: seq<int>, candidate: seq<int>, fromIndex: int)
+    requires forall i :: 0 <= i < |original| ==> 0 <= original[i] <= 9
+    requires forall i :: 0 <= i < |candidate| ==> 0 <= candidate[i] <= 9
+    requires 0 <= fromIndex <= |original|
+{
+    |candidate| == |original| &&
+    numberValue(candidate) <= numberValue(original) &&
+    (fromIndex == |original| || 
+     (exists k :: fromIndex <= k < |original| && 
+      candidate[k] < original[k] &&
+      forall j :: fromIndex <= j < k ==> candidate[j] == original[j] &&
+      forall j :: k < j < |original| ==> candidate[j] == 9))
+}
+
+method solve(input: string) returns (result: string)
+    requires |input| > 0
+    requires input[|input|-1] == '\n'
+    requires forall i :: 0 <= i < |input|-1 ==> '0' <= input[i] <= '9'
+    requires |input| >= 2
+    ensures |result| > 0
+    ensures result[|result|-1] == '\n'
+    ensures forall i :: 0 <= i < |result|-1 ==> '0' <= result[i] <= '9'
+    ensures |result| >= 2
+    ensures |result| == 2 || result[0] != '0'
+    ensures parseNumber(result[..|result|-1]) <= parseNumber(input[..|input|-1])
+    // Correctness property: the result has maximum digit sum among all

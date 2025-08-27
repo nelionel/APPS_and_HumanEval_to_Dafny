@@ -1,0 +1,17 @@
+Current Dafny Solution:
+```dafny
+{current_dafny_code}
+```
+
+Dafny Tests (do not modify tests):
+```dafny
+{dafny_tests}
+```
+
+Failing test output:
+```
+{failing_output}
+```
+
+Provide a corrected COMPLETE Dafny solution that passes these tests.
+
